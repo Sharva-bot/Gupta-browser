@@ -1,5 +1,5 @@
 'use strict';
-// Row text for blanc://downloads. Served flat via <script> and require-able by
+// Row text for gupta://downloads. Served flat via <script> and require-able by
 // node tests.
 (function (root, factory) {
   const api = factory();

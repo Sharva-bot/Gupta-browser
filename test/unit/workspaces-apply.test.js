@@ -13,7 +13,7 @@ const vm = require('node:vm');
 // pure (no require('electron')) and imported for real, not stubbed.
 const { filterRestoredSession, restoreTargetId } = require('../../src/main/session-restore');
 
-const NEW_TAB_URL = 'blanc://newtab/';
+const NEW_TAB_URL = 'gupta://newtab/';
 
 const mainSource = fs.readFileSync(path.join(__dirname, '../../src/main/main.js'), 'utf8');
 
@@ -124,7 +124,7 @@ test('runtime.groups is assigned from the workspace before the first createTab',
     'on the runtime, so groups must be swapped in before the FIRST createTab, not after');
 });
 
-test('an empty filtered set still yields exactly one createTab (blanc://newtab, never tabless)', () => {
+test('an empty filtered set still yields exactly one createTab (gupta://newtab, never tabless)', () => {
   const runtime = { tabOrder: [], groups: [] };
   const workspace = WORKSPACE({ urls: [], groupIds: [], pinned: [], meta: [], activeIndex: 0 });
   const h = applyHarness(runtime);

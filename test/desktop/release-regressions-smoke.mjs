@@ -8,7 +8,7 @@ import sharp from 'sharp';
 import { launchPackagedOverCdp } from './support/packaged-cdp.mjs';
 
 const defaultExecutable = process.platform === 'darwin'
-  ? path.resolve('dist/mac-arm64/Blanc.app/Contents/MacOS/Blanc')
+  ? path.resolve('dist/mac-arm64/Gupta.app/Contents/MacOS/Blanc')
   : null;
 const executablePath = process.env.BLANC_PACKAGED_EXECUTABLE || defaultExecutable;
 if (!executablePath || !fs.existsSync(executablePath)) {
@@ -175,7 +175,7 @@ const withPackagedApp = async ({ label, launchArgs = [], prepare }, run) => {
 };
 
 const readTabState = async (app) => {
-  const chrome = app.pages().find((page) => page.url() === 'blanc-chrome://index/');
+  const chrome = app.pages().find((page) => page.url() === 'gupta-chrome://index/');
   if (!chrome) return null;
   return chrome.evaluate(() => window.browserAPI.getAllTabs());
 };
@@ -298,7 +298,7 @@ try {
     await micPage.locator('#ask').click();
     const permissionPage = await poll(
       () => Promise.resolve(
-        app.pages().find((page) => page.url() === 'blanc-chrome://permission/') ?? null
+        app.pages().find((page) => page.url() === 'gupta-chrome://permission/') ?? null
       ),
       Boolean,
       'Blanc did not show its microphone permission prompt'

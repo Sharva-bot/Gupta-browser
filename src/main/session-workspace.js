@@ -49,6 +49,15 @@ function validWorkspaceId(value) {
   return validWindowId(value) && !UNSAFE_ID_KEYS.has(value);
 }
 
+// session-recovery.js owns `RECOVERY_WINDOW_ID = 'recovery'`: it is the id of
+// the ephemeral last-crash host window, deliberately different from every
+// persistable runtime id. Persisting it and then starting up would restore
+// the saved window, have releaseStartup treat it as the disposable recovery
+// host and destroy it — every launch closing the only real window. A file
+// with such an entry (written by an affected build during a recovery
+// attempt) must be read back as the fallback id instead.
+const RESERVED_RUNTIME_IDS = new Set(['recovery']);
+
 function entryFrom(source, fallbackId = PRIMARY_WINDOW_ID) {
   if (!source || typeof source !== 'object') return EMPTY_ENTRY(fallbackId);
   const urls = Array.isArray(source.urls) ? source.urls : [];
@@ -111,7 +120,9 @@ function normalizedWindows(rawWindows) {
   const windows = [];
   for (const [index, raw] of (Array.isArray(rawWindows) ? rawWindows : []).entries()) {
     if (!raw || typeof raw !== 'object') continue;
-    const entry = entryFrom(raw, index === 0 ? PRIMARY_WINDOW_ID : `window_${index + 1}`);
+    const fallbackId = index === 0 ? PRIMARY_WINDOW_ID : `window_${index + 1}`;
+    const fromFile = entryFrom(raw, fallbackId);
+    const entry = RESERVED_RUNTIME_IDS.has(fromFile.id) ? { ...fromFile, id: fallbackId } : fromFile;
     if (used.has(entry.id)) continue;
     used.add(entry.id);
     windows.push(entry);

@@ -115,7 +115,7 @@
     const keys = [...url.searchParams.keys()];
     const hasIntent = keys.some((key) => shareKeys.has(key));
     if (!hasIntent) return { status: 'absent' };
-    if (url.protocol !== 'blanc:' || url.hostname !== 'mahjong' || url.pathname !== '/'
+    if (url.protocol !== 'gupta:' || url.hostname !== 'mahjong' || url.pathname !== '/'
       || url.username || url.password || url.port || url.hash) {
       return { status: 'invalid', error: 'invalid-location' };
     }
@@ -160,7 +160,7 @@
     const rules = mode === 'tray'
       ? `auto=${burstRules === 'auto' ? 'on' : 'off'}`
       : `zen=${zen ? 'on' : 'off'}`;
-    return `blanc://mahjong/?deal=${layoutId}-${seed}&mode=${sharedMode}&${rules}`;
+    return `gupta://mahjong/?deal=${layoutId}-${seed}&mode=${sharedMode}&${rules}`;
   }
 
   function gameStorageKey(gameId) {

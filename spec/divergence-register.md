@@ -103,32 +103,11 @@ callbacks are an accepted platform-specific extension.
 
 ---
 
-## D5 — Patron monetization rails
-**Features:** F17, F14 (`patron`)
-**Why:** App Store and Play require their own in-app billing for digital unlocks;
-the desktop Polar.sh flow cannot be used in-app on mobile (and would violate store
-policy).
-
-- **Desktop:** Polar monthly/annual subscription, with earlier founding licenses
-  honored permanently.
-- **iOS:** **StoreKit / In-App Purchase** (Apple's cut applies).
-- **Android:** **Google Play Billing.**
-
-**Parity contract:** Patron unlocks creation of Blanc Spaces on every
-platform. Existing workspaces remain available after a subscription lapses;
-founding licenses retain permanent access. App-icon colorways are not a Patron
-benefit. Renderers only ever see the derived boolean, never a key.
-
-**Cross-honor (decided 2026-07-07):** a purchase on **either** platform unlocks the
-other (not independent). The activation *mechanism* is non-trivial and deferred to
-the iOS **M13** supporter spec: desktop→iOS is a one-time Polar-verification check;
-iOS→desktop needs an activation/linking flow (App Store Server API signed
-transactions + `appAccountToken`) plus a small Blanc-run entitlement registry, since
-Blanc has no cross-platform account. Favour activation-time-only checks to preserve
-the trusted-forever/offline-OK posture after unlock. See
-[the iOS port roadmap](../docs/superpowers/specs/2026-07-07-ios-port-roadmap-design.md) §5.5.
-
-**Status:** Accepted; mobile activation mechanism TBD @ iOS M13.
+## D5 — Patron monetization rails (retired)
+**Features:** F17
+**Status:** Retired in the Gupta fork. The Patron tier was removed from the app,
+its settings, and its substrates, so no platform has purchase rails, an
+entitlement record, or a derived `patronActive` boolean.
 
 ---
 

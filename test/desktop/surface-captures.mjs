@@ -140,9 +140,9 @@ try {
   const open = {
     settings: () => call('openSettings'),
     bookmarks: () => call('openFavoritesSheet'),
-    history: () => viaSheet('blanc://history/'),
+    history: () => viaSheet('gupta://history/'),
     downloads: () => call('openDownloads'),
-    shortcuts: () => viaSheet('blanc://shortcuts/'),
+    shortcuts: () => viaSheet('gupta://shortcuts/'),
     'tab-import': () => call('openTabImport'),
   };
   for (const [width, height] of [[1280, 800], [640, 480]]) {

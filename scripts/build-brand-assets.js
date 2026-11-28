@@ -101,7 +101,7 @@ function standaloneMarkSvg(artwork) {
 function siteBrandComponent(marks) {
   // The site's in-page mark. Sunrise is raster (see buildSunriseAssets), so the
   // component paints currentColor through the silhouette's alpha — the same
-  // construction the app chrome uses for blanc:// favicons — with both masks
+  // construction the app chrome uses for gupta:// favicons — with both masks
   // embedded so nothing is fetched at runtime. `small` swaps in the rays-only
   // crop for ≤16px placements, where the water lines collapse into noise.
   return `---

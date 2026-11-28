@@ -83,13 +83,13 @@ try {
   });
   app.context.setDefaultTimeout(15000);
   const pageAt = url => waitForValue(() => app.pages().find(p => p.url() === url), Boolean, 'packaged page', 40000);
-  const chrome = await pageAt('blanc-chrome://index/');
+  const chrome = await pageAt('gupta-chrome://index/');
   await chrome.waitForFunction(() => !!window.browserAPI);
   const open = async route => {
     await chrome.evaluate(url => window.browserAPI.createTab(url), route);
     const page = await pageAt(route); await page.waitForLoadState('load'); return page;
   };
-  const settings = await open('blanc://settings/');
+  const settings = await open('gupta://settings/');
   const appInfo = await settings.evaluate(async () => (await window.bowserPages.settings.get()).appInfo);
   assert.equal(appInfo.blancVersion, metadata.version);
   assert.equal(appInfo.electronVersion, matrix.electron);
@@ -117,7 +117,7 @@ try {
   }));
   const switchScripting = async on => {
     await clickWhenSettled(chrome.locator('#pillShield'), 'Island shield');
-    const overlay = await pageAt('blanc-chrome://overlay/');
+    const overlay = await pageAt('gupta-chrome://overlay/');
     await overlay.locator('#shieldPop').waitFor({ state: 'visible' });
     await overlay.locator('#shieldPopUblock').click();
     const popup = await waitForValue(() => app.pages().find(p => p.url().includes('/popup-fenix.html')), Boolean, 'real uBO popup');

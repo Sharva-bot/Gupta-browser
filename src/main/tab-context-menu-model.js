@@ -24,18 +24,38 @@ const ACCEL = {
 const isFavoritable = (tab) => !tab.private && /^https?:\/\//.test(tab.url || '');
 const isCopyable = (tab) => /^(https?|file):\/\//.test(tab.url || '');
 
-function buildGroupSubmenu(tab, groups, t) {
+function buildGroupSubmenu(tab, groups, t, groupColorIds, tColor) {
   const sub = [];
   for (const g of groups) {
     sub.push({ id: 'group-move', label: g.name, type: 'radio', checked: tab.groupId === g.id, groupId: g.id });
   }
   if (groups.length) sub.push({ type: 'separator' });
-  if (tab.groupId != null) sub.push({ id: 'group-none', label: t('tabMenu.removeFromGroup') });
+  if (tab.groupId != null) {
+    sub.push({ id: 'group-none', label: t('tabMenu.removeFromGroup') });
+    // Color ▸ palette for the tab's CURRENT group. Radio checked-state reads
+    // the live group record; an id the model can't trust (ungrouped menu,
+    // dissolved group) hides the section rather than arguing with stale data.
+    const current = groups.find((g) => g.id === tab.groupId);
+    if (current && Array.isArray(groupColorIds) && groupColorIds.length) {
+      sub.push({
+        id: 'group-color',
+        label: t('tabMenu.groupColor'),
+        submenu: groupColorIds.map((colorId) => ({
+          id: 'group-color',
+          label: tColor(colorId),
+          type: 'radio',
+          checked: current.color === colorId,
+          colorId,
+          groupId: current.id,
+        })),
+      });
+    }
+  }
   sub.push({ id: 'group-new', label: t('tabMenu.newGroup') });
   return sub;
 }
 
-function buildTabContextMenu({ tab, groups = [], activeTabId, surface, canCloseOthers, canMoveToNewWindow, canQuiet, t }) {
+function buildTabContextMenu({ tab, groups = [], groupColorIds = null, activeTabId, surface, canCloseOthers, canMoveToNewWindow, canQuiet, t, tColor = t }) {
   const isActive = tab.id === activeTabId;
   const items = [];
 
@@ -62,7 +82,7 @@ function buildTabContextMenu({ tab, groups = [], activeTabId, surface, canCloseO
     label: t(tab.bookmarked ? 'tabMenu.removeFavorite' : 'tabMenu.saveFavorite'),
     enabled: isFavoritable(tab),
   });
-  items.push({ id: 'group', label: t('tabMenu.moveToGroup'), submenu: buildGroupSubmenu(tab, groups, t) });
+  items.push({ id: 'group', label: t('tabMenu.moveToGroup'), submenu: buildGroupSubmenu(tab, groups, t, groupColorIds, tColor) });
   items.push({ type: 'separator' });
 
   if (surface === 'row' && !isActive) {
@@ -88,6 +108,26 @@ function buildTabContextMenu({ tab, groups = [], activeTabId, surface, canCloseO
   return items;
 }
 
+/** The popup a dot-drop on another pill dot offers. Deliberately reuses the
+ *  group submenu's vocabulary (no new copy): a "Move to group" header, every
+ *  named group, New group (rename flow), and the removal item when the
+ *  dragged tab still sits in a group. Reuses ids the tab menu already routes. */
+function buildDropGroupMenu({ source, target, groups = [], t }) {
+  const items = [
+    { id: 'group-drop-header', label: t('tabMenu.moveToGroup'), enabled: false },
+  ];
+  for (const g of groups) {
+    items.push({ id: 'group-move', label: g.name, groupId: g.id });
+  }
+  items.push({ type: 'separator' });
+  items.push({ id: 'group-new', label: t('tabMenu.newGroup') });
+  if (source.groupId != null) {
+    items.push({ type: 'separator' });
+    items.push({ id: 'group-none', label: t('tabMenu.removeFromGroup') });
+  }
+  return items;
+}
+
 function closableTabIds({ tabOrder, tabsById, keepId }) {
   return tabOrder.filter((id) => id !== keepId && tabsById.get(id) && !tabsById.get(id).pinned);
 }
@@ -101,4 +141,4 @@ function pickSurvivorTabId(tabOrder, movedId) {
   return tabOrder[i + 1] ?? tabOrder[i - 1] ?? null;
 }
 
-module.exports = { buildTabContextMenu, closableTabIds, pickSurvivorTabId };
+module.exports = { buildTabContextMenu, buildDropGroupMenu, closableTabIds, pickSurvivorTabId };

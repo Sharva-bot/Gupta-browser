@@ -35,7 +35,7 @@ const expectedVersion = process.env.BLANC_EXPECTED_UPDATE_VERSION || metadata.ve
 assert.equal(metadata.version, expectedVersion, 'staging metadata version mismatch');
 
 const tempDir = fs.mkdtempSync(path.join(os.tmpdir(), 'blanc-n-minus-one-update-'));
-const appPath = path.join(tempDir, 'Blanc.app');
+const appPath = path.join(tempDir, 'Gupta.app');
 const executablePath = path.join(appPath, 'Contents', 'MacOS', 'Blanc');
 const userDataDir = path.join(tempDir, 'profile');
 const statusFile = path.join(tempDir, 'updater-status.json');
@@ -58,7 +58,7 @@ const waitFor = async (read, predicate, message, timeoutMs = 180_000) => {
 };
 
 const runningVersion = async (app) => {
-  const page = app.pages().find((candidate) => candidate.url().startsWith('blanc://newtab'));
+  const page = app.pages().find((candidate) => candidate.url().startsWith('gupta://newtab'));
   if (!page) return null;
   try {
     return await page.evaluate(() => window.bowserPages?.appVersion?.() ?? null);

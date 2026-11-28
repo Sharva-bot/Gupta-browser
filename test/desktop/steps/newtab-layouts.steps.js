@@ -12,7 +12,7 @@ async function openNewTab(world) {
   await world.call('newTab');
   await world.waitForState((state) => {
     const active = state.tabs.find((tab) => tab.id === state.activeTabId);
-    return active?.loadedUrl?.startsWith('blanc://newtab');
+    return active?.loadedUrl?.startsWith('gupta://newtab');
   });
 }
 
@@ -215,7 +215,7 @@ Then('the standalone mahjong game is ready', async function () {
   await waitForValue(
     () => this.call('readMahjongDom'),
     (dom) =>
-      dom?.url?.startsWith('blanc://mahjong/') &&
+      dom?.url?.startsWith('gupta://mahjong/') &&
       dom.tileCount === MAHJONG_TILE_COUNTS[dom.layout] &&
       dom.freeTileCount >= 2 &&
       dom.tileHeight >= 46 &&
@@ -418,7 +418,7 @@ Then('a copied Mahjong deal opens identically in another managed tab', async fun
   const copied = await this.call('copyMahjongDealFromBoards');
   assert.deepEqual(copied, { live: 'Deal link copied.', boardsOpen: true });
   const link = await this.call('readClipboardText');
-  assert.match(link, /^blanc:\/\/mahjong\/\?deal=[a-z]+-\d+&mode=(?:classic|burst)&(?:zen|auto)=(?:on|off)$/);
+  assert.match(link, /^gupta:\/\/mahjong\/\?deal=[a-z]+-\d+&mode=(?:classic|burst)&(?:zen|auto)=(?:on|off)$/);
   assert.equal(link.includes('game='), false);
   assert.equal(link.includes('private='), false);
 
@@ -431,7 +431,7 @@ Then('a copied Mahjong deal opens identically in another managed tab', async fun
   assert.deepEqual(shared, source);
   const { tabs } = await this.call('state');
   assert.equal(
-    tabs.filter((tab) => tab.url.startsWith('blanc://mahjong/')).length >= 2,
+    tabs.filter((tab) => tab.url.startsWith('gupta://mahjong/')).length >= 2,
     true,
     'both managed Mahjong tabs should remain open'
   );
@@ -476,30 +476,30 @@ Then('the Mahjong completion dialog remains usable at the minimum desktop size',
 When('I launch Mahjong from the start-page footer', async function () {
   const before = await waitForValue(
     () => this.state(),
-    (state) => state.tabs.find((tab) => tab.id === state.activeTabId)?.loadedUrl?.startsWith('blanc://newtab/'),
+    (state) => state.tabs.find((tab) => tab.id === state.activeTabId)?.loadedUrl?.startsWith('gupta://newtab/'),
     'loaded start page before launching Mahjong',
   );
   const source = before.tabs.find((tab) => tab.id === before.activeTabId);
-  assert.ok(source?.loadedUrl?.startsWith('blanc://newtab/'));
+  assert.ok(source?.loadedUrl?.startsWith('gupta://newtab/'));
   const footer = await waitForValue(
     () => this.call('readMahjongFooterLink'),
     (value) => value?.switcherCount === 4 && value.frameCount === 0,
     'four layout choices and a separate Mahjong footer link',
   );
-  assert.equal(footer.href, source.private ? 'blanc://mahjong/?private=1' : 'blanc://mahjong/');
+  assert.equal(footer.href, source.private ? 'gupta://mahjong/?private=1' : 'gupta://mahjong/');
   assert.equal(footer.target, '_blank');
   this.mahjongSource = { id: source.id, layout: footer.layout, private: source.private, count: before.tabs.length };
   assert.equal(await this.call('clickMahjongFooterLink'), true);
   await this.waitForState((state) => {
     const active = state.tabs.find((tab) => tab.id === state.activeTabId);
-    return state.tabs.length === before.tabs.length + 1 && active?.loadedUrl?.startsWith('blanc://mahjong/');
+    return state.tabs.length === before.tabs.length + 1 && active?.loadedUrl?.startsWith('gupta://mahjong/');
   });
 });
 
 Then('the original start page remains on {string} in a separate tab', async function (layout) {
   const state = await this.state();
   const source = state.tabs.find((tab) => tab.id === this.mahjongSource.id);
-  assert.ok(source?.loadedUrl?.startsWith('blanc://newtab/'));
+  assert.ok(source?.loadedUrl?.startsWith('gupta://newtab/'));
   assert.equal(this.mahjongSource.layout, layout);
   assert.equal(await this.call('newtabLayout'), layout);
   const gameId = state.activeTabId;
@@ -520,16 +520,16 @@ Then('each of the four layout footers launches Mahjong in a new tab', async func
     assert.equal(footer.frameCount, 0);
     assert.equal(await this.call('clickMahjongFooterLink'), true);
     const after = await this.waitForState((state) => state.tabs.length === before.tabs.length + 1 &&
-      state.tabs.find((tab) => tab.id === state.activeTabId)?.loadedUrl?.startsWith('blanc://mahjong/'));
-    assert.ok(after.tabs.find((tab) => tab.id === sourceId)?.loadedUrl?.startsWith('blanc://newtab/'));
+      state.tabs.find((tab) => tab.id === state.activeTabId)?.loadedUrl?.startsWith('gupta://mahjong/'));
+    assert.ok(after.tabs.find((tab) => tab.id === sourceId)?.loadedUrl?.startsWith('gupta://newtab/'));
     assert.equal(await this.call('newtabLayout'), layout);
   }
 });
 
 Given('a private start page is open', async function () {
-  const id = await this.call('openTab', 'blanc://newtab/?private=1', { private: true });
+  const id = await this.call('openTab', 'gupta://newtab/?private=1', { private: true });
   await this.waitForState((state) => state.activeTabId === id &&
-    state.tabs.find((tab) => tab.id === id)?.loadedUrl?.startsWith('blanc://newtab/'));
+    state.tabs.find((tab) => tab.id === id)?.loadedUrl?.startsWith('gupta://newtab/'));
 });
 
 Then('Mahjong is a private managed tab', async function () {
@@ -537,7 +537,7 @@ Then('Mahjong is a private managed tab', async function () {
   const game = state.tabs.find((tab) => tab.id === state.activeTabId);
   assert.equal(game?.private, true);
   assert.equal(game?.sessionKind, 'private');
-  assert.ok(game?.loadedUrl?.startsWith('blanc://mahjong/?private=1'));
+  assert.ok(game?.loadedUrl?.startsWith('gupta://mahjong/?private=1'));
   assert.equal(state.tabs.find((tab) => tab.id === this.mahjongSource.id)?.private, true);
 });
 
@@ -579,55 +579,7 @@ Then('no start-page layout is covered by its checklist or footer at 1440x840 or 
   }
 });
 
-const PATRON_SNOOZE_MS = 90 * 24 * 60 * 60 * 1000;
-
-Given('the Patron upgrade has never been closed', async function () {
-  assert.equal(await this.call('setPatronCalloutDismissedAt', 0), 0);
-});
-
-Then('every start-page layout shows the Patron upgrade on the footer\'s left', async function () {
-  for (const layout of ['ledger', 'billboard', 'shelf', 'tally']) {
-    assert.equal(await this.call('setNewtabLayout', layout), layout);
-    const frame = await waitForValue(
-      () => this.call('readStartFrameGeometry'),
-      (value) => value?.layout === layout && value.patronVisible === true,
-      `${layout} frame with the Patron upgrade`,
-    );
-    assert.equal(frame.patronInLayout, false, `${layout} carries no Patron chip of its own`);
-    assert.equal(frame.patronInFooterLeft, true, `${layout} shows the Patron upgrade on the footer's left`);
-    assert.ok(frame.patron.top >= frame.footer.top - 1 && frame.patron.bottom <= frame.footer.bottom + 1,
-      `${layout}: Patron pill ${JSON.stringify(frame.patron)} leaves the footer ${JSON.stringify(frame.footer)}`);
-  }
-});
-
-When('I close the Patron upgrade', async function () {
-  const before = Date.now();
-  assert.equal(await this.call('clickPatronCalloutClose'), true, 'the pill hides as soon as it is closed');
-  const closedAt = await waitForValue(
-    () => this.call('patronCalloutDismissedAt'),
-    (value) => value >= before,
-    'the close time to be saved',
-  );
-  assert.ok(closedAt <= Date.now());
-});
-
-Then('the Patron upgrade stays hidden on a new tab', async function () {
-  await this.call('newTab');
-  const frame = await waitForValue(
-    () => this.call('readStartFrameGeometry'),
-    (value) => value?.layout && value.content.length > 0,
-    'a new start page',
-  );
-  assert.equal(frame.patronVisible, false);
-});
-
-When('{int} days pass since the Patron upgrade was closed', async function (days) {
-  assert.equal(days * 24 * 60 * 60 * 1000, PATRON_SNOOZE_MS, 'the scenario names the shipped snooze');
-  const longAgo = Date.now() - PATRON_SNOOZE_MS - 60_000;
-  assert.equal(await this.call('setPatronCalloutDismissedAt', longAgo), longAgo);
-});
-
-Then('no start-page layout shows the Patron upgrade or a blocked count', async function () {
+Then('no start-page layout shows a blocked count', async function () {
   for (const layout of ['ledger', 'billboard', 'shelf', 'tally']) {
     assert.equal(await this.call('setNewtabLayout', layout), layout);
     const frame = await waitForValue(
@@ -635,7 +587,6 @@ Then('no start-page layout shows the Patron upgrade or a blocked count', async f
       (value) => value?.layout === layout && value.private === true,
       `private ${layout} frame`,
     );
-    assert.equal(frame.patronVisible, false, `private ${layout} hides Patron`);
     const selectors = frame.content.map((entry) => String(entry.selector));
     assert.ok(!selectors.some((s) => /tally-chart|tally-caption/.test(s)), `private ${layout} hides the Tally data column`);
     if (layout === 'shelf') {
@@ -719,7 +670,7 @@ When(/^I seed (\d+) (?:more )?favorites and open a new tab$/, async function (co
     await this.call('seedFavorite', `https://shelf-${index}.example/`, `Shelf ${index + 1}`);
   }
   await this.call('newTab');
-  await this.waitForState((state) => state.tabs.find((tab) => tab.id === state.activeTabId)?.loadedUrl?.startsWith('blanc://newtab'));
+  await this.waitForState((state) => state.tabs.find((tab) => tab.id === state.activeTabId)?.loadedUrl?.startsWith('gupta://newtab'));
 });
 
 Then('Shelf shows {int} columns with full rows of tiles and cards', async function (columns) {

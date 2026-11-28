@@ -11,7 +11,7 @@ function shouldSamplePageTint(tab) {
     const url = new URL(tab.url);
     return url.protocol === 'http:'
       || url.protocol === 'https:'
-      || (url.protocol === 'blanc:' && url.hostname === 'newtab');
+      || (url.protocol === 'gupta:' && url.hostname === 'newtab');
   } catch {
     return false;
   }

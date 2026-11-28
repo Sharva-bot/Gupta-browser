@@ -1,10 +1,11 @@
 {
-  "name": "blanc",
-  "productName": "Blanc",
+  "name": "gupta-browser",
+  "productName": "Gupta",
   "version": "1.34.0",
   "description": "Minimal Electron browser shell: custom chrome UI + built-in ad/tracker blocking, no extension-store dependency.",
   "main": "src/main/main.js",
   "type": "commonjs",
+  "author": "",
   "scripts": {
     "postinstall": "node adblock/seed.mjs --prepare",
     "start": "electron .",
@@ -18,8 +19,8 @@
     "site:features-ledger": "node scripts/build-features-bento-ledger.mjs",
     "site:dev": "npm --prefix site run dev",
     "site:build": "npm run brand:check && npm --prefix site run build",
-    "site:deploy": "npm run site:build && npx wrangler pages deploy site/dist --project-name=blancbrowser --branch=main",
-    "test:unit": "node --test test/unit/*.test.js",
+    "site:deploy": "npm run site:build && npx wrangler pages deploy site/dist --project-name=guptabrowser --branch=main",
+    "test:unit": "node --test --test-force-exit --test-reporter=spec test/unit/*.test.js",
     "test:shield-provider:desktop": "node test/desktop/shield-provider.mjs",
     "test:ublock:desktop": "node test/desktop/ublock-origin.mjs",
     "test:ublock-retirement:desktop": "node test/desktop/ublock-retirement.mjs",
@@ -158,7 +159,6 @@
     "pretest:packaged:browser-compatibility": "npm run runtime:check",
     "pretest:trust-receipt": "npm run runtime:check"
   },
-  "author": "",
   "license": "MIT",
   "private": true,
   "devDependencies": {
@@ -176,17 +176,13 @@
   "dependencies": {
     "@1password/sdk": "0.5.0",
     "@ghostery/adblocker-electron": "^2.18.2",
-    "electron-updater": "^6.8.9"
+    "electron-updater": "^6.8.9",
+    "qrcode-generator": "^2.0.4"
   },
   "build": {
-    "appId": "me.bnfy.bowser",
-    "productName": "Blanc",
-    "publish": {
-      "provider": "github",
-      "owner": "bnfy",
-      "repo": "blanc",
-      "releaseType": "release"
-    },
+    "appId": "com.sharva.gupta",
+    "productName": "Gupta",
+    "publish": null,
     "directories": {
       "output": "dist"
     },
@@ -210,7 +206,7 @@
         "role": "Viewer"
       },
       {
-        "name": "Blanc Tab Handoff",
+        "name": "Gupta Tab Handoff",
         "schemes": [
           "blanc-import"
         ],
@@ -244,10 +240,10 @@
       "entitlementsInherit": "build/entitlements.mac.inherit.plist",
       "provisioningProfile": "build/embedded.provisionprofile",
       "extendInfo": {
-        "CFBundleDisplayName": "Blanc Browser",
-        "NSMicrophoneUsageDescription": "Blanc allows websites you approve to use your microphone.",
-        "NSCameraUsageDescription": "Blanc allows websites you approve to use your camera.",
-        "NSAudioCaptureUsageDescription": "Blanc lets you share this Mac’s screen and system audio with a website after you choose a source.",
+        "CFBundleDisplayName": "Gupta Browser",
+        "NSMicrophoneUsageDescription": "Gupta allows websites you approve to use your microphone.",
+        "NSCameraUsageDescription": "Gupta allows websites you approve to use your camera.",
+        "NSAudioCaptureUsageDescription": "Gupta lets you share this Mac’s screen and system audio with a website after you choose a source.",
         "CFBundleDocumentTypes": [
           {
             "CFBundleTypeRole": "Viewer",
@@ -271,7 +267,7 @@
       ]
     },
     "win": {
-      "icon": "build/windows-icons/icon-sunrise.ico",
+      "icon": "build/windows-icons/icon-gupta.ico",
       "target": [
         "nsis"
       ]

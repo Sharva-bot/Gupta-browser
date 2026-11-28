@@ -152,11 +152,11 @@ test('lock helpers resolve nested packages and convert integrity to CycloneDX ha
 test('packaging helpers use platform resource roots and find only legal notice files', async (t) => {
   const context = {
     appOutDir: '/tmp/out',
-    packager: { appInfo: { productFilename: 'Blanc' } },
+    packager: { appInfo: { productFilename: 'Gupta' } },
   };
   assert.equal(
     resourcesDirectory({ ...context, electronPlatformName: 'darwin' }),
-    path.join('/tmp/out', 'Blanc.app', 'Contents/Resources')
+    path.join('/tmp/out', 'Gupta.app', 'Contents/Resources')
   );
   assert.equal(
     resourcesDirectory({ ...context, electronPlatformName: 'win32' }),

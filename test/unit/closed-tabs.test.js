@@ -20,7 +20,7 @@ const baseTab = (over = {}) => ({
 test('eligibility: refuse for private, newtab, and url-less tabs', () => {
   const opts = { hasSnapshot: true };
   assert.equal(holdEligibility(baseTab({ private: true }), opts), 'refuse');
-  assert.equal(holdEligibility(baseTab({ url: 'blanc://newtab/' }), opts), 'refuse');
+  assert.equal(holdEligibility(baseTab({ url: 'gupta://newtab/' }), opts), 'refuse');
   assert.equal(holdEligibility(baseTab({ url: '' }), opts), 'refuse');
   assert.equal(holdEligibility(baseTab({ url: 42 }), opts), 'refuse');
 });

@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; font-src 'self'; img-src 'self' data: gupta-chrome:;" />
+  <script src="strings.js"></script>
+  <script src="i18n.js"></script>
+  <title data-i18n="mindful.surfaceTitle">Mindful pause</title>
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    /* The Mindful Pause view covers the whole page pane; the document paints
+       its own scrim and centered card (same pattern as body.sheet). Tokens
+       come from styles.css :root, so light/dark follows the theme. */
+    html, body { margin: 0; padding: 0; height: 100%; }
+    body.mindful-surface {
+      background: rgba(14, 14, 14, 0.5);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-ui);
+      color: var(--text);
+      -webkit-user-select: none;
+      user-select: none;
+    }
+    #mindfulCard {
+      background: var(--surface-raised);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      box-shadow: 0 18px 60px -18px rgba(14, 14, 14, 0.45);
+      padding: 36px 40px 32px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 18px;
+      max-width: 380px;
+      text-align: center;
+    }
+    #mindfulCard[hidden] { display: none; }
+    #mindfulHost { font-size: 13px; color: var(--text-dim); margin: 0; word-break: break-all; }
+    #mindfulOrb {
+      width: 96px; height: 96px;
+      display: flex; align-items: center; justify-content: center;
+    }
+    #mindfulOrb .mindful-orb-core {
+      width: 64px; height: 64px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 32% 30%,
+        color-mix(in srgb, var(--accent) 20%, var(--surface-raised)),
+        var(--accent-dim));
+      box-shadow: 0 0 0 1px var(--border), 0 12px 32px -14px rgba(14, 14, 14, 0.35);
+      transform: scale(1);
+      transition: transform 4.8s cubic-bezier(0.45, 0, 0.55, 1);
+    }
+    #mindfulOrb.breathing .mindful-orb-core { transform: scale(1.42); }
+    #mindfulCard.done #mindfulOrb { display: none; }
+    #mindfulBreath { font-size: 13px; color: var(--text-dim); margin: 0; min-height: 1.4em; }
+    #mindfulBreath[hidden] { display: none; }
+    #mindfulActions { display: flex; flex-direction: column; gap: 10px; width: 100%; }
+    #mindfulActions[hidden] { display: none; }
+    #mindfulActions button {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      border-radius: var(--radius-md);
+      padding: 10px 16px;
+      cursor: pointer;
+      word-break: break-all;
+    }
+    #mindfulActions button:hover { background: var(--surface-raised); border-color: var(--text-dim); }
+    #mindfulActions #mindfulContinue { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+    #mindfulActions #mindfulContinue:hover { background: var(--accent); opacity: 0.9; }
+    #mindfulActions button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  </style>
+</head>
+<body class="mindful-surface">
+  <div id="mindfulCard" hidden>
+    <p id="mindfulHost"></p>
+    <div id="mindfulOrb" aria-hidden="true"><span class="mindful-orb-core"></span></div>
+    <p id="mindfulBreath" aria-live="polite"></p>
+    <div id="mindfulActions" hidden>
+      <button id="mindfulContinue" data-i18n="mindful.continue"></button>
+      <button id="mindfulRedirect" data-i18n="mindful.redirect"></button>
+    </div>
+  </div>
+  <script src="mindful.js"></script>
+</body>
+</html>

@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; script-src 'self'; font-src 'self';" />
+  <script src="strings.js"></script>
+  <script src="i18n.js"></script>
+  <script src="cursor.js"></script>
+  <title data-i18n="reminders.title">Reminders</title>
+  <link rel="icon" type="image/png" href="icon-sunrise.png" />
+  <link rel="stylesheet" href="pages.css" />
+</head>
+<body class="sheet">
+  <div class="page">
+    <nav class="page-nav">
+      <a href="gupta://settings/" data-i18n="pagesNav.settings">Settings</a>
+      <a href="gupta://bookmarks/" data-i18n="pagesNav.bookmarks">Favorites</a>
+      <a href="gupta://history/" data-i18n="pagesNav.history">History</a>
+      <a href="gupta://downloads/" data-i18n="pagesNav.downloads">Downloads</a>
+      <a href="gupta://reminders/" class="current" data-i18n="pagesNav.reminders">Reminders</a>
+    </nav>
+    <div class="page-head">
+      <h1 data-i18n="reminders.title">Reminders</h1>
+      <button id="clearDone" data-i18n="reminders.clearDone">Clear finished</button>
+    </div>
+    <form id="addForm" class="reminder-form" autocomplete="off">
+      <input id="text" type="text" maxlength="280" data-i18n-placeholder="reminders.placeholder" placeholder="What should I remind you about?" />
+      <label class="reminder-when">
+        <span data-i18n="reminders.when">Remind me at</span>
+        <input id="when" type="datetime-local" required />
+      </label>
+      <button id="add" type="submit" data-i18n="reminders.add">Add reminder</button>
+    </form>
+    <div id="list" class="row-list aligned"></div>
+  </div>
+  <script src="sheet.js"></script>
+  <script src="reminders.js"></script>
+</body>
+</html>

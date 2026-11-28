@@ -15,7 +15,7 @@ if [ "${BLANC_UBLOCK_INTERNAL_BUILD:-0}" = "1" ]; then
   exit 1
 fi
 
-REPO="bnfy/blanc"
+REPO="sharvagavalkar/gupta"
 VERSION=$(node -p "require('./package.json').version")
 TAG="v$VERSION"
 MODE="${BLANC_RELEASE_MODE:-}"
@@ -364,18 +364,18 @@ fi
 MAC_ASSETS=("dist/latest-mac.yml")
 if $HAS_MAC_ARM64; then
   MAC_ASSETS+=(
-    "dist/Blanc-$VERSION-arm64-mac.zip"
-    "dist/Blanc-$VERSION-arm64-mac.zip.blockmap"
-    "dist/Blanc-$VERSION-arm64.dmg"
-    "dist/Blanc-$VERSION-arm64.dmg.blockmap"
+    "dist/Gupta-$VERSION-arm64-mac.zip"
+    "dist/Gupta-$VERSION-arm64-mac.zip.blockmap"
+    "dist/Gupta-$VERSION-arm64.dmg"
+    "dist/Gupta-$VERSION-arm64.dmg.blockmap"
   )
 fi
 if $HAS_MAC_X64; then
   MAC_ASSETS+=(
-    "dist/Blanc-$VERSION-mac.zip"
-    "dist/Blanc-$VERSION-mac.zip.blockmap"
-    "dist/Blanc-$VERSION.dmg"
-    "dist/Blanc-$VERSION.dmg.blockmap"
+    "dist/Gupta-$VERSION-mac.zip"
+    "dist/Gupta-$VERSION-mac.zip.blockmap"
+    "dist/Gupta-$VERSION.dmg"
+    "dist/Gupta-$VERSION.dmg.blockmap"
   )
 fi
 for asset in "${MAC_ASSETS[@]}"; do
@@ -420,7 +420,7 @@ if should_run migration; then
   cleanup_migration() { rm -rf "$MIGRATION_DIR"; }
   trap cleanup_migration EXIT
   curl --fail --silent --show-error --location \
-    "https://github.com/$REPO/releases/download/v$MIGRATION_BASE_VERSION/Blanc-$MIGRATION_BASE_VERSION$MIGRATION_MAC_SUFFIX.zip" \
+    "https://github.com/$REPO/releases/download/v$MIGRATION_BASE_VERSION/Gupta-$MIGRATION_BASE_VERSION$MIGRATION_MAC_SUFFIX.zip" \
     --output "$MIGRATION_DIR/stable.zip"
   ditto -x -k "$MIGRATION_DIR/stable.zip" "$MIGRATION_DIR/stable"
   BLANC_STABLE_EXECUTABLE="$MIGRATION_DIR/stable/Blanc.app/Contents/MacOS/Blanc" \
@@ -505,7 +505,7 @@ node scripts/verify-release-manifest.mjs \
   --version "$VERSION" \
   --platforms "$PLATFORM_CSV" \
   --mac-arches "$MAC_ARCH_CSV"
-cp "dist/$NATIVE_MAC_DIR/Blanc.app/Contents/Resources/runtime-sbom.cdx.json" "$VERIFY_DIR/Blanc-$VERSION.cdx.json"
+cp "dist/$NATIVE_MAC_DIR/Blanc.app/Contents/Resources/runtime-sbom.cdx.json" "$VERIFY_DIR/Gupta-$VERSION.cdx.json"
 node scripts/create-checksums.mjs "$VERIFY_DIR"
 echo "==> Signing the complete checksum manifest through Sigstore"
 echo "    Safari will open for the GitHub approval; complete the fresh page immediately."
@@ -526,7 +526,7 @@ node scripts/verify-release-manifest.mjs \
 gh release upload "$TAG" \
   "$VERIFY_DIR/SHA256SUMS" \
   "$VERIFY_DIR/SHA256SUMS.sigstore.json" \
-  "$VERIFY_DIR/Blanc-$VERSION.cdx.json" \
+  "$VERIFY_DIR/Gupta-$VERSION.cdx.json" \
   --repo "$REPO"
 
 echo "==> Publishing the already-verified draft"

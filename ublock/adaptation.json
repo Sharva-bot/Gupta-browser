@@ -21,7 +21,7 @@
     },
     {
       "path": "src/main/ublock-package.js",
-      "sha256": "c116b2f10c69ba0dedf77a6cf9219df432b1c9c58316537f90170a6f38d77272"
+      "sha256": "53f5ed75c5e66f470406b3e1a4bfb826fb244ee702a308e3144012dc78a86622"
     },
     {
       "path": "src/main/ublock-host-policy.js",
@@ -29,7 +29,7 @@
     },
     {
       "path": "src/main/ublock-provider.js",
-      "sha256": "c051c99e63c648ff07ff85e838a8cc0d9f7a58028c4c9e224d62da20d01e1840"
+      "sha256": "c2a3453bed19f85567befaefa1808aa8e0af4cf44b2dbbfa52784f5cb49164dc"
     },
     {
       "path": "src/main/ublock-registry.js",
@@ -41,7 +41,7 @@
     },
     {
       "path": "src/main/ublock-popup-mainworld.js",
-      "sha256": "3587737692499e185dccfe4c512f235bf50fa154bfa15023ccee6236f2c68ff5"
+      "sha256": "ba90c58d8f7c315c4b1c9abb111c889c86536ce95bb62d46fdb81f6a04498ebe"
     },
     {
       "path": "src/main/ublock-popup-preload.js",
@@ -53,7 +53,7 @@
     },
     {
       "path": "src/main/ublock-dashboard-mainworld.js",
-      "sha256": "5e97b28e57a0062948418180b04233ff9f4ff511aea12608e6b262fc9e6ed6d6"
+      "sha256": "486a87043b33a792536f957baf52971946f9b429e2144b65b08bb8719b0a289f"
     },
     {
       "path": "ublock/identity.json",
@@ -61,11 +61,11 @@
     },
     {
       "path": "src/main/blocking-resources.js",
-      "sha256": "1c5a0dac44753a5359bc2f185bb7736aea9d6ba9c779bc271314820330338548"
+      "sha256": "61a6ba2541ef0667ba9ba4f9dd902a9294f73d8c70381645d0c800b994a574a0"
     },
     {
       "path": "src/renderer/pages/i18n.js",
-      "sha256": "5749b9e67f1876fdd535f6f47908d8a3982ee7c5868b2e23dc50085a1ab27793"
+      "sha256": "59dcef2a9e7ceadcc12400c99114fbf8b885cc15b5db3f04ebc9cc1b0a4d55cc"
     },
     {
       "path": "src/main/ublock-strings.json",
@@ -413,7 +413,7 @@
     {
       "path": "blanc-dashboard.js",
       "upstreamSha256": null,
-      "adaptedSha256": "5e97b28e57a0062948418180b04233ff9f4ff511aea12608e6b262fc9e6ed6d6"
+      "adaptedSha256": "486a87043b33a792536f957baf52971946f9b429e2144b65b08bb8719b0a289f"
     },
     {
       "path": "blanc-dashboard.css",
@@ -423,7 +423,7 @@
     {
       "path": "blanc-popup.js",
       "upstreamSha256": null,
-      "adaptedSha256": "3587737692499e185dccfe4c512f235bf50fa154bfa15023ccee6236f2c68ff5"
+      "adaptedSha256": "ba90c58d8f7c315c4b1c9abb111c889c86536ce95bb62d46fdb81f6a04498ebe"
     },
     {
       "path": "blanc-popup.css",
@@ -433,7 +433,7 @@
     {
       "path": "blanc-i18n.js",
       "upstreamSha256": null,
-      "adaptedSha256": "5749b9e67f1876fdd535f6f47908d8a3982ee7c5868b2e23dc50085a1ab27793"
+      "adaptedSha256": "59dcef2a9e7ceadcc12400c99114fbf8b885cc15b5db3f04ebc9cc1b0a4d55cc"
     },
     {
       "path": "blanc-strings.js",
@@ -581,5 +581,5 @@
       "adaptedSha256": "8b215d90d69f4ec0dd1d0e9f8d7f8d51e1be5111762d1db2f1b0496d19e2a128"
     }
   ],
-  "patchSha256": "ef87340bf6f00578dbc0819441d1d7199446c8263d64e6e9e355227cb36b4a2f"
+  "patchSha256": "e520889de611fc8a023026184ef7f4f4b2146b668effd4b3db8cdf274a2e62c5"
 }

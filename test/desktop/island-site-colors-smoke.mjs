@@ -28,7 +28,7 @@ let app;
 try {
   app = await _electron.launch({ chromiumSandbox: true, args: [path.resolve('.'), `--user-data-dir=${profile}`], env: { ...env, BLANC_TEST: '1' } });
   await waitForValue(() => app.evaluate(() => globalThis.__blanc?.startupReady()), Boolean, 'startup ready', 30000);
-  const chrome = await waitForValue(async () => (await app.windows()).find(p => p.url() === 'blanc-chrome://index/'), Boolean, 'chrome');
+  const chrome = await waitForValue(async () => (await app.windows()).find(p => p.url() === 'gupta-chrome://index/'), Boolean, 'chrome');
   await app.evaluate(({ webContents }) => webContents.getAllWebContents().forEach(wc => wc.setBackgroundThrottling(false)));
   await app.evaluate(({ BrowserWindow }) => BrowserWindow.getAllWindows()[0].setContentSize(1100, 760));
   const tint = () => chrome.evaluate(() => document.getElementById('strip').style.getPropertyValue('--page-bg'));
@@ -40,7 +40,7 @@ try {
 
   const clickToggle = async () => {
     await callTestHook(app, 'openSettings');
-    const sheet = await waitForValue(async () => (await app.windows()).find(p => p.url().startsWith('blanc://settings')), Boolean, 'settings sheet');
+    const sheet = await waitForValue(async () => (await app.windows()).find(p => p.url().startsWith('gupta://settings')), Boolean, 'settings sheet');
     await sheet.waitForSelector('#islandSiteColors', { state: 'attached' });
     const before = await sheet.$eval('#islandSiteColors', el => el.checked);
     await sheet.click('#islandSiteColorsSetting .toggle');

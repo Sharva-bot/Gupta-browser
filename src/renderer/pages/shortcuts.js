@@ -28,7 +28,6 @@ const SLASH_COMMANDS = [
   ['/dark-site', 'slash.darkSite.hint'],
   ['/1password', 'slash.1password.hint'],
   ['/theme [system|light|dark]', 'slash.theme.doc'],
-  ['/patron', 'slash.patron.hint'],
   ['/space', 'slash.space.hint'],
 ];
 

@@ -32,7 +32,7 @@ function holdEligibility(tab, {
   popupChildCount = 0,
 } = {}) {
   const url = typeof tab?.url === 'string' ? tab.url : '';
-  if (!url || tab?.private || url.startsWith('blanc://newtab')) return 'refuse';
+  if (!url || tab?.private || url.startsWith('gupta://newtab')) return 'refuse';
   if (!hasSnapshot) return 'url';
   const anchorCount = tab.captureRecord?.anchors?.length ?? 0;
   const demoted =
@@ -123,6 +123,8 @@ function buildGroupEntry(group, members, now = 0) {
       id: group.id,
       name: group.name,
       collapsed: !!group.collapsed,
+      // Reopened as the group's color by main's cleanGroupColor sanitizer.
+      color: typeof group.color === 'string' ? group.color : null,
       index: Number.isInteger(group.index) ? group.index : 0,
     },
     activeMemberIndex: Number.isInteger(group.activeMemberIndex) ? group.activeMemberIndex : 0,

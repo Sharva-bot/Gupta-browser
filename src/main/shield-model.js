@@ -68,7 +68,7 @@ function activeConnection(serializedTabs, activeTabId) {
 }
 
 // Blocker names are fixed product names, never translated.
-const providerName = (id) => (id === 'ublock-origin' ? 'uBlock Origin' : 'Blanc Blocker');
+const providerName = (id) => (id === 'ublock-origin' ? 'uBlock Origin' : 'Gupta Blocker');
 
 // Each text-producing function takes `t`, the interface translator.
 function shieldChipState({ url, blockedCount, excepted, adblockEnabled, provider = 'blanc', readiness = 'ready', t }) {

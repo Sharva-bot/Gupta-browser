@@ -4,7 +4,7 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const { isTrustedPagesEvent } = require('../../src/main/pages-ipc-trust');
 
-function eventFor(url = 'blanc://settings/') {
+function eventFor(url = 'gupta://settings/') {
   const session = {};
   const mainFrame = { url };
   const sender = { mainFrame, session, getURL: () => url };
@@ -26,19 +26,19 @@ test('pages IPC requires the exact host, session, main frame, and owned surface'
 });
 
 test('pages IPC rejects non-root paths and contents/frame URL disagreement', () => {
-  const nested = eventFor('blanc://settings/borrowed');
+  const nested = eventFor('gupta://settings/borrowed');
   assert.equal(isTrustedPagesEvent(nested.event, {
     hosts: new Set(['settings']), sessions: new Set([nested.session]), ownsSender: () => true,
   }), false);
-  const mismatch = eventFor('blanc://settings/');
-  mismatch.sender.getURL = () => 'blanc://history/';
+  const mismatch = eventFor('gupta://settings/');
+  mismatch.sender.getURL = () => 'gupta://history/';
   assert.equal(isTrustedPagesEvent(mismatch.event, {
     hosts: new Set(['settings']), sessions: new Set([mismatch.session]), ownsSender: () => true,
   }), false);
 });
 
 test('tab-import IPC rejects a different internal host and subframe', () => {
-  const { event, sender, session } = eventFor('blanc://tab-import/');
+  const { event, sender, session } = eventFor('gupta://tab-import/');
   const policy = {
     hosts: new Set(['tab-import']),
     sessions: new Set([session]),
@@ -46,13 +46,13 @@ test('tab-import IPC rejects a different internal host and subframe', () => {
   };
   assert.equal(isTrustedPagesEvent(event, policy), true);
 
-  const wrongHost = eventFor('blanc://bookmarks/');
+  const wrongHost = eventFor('gupta://bookmarks/');
   assert.equal(isTrustedPagesEvent(wrongHost.event, {
     ...policy,
     sessions: new Set([wrongHost.session]),
     ownsSender: () => true,
   }), false);
 
-  const childFrame = { url: 'blanc://tab-import/' };
+  const childFrame = { url: 'gupta://tab-import/' };
   assert.equal(isTrustedPagesEvent({ ...event, senderFrame: childFrame }, policy), false);
 });

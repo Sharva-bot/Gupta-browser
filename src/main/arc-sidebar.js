@@ -4,7 +4,7 @@
 // its pinned and Today tabs, its folders and the top-row Favorites in one
 // JSON file, StorableSidebar.json. This module turns that file into bounded
 // Space records and then into workspace capture columns. No electron,
-// no fs: discovery, the Patron check and every write stay in main.
+// no fs: discovery and every write stay in main.
 //
 // The format is undocumented. What this relies on (cross-checked against the
 // open-source arc-export and arc-export-windows readers):

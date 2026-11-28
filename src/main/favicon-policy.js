@@ -17,7 +17,7 @@
 /**
  * A tab's *comparable* web origin, or null when it has none. Only a real
  * tuple origin (http/https/etc.) is comparable; opaque-origin schemes
- * (`blanc://`, `data:`, `about:`) all serialize to the string "null" and
+ * (`gupta://`, `data:`, `about:`) all serialize to the string "null" and
  * must NOT be treated as a shared origin, and an unparseable URL has none.
  */
 function webOrigin(url) {
@@ -34,7 +34,7 @@ function webOrigin(url) {
  * Keep it only across a same-origin change (incl. identical-URL soft reloads),
  * where Chromium may not re-fire page-favicon-updated and a favicon.ico-only
  * site would otherwise blank permanently. Clear on a cross-origin change, and
- * on any change involving an opaque/unparseable origin (blanc://, data:,
+ * on any change involving an opaque/unparseable origin (gupta://, data:,
  * about:) — matching the old clear-on-any-change behavior for those.
  *
  * @param {string} fromUrl - the tab's current (pre-navigation) URL

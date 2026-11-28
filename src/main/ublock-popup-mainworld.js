@@ -10,7 +10,7 @@
   const icon = name => `<span class="blanc-icon" style="--icon:url('blanc-icons/${name}.svg')" aria-hidden="true"></span>`;
   const card = document.createElement('section');
   card.id = 'blancPopup'; card.setAttribute('aria-label', t('ublock.popup.label'));
-  card.innerHTML = `<header id="blancHeader"><button id="blancBack">${icon('chevron-left')}</button><img id="blancMark" src="blanc://ubo-brand/sunrise.png" alt=""><div><h1>uBlock Origin</h1><div id="blancHost"></div></div><button id="blancClose">${icon('x')}</button></header>`;
+  card.innerHTML = `<header id="blancHeader"><button id="blancBack">${icon('chevron-left')}</button><img id="blancMark" src="gupta://ubo-brand/sunrise.png" alt=""><div><h1>uBlock Origin</h1><div id="blancHost"></div></div><button id="blancClose">${icon('x')}</button></header>`;
   document.body.prepend(card);
   node('blancBack').setAttribute('aria-label', t('ublock.popup.back'));
   node('blancClose').setAttribute('aria-label', t('ublock.popup.close'));

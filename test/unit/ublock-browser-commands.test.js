@@ -19,13 +19,13 @@ function allowFixture({ url = 'https://site.test/', phase = 'ready', privateTab 
   return { run: context.run, changes, recoveries, calls, reloads };
 }
 test('/allow-ads rejects internal documents before creating any provider exception', async () => {
-  for (const url of ['blanc://newtab/', 'chrome-extension://owned/dashboard.html', 'file:///local.html', 'about:blank']) {
+  for (const url of ['gupta://newtab/', 'chrome-extension://owned/dashboard.html', 'file:///local.html', 'about:blank']) {
     const f = allowFixture({ url }); assert.equal(await f.run(), null);
     assert.deepEqual(f.calls, []); assert.deepEqual(f.changes, []); assert.deepEqual(f.recoveries, []);
   }
 });
 test('/allow-ads opens recovery for failed, initializing, unsupported, or rejected uBO writes', async () => {
-  for (const options of [{ phase: 'failed' }, { phase: 'initializing' }, { missing: true }, { phase: 'failed', url: 'blanc://error?code=-20' }, { rejected: true }]) {
+  for (const options of [{ phase: 'failed' }, { phase: 'initializing' }, { missing: true }, { phase: 'failed', url: 'gupta://error?code=-20' }, { rejected: true }]) {
     const f = allowFixture(options); assert.match((await f.run()).error, /^blocking-/);
     assert.deepEqual(f.recoveries, ['blocking']); assert.deepEqual(f.changes, []); assert.deepEqual(f.reloads, []);
     if (!options.rejected) assert.deepEqual(f.calls, []);

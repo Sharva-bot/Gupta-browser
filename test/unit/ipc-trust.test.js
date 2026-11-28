@@ -5,8 +5,8 @@ const test = require('node:test');
 
 const { isTrustedSender } = require('../../src/main/ipc-trust');
 
-const CHROME_URL = 'blanc-chrome://index/';
-const OVERLAY_URL = 'blanc-chrome://overlay/';
+const CHROME_URL = 'gupta-chrome://index/';
+const OVERLAY_URL = 'gupta-chrome://overlay/';
 const ROOT = path.resolve(__dirname, '../..');
 const mainSource = fs.readFileSync(path.join(ROOT, 'src/main/main.js'), 'utf8');
 const preloadSource = fs.readFileSync(path.join(ROOT, 'src/main/preload.js'), 'utf8');
@@ -84,8 +84,8 @@ test('privileged chrome is isolated in its own in-memory session', () => {
   assert.match(mainSource, /session\.fromPartition\(CHROME_PARTITION\)/);
   assert.equal(
     (mainSource.match(/partition: CHROME_PARTITION/g) ?? []).length,
-    4,
-    'the chrome window, overlay, permission, and fill-status surfaces must all use the isolated partition'
+    5,
+    'the chrome window, overlay, permission, mindful, and fill-status surfaces must all use the isolated partition'
   );
 });
 
@@ -102,8 +102,8 @@ test('every privileged chrome navigation and redirect is fail-closed', () => {
 });
 
 test('the rich preload exposes browserAPI only on the two exact chrome documents', () => {
-  assert.match(preloadSource, /'blanc-chrome:\/\/index\/'/);
-  assert.match(preloadSource, /'blanc-chrome:\/\/overlay\/'/);
+  assert.match(preloadSource, /'gupta-chrome:\/\/index\/'/);
+  assert.match(preloadSource, /'gupta-chrome:\/\/overlay\/'/);
   assert.match(
     preloadSource,
     /if \(TRUSTED_CHROME_DOCUMENTS\.has\(window\.location\.href\)\) \{\s*contextBridge\.exposeInMainWorld/

@@ -14,7 +14,10 @@
       "settings",
       "shortcuts",
       "tab-import",
-      "tab-handoff"
+      "tab-handoff",
+      "todos",
+      "alarms",
+      "weather"
     ],
     "unexposedHosts": [],
     "signals": [
@@ -23,7 +26,7 @@
         "documents": [
           "https://example.com/",
           "http://example.com/",
-          "blanc://newtab/"
+          "gupta://newtab/"
         ],
         "doc": "Isolated-world invalidation for the strip's page tint: no arguments, no API exposed to the page."
       }
@@ -343,7 +346,7 @@
           }
         ],
         "returns": "unknown",
-        "doc": "Open blanc://mahjong as an ordinary tab.",
+        "doc": "Open gupta://mahjong as an ordinary tab.",
         "ipcArgs": [
           "bool($0)"
         ]
@@ -460,17 +463,6 @@
         "params": [],
         "returns": "unknown",
         "doc": "Dismiss the migration checklist."
-      },
-      {
-        "name": "start.dismissPatronCallout",
-        "kind": "invoke",
-        "channel": "pages:start:patron-callout-dismiss",
-        "hosts": [
-          "newtab"
-        ],
-        "params": [],
-        "returns": "unknown",
-        "doc": "Hide the start page's Patron upgrade pill for 90 days."
       },
       {
         "name": "start.defaultBrowser",
@@ -1100,20 +1092,15 @@
         "unsubscribe": false
       },
       {
-        "name": "settings.activateSupporter",
-        "kind": "invoke",
-        "channel": "pages:settings:supporter-activate",
+        "name": "settings.onCursorStyle",
+        "kind": "event",
+        "channel": "pages:cursor:style",
         "hosts": [
           "settings"
         ],
-        "params": [
-          {
-            "name": "key",
-            "type": "unknown"
-          }
-        ],
-        "returns": "unknown",
-        "doc": "Activate a Patron key. The key stays in main."
+        "payload": "string",
+        "doc": "The selected mouse cursor set changed (system, ink, snow or sunrise); the page applies it to its documentElement dataset.",
+        "unsubscribe": false
       },
       {
         "name": "settings.syncGet",
@@ -1463,13 +1450,191 @@
         "params": [],
         "returns": "unknown",
         "doc": "Clear local diagnostics."
+      },
+      {
+        "name": "todos.list",
+        "kind": "invoke",
+        "channel": "pages:todos:list",
+        "hosts": [
+          "todos"
+        ],
+        "params": [],
+        "returns": "unknown",
+        "doc": "List todos."
+      },
+      {
+        "name": "todos.summary",
+        "kind": "invoke",
+        "channel": "pages:todos:summary",
+        "hosts": [
+          "todos"
+        ],
+        "params": [],
+        "returns": "unknown",
+        "doc": "Return pending and overdue counts."
+      },
+      {
+        "name": "todos.add",
+        "kind": "invoke",
+        "channel": "pages:todos:add",
+        "hosts": [
+          "todos"
+        ],
+        "params": [
+          {
+            "name": "input",
+            "type": "unknown"
+          }
+        ],
+        "returns": "unknown",
+        "doc": "Add a todo with an optional deadline."
+      },
+      {
+        "name": "todos.remove",
+        "kind": "invoke",
+        "channel": "pages:todos:remove",
+        "hosts": [
+          "todos"
+        ],
+        "params": [
+          {
+            "name": "id",
+            "type": "unknown"
+          }
+        ],
+        "returns": "unknown",
+        "doc": "Delete a todo."
+      },
+      {
+        "name": "todos.toggle",
+        "kind": "invoke",
+        "channel": "pages:todos:toggle",
+        "hosts": [
+          "todos"
+        ],
+        "params": [
+          {
+            "name": "id",
+            "type": "unknown"
+          }
+        ],
+        "returns": "unknown",
+        "doc": "Toggle a todo done state."
+      },
+      {
+        "name": "todos.clearDone",
+        "kind": "invoke",
+        "channel": "pages:todos:clear-done",
+        "hosts": [
+          "todos"
+        ],
+        "params": [],
+        "returns": "unknown",
+        "doc": "Remove finished todos."
+      },
+      {
+        "name": "alarms.list",
+        "kind": "invoke",
+        "channel": "pages:alarms:list",
+        "hosts": [
+          "alarms"
+        ],
+        "params": [],
+        "returns": "unknown",
+        "doc": "List saved alarms."
+      },
+      {
+        "name": "alarms.add",
+        "kind": "invoke",
+        "channel": "pages:alarms:add",
+        "hosts": [
+          "alarms"
+        ],
+        "params": [
+          {
+            "name": "input",
+            "type": "unknown"
+          }
+        ],
+        "returns": "unknown",
+        "doc": "Add an alarm."
+      },
+      {
+        "name": "alarms.remove",
+        "kind": "invoke",
+        "channel": "pages:alarms:remove",
+        "hosts": [
+          "alarms"
+        ],
+        "params": [
+          {
+            "name": "id",
+            "type": "unknown"
+          }
+        ],
+        "returns": "unknown",
+        "doc": "Delete an alarm."
+      },
+      {
+        "name": "alarms.toggle",
+        "kind": "invoke",
+        "channel": "pages:alarms:toggle",
+        "hosts": [
+          "alarms"
+        ],
+        "params": [
+          {
+            "name": "id",
+            "type": "unknown"
+          }
+        ],
+        "returns": "unknown",
+        "doc": "Enable or disable an alarm."
+      },
+      {
+        "name": "weather.lookup",
+        "kind": "invoke",
+        "channel": "pages:weather:lookup",
+        "hosts": [
+          "weather"
+        ],
+        "params": [
+          {
+            "name": "city",
+            "type": "unknown"
+          }
+        ],
+        "returns": "unknown",
+        "doc": "Look up current weather for a city via Open-Meteo."
+      },
+      {
+        "name": "settings.mcpStatus",
+        "kind": "invoke",
+        "channel": "pages:mcp:status",
+        "hosts": [
+          "settings"
+        ],
+        "params": [],
+        "returns": "unknown",
+        "doc": "Return the local MCP server status and connected AI clients."
+      },
+      {
+        "name": "settings.mcpRevoke",
+        "kind": "invoke",
+        "channel": "pages:mcp:revoke",
+        "hosts": [
+          "settings"
+        ],
+        "params": [],
+        "returns": "unknown",
+        "doc": "Disconnect every AI client from the local MCP server."
       }
     ]
   },
   "blancFillStatus": {
     "preload": "src/main/fill-status-preload.js",
     "global": "blancFillStatus",
-    "document": "blanc-chrome://fill-status/",
+    "document": "gupta-chrome://fill-status/",
     "types": {
       "FillKind": {
         "ts": "'setup-enable' | 'setup-account' | 'confirm-heuristic' | 'busy' | 'unsupported-device' | 'unsupported-page' | 'page-changed' | 'no-form' | 'no-match' | 'empty-login' | 'nothing-filled' | 'unexpected' | 'desktop-unavailable' | 'account-not-found' | 'not-authorized' | 'session-expired' | 'timed-out' | 'broker-stopped' | 'sdk-error' | 'selection-changed' | 'filled'",

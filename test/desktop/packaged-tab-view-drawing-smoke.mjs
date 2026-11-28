@@ -99,7 +99,7 @@ async function evaluate(sessionId, expression) {
   return reply.result.value;
 }
 const page = (url) => sessionFor((candidate) => candidate === url);
-const chrome = () => sessionFor((url) => url.startsWith('blanc-chrome://index/'));
+const chrome = () => sessionFor((url) => url.startsWith('gupta-chrome://index/'));
 const activeHost = async () => evaluate(await chrome(), `document.getElementById('pillDomain')?.textContent || ''`);
 
 async function key(sessionId, keyName, code, keyCode, modifiers = 0) {
@@ -114,7 +114,7 @@ async function activeSession() {
   const host = await activeHost();
   if (host.includes(hostOf(pageA))) return page(pageA);
   if (host.includes(hostOf(pageB))) return page(pageB);
-  return sessionFor((url) => url.startsWith('blanc://newtab'));
+  return sessionFor((url) => url.startsWith('gupta://newtab'));
 }
 async function showTab(url) {
   for (let press = 0; press < 4; press++) {
@@ -186,7 +186,7 @@ try {
   // /sleep in the ⌘L panel quiets every eligible background tab now.
   const loadsBefore = await loadCount(other);
   await key(await activeSession(), 'l', 'KeyL', 76, 2); // Ctrl+L
-  const overlay = await waitFor(() => sessionFor((url) => url.startsWith('blanc-chrome://overlay/')), 'the ⌘L panel');
+  const overlay = await waitFor(() => sessionFor((url) => url.startsWith('gupta-chrome://overlay/')), 'the ⌘L panel');
   await sleep(600);
   await send('Input.insertText', { text: '/sleep' }, overlay);
   await sleep(300);

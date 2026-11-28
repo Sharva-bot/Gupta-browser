@@ -11,7 +11,7 @@ async function evidence(page, name, nativeCapture = false) {
     // CDP's viewport screenshot clips Electron views using unscaled CSS
     // coordinates after setZoomFactor. Capture the whole native view instead.
     const png = await ctx.app.evaluate(async ({ webContents }) => {
-      const view = webContents.getAllWebContents().find((wc) => wc.getURL() === 'blanc-chrome://overlay/');
+      const view = webContents.getAllWebContents().find((wc) => wc.getURL() === 'gupta-chrome://overlay/');
       return (await view.capturePage()).toPNG().toString('base64');
     });
     fs.writeFileSync(target, Buffer.from(png, 'base64'));
@@ -187,7 +187,7 @@ Then('the workspace list scrolls while creation controls remain visible', async 
       assert.ok(a.right <= b.left + 1 || b.right <= a.left + 1 || a.bottom <= b.top + 1 || b.bottom <= a.top + 1, 'footer buttons must not overlap');
     }
   };
-  await ctx.app.evaluate(({ BrowserWindow }) => { const window = BrowserWindow.getAllWindows().find((w) => w.webContents.getURL() === 'blanc-chrome://index/'); window.setSize(640, 480); });
+  await ctx.app.evaluate(({ BrowserWindow }) => { const window = BrowserWindow.getAllWindows().find((w) => w.webContents.getURL() === 'gupta-chrome://index/'); window.setSize(640, 480); });
   await openOverlaySurface(this, 'openPanel', 'panel'); const page = await overlayPage();
   await checkFooter(page); await evidence(page, 'compact-footer-long-name');
   await page.click('#footerWorkspace');
@@ -203,7 +203,7 @@ Then('the workspace list scrolls while creation controls remain visible', async 
   await openOverlaySurface(this, 'openPanel', 'panel');
   await page.waitForFunction(() => !document.querySelector('#islandPanel.morph-start, #islandPanel.morph-run, #islandPanel.retracting'));
   await page.click('#footerWorkspace');
-  await ctx.app.evaluate(({ webContents }) => { webContents.getAllWebContents().find((wc) => wc.getURL() === 'blanc-chrome://overlay/').setZoomFactor(1.25); });
+  await ctx.app.evaluate(({ webContents }) => { webContents.getAllWebContents().find((wc) => wc.getURL() === 'gupta-chrome://overlay/').setZoomFactor(1.25); });
   // Native zoom, the renderer resize event, and popup placement settle
   // asynchronously. Measure a stable rectangle at the actual target zoom,
   // not an arbitrary 100ms into that sequence. A stable overflow still fails.
@@ -246,7 +246,7 @@ Then('the workspace list scrolls while creation controls remain visible', async 
       document.getElementById('footerNewPrivateKbd').textContent = values[1];
     }, nativeShortcuts);
   }
-  await ctx.app.evaluate(({ BrowserWindow, webContents }) => { webContents.getAllWebContents().find((wc) => wc.getURL() === 'blanc-chrome://overlay/').setZoomFactor(1); BrowserWindow.getAllWindows().find((w) => w.webContents.getURL() === 'blanc-chrome://index/').setSize(1280, 800); });
+  await ctx.app.evaluate(({ BrowserWindow, webContents }) => { webContents.getAllWebContents().find((wc) => wc.getURL() === 'gupta-chrome://overlay/').setZoomFactor(1); BrowserWindow.getAllWindows().find((w) => w.webContents.getURL() === 'gupta-chrome://index/').setSize(1280, 800); });
   await this.call('setTabLayout', 'island');
 });
 Given('a private-only secondary window bound to a named workspace', async function () {
@@ -264,7 +264,7 @@ When('I close that window and reopen its workspace', async function () {
 });
 Then('no removed ordinary page is restored', async function () {
   const windows = await this.call('windowRuntimes'); const target = windows.find((w) => w.id === this.reopenedWindow);
-  assert.ok(target); assert.equal(target.tabs.length, 1); assert.equal(target.tabs[0].url, 'blanc://newtab/');
+  assert.ok(target); assert.equal(target.tabs.length, 1); assert.equal(target.tabs[0].url, 'gupta://newtab/');
 });
 
 When('the incoming workspace session commit fails', async function () {

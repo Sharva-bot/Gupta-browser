@@ -10,7 +10,7 @@ const {
 } = require('./chrome-layout');
 const APP_ICON_ASSETS = require('./app-icon-assets');
 const { normalizeHomepage } = require('./top-level-url-policy');
-const { migrateSupporter, downgradeMirror, isRecordActive } = require('./patron-model');
+const { CURSOR_STYLES } = require('./cursor-style');
 const { DEFAULT_MAPPING, mappingOrDefault, validMapping } = require('./mouse-gestures');
 const {
   isValidSearchTemplate,
@@ -32,11 +32,98 @@ const SEARCH_ENGINES = {
 // Own keys only: SEARCH_ENGINES.constructor is truthy, but not an engine.
 const isSearchEngineId = (id) => typeof id === 'string' && Object.hasOwn(SEARCH_ENGINES, id);
 
+// 'Search place': where the address bar's searches land — the selected
+// search engine, or one site's own search. Device-local, deliberately not
+// synced: it describes this device's answering habit, not the browser.
+const SEARCH_PLACES = {
+  reddit: { url: (q) => `https://www.reddit.com/search/?q=${encodeURIComponent(q)}`, label: 'Reddit' },
+  quora: { url: (q) => `https://www.quora.com/search?q=${encodeURIComponent(q)}`, label: 'Quora' },
+  youtube: { url: (q) => `https://www.youtube.com/results?search_query=${encodeURIComponent(q)}`, label: 'YouTube' },
+  wikipedia: { url: (q) => `https://en.wikipedia.org/wiki/Special:Search?search=${encodeURIComponent(q)}`, label: 'Wikipedia' },
+};
+// The 'default' sentinel defers to the selected search engine
+// (SEARCH_ENGINES): a Custom template or a new engine id needs no extra
+// entry here.
+const SEARCH_PLACE_DEFAULT = 'default';
+const SEARCH_PLACE_IDS = [SEARCH_PLACE_DEFAULT, ...Object.keys(SEARCH_PLACES)];
+
+/** Accept #rgb or lowercase-normalized #rrggbb hex values only; null when the
+ * string is not a color a renderer can paint safely. */
+function normalizeAccentColor(value) {
+  if (typeof value !== 'string') return null;
+  const hex = value.trim();
+  if (/^#[0-9a-fA-F]{3}$/.test(hex)) {
+    return `#${hex.slice(1).split('').map((c) => c.repeat(1)).join('').toLowerCase()}`;
+  }
+  if (/^#[0-9a-fA-F]{6}$/.test(hex)) {
+    return `#${hex.slice(1).toLowerCase()}`;
+  }
+  return null;
+}
+
 const THEMES = ['system', 'light', 'dark'];
-const TAB_LAYOUTS = ['island', 'vertical'];
+const TAB_LAYOUTS = ['island', 'vertical', 'flyout', 'drawer', 'cards'];
+// Tab-chrome glass material: 'frosted' — the soft translucent blur material —
+// is the only choice. Device-local (deliberately not in SYNCED_KEYS). The
+// retired 'plain' and 'liquid' values no longer sanitize, so a profile still
+// storing either falls back to frosted glass.
+const CHROME_APPEARANCES = ['frosted'];
+// Slider ranges for Settings → Customize. Integer percentages (and a pixel
+// radius); a value outside its range clamps in, so a hand-edited settings.json
+// or a tampered sync blob can never push the chrome material out of bounds.
+const CHROME_CUSTOMIZATION_RANGES = {
+  glassStrength: [0, 100],
+  chromeRadius: [0, 40],
+  chromeOpacity: [0, 100],
+  chromeGlow: [0, 100],
+  chromeDensity: [80, 120],
+};
+
+function clampChromeCustomization(key, value) {
+  const range = CHROME_CUSTOMIZATION_RANGES[key];
+  if (!range || !Number.isFinite(value)) return undefined;
+  return Math.min(range[1], Math.max(range[0], Math.round(value)));
+}
 // Start-page layouts (Bowser Design System, "New tab v2" handoff). Same class
 // of preference as the theme — it describes the browser you want, so it syncs.
 const NEWTAB_LAYOUTS = ['ledger', 'billboard', 'shelf', 'tally'];
+// Start-page wallpapers: a static choice or the four-phase local clock.
+const NEWTAB_WALLPAPER_MODES = ['still', 'dynamic'];
+const NEWTAB_WALLPAPER_STILLS = [
+  'night', 'dawn', 'day', 'dusk',
+  'photo01', 'photo02', 'photo03', 'photo04', 'photo05', 'photo06', 'photo07',
+  'photo08', 'photo09', 'photo10', 'photo11', 'photo12', 'photo13', 'photo14',
+  'photo15', 'photo16', 'photo17', 'photo18', 'photo19', 'photo20',
+  'art01', 'art02', 'art03', 'art04', 'art05', 'art06', 'art07', 'art08',
+  'art09', 'art10',
+];
+// Clock typefaces bundled for the billboard start page; 'default' keeps the
+// system stack. Values match the woff2/CSS in src/renderer/pages/.
+const NEWTAB_CLOCK_FONTS = ['default', 'lavishly-yours', 'cormorant-garamond', 'tangerine', 'libre-caslon-text', 'manrope', 'instrument-serif'];
+// Browser interface typeface identifiers; 'default' keeps the shipped Inter
+// stack. Device-local (never in SYNCED_KEYS).
+const UI_FONTS = [
+  'default', 'inter', 'manrope', 'newsreader', 'jetbrains-mono', 'caveat',
+  'lavishly-yours', 'cormorant-garamond', 'tangerine', 'libre-caslon-text', 'instrument-serif',
+];
+const UI_FONT_STACKS = {
+  default: '"Inter", -apple-system, "Segoe UI Variable", "Segoe UI", system-ui, sans-serif',
+  inter: '"Inter", -apple-system, "Segoe UI Variable", "Segoe UI", system-ui, sans-serif',
+  manrope: '"Manrope", -apple-system, "Segoe UI Variable", "Segoe UI", system-ui, sans-serif',
+  newsreader: '"Newsreader Condensed", "Newsreader", Georgia, serif',
+  'jetbrains-mono': '"JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace',
+  caveat: '"Caveat", "Comic Sans MS", cursive',
+  'lavishly-yours': '"Lavishly Yours", "Snell Roundhand", cursive',
+  'cormorant-garamond': '"Cormorant Garamond", Georgia, serif',
+  tangerine: '"Tangerine", "Segoe Script", cursive',
+  'libre-caslon-text': '"Libre Caslon Text", Georgia, serif',
+  'instrument-serif': '"Instrument Serif", Georgia, serif',
+};
+function uiFontStack(id) {
+  const key = UI_FONTS.includes(id) ? id : 'default';
+  const stack = UI_FONT_STACKS[key];
+  return typeof stack === 'string' ? stack : UI_FONT_STACKS.default;
+}
 // Device-local Quiet Tabs memory policy; deliberately not in SYNCED_KEYS.
 const TAB_SLEEP_DELAYS = ['off', '30m', '1h', '6h'];
 // Interface language: 'system' or a BCP 47 language code. Device-local (never
@@ -64,9 +151,8 @@ const PRESENTATION_DEFAULTS_RESET_VERSION = 1;
 // Keys that sync across devices (see the profile-sync spec). Deliberately
 // excludes tabLayout, verticalTabsWidth, appIcon, searchSuggestions, and the
 // device's 1Password integration configuration
-// (device-local), usagePing (per-install consent), and supporter (never —
-// that would be license sharing).
-const SYNCED_KEYS = ['searchEngine', 'searchEngineTemplate', 'adblockEnabled', 'homePage', 'theme', 'adblockExceptions', 'newtabLayout', 'newtabDynamicWallpaper'];
+// (device-local) and usagePing (per-install consent).
+const SYNCED_KEYS = ['searchEngine', 'searchEngineTemplate', 'adblockEnabled', 'homePage', 'theme', 'adblockExceptions', 'newtabLayout', 'newtabDynamicWallpaper', 'newtabWallpaperMode', 'newtabWallpaperStill', 'newtabClockFont'];
 
 // App icon variants — id maps to src/renderer/pages/icon-<id>.png; order here
 // is also the tile order Settings renders.
@@ -102,32 +188,87 @@ function normalizeHostnameList(value) {
   return [...new Set(value.map(normalizeAdblockHostname).filter(Boolean))];
 }
 
+// The Mindful Pause redirect button's exact target. Only an https URL the
+// renderer can safely open (e.g. a Slack or Teams channel); the hostname is
+// bounded so a hand-edited settings.json keeps the typos out of reach.
+function normalizeMindfulRedirectUrl(value) {
+  if (typeof value !== 'string') return null;
+  const input = value.trim();
+  if (input === '') return '';
+  let url;
+  try {
+    url = new URL(input);
+  } catch {
+    return null;
+  }
+  if (url.protocol !== 'https:' || !url.hostname || input.length > 2048) return null;
+  return input;
+}
+
 const DEFAULTS = {
   searchEngine: 'duckduckgo',
   // The Custom engine's address, with %s where the query goes. Synced with
   // searchEngine; search-engine-template.js validates it on write and read.
   searchEngineTemplate: '',
+  // Where the address bar searches: the selected engine ('default') or a
+  // single site's own search (SEARCH_PLACES). Device-local, never synced.
+  searchPlace: 'default',
   // Live address-bar prefixes are sent to the selected search provider.
   // Device-local and user-disableable; private tabs override it off.
   searchSuggestions: true,
   adblockEnabled: true,
   // Provider/configuration are device/profile local, outside Profile Sync.
   adblockProvider: 'blanc',
-  // Empty string = the built-in blanc://newtab page.
+  // Empty string = the built-in gupta://newtab page.
   homePage: '',
   theme: 'system',
-  // How blanc://newtab arranges itself — the shipped ledger plus three
+  // How gupta://newtab arranges itself — the shipped ledger plus three
   // alternatives from the design system's "New tab v2" handoff.
   newtabLayout: 'billboard',
   newtabDynamicWallpaper: false,
+  // 'still' shows newtabWallpaperStill; 'dynamic' follows the local clock.
+  newtabWallpaperMode: 'still',
+  newtabWallpaperStill: 'night',
+  newtabClockFont: 'default',
   // Device-local presentation preference; deliberately not Profile Synced.
   tabLayout: 'island',
+  // Retired opt-in flag for the switchable tab layouts. Kept so older settings
+  // files round-trip; it no longer gates tabLayout.
+  // Device-local, deliberately not Profile Synced.
+  betaTabLayouts: false,
+  // Glass material for tab chrome (pill, panels, floating surfaces). Device-local.
+  chromeAppearance: 'frosted',
+  // Customize controls for the chrome glass material (Settings → Customize).
+  // All device-local, deliberately not Profile Synced. Defaults reproduce the
+  // approved frosted material exactly (every factor is 1 at 100).
+  glassStrength: 100,
+  chromeRadius: 17,
+  chromeOpacity: 100,
+  chromeGlow: 100,
+  chromeDensity: 100,
+  // Accent color for chrome highlights; '' follows the theme. Device-local.
+  accentColor: '',
+  // Browser interface typeface; 'default' keeps the shipped Inter stack.
+  // Device-local, never Profile Synced.
+  uiFont: 'default',
+  // Selectable mouse cursor. 'system' keeps the OS cursor; the others ship the
+  // Gupta cursor set (src/renderer/pages/cursor-<style>-<state>.png). Device-local.
+  // Custom cursor is OFF by default: 'system' keeps the OS cursor until the
+  // user explicitly picks a hand-drawn set in Settings → Customize.
+  cursorStyle: 'system',
   // Paint the Island strip with the active site's top-edge/theme color.
   // Off keeps it on the theme background. Device-local, not Profile Synced.
   islandSiteColors: true,
   // Preferred rail width. The live layout may temporarily cap it to preserve
   // the minimum website pane, but that window-size cap is never persisted.
   verticalTabsWidth: VERTICAL_TABS_DEFAULT_WIDTH,
+  // Auto-hide for the vertical rail: it sleeps as a thin edge strip until the
+  // pointer or keyboard wakes it. Device-local, deliberately not Profile Synced.
+  railAutoHide: false,
+  // Built-in MCP bridge. Off until enabled; mcpToken is a user-supplied BYOK
+  // bearer secret (never synced, never sent anywhere except localhost clients).
+  mcpEnabled: false,
+  mcpToken: '',
   // 'off' disables automatic quieting; the manual /sleep command still works.
   tabSleep: '1h',
   // 'system' follows the OS; a stored code that is no longer selectable is kept
@@ -145,6 +286,15 @@ const DEFAULTS = {
   darkWebsites: false,
   // Sites left as drawn; same normalization as adblockExceptions.
   darkWebsitesExceptions: [],
+  // Mindful Pause (device-local — deliberately NOT in SYNCED_KEYS). Off until
+  // enabled; opening a listed site shows the breathing pause and two buttons.
+  mindfulPauseEnabled: false,
+  // Lowercased hostnames, no protocol/path/www. prefix; same normalization as
+  // adblockExceptions.
+  mindfulPauseSites: [],
+  // The redirect button's target: an exact https URL the user entered (e.g.
+  // their Slack or Teams channel). Empty disables the redirect button.
+  mindfulPauseRedirectUrl: '',
   // Network privacy (device-local — deliberately NOT in SYNCED_KEYS).
   webrtcPolicy: 'standard',
   // Call playback continuity (device-local — deliberately NOT in SYNCED_KEYS).
@@ -175,21 +325,6 @@ const DEFAULTS = {
   // that task (so a checklist that already retired stays retired).
   spaceMigrationCompleted: false,
   spaceChecklistIntroduced: false,
-  // When the start page's Patron upgrade pill was last closed (ms since the
-  // epoch; 0 = never). It stays hidden for 90 days (patron-callout.js).
-  // Device-local, never Profile Synced.
-  patronCalloutDismissedAt: 0,
-  // Blanc Supporter license — null, or { key, activationId, activatedAt }.
-  // Written only by setSupporter() (the Polar activation flow), never by
-  // the generic setSettings() path. Once set, trusted forever — offline OK.
-  // Superseded by `patron` below; kept as its founding/lifetime downgrade
-  // mirror so pre-Patron builds reading this file still see a valid grant.
-  supporter: null,
-  // Blanc Patron entitlement record — null, or { kind, key, activationId,
-  // benefitId, activatedAt, lastStatus?, lastValidatedAt?, lastAttemptedAt? }.
-  // Written only by setPatron() (the activation/validation flow), never by
-  // the generic setSettings() path. See patron-model.js for the state machine.
-  patron: null,
   // Per-key last-write timestamps and equal-clock tie-breakers for sync's LWW
   // merge; only SYNCED_KEYS are ever stamped or transmitted. See
   // exportForSync/mergeFromSync.
@@ -308,15 +443,6 @@ function ensureStore() {
         data._syncTieBreakers.newtabLayout = crypto.randomUUID();
       });
     }
-    // A legacy settings.json carrying only `supporter` gains the equivalent
-    // `patron` record on next launch. Mutates the persisted store directly
-    // (not a getSettings() copy) so the migration survives every future
-    // ensureStore() short-circuit, not just the current process.
-    const migrated = migrateSupporter({ supporter: store.data.supporter, patron: store.data.patron, now: Date.now() });
-    if (migrated) {
-      store.data.patron = migrated.patron;      // supporter left intact — it is the downgrade mirror for founding
-      store.flush();                            // synchronous, like the onboarding-marker flushes above
-    }
   }
   return store;
 }
@@ -335,14 +461,34 @@ function getSettings() {
   for (const key of ['migrationChecklistDismissed', 'syncMigrationCompleted', 'tabImportCompleted', 'spaceMigrationCompleted', 'spaceChecklistIntroduced']) {
     if (typeof data[key] !== 'boolean') data[key] = DEFAULTS[key];
   }
-  if (!Number.isFinite(data.patronCalloutDismissedAt) || data.patronCalloutDismissedAt < 0) {
-    data.patronCalloutDismissedAt = DEFAULTS.patronCalloutDismissedAt;
-  }
   if (!TAB_LAYOUTS.includes(data.tabLayout)) data.tabLayout = DEFAULTS.tabLayout;
+  if (!UI_FONTS.includes(data.uiFont)) data.uiFont = DEFAULTS.uiFont;
+  // Every tab layout is honored; the picker marks the experimental ones Beta.
+  // betaTabLayouts stays stored for upgrade compatibility but no longer gates.
+  if (!CHROME_APPEARANCES.includes(data.chromeAppearance)) data.chromeAppearance = DEFAULTS.chromeAppearance;
+  if (!CURSOR_STYLES.includes(data.cursorStyle)) data.cursorStyle = DEFAULTS.cursorStyle;
+  for (const key of Object.keys(CHROME_CUSTOMIZATION_RANGES)) {
+    const clamped = clampChromeCustomization(key, data[key]);
+    data[key] = clamped === undefined ? DEFAULTS[key] : clamped;
+  }
+  if (data.accentColor === undefined) data.accentColor = DEFAULTS.accentColor;
+  if (typeof data.accentColor !== 'string') data.accentColor = DEFAULTS.accentColor;
+  if (data.accentColor.trim() === '') data.accentColor = '';
+  else data.accentColor = normalizeAccentColor(data.accentColor.trim()) ?? DEFAULTS.accentColor;
   if (typeof data.islandSiteColors !== 'boolean') data.islandSiteColors = DEFAULTS.islandSiteColors;
   if (typeof data.darkWebsites !== 'boolean') data.darkWebsites = DEFAULTS.darkWebsites;
   data.darkWebsitesExceptions = normalizeHostnameList(data.darkWebsitesExceptions);
-  if (typeof data.newtabDynamicWallpaper !== 'boolean') data.newtabDynamicWallpaper = false;
+  if (typeof data.mindfulPauseEnabled !== 'boolean') data.mindfulPauseEnabled = DEFAULTS.mindfulPauseEnabled;
+  data.mindfulPauseSites = normalizeHostnameList(data.mindfulPauseSites);
+  data.mindfulPauseRedirectUrl = normalizeMindfulRedirectUrl(data.mindfulPauseRedirectUrl) ?? DEFAULTS.mindfulPauseRedirectUrl;
+  if (typeof data.newtabDynamicWallpaper !== 'boolean') data.newtabDynamicWallpaper = DEFAULTS.newtabDynamicWallpaper;
+  // One-time legacy migration: the boolean alone used to carry the choice.
+  // Once a mode value exists (or a default-initialized profile) it decides.
+  if (!NEWTAB_WALLPAPER_MODES.includes(data.newtabWallpaperMode)) {
+    data.newtabWallpaperMode = data.newtabDynamicWallpaper === true ? 'dynamic' : 'still';
+  }
+  if (!NEWTAB_WALLPAPER_STILLS.includes(data.newtabWallpaperStill)) data.newtabWallpaperStill = DEFAULTS.newtabWallpaperStill;
+  if (!NEWTAB_CLOCK_FONTS.includes(data.newtabClockFont)) data.newtabClockFont = DEFAULTS.newtabClockFont;
   if (!NEWTAB_LAYOUTS.includes(data.newtabLayout)) data.newtabLayout = DEFAULTS.newtabLayout;
   if (!TAB_SLEEP_DELAYS.includes(data.tabSleep)) data.tabSleep = DEFAULTS.tabSleep;
   if (!isUiLanguageValue(data.uiLanguage)) data.uiLanguage = DEFAULTS.uiLanguage;
@@ -361,6 +507,9 @@ function getSettings() {
   }
   data.homePage = normalizeHomepage(data.homePage, DEFAULTS.homePage);
   data.verticalTabsWidth = normalizeVerticalTabsWidth(data.verticalTabsWidth);
+  if (typeof data.railAutoHide !== 'boolean') data.railAutoHide = DEFAULTS.railAutoHide;
+  if (typeof data.mcpEnabled !== 'boolean') data.mcpEnabled = DEFAULTS.mcpEnabled;
+  if (typeof data.mcpToken !== 'string') data.mcpToken = DEFAULTS.mcpToken;
   if (!isAppIconAllowed(data.appIcon)) data.appIcon = DEFAULTS.appIcon;
   // Read coercion for a corrupted stored state (hand-edited settings.json): custom
   // without a valid template reads back as the default, never as plaintext-capable
@@ -375,6 +524,7 @@ function getSettings() {
       (data.searchEngine === 'custom' && !isValidSearchTemplate(data.searchEngineTemplate))) {
     data.searchEngine = DEFAULTS.searchEngine;
   }
+  if (!SEARCH_PLACE_IDS.includes(data.searchPlace)) data.searchPlace = DEFAULTS.searchPlace;
   return data;
 }
 
@@ -384,12 +534,11 @@ function isAppIconAllowed(id) {
 
 /** Validate a partial settings patch against the whitelist, returning only
  * the accepted keys. Shared by setSettings (user writes) and mergeFromSync
- * (remote writes) so a tampered sync blob can't inject unvalidated values.
- * `supporter` and `patron` are deliberately absent — both are activation-flow-only,
- * written solely by setSupporter()/setPatron(), never through this whitelist. */
+ * (remote writes) so a tampered sync blob can't inject unvalidated values. */
 function sanitize(partial) {
   const clean = {};
   if (isSearchEngineId(partial.searchEngine)) clean.searchEngine = partial.searchEngine;
+  if (SEARCH_PLACE_IDS.includes(partial.searchPlace)) clean.searchPlace = partial.searchPlace;
   if (typeof partial.searchEngineTemplate === 'string') {
     // Like secureDnsTemplate: empty or valid, else DROPPED so a bad value can
     // never overwrite a good stored address. setSettings then decides whether
@@ -403,19 +552,47 @@ function sanitize(partial) {
   if (typeof partial.adblockEnabled === 'boolean') clean.adblockEnabled = partial.adblockEnabled;
   if (['blanc', 'ublock-origin'].includes(partial.adblockProvider)) clean.adblockProvider = partial.adblockProvider;
   if (typeof partial.usagePing === 'boolean') clean.usagePing = partial.usagePing;
+  if (typeof partial.mcpEnabled === 'boolean') clean.mcpEnabled = partial.mcpEnabled;
+  if (typeof partial.mcpToken === 'string') clean.mcpToken = partial.mcpToken.slice(0, 512);
   for (const key of ['migrationChecklistDismissed', 'syncMigrationCompleted', 'tabImportCompleted', 'spaceMigrationCompleted', 'spaceChecklistIntroduced']) {
     if (typeof partial[key] === 'boolean') clean[key] = partial[key];
-  }
-  if (Number.isFinite(partial.patronCalloutDismissedAt) && partial.patronCalloutDismissedAt >= 0) {
-    clean.patronCalloutDismissedAt = partial.patronCalloutDismissedAt;
   }
   if (typeof partial.homePage === 'string') {
     clean.homePage = normalizeHomepage(partial.homePage.trim(), DEFAULTS.homePage);
   }
   if (THEMES.includes(partial.theme)) clean.theme = partial.theme;
-  if (typeof partial.newtabDynamicWallpaper === 'boolean') clean.newtabDynamicWallpaper = partial.newtabDynamicWallpaper;
+  if (typeof partial.newtabDynamicWallpaper === 'boolean') {
+    clean.newtabDynamicWallpaper = partial.newtabDynamicWallpaper;
+    // Keep the synced mode in step when only the legacy carrier is written.
+    if (!NEWTAB_WALLPAPER_MODES.includes(partial.newtabWallpaperMode)) {
+      clean.newtabWallpaperMode = partial.newtabDynamicWallpaper ? 'dynamic' : 'still';
+    }
+  }
+  if (NEWTAB_WALLPAPER_MODES.includes(partial.newtabWallpaperMode)) {
+    clean.newtabWallpaperMode = partial.newtabWallpaperMode;
+    // Keep the legacy boolean carrier in step for other profiles/devices.
+    clean.newtabDynamicWallpaper = partial.newtabWallpaperMode === 'dynamic';
+  }
+  if (NEWTAB_WALLPAPER_STILLS.includes(partial.newtabWallpaperStill)) clean.newtabWallpaperStill = partial.newtabWallpaperStill;
+  if (NEWTAB_CLOCK_FONTS.includes(partial.newtabClockFont)) clean.newtabClockFont = partial.newtabClockFont;
   if (NEWTAB_LAYOUTS.includes(partial.newtabLayout)) clean.newtabLayout = partial.newtabLayout;
   if (TAB_LAYOUTS.includes(partial.tabLayout)) clean.tabLayout = partial.tabLayout;
+  if (UI_FONTS.includes(partial.uiFont)) clean.uiFont = partial.uiFont;
+  if (typeof partial.betaTabLayouts === 'boolean') clean.betaTabLayouts = partial.betaTabLayouts;
+  if (CHROME_APPEARANCES.includes(partial.chromeAppearance)) clean.chromeAppearance = partial.chromeAppearance;
+  if (CURSOR_STYLES.includes(partial.cursorStyle)) clean.cursorStyle = partial.cursorStyle;
+  for (const key of Object.keys(CHROME_CUSTOMIZATION_RANGES)) {
+    const clamped = clampChromeCustomization(key, partial[key]);
+    if (clamped !== undefined) clean[key] = clamped;
+  }
+  if (typeof partial.accentColor === 'string') {
+    const t = partial.accentColor.trim();
+    if (t === '') clean.accentColor = '';
+    else {
+      const normalized = normalizeAccentColor(t);
+      if (normalized !== null) clean.accentColor = normalized;
+    }
+  }
   if (typeof partial.islandSiteColors === 'boolean') clean.islandSiteColors = partial.islandSiteColors;
   if (TAB_SLEEP_DELAYS.includes(partial.tabSleep)) clean.tabSleep = partial.tabSleep;
   if (typeof partial.mouseGesturesEnabled === 'boolean') clean.mouseGesturesEnabled = partial.mouseGesturesEnabled;
@@ -423,6 +600,7 @@ function sanitize(partial) {
   if (Number.isFinite(partial.verticalTabsWidth)) {
     clean.verticalTabsWidth = normalizeVerticalTabsWidth(partial.verticalTabsWidth);
   }
+  if (typeof partial.railAutoHide === 'boolean') clean.railAutoHide = partial.railAutoHide;
   if (WEBRTC_POLICIES.includes(partial.webrtcPolicy)) clean.webrtcPolicy = partial.webrtcPolicy;
   if (WEBRTC_AUDIO_BUFFERS.includes(partial.webrtcAudioBuffer)) {
     clean.webrtcAudioBuffer = partial.webrtcAudioBuffer;
@@ -454,6 +632,18 @@ function sanitize(partial) {
   if (typeof partial.darkWebsites === 'boolean') clean.darkWebsites = partial.darkWebsites;
   if (Array.isArray(partial.darkWebsitesExceptions)) {
     clean.darkWebsitesExceptions = normalizeHostnameList(partial.darkWebsitesExceptions);
+  }
+  if (typeof partial.mindfulPauseEnabled === 'boolean') clean.mindfulPauseEnabled = partial.mindfulPauseEnabled;
+  if (Array.isArray(partial.mindfulPauseSites)) {
+    clean.mindfulPauseSites = normalizeHostnameList(partial.mindfulPauseSites);
+  }
+  if (typeof partial.mindfulPauseRedirectUrl === 'string') {
+    // Like secureDnsTemplate: empty or valid, else DROPPED so a bad URL can
+    // never overwrite a good stored target (develop: when sanitize() drops the
+    // whole redirect key while a sites edit was sent together with one, only
+    // the dropped key is lost — the stored value survives a read).
+    const url = normalizeMindfulRedirectUrl(partial.mindfulPauseRedirectUrl.trim());
+    if (url !== null) clean.mindfulPauseRedirectUrl = url;
   }
   return clean;
 }
@@ -558,19 +748,6 @@ function completeFirstRunPrivacyChoices(partial = {}) {
   return { completed: true, settings: next };
 }
 
-function isSupporterActive() {
-  return !!ensureStore().data.supporter;
-}
-
-/** The activation flow's private write path — the generic setSettings()
- * whitelist deliberately has no `supporter` entry. */
-function setSupporter(record) {
-  ensureStore().update((data) => {
-    data.supporter = record;
-  });
-  for (const fn of listeners) fn(getSettings());
-}
-
 /** The language-transition service's private write path (src/main/i18n.js
  * changeUiLanguage). Flushes synchronously so a relaunch reads the new value;
  * a failed flush restores the previous value. */
@@ -587,31 +764,22 @@ function setUiLanguage(code, selectable) {
   return true;
 }
 
+function newtabWallpaperMode() {
+  return getSettings().newtabWallpaperMode;
+}
+function newtabWallpaperStill() {
+  return getSettings().newtabWallpaperStill;
+}
+function newtabClockFont() {
+  return getSettings().newtabClockFont;
+}
+
 function isDynamicWallpaperEnabled() {
-  return getSettings().newtabDynamicWallpaper === true;
-}
-
-function isPatronActive() {
-  return isRecordActive(ensureStore().data.patron, Date.now());
-}
-
-// The activation flow's private write path — setSettings()'s whitelist has no `patron`.
-function setPatron(record) {
-  ensureStore().update((data) => {
-    data.patron = record;
-    data.supporter = downgradeMirror(record); // founding/lifetime mirror; subscription/null → null
-  });
-  for (const fn of listeners) fn(getSettings()); // reapplies applyAppIcon + live UI, like setSupporter
-}
-
-// Main-process only; NEVER exposed to a renderer (the settings-page IPC
-// projection sends only derived booleans — see pages.js's clientSettings()).
-function getPatronRecord() {
-  return ensureStore().data.patron;
+  return newtabWallpaperMode() === 'dynamic';
 }
 
 // Snapshot the synced keys plus their per-key clocks for the sync engine to
-// encrypt. Only SYNCED_KEYS cross the wire — supporter, tabLayout, appIcon,
+// encrypt. Only SYNCED_KEYS cross the wire — tabLayout, appIcon,
 // searchSuggestions, usagePing, and unrelated internal entries never leave.
 function exportForSync() {
   const d = ensureStore().data;
@@ -694,14 +862,39 @@ function currentSearchEngine() {
   return { id: searchEngine, label, url };
 }
 
+/** The place searches use now: a site's own search, or the selected engine.
+ * { id, label, url(query) }. The 'default' sentinel re-wraps
+ * currentSearchEngine(), so a Custom template or a new engine id needs no
+ * edit here. The address bar, the ⌘L search row, Search for "…" and the
+ * search submit all go through searchUrlFor(), so every route honors it. */
+function currentSearchPlace() {
+  const { searchPlace } = getSettings();
+  if (SEARCH_PLACE_IDS.includes(searchPlace) && searchPlace !== SEARCH_PLACE_DEFAULT) {
+    // SEARCH_PLACE_IDS always includes 'default' first; anything else is a
+    // SEARCH_PLACES site.
+    const { label, url } = SEARCH_PLACES[searchPlace];
+    return { id: searchPlace, label, url };
+  }
+  return currentSearchEngine();
+}
+
 function searchUrlFor(query) {
-  return currentSearchEngine().url(query);
+  return currentSearchPlace().url(query);
 }
 
 module.exports = {
   SEARCH_ENGINES,
+  SEARCH_PLACES,
+  SEARCH_PLACE_DEFAULT,
+  SEARCH_PLACE_IDS,
   TAB_LAYOUTS,
+  CHROME_APPEARANCES,
+  CURSOR_STYLES,
+  normalizeAccentColor,
   NEWTAB_LAYOUTS,
+  NEWTAB_WALLPAPER_MODES,
+  NEWTAB_WALLPAPER_STILLS,
+  NEWTAB_CLOCK_FONTS,
   TAB_SLEEP_DELAYS,
   PRESENTATION_DEFAULTS_RESET_VERSION,
   APP_ICONS,
@@ -714,15 +907,14 @@ module.exports = {
   isFirstRunComplete,
   completeFirstRunPrivacyChoices,
   currentSearchEngine,
+  currentSearchPlace,
   searchUrlFor,
-  isSupporterActive,
   isAppIconAllowed,
-  setSupporter,
   setUiLanguage,
-  isPatronActive,
   isDynamicWallpaperEnabled,
-  setPatron,
-  getPatronRecord,
+  newtabWallpaperMode,
+  newtabWallpaperStill,
+  newtabClockFont,
   exportForSync,
   mergeFromSync,
 };

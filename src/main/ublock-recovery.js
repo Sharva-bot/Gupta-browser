@@ -58,7 +58,7 @@ function outageReloadTarget(currentUrl, token) {
   if (typeof currentUrl !== 'string' || typeof token !== 'string' || !token) return null;
   let parsed;
   try { parsed = new URL(currentUrl); } catch { return null; }
-  if (parsed.protocol !== 'blanc:' || parsed.hostname !== 'error') return null;
+  if (parsed.protocol !== 'gupta:' || parsed.hostname !== 'error') return null;
   const params = parsed.searchParams;
   if (params.get('code') !== '-20' || params.get('outage') !== token) return null;
   const url = params.get('url') || '';

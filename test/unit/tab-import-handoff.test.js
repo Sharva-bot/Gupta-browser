@@ -34,7 +34,7 @@ test('tab-import protocol accepts only an exact opaque v1 handoff', () => {
 
 test('argv extraction keeps import handoffs separate from ordinary web URLs', () => {
   assert.deepEqual(tabImportUrlsFromArgv([
-    '/Applications/Blanc.app', 'https://example.test/', deepLink, null,
+    '/Applications/Gupta.app', 'https://example.test/', deepLink, null,
   ]), [deepLink]);
 });
 

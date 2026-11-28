@@ -8,15 +8,14 @@
     "it": "Informal tu throughout (standard Italian software convention); sentence case; typographic quotes «…» or “…”; elide articles and prepositions before vowels (l’, dell’)."
   },
   "fixed": [
-    "Blanc",
-    "Blanc Blocker",
-    "Blanc Patron",
-    "Patron",
+    "Gupta",
+    "Beta",
+    "Gupta Blocker",
     "uBlock Origin",
     "1Password",
     "Island",
     "Glance",
-    "Blanc Spaces",
+    "Gupta Spaces",
     "Spaces",
     "Space",
     "Arc",
@@ -165,6 +164,9 @@
   },
   "sameAsSource": {
     "de": [
+      "settings.mcp.title",
+      "weather.wind",
+      "media.pause",
       "settings.language.system",
       "glance.eyebrow",
       "pill.downloads",
@@ -213,9 +215,18 @@
       "spaces.color.sand",
       "spaces.symbol.code",
       "spaces.picker.hex",
-      "result.tag.space"
+      "result.tag.space",
+      "settings.general.newtabClockFont.lavishlyYours",
+      "settings.general.newtabClockFont.cormorantGaramond",
+      "settings.general.newtabClockFont.tangerine",
+      "settings.general.newtabClockFont.libreCaslonText",
+      "settings.general.newtabClockFont.manrope",
+      "settings.general.newtabClockFont.instrumentSerif",
+      "settings.general.chromeAppearance.plain",
+      "settings.general.accentColor.reset"
     ],
     "es": [
+      "settings.mcp.title",
       "key.ctrl",
       "glance.eyebrow",
       "dialog.ok",
@@ -250,9 +261,19 @@
       "ws.editor.color",
       "spaces.color.iris",
       "spaces.picker.hex",
-      "result.tag.space"
+      "result.tag.space",
+      "settings.general.newtabClockFont.lavishlyYours",
+      "settings.general.newtabClockFont.cormorantGaramond",
+      "settings.general.newtabClockFont.tangerine",
+      "settings.general.newtabClockFont.libreCaslonText",
+      "settings.general.newtabClockFont.manrope",
+      "settings.general.newtabClockFont.instrumentSerif",
+      "settings.general.chromeAppearance.plain",
+      "settings.general.accentColor.reset"
     ],
     "fr": [
+      "settings.mcp.title",
+      "media.pause",
       "key.ctrl",
       "glance.eyebrow",
       "dialog.ok",
@@ -293,9 +314,18 @@
       "spaces.color.graphite",
       "spaces.symbol.code",
       "spaces.picker.hex",
-      "result.tag.space"
+      "result.tag.space",
+      "settings.general.newtabClockFont.lavishlyYours",
+      "settings.general.newtabClockFont.cormorantGaramond",
+      "settings.general.newtabClockFont.tangerine",
+      "settings.general.newtabClockFont.libreCaslonText",
+      "settings.general.newtabClockFont.manrope",
+      "settings.general.newtabClockFont.instrumentSerif",
+      "settings.general.chromeAppearance.plain",
+      "settings.general.accentColor.reset"
     ],
     "pt-BR": [
+      "settings.mcp.title",
       "key.ctrl",
       "key.shift",
       "pill.downloads",
@@ -332,9 +362,18 @@
       "mahjong.live.combo",
       "mahjong.combo.combo",
       "spaces.picker.hex",
-      "result.tag.space"
+      "result.tag.space",
+      "settings.general.newtabClockFont.lavishlyYours",
+      "settings.general.newtabClockFont.cormorantGaramond",
+      "settings.general.newtabClockFont.tangerine",
+      "settings.general.newtabClockFont.libreCaslonText",
+      "settings.general.newtabClockFont.manrope",
+      "settings.general.newtabClockFont.instrumentSerif",
+      "settings.general.chromeAppearance.plain",
+      "settings.general.accentColor.reset"
     ],
     "it": [
+      "settings.mcp.title",
       "key.ctrl",
       "glance.eyebrow",
       "dialog.ok",
@@ -351,13 +390,11 @@
       "shortcuts.island",
       "arcImport.entry.title",
       "arcImport.untitledSpace",
-      "settings.nav.patron",
       "settings.general.tabLayout.island",
       "settings.general.newtabLayout.ledger",
       "settings.general.newtabLayout.billboard",
       "settings.general.newtabLayout.shelf",
       "settings.general.newtabLayout.tally",
-      "settings.patron.title",
       "settings.blockingStatus.phase",
       "settings.trust.fact.build",
       "newtab.customize.layout",
@@ -383,7 +420,15 @@
       "mahjong.setup.dailyDescription",
       "spaces.color.iris",
       "spaces.picker.hex",
-      "result.tag.space"
+      "result.tag.space",
+      "settings.general.newtabClockFont.lavishlyYours",
+      "settings.general.newtabClockFont.cormorantGaramond",
+      "settings.general.newtabClockFont.tangerine",
+      "settings.general.newtabClockFont.libreCaslonText",
+      "settings.general.newtabClockFont.manrope",
+      "settings.general.newtabClockFont.instrumentSerif",
+      "settings.general.chromeAppearance.plain",
+      "settings.general.accentColor.reset"
     ]
   }
 }

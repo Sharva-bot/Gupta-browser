@@ -11,7 +11,7 @@ gh auth status >/dev/null 2>&1 || { echo "error: gh is not authenticated (run: g
 
 {
   printf 'tag\tartifact-downloads\tupdate-checks\n'
-  gh api 'repos/bnfy/blanc/releases' --paginate --jq '
+  gh api 'repos/sharvagavalkar/gupta/releases' --paginate --jq '
     .[] | [
       .tag_name,
       ([.assets[] | select(.name | test("\\.(dmg|exe|AppImage)$|\\.zip$")) | .download_count] | add // 0),

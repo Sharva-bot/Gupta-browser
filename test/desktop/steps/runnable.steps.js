@@ -65,7 +65,7 @@ Given('history has at least one entry', async function () { await this.call('see
 Given('there is no active supporter license', async function () { await this.call('clearSupporter'); });
 
 Given('the active tab is private', async function () {
-  ctx.privateTabId = await this.call('openTab', 'blanc://newtab/?private=1', { private: true });
+  ctx.privateTabId = await this.call('openTab', 'gupta://newtab/?private=1', { private: true });
 });
 
 // "ad/tracker blocking is enabled" is BOTH a Background precondition and a final
@@ -300,7 +300,7 @@ Then('the new tab has no group', async function () {
 Then('the new tab is on the new-tab page', async function () {
   await this.waitForState((s) => {
     const t = s.tabs.find((x) => x.id === ctx.lastNewTabId);
-    return t && t.url.startsWith('blanc://newtab');
+    return t && t.url.startsWith('gupta://newtab');
   });
 });
 
@@ -314,21 +314,21 @@ Then('the private tab uses a different web session from ordinary tabs', async fu
   );
 });
 
-// Regression guard for the blanc:// scheme being registered only on the
+// Regression guard for the gupta:// scheme being registered only on the
 // default session: a private new tab would open blank (committed URL empty)
-// while its tab-model .url still read blanc://newtab. Assert the ACTUAL
+// while its tab-model .url still read gupta://newtab. Assert the ACTUAL
 // committed WebContents URL (loadedUrl), not the model's stored url.
 Then("the private tab's start page loads in the non-persistent session", async function () {
   const s = await this.waitForState((st) => {
     const t = st.tabs.find((x) => x.id === ctx.privateTabId);
-    return t && t.loadedUrl === 'blanc://newtab/?private=1' && t.loading === false;
+    return t && t.loadedUrl === 'gupta://newtab/?private=1' && t.loading === false;
   });
   const t = s.tabs.find((x) => x.id === ctx.privateTabId);
   assert.equal(t.sessionKind, 'private', 'private tab must use the private session');
   assert.equal(t.sessionPersistent, false, 'the private session must be non-persistent');
   assert.equal(
     t.loadedUrl,
-    'blanc://newtab/?private=1',
+    'gupta://newtab/?private=1',
     'the committed WebContents URL must be the private start page, not a blank load'
   );
 });
@@ -425,7 +425,7 @@ Then('the pill shows that ads are allowed here', async function () {
     (s) => s && !s.hidden && s.off,
     'the pill shield to show the allow-listed state',
   );
-  assert.match(shield.title, /Blanc Blocker off for this site/i);
+  assert.match(shield.title, /Gupta Blocker off for this site/i);
 });
 
 Then('the pill no longer shows that ads are allowed here', async function () {
@@ -474,7 +474,7 @@ Then('the shield popover shows protection off for the active site', async functi
 });
 
 Then('browser chrome remains on its trusted local document', async function () {
-  assert.equal(await this.call('chromeUrl'), 'blanc-chrome://index/');
+  assert.equal(await this.call('chromeUrl'), 'gupta-chrome://index/');
 });
 
 // ---------- Utility sheet (F16-2, F16-4, F16-5) ----------
@@ -494,7 +494,7 @@ async function untilSurface(world, predicate, what, ms = 5000) {
 const sheetHostFor = (name) => (name === 'favorites' ? 'bookmarks' : name);
 
 Given('the new-tab page is open', async function () {
-  await this.call('newTab'); // opens blanc://newtab as the active tab
+  await this.call('newTab'); // opens gupta://newtab as the active tab
 });
 
 Given('a favorite for {string} exists', async function (host) {
@@ -534,13 +534,13 @@ When('the utility sheet contents are destroyed', async function () {
 
 Then('the {word} page opens in the utility sheet', async function (name) {
   const surf = await untilSurface(this, (s) => s.visible && s.ready, `${name} sheet`);
-  assert.strictEqual(surf.url, `blanc://${sheetHostFor(name)}/`);
+  assert.strictEqual(surf.url, `gupta://${sheetHostFor(name)}/`);
 });
 
 Then('the {word} page opens in the utility sheet under the blanc scheme', async function (name) {
   const surf = await untilSurface(this, (s) => s.visible && s.ready, `${name} sheet`);
-  assert.ok(surf.url.startsWith(`blanc://${sheetHostFor(name)}/`),
-    `sheet url ${surf.url} should be blanc://${sheetHostFor(name)}/`);
+  assert.ok(surf.url.startsWith(`gupta://${sheetHostFor(name)}/`),
+    `sheet url ${surf.url} should be gupta://${sheetHostFor(name)}/`);
 });
 
 Then('no new tab is created', async function () {
@@ -655,8 +655,8 @@ Then('it shows its full text, unchanged', async function () {
 const settle = (ms) => new Promise((r) => setTimeout(r, ms));
 
 // A directly loaded about:blank document has an opaque origin and reaches the
-// blanc:// navigation handlers. HTTP content cannot: Chromium blocks
-// http→blanc:// upstream, so will-navigate never fires from it (verified by
+// gupta:// navigation handlers. HTTP content cannot: Chromium blocks
+// http→gupta:// upstream, so will-navigate never fires from it (verified by
 // mutation — an HTTP-origin fixture would make this test vacuous). data: is
 // deliberately rejected by Blanc's top-level URL policy and therefore cannot
 // be used as the hostile fixture anymore.
@@ -674,12 +674,12 @@ Given('a tab open on untrusted web content', async function () {
 });
 
 When('the page navigates itself to the settings page', async function () {
-  await this.call('attemptNavigateActiveTab', 'blanc://settings/');
+  await this.call('attemptNavigateActiveTab', 'gupta://settings/');
   await settle(500);
 });
 
 When('the page window-opens the settings page', async function () {
-  await this.call('attemptWindowOpenActiveTab', 'blanc://settings/');
+  await this.call('attemptWindowOpenActiveTab', 'gupta://settings/');
   await settle(500);
 });
 
@@ -692,12 +692,12 @@ Then('the utility sheet remains closed', async function () {
 // F16-7: toggle must compare page identity, not URL spelling — typed
 // addresses arrive without the trailing slash the menu items carry.
 Given('the settings page is open in the utility sheet via a typed address', async function () {
-  await this.call('openTab', 'blanc://settings'); // typed spelling, no trailing slash
+  await this.call('openTab', 'gupta://settings'); // typed spelling, no trailing slash
   await untilSurface(this, (s) => s.visible && s.ready, 'settings sheet (typed spelling)');
 });
 
 When('the settings page is invoked again by the menu', async function () {
-  await this.call('openTab', 'blanc://settings/'); // canonical menu spelling
+  await this.call('openTab', 'gupta://settings/'); // canonical menu spelling
 });
 
 // ---------- F5-6: real navigation through the command bar ----------

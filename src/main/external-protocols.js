@@ -9,13 +9,13 @@ const DIRECT_HANDOFF_PROTOCOLS = new Set(['mailto:', 'tel:', 'facetime:', 'sms:'
 // whether an application is registered and require explicit user consent.
 // This is deliberately a denylist, not a list of supported services.
 const BROWSER_PROTOCOLS = new Set([
-  'http:', 'https:', 'about:', 'blob:', 'filesystem:', 'blanc:',
+  'http:', 'https:', 'about:', 'blob:', 'filesystem:', 'gupta:', 'blanc:',
   'data:', 'javascript:', 'vbscript:',
 ]);
 // These are not browser document schemes; consume page-initiated navigation so
 // Chromium cannot try a second, unreviewed route after our OS handoff declines.
 const BLOCKED_OS_PROTOCOLS = new Set([
-  'chrome:', 'chrome-extension:', 'devtools:', 'blanc-chrome:',
+  'chrome:', 'chrome-extension:', 'devtools:', 'gupta-chrome:',
   'blanc-import:', 'file:', 'view-source:',
   'afp:', 'applescript:', 'disk:', 'disks:', 'hcp:', 'ie.http:', 'mk:',
   'ms-help:', 'nntp:', 'res:', 'shell:', 'vnd.ms.radio:',

@@ -58,7 +58,7 @@ test('the third counted web page sends day1_browsed once', () => {
 test('only http and https pages count', () => {
   const { signals, state, activate } = harness();
   activate();
-  for (const url of ['blanc://newtab/', 'about:blank', 'file:///etc/hosts', 'not a url', '', undefined]) {
+  for (const url of ['gupta://newtab/', 'about:blank', 'file:///etc/hosts', 'not a url', '', undefined]) {
     signals.notePageLoaded(url);
   }
   signals.notePageLoaded('https://a.example/');

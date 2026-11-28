@@ -120,7 +120,7 @@ try {
     return null;
   }, Boolean, label, timeoutMs);
   // The strip document is the one whose shipped preload exposes openIsland.
-  const chrome = await findPage(async (page) => page.url().startsWith('blanc-chrome://')
+  const chrome = await findPage(async (page) => page.url().startsWith('gupta-chrome://')
     && await page.evaluate(() => typeof window.browserAPI?.openIsland === 'function'), 'Blanc chrome document did not appear');
 
   // The window restored into Painting class: its mark shows that space.

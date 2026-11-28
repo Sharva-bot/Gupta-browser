@@ -275,7 +275,7 @@ function createUblockProvider({ session, profileId, hooks, onStateChange = () =>
       const wc = registry.ownedContents(entry.tabId)?.wc;
       if (!wc || hooks.isHeld?.(wc) || !wc.getURL().startsWith(prefix)) continue;
       suspendedTools.set(wc.id, { wc, url: wc.getURL() });
-      wc.loadURL(`blanc://error?code=-20&desc=${desc}`).catch(() => {});
+      wc.loadURL(`gupta://error?code=-20&desc=${desc}`).catch(() => {});
     }
   }
   function decisionDeadline() {

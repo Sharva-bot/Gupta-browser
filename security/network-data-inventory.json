@@ -130,16 +130,6 @@
       "code": ["src/main/network-privacy.js", "src/main/settings.js"]
     },
     {
-      "id": "patron-license",
-      "surface": "desktop",
-      "trigger": "user submits a Patron or Supporter license key; while a subscription license is active, a validation at startup and at most once a day",
-      "default": "off",
-      "recipient": "Polar",
-      "data": ["license key", "public organization ID", "Blanc label on activation", "activation ID on validation", "ordinary network metadata"],
-      "retentionByBlanc": "local Patron record (license key, activation and benefit IDs, timestamps, last validation status); founding Supporter licenses are trusted offline",
-      "code": ["src/main/patron.js", "src/main/main.js"]
-    },
-    {
       "id": "tab-import-local-ipc",
       "surface": "desktop",
       "trigger": "user explicitly selects, reviews, or applies a source in Bring Your Tabs",

@@ -1,16 +1,16 @@
-# Blanc Browser
+# Gupta Browser
 
-[![Blanc — The browser that gets out of your way](site/public/og-image.png)](https://blanc.day)
+[![Gupta — The browser that gets out of your way](site/public/og-image.png)](https://Gupta.day)
 
 <p align="center">
   <strong>A minimal, open-source desktop browser built around one small Island.</strong><br>
-  <a href="https://blanc.day">Website</a> ·
-  <a href="https://github.com/bnfy/blanc/releases/latest">Download</a> ·
+  <a href="https://Gupta.day">Website</a> ·
+  <a href="https://github.com/bnfy/Gupta/releases/latest">Download</a> ·
   <a href="docs/user-guide.md">User guide</a> ·
   <a href="SECURITY.md">Security</a>
 </p>
 
-Blanc replaces the usual tab strip and toolbar with a floating command pill.
+Gupta replaces the usual tab strip and toolbar with a floating command pill.
 It keeps the current site, tab switching, navigation, search, and a live
 blocker count close at hand, then expands when you need more.
 
@@ -25,28 +25,28 @@ blocker count close at hand, then expands when you need more.
 - **Desktop releases:** signed and notarized macOS builds, signed Windows
   installers, and Linux AppImages, all distributed through GitHub Releases.
 
-## Watch Blanc in action
+## Watch Gupta in action
 
-[![Watch Blanc Browser — A little less browser. (v1.16.2)](docs/superpowers/plans/assets/island-demo.gif)](docs/superpowers/plans/assets/island-demo.mp4)
+[![Watch Gupta Browser — A little less browser. (v1.16.2)](docs/superpowers/plans/assets/island-demo.gif)](docs/superpowers/plans/assets/island-demo.mp4)
 
 [Watch the 22-second v1.16.2 tour.](docs/superpowers/plans/assets/island-demo.mp4)
 
 ## Security and trust
 
-Blanc uses Electron and Chromium. Electron is part of the browser's attack
-surface, so Blanc treats runtime configuration, permissions, dependencies,
+Gupta uses Electron and Chromium. Electron is part of the browser's attack
+surface, so Gupta treats runtime configuration, permissions, dependencies,
 and release integrity as explicit controls:
 
 - Public web tabs request Chromium sandboxing, disable Node integration,
-  and enable context isolation. Since v1.26.0, Blanc refuses to start on Linux
+  and enable context isolation. Since v1.26.0, Gupta refuses to start on Linux
   when a launcher disables Chromium’s sandbox, including the AppImage
   launcher’s fallback on hosts that block its user-namespace probe; see
   [Linux launch troubleshooting](docs/linux-appimage-troubleshooting.md).
-  Blanc-owned pages such as Settings and History use a narrow internal connection to the app. Regular websites
+  Gupta-owned pages such as Settings and History use a narrow internal connection to the app. Regular websites
   do not get that connection, which helps keep a malicious or compromised site
   from reaching tabs, history, settings, or browser controls.
 - Permissions deny by default. Camera, microphone, location, and notifications
-  require per-site decisions. Screen sharing starts only through Blanc's
+  require per-site decisions. Screen sharing starts only through Gupta's
   trusted confirmation and capture helper; direct and legacy capture paths and
   other unhandled permissions remain refused.
 - Published macOS builds are signed and notarized, and Windows installers are
@@ -60,10 +60,10 @@ system actors, trust boundaries, external interfaces, likely threats, controls,
 and residual risks. [Project governance](docs/governance.md) names the sole
 maintainer, responsibilities, and sensitive access domains.
 
-Blanc has earned the
+Gupta has earned the
 [OpenSSF Best Practices Baseline Level 2](https://www.bestpractices.dev/en/projects/14451/baseline-2)
 self-certification. It is a voluntary assessment of documented project
-practices, not an independent security audit or endorsement. Blanc currently
+practices, not an independent security audit or endorsement. Gupta currently
 has one human maintainer and has not completed an independent external audit.
 The evidence and limits recorded when this assessment was published are in the
 [v1.21.0 release report](docs/release-incidents/2026-09-21-v1.21.0.md).
@@ -72,14 +72,14 @@ The evidence and limits recorded when this assessment was published are in the
 > neighboring rows and inside the window, with scrolling for long folder lists
 > and clearer Escape behavior. Group headings use plain labels and count badges.
 > It retains official Electron 44.5.1.
-> Use the [v1.25.0 tag](https://github.com/bnfy/blanc/tree/v1.25.0) for the exact
+> Use the [v1.25.0 tag](https://github.com/bnfy/Gupta/tree/v1.25.0) for the exact
 > source associated with the public binaries and the
 > [release report](docs/release-incidents/2026-10-01-v1.25.0.md) for verification
 > and the owner-confirmed macOS/Windows in-app updater handoffs.
 
 ## Source and license
 
-Blanc is **open source**, released under the [MIT License](LICENSE). You can
+Gupta is **open source**, released under the [MIT License](LICENSE). You can
 inspect the source, build and run it locally, modify it, and publish your own
 builds. A local build shows what that source does; it is not proof that a
 published binary is byte-for-byte identical.
@@ -88,8 +88,8 @@ Publishing a derivative build carries two conditions the MIT grant does not
 cover. The bundled EasyList and EasyPrivacy filter lists are redistributed under
 [CC BY-SA 3.0 or later](https://creativecommons.org/licenses/by-sa/3.0/legalcode.en),
 which requires attribution to The EasyList authors and carries share-alike terms
-on the redistributed lists and Blanc's derived filter data. And the Blanc and
-Bananify Creative names and logos are trademarks that a copyright licence does
+on the redistributed lists and Gupta's derived filter data. And the Gupta and
+Sharva Gavalkar names and logos are trademarks that a copyright licence does
 not convey — ship your build under your own name and mark. Details in
 [TRADEMARKS.md](TRADEMARKS.md), [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md),
 and [ASSET-LICENSE.md](ASSET-LICENSE.md).
@@ -99,15 +99,14 @@ releases carry timestamped Authenticode signatures. The release process signs
 the complete checksum manifest with Sigstore, while Windows and Linux CI
 artifacts receive GitHub provenance attestations. These records authenticate
 the published artifacts; they do not make local builds reproducible. See the
-[Support page](https://blanc.day/support) for the plain-English version and the
-[release repository](https://github.com/bnfy/blanc/releases) for the records.
+[Support page](https://Gupta.day/support) for the plain-English version and the
+[release repository](https://github.com/bnfy/Gupta/releases) for the records.
 
-## Free browser, optional Patron
+## Free browser
 
-Everything in Blanc is free: ad and tracker blocking, encrypted sync,
-private tabs, tab groups, quiet tabs, passkeys, and Blanc Spaces. Blanc
-Patron costs $30 a year or $4 a month and is how you support Blanc's
-development. It unlocks nothing; every feature is free for everyone.
+Everything in Gupta is free: ad and tracker blocking, encrypted sync,
+private tabs, tab groups, quiet tabs, passkeys, and Spaces. There is no paid
+tier: paying unlocks nothing, because every feature is already free.
 
 The memory benchmark, method, and raw runs are in
 [`bench/memory/`](bench/memory/).
@@ -115,7 +114,7 @@ The memory benchmark, method, and raw runs are in
 ## Install
 
 Grab the latest build from
-[Releases](https://github.com/bnfy/blanc/releases/latest): macOS (explicit
+[Releases](https://github.com/bnfy/Gupta/releases/latest): macOS (explicit
 Apple Silicon and/or Intel dmg/zip artifacts, signed & notarized), Windows
 (code-signed NSIS installer when included in the release), or Linux
 (x86_64 AppImage).
@@ -130,7 +129,7 @@ privacy controls, profiles, sync, and updates.
 ## Run it from source
 
 For bug reports, patches, and documentation improvements, see
-[Contributing to Blanc](CONTRIBUTING.md). Report vulnerabilities through
+[Contributing to Gupta](CONTRIBUTING.md). Report vulnerabilities through
 [the private security reporting process](SECURITY.md).
 
 ```
@@ -138,7 +137,7 @@ npm install
 npm start
 ```
 
-On first launch, Blanc verifies and compiles the reviewed EasyList +
+On first launch, Gupta verifies and compiles the reviewed EasyList +
 EasyPrivacy snapshots bundled with that release. It does not download filter
 code at startup. Web navigation waits for that protection; if the build fails,
 the start page offers Retry or an explicit Continue without blocking. The
@@ -204,7 +203,7 @@ main page, and Glance never persists or syncs the relationship.
 history, they're excluded from session restore and reopen-closed-tab, and
 popups they open stay private. Cookies, storage, cache, service workers, HTTP
 auth, and permission decisions live in a separate in-memory session that is
-discarded when Blanc quits. The whole chrome shifts to a deeper neutral
+discarded when Gupta quits. The whole chrome shifts to a deeper neutral
 private theme while one is active, and the pill grows a `private ✕`
 chip for a quick exit.
 
@@ -237,7 +236,7 @@ builds (`npm start`) skip all of this.
 ```
 src/main/main.js         Window, per-tab WebContentsViews, island overlay, IPC, menu
 src/main/adblock.js      Network + cosmetic ad blocking (@ghostery/adblocker-electron)
-src/main/pages.js        blanc:// scheme for internal pages + their guarded IPC API
+src/main/pages.js        Gupta:// scheme for internal pages + their guarded IPC API
 src/main/permissions.js  Deny-by-default permission policy + per-site prompt decisions
 src/main/downloads.js    Download tracking (will-download), open/show/cancel actions
 src/main/bookmarks.js    Favorites store
@@ -248,7 +247,7 @@ src/main/store.js        Tiny debounced JSON-file persistence used by all of the
 src/main/context-menu.js Right-click menu for web content
 src/main/updater.js      electron-updater wiring
 src/main/preload.js      contextBridge API for the chrome strip + island overlay
-src/main/tab-preload.js  contextBridge API for blanc:// internal pages only
+src/main/tab-preload.js  contextBridge API for Gupta:// internal pages only
 src/renderer/            The chrome: strip + resting pill (index.html), island overlay (overlay.html)
 src/renderer/pages/      Internal pages: newtab, favorites, history, downloads, settings
 ```
@@ -274,16 +273,16 @@ existing Profile Sync consent remains Personal-only.
 
 **Security posture:** the chrome strip, the overlay, and every tab run
 with `contextIsolation: true`, `nodeIntegration: false`, `sandbox: true`.
-Tabs carry `tab-preload.js`, but each `blanc://` host receives only its own
+Tabs carry `tab-preload.js`, but each `Gupta://` host receives only its own
 bridge methods. The main process independently verifies the exact host,
 owned WebContents/session/surface, and main frame for every `pages:*` call.
 Ordinary web content gets no bridge. The richer `browserAPI` is attached only
-to Blanc's chrome documents and is independently sender-checked.
+to Gupta's chrome documents and is independently sender-checked.
 
 **Permissions:** deny-by-default. Camera, microphone, geolocation, and
 notifications surface a per-site Allow/Block prompt in the chrome; the
 decision is remembered per origin and manageable in Settings. Screen sharing
-uses a dedicated Blanc confirmation and helper session, while direct and
+uses a dedicated Gupta confirmation and helper session, while direct and
 legacy desktop-capture paths remain denied. Other unhandled permissions such
 as MIDI are refused; fullscreen, pointer lock, and sanitized clipboard writes
 are allowed.
@@ -296,7 +295,7 @@ signed app snapshot and run with isolated declarations. Blocked requests are cou
 Settings (or `/block-ads`); exempt individual sites per-site (`/allow-ads`,
 also editable in Settings).
 
-**Internal pages** (`blanc://newtab`, `bookmarks`, `history`,
+**Internal pages** (`Gupta://newtab`, `bookmarks`, `history`,
 `downloads`, `settings`) are served over a privileged custom scheme by
 `pages.js` — a real origin, so web content can't link into arbitrary local
 files. The user-facing name for bookmarks is **Favorites** (heart icon);
@@ -307,11 +306,11 @@ alongside the universal bookmarks-HTML fallback. Profile paths and raw browser
 data never cross into a renderer.
 
 **No Chrome extensions — by design.** Ad blocking is built in at the network
-layer (above). On macOS, Blanc can also fill a matching Login item from the
+layer (above). On macOS, Gupta can also fill a matching Login item from the
 installed 1Password desktop app when the user explicitly asks it to. That is a
-narrow, opt-in SDK integration—not an extension runtime or a Blanc-owned
+narrow, opt-in SDK integration—not an extension runtime or a Gupta-owned
 password store. Other password-manager browser integrations generally rely on
-vendor code-signing allowlists. Bowser, Blanc's former name, appears in Apple's
+vendor code-signing allowlists. Bowser, Gupta's former name, appears in Apple's
 allowlist source through
 [apple/password-manager-resources#1137](https://github.com/apple/password-manager-resources/pull/1137),
 but that historical entry is separate from the 1Password feature.
@@ -363,7 +362,7 @@ entirely.
 
 ## What's still left
 
-- **Passkeys** — WebAuthn works with security keys. On supported Macs, Blanc
+- **Passkeys** — WebAuthn works with security keys. On supported Macs, Gupta
   can also create and use device-bound Touch ID passkeys stored in its own
   Secure Enclave keychain group. Existing iCloud Passwords and third-party
   credential-manager passkeys still await Apple's grant of the
@@ -372,11 +371,11 @@ entirely.
 
 ## Naming continuity
 
-The app was renamed from Bowser to Blanc in July 2026. It keeps the bundle
+The app was renamed from Bowser to Gupta in July 2026. It keeps the bundle
 identifier `me.bnfy.bowser` so existing macOS signing and Gatekeeper identity,
 installed user data, and the auto-update chain continue to work. The former
-`getbowser.com` domain redirects to the website, which moved to `blanc.day` in
-October 2026; `blancbrowser.com` redirects there path for path.
+`getbowser.com` domain redirects to the website, which moved to `Gupta.day` in
+October 2026; `Guptabrowser.com` redirects there path for path.
 
 ## Known rough edges
 

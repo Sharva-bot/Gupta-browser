@@ -17,7 +17,7 @@ if (!['microphone', 'camera'].includes(mediaKind)) {
 }
 const isCamera = mediaKind === 'camera';
 
-const defaultExecutable = path.resolve('dist/mac-arm64/Blanc.app/Contents/MacOS/Blanc');
+const defaultExecutable = path.resolve('dist/mac-arm64/Gupta.app/Contents/MacOS/Blanc');
 const executablePath = process.env.BLANC_PACKAGED_EXECUTABLE || defaultExecutable;
 if (!fs.existsSync(executablePath)) {
   throw new Error(
@@ -126,7 +126,7 @@ try {
   await page.locator('#ask').click();
   const permissionPage = await poll(
     () => Promise.resolve(
-      app.pages().find((candidate) => candidate.url() === 'blanc-chrome://permission/') ?? null
+      app.pages().find((candidate) => candidate.url() === 'gupta-chrome://permission/') ?? null
     ),
     Boolean,
     `Blanc did not show its site ${mediaKind} permission prompt`,

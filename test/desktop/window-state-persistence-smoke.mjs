@@ -48,7 +48,7 @@ const startup = async (app, label) => {
 
 const chromeWindowStates = (app) => app.evaluate(({ BrowserWindow }) =>
   BrowserWindow.getAllWindows()
-    .filter((window) => window.webContents.getURL() === 'blanc-chrome://index/')
+    .filter((window) => window.webContents.getURL() === 'gupta-chrome://index/')
     .map((window) => ({
       id: window.id,
       bounds: window.getNormalBounds(),
@@ -194,7 +194,7 @@ try {
   // then verify it on a third process launch.
   await app.evaluate(({ BrowserWindow }) => new Promise((resolve) => {
     const window = BrowserWindow.getAllWindows()
-      .find((candidate) => candidate.webContents.getURL() === 'blanc-chrome://index/');
+      .find((candidate) => candidate.webContents.getURL() === 'gupta-chrome://index/');
     if (!window || window.isFullScreen()) return resolve();
     const timer = setTimeout(resolve, 3000);
     window.once('enter-full-screen', () => { clearTimeout(timer); resolve(); });
@@ -229,7 +229,7 @@ try {
   if (process.platform !== 'linux') {
     await app.evaluate(({ BrowserWindow }) => new Promise((resolve) => {
       const window = BrowserWindow.getAllWindows()
-        .find((candidate) => candidate.webContents.getURL() === 'blanc-chrome://index/');
+        .find((candidate) => candidate.webContents.getURL() === 'gupta-chrome://index/');
       if (!window || !window.isFullScreen()) return resolve();
       const timer = setTimeout(resolve, 3000);
       window.once('leave-full-screen', () => { clearTimeout(timer); resolve(); });

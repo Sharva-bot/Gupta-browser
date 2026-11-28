@@ -80,7 +80,7 @@ test('buildAddressMenu: Copy Clean Link enabled only for http(s) fieldText', () 
   assert.equal(enabled('https://ex.com/?utm_source=x'), true);
   assert.equal(enabled('https://ex.com/clean-already'), true);
   assert.equal(enabled('how tall is everest'), false);
-  assert.equal(enabled('blanc://settings/'), false);
+  assert.equal(enabled('gupta://settings/'), false);
   assert.equal(enabled(''), false);
 });
 

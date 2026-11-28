@@ -1,6 +1,6 @@
 // src/main/workspaces-model.js
 // Named Workspaces — pure entitlement-free decisions. NO require('electron').
-// Mirrors the Electron-free pattern of session-workspace.js / patron-model.js
+// Mirrors the Electron-free pattern of session-workspace.js
 // so every branch is unit-testable. This file owns the record shape and its
 // repair rules; workspaces.js owns the store, main.js owns the tabs.
 

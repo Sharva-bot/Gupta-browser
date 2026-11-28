@@ -3,7 +3,7 @@
 // island and start typing there". Written once so the two documents cannot
 // drift, and kept pure (no DOM, no IPC) so test/unit can run it in a vm.
 //
-// Served to blanc://newtab flat out of this directory, and to the chrome
+// Served to gupta://newtab flat out of this directory, and to the chrome
 // document via SHARED_ASSETS in chrome-protocol.js.
 (() => {
   'use strict';

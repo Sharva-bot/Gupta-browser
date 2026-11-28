@@ -18,7 +18,7 @@ const readCapsule = (world, script) => world.call('readFillStatusDom', script);
 async function capsulePage() {
   for (let attempt = 0; attempt < 40; attempt += 1) {
     const page = ctx.app.windows().find((candidate) =>
-      !candidate.isClosed() && candidate.url() === 'blanc-chrome://fill-status/');
+      !candidate.isClosed() && candidate.url() === 'gupta-chrome://fill-status/');
     if (page) return page;
     await new Promise((resolve) => setTimeout(resolve, 100));
   }

@@ -5,6 +5,7 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; script-src 'self'; font-src 'self';" />
   <script src="strings.js"></script>
   <script src="i18n.js"></script>
+  <script src="cursor.js"></script>
   <title data-i18n="settings.page.title">Settings</title>
   <link rel="icon" type="image/png" href="icon-sunrise.png" />
   <link rel="stylesheet" href="pages.css" />
@@ -12,22 +13,23 @@
 <body class="sheet">
   <div class="page">
     <nav class="page-nav">
-      <a href="blanc://settings/" class="current" data-i18n="pagesNav.settings">Settings</a>
-      <a href="blanc://bookmarks/" data-i18n="pagesNav.bookmarks">Favorites</a>
-      <a href="blanc://history/" data-i18n="pagesNav.history">History</a>
-      <a href="blanc://downloads/" data-i18n="pagesNav.downloads">Downloads</a>
+      <a href="gupta://settings/" class="current" data-i18n="pagesNav.settings">Settings</a>
+      <a href="gupta://bookmarks/" data-i18n="pagesNav.bookmarks">Favorites</a>
+      <a href="gupta://history/" data-i18n="pagesNav.history">History</a>
+      <a href="gupta://downloads/" data-i18n="pagesNav.downloads">Downloads</a>
+      <a href="gupta://reminders/" data-i18n="pagesNav.reminders">Reminders</a>
     </nav>
     <h1 data-i18n="settings.page.heading">Settings</h1>
 
     <div class="settings-shell">
       <nav class="settings-nav">
         <a href="#group-general" data-group="general" data-i18n="settings.nav.general">General</a>
+        <a href="#group-customize" data-group="customize" data-i18n="settings.nav.customize">Customize</a>
         <a href="#group-sync" data-group="sync" data-i18n="settings.nav.sync">Sync</a>
         <a href="#group-profiles" data-group="profiles" data-i18n="settings.nav.profiles">Profiles</a>
         <a href="#group-privacy" data-group="privacy" data-i18n="settings.nav.privacy">Privacy &amp; Security</a>
         <a href="#group-trust" data-group="trust" data-i18n="settings.nav.trust">About &amp; Trust</a>
         <a href="#group-diagnostics" data-group="diagnostics" data-i18n="settings.nav.diagnostics">Diagnostics</a>
-        <a href="#group-patron" data-group="patron" data-i18n="settings.nav.patron">Patron</a>
         <a href="#group-help" data-group="help" data-i18n="settings.nav.help">Help</a>
       </nav>
 
@@ -47,6 +49,27 @@
               </select>
             </div>
 
+            <div class="setting" id="chromeAppearanceSetting">
+              <div class="label">
+                <span data-i18n="settings.general.chromeAppearance.label">Glass effects</span>
+                <span class="hint" data-i18n="settings.general.chromeAppearance.hint">How the tab chrome is materialized: a soft translucent frosted blur. Fine-tune it under Customize.</span>
+              </div>
+              <select id="chromeAppearance" aria-label="Glass effects" data-i18n-aria-label="settings.general.chromeAppearance.label">
+                <option value="frosted" data-i18n="settings.general.chromeAppearance.frosted">Frosted glass</option>
+              </select>
+            </div>
+
+            <div class="setting" id="accentColorSetting">
+              <div class="label">
+                <span data-i18n="settings.general.accentColor.label">Accent color</span>
+                <span class="hint" data-i18n="settings.general.accentColor.hint">Pick a color for chrome highlights; the Themes choice resets to this theme default</span>
+              </div>
+              <div class="accent-row">
+                <input id="accentColor" type="color" value="#111111" aria-label="Accent color picker" data-i18n-aria-label="settings.general.accentColor.label"/>
+                <button id="accentColorReset" data-i18n="settings.general.accentColor.reset">Theme</button>
+              </div>
+            </div>
+
             <div class="setting" id="islandSiteColorsSetting">
               <div class="label">
                 <span data-i18n="settings.general.islandSiteColors.label">Match site colors</span>
@@ -58,7 +81,7 @@
             <div class="setting" id="darkWebsitesSetting">
               <div class="label">
                 <span data-i18n="settings.general.darkWebsites.label">Dark websites</span>
-                <span class="hint" id="darkWebsitesHint" data-i18n="settings.general.darkWebsites.hint">While Blanc is dark, darken websites that have no dark mode of their own. Uses the open-source Dark Reader engine.</span>
+                <span class="hint" id="darkWebsitesHint" data-i18n="settings.general.darkWebsites.hint">While Gupta is dark, darken websites that have no dark mode of their own. Uses the open-source Dark Reader engine.</span>
               </div>
               <label class="toggle"><input id="darkWebsites" type="checkbox" aria-label="Dark websites" aria-describedby="darkWebsitesHint"  data-i18n-aria-label="settings.general.darkWebsites.label"/><span class="track"></span></label>
             </div>
@@ -71,6 +94,33 @@
                 <div class="site-list-add">
                   <input id="darkExceptionInput" type="text" placeholder="example.com" aria-label="Site to keep in its own colors"  data-i18n-ignore="placeholder" data-i18n-aria-label="settings.general.darkExceptionInput.ariaLabel"/>
                   <button id="darkExceptionAdd" data-i18n="settings.general.darkExceptionAdd">Add</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="setting" id="mindfulPauseSetting">
+              <div class="label">
+                <span data-i18n="settings.general.mindfulPause.label">Mindful pause</span>
+                <span class="hint" id="mindfulPauseHint" data-i18n="settings.general.mindfulPause.hint">On listed sites, a ten-second breathing pause opens first, then a choice: continue to the site or open your redirect address.</span>
+              </div>
+              <label class="toggle"><input id="mindfulPause" type="checkbox" aria-label="Mindful pause" aria-describedby="mindfulPauseHint"  data-i18n-aria-label="settings.general.mindfulPause.label"/><span class="track"></span></label>
+            </div>
+            <div id="mindfulPauseOptionsBlock" class="site-list-block">
+              <div class="site-list">
+                <div id="mindfulExceptionList" class="site-list-rows"></div>
+                <div class="site-list-add">
+                  <input id="mindfulExceptionInput" type="text" placeholder="example.com" aria-label="Site to pause before opening"  data-i18n-ignore="placeholder" data-i18n-aria-label="settings.general.mindfulExceptionInput.ariaLabel"/>
+                  <button id="mindfulExceptionAdd" data-i18n="settings.general.mindfulExceptionAdd">Add</button>
+                </div>
+              </div>
+              <div class="setting">
+                <div class="label">
+                  <span data-i18n="settings.general.mindfulPause.redirectLabel">Redirect address</span>
+                  <span class="hint" data-i18n="settings.general.mindfulPause.redirectHint">Where the redirect choice goes — for example a Slack or Teams channel. Leave empty to hide that choice.</span>
+                </div>
+                <div class="site-list-add">
+                  <input id="mindfulRedirectInput" type="url" placeholder="https://your-workspace.slack.com/…" aria-label="Redirect address"  data-i18n-ignore="placeholder" data-i18n-aria-label="settings.general.mindfulPause.redirectLabel"/>
+                  <button id="mindfulRedirectSave" data-i18n="settings.general.mindfulPause.redirectSave">Save</button>
                 </div>
               </div>
             </div>
@@ -96,21 +146,49 @@
               <label class="toggle"><input id="newtabDynamicWallpaper" type="checkbox" aria-label="Time-of-day wallpaper" aria-describedby="dynamicWallpaperHint"  data-i18n-aria-label="settings.general.newtabDynamicWallpaper.label"/><span class="track"></span></label>
             </div>
 
+            <div class="setting" id="wallpaperStillSetting">
+              <div class="label">
+                <span data-i18n="settings.general.newtabWallpaperStill.label">Static wallpaper</span>
+                <span class="hint" data-i18n="settings.general.newtabWallpaperStill.hint">Choose one image instead of the time-of-day cycle</span>
+              </div>
+              <div id="wallpaperGallery" class="wallpaper-gallery" role="radiogroup" aria-label="Static wallpaper" data-i18n-aria-label="settings.general.newtabWallpaperStill.label"></div>
+              <p class="wallpaper-gallery-hint" data-i18n="settings.general.newtabWallpaper.creditHint">Sunset and landscape photos from Unsplash, credited with their photographer.</p>
+            </div>
+
+            <div class="setting" id="clockFontSetting">
+              <div class="label">
+                <span data-i18n="settings.general.newtabClockFont.label">Start page clock font</span>
+                <span class="hint" data-i18n="settings.general.newtabClockFont.hint">Typeface for the billboard clock</span>
+              </div>
+              <select id="clockFont" aria-label="Start page clock font" data-i18n-aria-label="settings.general.newtabClockFont.label">
+                <option value="default" data-i18n="settings.general.newtabClockFont.default">Default</option>
+                <option value="lavishly-yours" data-i18n="settings.general.newtabClockFont.lavishlyYours">Lavishly Yours</option>
+                <option value="cormorant-garamond" data-i18n="settings.general.newtabClockFont.cormorantGaramond">Cormorant Garamond</option>
+                <option value="tangerine" data-i18n="settings.general.newtabClockFont.tangerine">Tangerine</option>
+                <option value="libre-caslon-text" data-i18n="settings.general.newtabClockFont.libreCaslonText">Libre Caslon</option>
+                <option value="manrope" data-i18n="settings.general.newtabClockFont.manrope">Manrope</option>
+                <option value="instrument-serif" data-i18n="settings.general.newtabClockFont.instrumentSerif">Instrument Serif</option>
+              </select>
+            </div>
+
             <div class="setting" id="tabLayoutSetting">
               <div class="label">
                 <span data-i18n="settings.general.tabLayout.label">Tab layout</span>
-                <span class="hint" data-i18n="settings.general.tabLayout.hint">Keep tabs in the Island or show them in a left rail; search and commands always stay in the Island</span>
+                <span class="hint" data-i18n="settings.general.tabLayout.hint">Choose where tabs live: in the Island pill, a left rail, or one of the three floating popups; search and commands always stay in the Island</span>
               </div>
               <select id="tabLayout" aria-label="Tab layout" data-i18n-aria-label="settings.general.tabLayout.label">
                 <option value="island" data-i18n="settings.general.tabLayout.island">Island</option>
                 <option value="vertical" data-i18n="settings.general.tabLayout.vertical">Vertical tabs</option>
+                <option value="flyout" data-i18n="settings.general.tabLayout.flyout">Tab popup</option>
+                <option value="drawer" data-i18n="settings.general.tabLayout.drawer">Bottom drawer</option>
+                <option value="cards" data-i18n="settings.general.tabLayout.cards">Card rail</option>
               </select>
             </div>
 
             <div class="setting" id="tabSleepSetting">
               <div class="label">
                 <span data-i18n="settings.general.tabSleep.label">Quiet inactive tabs</span>
-                <span class="hint" data-i18n="settings.general.tabSleep.hint">Blanc frees the memory of tabs you have not opened in a while, and reloads them when you come back to them.</span>
+                <span class="hint" data-i18n="settings.general.tabSleep.hint">Gupta frees the memory of tabs you have not opened in a while, and reloads them when you come back to them.</span>
               </div>
               <select id="tabSleep" aria-label="Quiet inactive tabs" data-i18n-aria-label="settings.general.tabSleep.label">
                 <option value="off" data-i18n="settings.general.tabSleep.off">Off</option>
@@ -164,7 +242,7 @@
             <div class="setting" id="appIconSetting">
               <div class="label">
                 <span data-i18n="settings.general.appIconSetting.label">App icon</span>
-                <span class="hint" id="appIconHint" data-i18n="settings.general.appIconSetting.hint">Choose the Blanc icon shown by your system</span>
+                <span class="hint" id="appIconHint" data-i18n="settings.general.appIconSetting.hint">Choose the Gupta icon shown by your system</span>
               </div>
               <div class="icon-scroller">
                 <div id="appIconGrid" class="icon-grid" role="radiogroup" aria-label="App icon" data-i18n-aria-label="settings.general.appIconSetting.label"></div>
@@ -174,10 +252,10 @@
             <div class="setting" id="defaultBrowserSetting">
               <div class="label">
                 <span data-i18n="settings.general.defaultBrowserBtn.label">Default browser</span>
-                <span class="hint" id="defaultBrowserHint" data-i18n="settings.general.defaultBrowserBtn.hint">Open web links from other apps in Blanc</span>
+                <span class="hint" id="defaultBrowserHint" data-i18n="settings.general.defaultBrowserBtn.hint">Open web links from other apps in Gupta</span>
               </div>
               <button id="defaultBrowserBtn" data-i18n="settings.general.defaultBrowserBtn">Make default…</button>
-              <span id="defaultBrowserState" hidden data-i18n="settings.general.defaultBrowserState">Blanc is your default browser</span>
+              <span id="defaultBrowserState" hidden data-i18n="settings.general.defaultBrowserState">Gupta is your default browser</span>
             </div>
 
             <div class="setting">
@@ -207,6 +285,14 @@
 
             <div class="setting">
               <div class="label">
+                <span data-i18n="settings.general.searchPlace.label">Search place</span>
+                <span class="hint" data-i18n="settings.general.searchPlace.hint">Where searches go: your default search engine, or one site's own search on Reddit, Quora, YouTube or Wikipedia</span>
+              </div>
+              <select id="searchPlace"></select>
+            </div>
+
+            <div class="setting">
+              <div class="label">
                 <span data-i18n="settings.general.searchSuggestions.label">Search suggestions</span>
                 <span class="hint" data-i18n="settings.general.searchSuggestions.hint">Send eligible typed prefixes to your selected search provider, including Google if selected. Private tabs and recognized sensitive-looking input are excluded. Submitting a search sends the completed query even when suggestions are off.</span>
               </div>
@@ -221,7 +307,96 @@
                 <span data-i18n="settings.general.homePage.label">New tab page</span>
                 <span class="hint" data-i18n="settings.general.homePage.hint">Leave empty for the built-in new tab page</span>
               </div>
-              <input id="homePage" type="url" placeholder="blanc://newtab/"  data-i18n-ignore="placeholder"/>
+              <input id="homePage" type="url" placeholder="gupta://newtab/"  data-i18n-ignore="placeholder"/>
+            </div>
+          </div>
+        </section>
+
+        <section class="settings-group" id="group-customize">
+          <h2 class="group-title" data-i18n="settings.customize.title">Customize</h2>
+          <div class="settings-card" id="customizeCard">
+            <div class="setting" id="customizeIntro">
+              <div class="label">
+                <span class="hint" data-i18n="settings.customize.hint">Tune the glass material. Every control previews live on the browser chrome as you drag, and is saved when you let go. The defaults reproduce the shipped look.</span>
+              </div>
+            </div>
+
+            <div class="setting" id="glassStrengthSetting">
+              <div class="label">
+                <span data-i18n="settings.customize.glassStrength.label">Glass strength</span>
+                <span class="hint" data-i18n="settings.customize.glassStrength.hint">Scales how much the glass material blurs what is behind it</span>
+              </div>
+              <div class="range-row">
+                <input id="glassStrength" type="range" min="0" max="100" step="1" value="100" aria-label="Glass strength" data-i18n-aria-label="settings.customize.glassStrength.label" />
+                <output id="glassStrengthValue" for="glassStrength" data-i18n-ignore>100</output>
+              </div>
+            </div>
+
+            <div class="setting" id="chromeOpacitySetting">
+              <div class="label">
+                <span data-i18n="settings.customize.chromeOpacity.label">Transparency</span>
+                <span class="hint" data-i18n="settings.customize.chromeOpacity.hint">How see-through the chrome material is. Lower is clearer, higher is milkier</span>
+              </div>
+              <div class="range-row">
+                <input id="chromeOpacity" type="range" min="0" max="100" step="1" value="100" aria-label="Transparency" data-i18n-aria-label="settings.customize.chromeOpacity.label" />
+                <output id="chromeOpacityValue" for="chromeOpacity" data-i18n-ignore>100</output>
+              </div>
+            </div>
+
+            <div class="setting" id="chromeGlowSetting">
+              <div class="label">
+                <span data-i18n="settings.customize.chromeGlow.label">Glow &amp; shadow</span>
+                <span class="hint" data-i18n="settings.customize.chromeGlow.hint">Strength of the inner highlight and the drop shadow under the chrome</span>
+              </div>
+              <div class="range-row">
+                <input id="chromeGlow" type="range" min="0" max="100" step="1" value="100" aria-label="Glow and shadow strength" data-i18n-aria-label="settings.customize.chromeGlow.label" />
+                <output id="chromeGlowValue" for="chromeGlow" data-i18n-ignore>100</output>
+              </div>
+            </div>
+
+            <div class="setting" id="chromeRadiusSetting">
+              <div class="label">
+                <span data-i18n="settings.customize.chromeRadius.label">Corner radius</span>
+                <span class="hint" data-i18n="settings.customize.chromeRadius.hint">How rounded the island and floating chrome surfaces are, in pixels</span>
+              </div>
+              <div class="range-row">
+                <input id="chromeRadius" type="range" min="0" max="40" step="1" value="17" aria-label="Corner radius" data-i18n-aria-label="settings.customize.chromeRadius.label" />
+                <output id="chromeRadiusValue" for="chromeRadius" data-i18n-ignore>17</output>
+              </div>
+            </div>
+
+            <div class="setting" id="chromeDensitySetting">
+              <div class="label">
+                <span data-i18n="settings.customize.chromeDensity.label">Chrome density</span>
+                <span class="hint" data-i18n="settings.customize.chromeDensity.hint">Scales the height of the strip and the island; 100 is the shipped size</span>
+              </div>
+              <div class="range-row">
+                <input id="chromeDensity" type="range" min="80" max="120" step="1" value="100" aria-label="Chrome density" data-i18n-aria-label="settings.customize.chromeDensity.label" />
+                <output id="chromeDensityValue" for="chromeDensity" data-i18n-ignore>100</output>
+              </div>
+            </div>
+
+            <div class="setting" id="cursorStyleSetting">
+              <div class="label">
+                <span data-i18n="settings.customize.cursorStyle.label">Mouse cursor</span>
+                <span class="hint" data-i18n="settings.customize.cursorStyle.hint">Choose the pointer everywhere in Gupta. System keeps your operating system's cursor; the others ship a hand-drawn set with matching hotspots.</span>
+              </div>
+              <select id="cursorStyle" aria-label="Mouse cursor" data-i18n-aria-label="settings.customize.cursorStyle.label">
+                <option value="system" data-i18n-ignore>System</option>
+                <option value="ink" data-i18n-ignore>Ink</option>
+                <option value="snow" data-i18n-ignore>Snow</option>
+                <option value="sunrise" data-i18n-ignore>Sunrise</option>
+              </select>
+            </div>
+
+            <div class="setting" id="accentPresetsSetting">
+              <div class="label">
+                <span data-i18n="settings.customize.accentPresets.label">Accent presets</span>
+                <span class="hint" data-i18n="settings.customize.accentPresets.hint">One-click colors for chrome highlights; the Accent color picker in General still accepts any color</span>
+              </div>
+              <div class="accent-presets" id="accentPresets" role="group" aria-label="Accent presets" data-i18n-aria-label="settings.customize.accentPresets.label">
+                <input id="accentPresetsColor" type="color" value="#111111" aria-label="Accent color" data-i18n-aria-label="settings.customize.accentPresets.label"/>
+              </div>
             </div>
           </div>
         </section>
@@ -234,7 +409,7 @@
                 <h3 id="syncSetupTitle" data-i18n="settings.sync.syncSetupTitle">Set up Sync</h3>
                 <p id="syncSetupIntro" data-i18n="settings.sync.syncSetupIntro">
                   Sync your favorites and settings across your devices, and, if you choose, open tabs.
-                  Everything is end-to-end encrypted — Blanc can’t read it, and can’t recover it if you forget your passphrase.
+                  Everything is end-to-end encrypted — Gupta can’t read it, and can’t recover it if you forget your passphrase.
                 </p>
               </header>
               <div id="syncPaths" class="sync-paths" aria-label="Choose how to set up Sync" data-i18n-aria-label="settings.sync.syncPaths.ariaLabel">
@@ -293,7 +468,7 @@
                       <span class="hint" id="syncPassphraseHint"></span>
                       <span class="sync-trust-note" data-i18n="settings.sync.iYourPassphraseStays">
                         <span class="sync-info-mark" aria-hidden="true">i</span>
-                        Your passphrase stays on your devices. It’s never sent to Blanc.
+                        Your passphrase stays on your devices. It’s never sent to Gupta.
                       </span>
                     </label>
                   </li>
@@ -348,7 +523,7 @@
           <h2 class="group-title" data-i18n="settings.profiles.title">Profiles</h2>
           <div class="settings-card settings-card--content">
             <p class="section-hint" data-i18n="settings.profiles.namedProfilesKeepSeparate">
-              Named profiles keep separate cookies, site data, Favorites, history, downloads, and remembered permissions. Device settings and Patron status stay shared; Sync belongs to Personal only.
+              Named profiles keep separate cookies, site data, Favorites, history, downloads, and remembered permissions. Device settings stay shared; Sync belongs to Personal only.
             </p>
             <div class="toolbar-row">
               <input id="newProfileName" type="text" placeholder="New profile name" maxlength="40" autocomplete="off"  data-i18n-placeholder="settings.profiles.newProfileName.placeholder"/>
@@ -366,10 +541,10 @@
             <div class="setting" id="blockingProviderSetting">
               <div class="label">
                 <span data-i18n="settings.privacy.adblockProvider.label">Blocking provider</span>
-                <span class="hint" data-i18n="settings.privacy.adblockProvider.hint">Changes take effect after restarting Blanc. uBlock Origin protects regular tabs. Blanc’s browser engine can load uBO only in saved sessions, so private sessions stay in memory and use Blanc Blocker. Each provider keeps separate site settings.</span>
+                <span class="hint" data-i18n="settings.privacy.adblockProvider.hint">Changes take effect after restarting Gupta. uBlock Origin protects regular tabs. Gupta’s browser engine can load uBO only in saved sessions, so private sessions stay in memory and use Gupta Blocker. Each provider keeps separate site settings.</span>
               </div>
               <select id="adblockProvider">
-                <option value="blanc">Blanc Blocker</option>
+                <option value="blanc">Gupta Blocker</option>
                 <option value="ublock-origin">uBlock Origin</option>
               </select>
             </div>
@@ -380,10 +555,10 @@
             </div>
             <div class="toolbar-row" id="blockingRecovery" hidden>
               <button id="ublockRetry" hidden data-i18n="settings.privacy.ublockRetry">Retry</button>
-              <button id="ublockUseBlanc" hidden data-i18n="settings.privacy.ublockUseBlanc">Use Blanc Blocker after restart</button>
+              <button id="ublockUseBlanc" hidden data-i18n="settings.privacy.ublockUseBlanc">Use Gupta Blocker after restart</button>
               <button id="ublockContinue" hidden data-i18n="settings.privacy.ublockContinue">Continue without blocking</button>
             </div>
-            <p class="section-hint" id="ublockLimits" hidden data-i18n="settings.privacy.ublockLimits">Filter lists update automatically. Executable resources update with Blanc releases; custom resource URLs and cloud storage are unavailable. Turning blocking off removes cosmetic CSS; reload a page to undo changes already made by scriptlets.</p>
+            <p class="section-hint" id="ublockLimits" hidden data-i18n="settings.privacy.ublockLimits">Filter lists update automatically. Executable resources update with Gupta releases; custom resource URLs and cloud storage are unavailable. Turning blocking off removes cosmetic CSS; reload a page to undo changes already made by scriptlets.</p>
             <div class="setting">
               <div class="label">
                 <span data-i18n="settings.privacy.adblockEnabled.label">Block ads &amp; trackers</span>
@@ -463,7 +638,7 @@
           <div class="settings-card settings-card--mixed" id="onePasswordSettings" hidden>
             <h3 class="card-title">1Password</h3>
             <p class="section-hint" data-i18n="settings.privacy.fillAMatchingLogin">
-              Fill a matching Login item from your installed 1Password app when you ask. While this is on, Blanc checks pages for a login form so the island can offer Fill — it never reads what you type and never contacts 1Password until you ask.
+              Fill a matching Login item from your installed 1Password app when you ask. While this is on, Gupta checks pages for a login form so the island can offer Fill — it never reads what you type and never contacts 1Password until you ask.
             </p>
             <div class="setting">
               <div class="label">
@@ -496,6 +671,40 @@
             <p class="section-hint" data-i18n="settings.privacy.useViewFill">Use View → Fill Login from 1Password or <code>/1password</code>. On Mac: ⌥⌘P. On Windows and Linux: Ctrl+Shift+P.</p>
           </div>
 
+          <div class="settings-card settings-card--mixed" id="mcpSettings">
+            <h3 class="card-title" data-i18n="settings.mcp.title">Gupta MCP</h3>
+            <p class="section-hint" data-i18n="settings.mcp.hint">Let MCP-capable AI apps control this browser over a local connection. Nothing is sent to a remote service by Gupta.</p>
+            <div class="setting">
+              <div class="label">
+                <span id="mcpEnabledLabel" data-i18n="settings.mcp.enabled.label">Enable MCP server</span>
+                <span class="hint" data-i18n="settings.mcp.enabled.hint">Starts a localhost endpoint for AI clients. Only clients with your key can connect.</span>
+              </div>
+              <label class="toggle">
+                <input id="mcpEnabled" type="checkbox" aria-labelledby="mcpEnabledLabel" />
+                <span class="track"></span>
+              </label>
+            </div>
+            <div class="setting">
+              <div class="label">
+                <span id="mcpTokenLabel" data-i18n="settings.mcp.token.label">Your key (BYOK)</span>
+                <span class="hint" data-i18n="settings.mcp.token.hint">Choose a secret of at least 16 characters and give it to your AI clients as a bearer token. It is stored only on this device.</span>
+              </div>
+              <div class="toolbar-row">
+                <input id="mcpToken" type="password" minlength="16" maxlength="512" autocomplete="off" spellcheck="false" aria-labelledby="mcpTokenLabel" />
+                <button id="mcpTokenSave" type="button" data-i18n="settings.mcp.token.save">Save key</button>
+              </div>
+            </div>
+            <p class="section-hint"><span id="mcpStatus" role="status"></span></p>
+            <div class="setting">
+              <div class="label">
+                <span data-i18n="settings.mcp.clients">Connected AI clients</span>
+                <span class="hint" data-i18n="settings.mcp.limit">Up to 10 AI clients can be connected at once.</span>
+              </div>
+              <button id="mcpRevoke" type="button" data-i18n="settings.mcp.revoke">Disconnect all</button>
+            </div>
+            <div id="mcpClients" class="row-list"></div>
+          </div>
+
           <div class="settings-card settings-card--content" id="sitePermissionsCard">
             <h3 class="card-title" data-i18n="settings.privacy.sitePermissions.title">Site permissions</h3>
             <p class="section-hint" data-i18n="settings.privacy.sitesYouveAllowedOr">
@@ -508,8 +717,8 @@
             <h3 class="card-title" data-i18n="settings.privacy.usageAndData.title">Usage and data</h3>
             <div class="setting">
               <div class="label">
-                <span data-i18n="settings.privacy.usagePing.label">Help improve Blanc</span>
-                <span class="hint" data-i18n="settings.privacy.usagePing.hint">Counts active users and which start-page layouts and local features get used. Sends a random install and session id, app version, platform, architecture, coarse OS major, and fixed feature names; never URLs, searches, page content, or private-tab activity. This is pseudonymous measurement sent to a Blanc-owned Cloudflare collector. It stores a keyed hash of the install id; an optional Google Analytics mirror receives that hash and the same limited fields. Turn this off to stop future events.</span>
+                <span data-i18n="settings.privacy.usagePing.label">Help improve Gupta</span>
+                <span class="hint" data-i18n="settings.privacy.usagePing.hint">Counts active users and which start-page layouts and local features get used. Sends a random install and session id, app version, platform, architecture, coarse OS major, and fixed feature names; never URLs, searches, page content, or private-tab activity. This is pseudonymous measurement sent to a Gupta-owned Cloudflare collector. It stores a keyed hash of the install id; an optional Google Analytics mirror receives that hash and the same limited fields. Turn this off to stop future events.</span>
               </div>
               <label class="toggle">
                 <input id="usagePing" type="checkbox" />
@@ -546,7 +755,7 @@
           <h2 class="group-title" data-i18n="settings.diagnostics.title">Diagnostics</h2>
           <div class="settings-card settings-card--content">
             <p class="section-hint" data-i18n="settings.diagnostics.blancKeepsALocal">
-              Blanc keeps a local, 50-event crash ledger with timestamps, process type, and failure reason. It never includes URLs, page titles, history, profile names, account data, identifiers, quiet-tab state, or closed-tab state, and nothing is sent automatically.
+              Gupta keeps a local, 50-event crash ledger with timestamps, process type, and failure reason. It never includes URLs, page titles, history, profile names, account data, identifiers, quiet-tab state, or closed-tab state, and nothing is sent automatically.
             </p>
             <p class="section-hint" id="diagnosticsSummary" role="status" data-i18n="settings.diagnostics.diagnosticsSummary">Checking local crash history…</p>
             <div class="toolbar-row">
@@ -557,45 +766,21 @@
           </div>
         </section>
 
-        <section class="settings-group" id="group-patron">
-          <h2 class="group-title" id="patronTitle" data-i18n="settings.patron.title">Blanc Patron</h2>
-          <div class="settings-card settings-card--content">
-            <p class="section-hint" data-i18n="settings.patron.supportsBlanc">
-              Blanc Patron is how you support Blanc’s development. Every feature, including
-              Blanc Spaces, is free for everyone. A one-time founding license activates once,
-              with no further contact. A monthly or annual subscription checks in with Polar
-              about once a day — your license key and activation id only, never browsing
-              data — to confirm it’s still active.
-            </p>
-            <div class="toolbar-row" id="patronCheckoutRow">
-              <a id="patronCheckout" class="patron-checkout" href="https://buy.polar.sh/polar_cl_auwRq39Q2hIVLJwANEqFWgWuZ8DGjdJmEI4mE0JaNDf" data-i18n="settings.patron.patronCheckout">Become a Patron — $4/month or $30/year</a>
-            </div>
-            <p class="section-hint" id="patronActivateHint" data-i18n="settings.patron.patronActivateHint">
-              Already a Patron? Enter the license key available under Purchases in Polar to activate this device.
-            </p>
-            <div class="toolbar-row" id="patronActivateRow">
-              <input id="patronKey" type="text" placeholder="License key" autocomplete="off" spellcheck="false" maxlength="200"  data-i18n-placeholder="settings.patron.patronKey.placeholder"/>
-              <button id="patronActivate" data-i18n="settings.patron.patronActivate">Activate</button>
-            </div>
-            <p class="section-hint" id="patronStatus" role="status"></p>
-          </div>
-        </section>
-
         <section class="settings-group" id="group-help">
           <h2 class="group-title" data-i18n="settings.help.title">Help</h2>
           <div class="settings-card settings-card--content" id="appAboutCard" hidden>
-            <h3 class="card-title" data-i18n="settings.help.aboutBlanc.title">About Blanc</h3>
+            <h3 class="card-title" data-i18n="settings.help.aboutBlanc.title">About Gupta</h3>
             <dl class="about-build-details">
-              <div><dt>Blanc</dt><dd id="aboutBlanc"></dd></div>
+              <div><dt>Gupta</dt><dd id="aboutBlanc"></dd></div>
               <div><dt>Electron</dt><dd id="aboutElectron"></dd></div>
               <div><dt>Chromium</dt><dd id="aboutChromium"></dd></div>
               <div><dt data-i18n="settings.help.platform">Platform</dt><dd id="aboutPlatform"></dd></div>
               <div><dt data-i18n="settings.help.architecture">Architecture</dt><dd id="aboutArchitecture"></dd></div>
             </dl>
-            <p class="section-hint" data-i18n="settings.help.blancUsesChromiumThrough">Blanc uses Chromium through Electron to render websites. Updates to Electron and Chromium arrive with new Blanc releases and replace the whole app. Applying an update requires restarting Blanc.</p>
+            <p class="section-hint" data-i18n="settings.help.blancUsesChromiumThrough">Gupta uses Chromium through Electron to render websites. Updates to Electron and Chromium arrive with new Gupta releases and replace the whole app. Applying an update requires restarting Gupta.</p>
             <div class="toolbar-row"><button id="checkForUpdates" hidden data-i18n="settings.help.checkForUpdates">Check for updates…</button><span id="updateCheckStatus" class="section-hint" role="status"></span></div>
             <div class="about-links">
-              <a href="https://blanc.day/trust" rel="noreferrer" data-i18n="settings.help.howBlancWorks">How Blanc works ↗</a>
+              <a href="https://blanc.day/trust" rel="noreferrer" data-i18n="settings.help.howBlancWorks">How Gupta works ↗</a>
               <a href="https://github.com/bnfy/blanc" rel="noreferrer" data-i18n="settings.help.sourceCode">Source code ↗</a>
               <a href="https://blanc.day/privacy" rel="noreferrer" data-i18n="settings.help.privacyPolicy">Privacy policy ↗</a>
               <a href="https://blanc.day/changelog" rel="noreferrer" data-i18n="settings.help.releaseNotes">Release notes ↗</a>
@@ -603,18 +788,18 @@
           </div>
           <div class="settings-card settings-card--content" id="browserCompatibilityCard">
             <h3 class="card-title" data-i18n="settings.help.extensionsAndPasswordManagers.title">Extensions and password managers</h3>
-            <p class="section-hint" data-i18n="settings.help.youCanBrowseChrome">You can browse Chrome Web Store pages, but Blanc cannot install Chrome extensions.</p>
-            <p class="section-hint" data-i18n="settings.help.onMacOSWindowsAnd">On macOS, Windows and Linux, Blanc offers explicit login fill from the installed 1Password app. This integration does not save passwords or fill automatically.</p>
+            <p class="section-hint" data-i18n="settings.help.youCanBrowseChrome">You can browse Chrome Web Store pages, but Gupta cannot install Chrome extensions.</p>
+            <p class="section-hint" data-i18n="settings.help.onMacOSWindowsAnd">On macOS, Windows and Linux, Gupta offers explicit login fill from the installed 1Password app. This integration does not save passwords or fill automatically.</p>
           </div>
           <div class="settings-card settings-card--content">
-            <h3 class="card-title" data-i18n="settings.help.connectionsBlancCanMake.title">Connections Blanc can make</h3>
-            <p class="section-hint" data-i18n="settings.help.blancConnectsToWebsites">Blanc connects to websites you open and GitHub for app updates. Searches and enabled suggestions go to your selected search provider; DNS lookups use your system or selected DNS provider. Selecting Google sends searches and eligible suggestion prefixes to Google.</p>
-            <p class="section-hint" data-i18n="settings.help.enabledUsageMeasurementGoes">Enabled usage measurement goes to a Blanc-owned Cloudflare collector and, when configured, its Google Analytics mirror. Sync, Patron, 1Password and tab handoff make separate connections when configured or requested. This describes behavior; it is not a live network monitor.</p>
+            <h3 class="card-title" data-i18n="settings.help.connectionsBlancCanMake.title">Connections Gupta can make</h3>
+            <p class="section-hint" data-i18n="settings.help.blancConnectsToWebsites">Gupta connects to websites you open and GitHub for app updates. Searches and enabled suggestions go to your selected search provider; DNS lookups use your system or selected DNS provider. Selecting Google sends searches and eligible suggestion prefixes to Google.</p>
+            <p class="section-hint" data-i18n="settings.help.enabledUsageMeasurementGoes">Enabled usage measurement goes to a Gupta-owned Cloudflare collector and, when configured, its Google Analytics mirror. Sync, 1Password and tab handoff make separate connections when configured or requested. This describes behavior; it is not a live network monitor.</p>
             <a class="link-button" href="https://blanc.day/trust#connections" rel="noreferrer" data-i18n="settings.help.dataRecipientsAndControls">Data, recipients and controls ↗</a>
           </div>
           <div class="settings-card settings-card--content">
             <p class="section-hint" data-i18n="settings.help.somethingBrokenOrWorking">
-              Something broken, or working in a way it shouldn’t? Reports go to Blanc’s
+              Something broken, or working in a way it shouldn’t? Reports go to Gupta’s
               public issue tracker on GitHub. Saying which version you’re on, which operating
               system, and what page you were looking at makes a report much faster to act on.
             </p>

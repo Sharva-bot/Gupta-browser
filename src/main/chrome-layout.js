@@ -5,6 +5,11 @@
 const VERTICAL_TABS_DEFAULT_WIDTH = 248;
 const VERTICAL_TABS_MIN_WIDTH = 200;
 const VERTICAL_TABS_MAX_WIDTH = 360;
+// A collapsed rail keeps a narrow reveal strip at the window's left edge
+// instead of disappearing: the page reclaims the rest of the rail's width and
+// hovering (or focusing) the strip slides the rail back open. The strip is
+// wider than the visible glass sliver so the cursor can find it.
+const VERTICAL_TABS_COLLAPSED_WIDTH = 20;
 const VERTICAL_TABS_MIN_PAGE_WIDTH = 392;
 const FIND_OVERLAY_MAX_WIDTH = 560;
 const FIND_OVERLAY_HEIGHT = 160;
@@ -24,7 +29,10 @@ const SHIELD_POPOVER_WIDTH = 404;
 const SHIELD_POPOVER_HEIGHT = 580;
 const SHIELD_POPOVER_MARGIN = 12;
 
-const TAB_LAYOUTS = new Set(['island', 'vertical']);
+// Gupta's desktop tab layouts. 'vertical' is a true left pane that reserves
+// its width; 'flyout', 'drawer', and 'cards' float over the website pane without
+// shifting it, so they keep Island geometry. 'island' is the resting pill.
+const TAB_LAYOUTS = new Set(['island', 'vertical', 'flyout', 'drawer', 'cards']);
 
 function normalizeTabLayout(value) {
   return TAB_LAYOUTS.has(value) ? value : 'island';
@@ -49,6 +57,7 @@ function normalizeVerticalTabsWidth(value) {
  *   chromeHeight: number,
  *   tabLayout?: string,
  *   verticalTabsWidth?: number,
+ *   railCollapsed?: boolean,
  * }} input
  */
 function calculateChromeLayout({
@@ -57,6 +66,7 @@ function calculateChromeLayout({
   chromeHeight,
   tabLayout = 'island',
   verticalTabsWidth = VERTICAL_TABS_DEFAULT_WIDTH,
+  railCollapsed = false,
 }) {
   const windowWidth = dimension(width);
   const windowHeight = dimension(height);
@@ -72,9 +82,12 @@ function calculateChromeLayout({
     Math.max(0, windowWidth - VERTICAL_TABS_MIN_PAGE_WIDTH)
   );
   const effectiveRailWidth = Math.min(preferredRailWidth, verticalTabsMaxWidth);
-  const railWidth = layout === 'vertical'
-    ? effectiveRailWidth
-    : 0;
+  const collapsed = layout === 'vertical' && railCollapsed === true;
+  const railWidth = layout !== 'vertical'
+    ? 0
+    : collapsed
+      ? VERTICAL_TABS_COLLAPSED_WIDTH
+      : effectiveRailWidth;
   const pageWidth = Math.max(0, windowWidth - railWidth);
   const pageHeight = Math.max(0, windowHeight - stripHeight);
 
@@ -108,16 +121,15 @@ function calculateChromeLayout({
     verticalTabsMinWidth: Math.min(VERTICAL_TABS_MIN_WIDTH, verticalTabsMaxWidth),
     verticalTabsMaxWidth,
     verticalTabsDefaultWidth: Math.min(VERTICAL_TABS_DEFAULT_WIDTH, verticalTabsMaxWidth),
+    // Auto-hide: true while the vertical rail is asleep as an edge strip.
+    // railWidth already reflects it, so every child-view bound below agrees.
+    railCollapsed: collapsed,
+    verticalTabsCollapsedWidth: VERTICAL_TABS_COLLAPSED_WIDTH,
     railWidth,
+    railBounds: { x: 0, y: 0, width: railWidth, height: windowHeight },
     // Unlike the page pane, the vertical rail owns the complete left edge.
     // Its chrome background extends behind the macOS traffic-light safe area
     // while website content retains the sampled 68px gutter below the Island.
-    railBounds: {
-      x: 0,
-      y: 0,
-      width: railWidth,
-      height: windowHeight,
-    },
     // Guest tabs and the utility sheet intentionally share exact bounds.
     pageBounds,
     utilityBounds: { ...pageBounds },
@@ -228,6 +240,7 @@ module.exports = {
   VERTICAL_TABS_DEFAULT_WIDTH,
   VERTICAL_TABS_MIN_WIDTH,
   VERTICAL_TABS_MAX_WIDTH,
+  VERTICAL_TABS_COLLAPSED_WIDTH,
   VERTICAL_TABS_MIN_PAGE_WIDTH,
   FIND_OVERLAY_MAX_WIDTH,
   FIND_OVERLAY_HEIGHT,
@@ -249,6 +262,7 @@ module.exports = {
   SPACES_MENU_MAX_HEIGHT,
   calculateSpacesBounds,
   normalizeTabLayout,
+  TAB_LAYOUTS,
   normalizeVerticalTabsWidth,
   calculateChromeLayout,
 };

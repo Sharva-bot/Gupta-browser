@@ -63,7 +63,7 @@ let app;
 try {
   app = await _electron.launch({ chromiumSandbox: true, args: [path.resolve('.'), `--user-data-dir=${profile}`], env: { ...env, BLANC_TEST: '1' } });
   await waitForValue(() => app.evaluate(() => globalThis.__blanc?.startupReady()), Boolean, 'startup ready', 30000);
-  const chrome = await waitForValue(async () => (await app.windows()).find((p) => p.url() === 'blanc-chrome://index/'), Boolean, 'chrome');
+  const chrome = await waitForValue(async () => (await app.windows()).find((p) => p.url() === 'gupta-chrome://index/'), Boolean, 'chrome');
   await app.evaluate(({ webContents }) => webContents.getAllWebContents().forEach((wc) => wc.setBackgroundThrottling(false)));
   const bg = (tabId, selector = 'body') => callTestHook(app, 'executeTab', [tabId, `getComputedStyle(document.querySelector(${JSON.stringify(selector)})).backgroundColor`]);
   const settingsNow = () => callTestHook(app, 'darkWebsitesSettings');
@@ -114,7 +114,7 @@ try {
 
   // 7. The Settings toggle turns it off and on again, live.
   await callTestHook(app, 'openSettings');
-  const sheet = await waitForValue(async () => (await app.windows()).find((p) => p.url().startsWith('blanc://settings')), Boolean, 'settings sheet');
+  const sheet = await waitForValue(async () => (await app.windows()).find((p) => p.url().startsWith('gupta://settings')), Boolean, 'settings sheet');
   await sheet.waitForSelector('#darkWebsites', { state: 'attached' });
   assert.equal(await sheet.$eval('#darkWebsites', (el) => el.checked), true);
   await sheet.click('#darkWebsitesSetting .toggle');
@@ -141,7 +141,7 @@ try {
   await callTestHook(app, 'activateTab', [tabId]);
   await focus.focusFixtureWindow(app);
   await clickWhenSettled(chrome.locator('#pillShield'), 'Island shield');
-  const overlay = await waitForValue(async () => (await app.windows()).find((p) => p.url() === 'blanc-chrome://overlay/'), Boolean, 'shield overlay');
+  const overlay = await waitForValue(async () => (await app.windows()).find((p) => p.url() === 'gupta-chrome://overlay/'), Boolean, 'shield overlay');
   const darkToggle = overlay.locator('#shieldPopDarkToggle');
   await darkToggle.waitFor({ state: 'visible' });
   assert.equal(await darkToggle.getAttribute('aria-checked'), 'true');

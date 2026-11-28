@@ -100,13 +100,13 @@ test('the media page keeps its release links, indexability, and no-analytics bou
   // The version-free press card is the social preview; no launch card returns.
   assert.match(page, /ogImage="\/press\/blanc-press-card\.png"/);
   assert.match(page, /ogImageAlt="Blanc media kit: the browser in one small island\."/);
-  assert.doesNotMatch(page, /blanc-1\.0-launch-card/);
+  assert.doesNotMatch(page, /Gupta-1\.0-launch-card/);
   // Only native press captures belong here; feature-page compositions do not.
   assert.doesNotMatch(page, /feature-(?:island|command-palette|tab-groups|private-tabs)\.png/);
 
   // Contact and attribution go to the studio, not a person (owner decision,
   // 2026-07-27, reconfirmed 2026-10-04).
-  assert.match(page, /Bananify · Publisher of Blanc Browser/);
+  assert.match(page, /Bananify · Publisher of Gupta Browser/);
   assert.doesNotMatch(page, /Anthony/);
   assert.match(page, /support@blanc\.day/);
 });

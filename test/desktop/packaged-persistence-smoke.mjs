@@ -22,8 +22,8 @@ import polling from './support/poll.js';
 
 const { waitForValue: wait } = polling;
 const defaultExecutable = process.platform === 'win32'
-  ? path.join(process.env.LOCALAPPDATA || '', 'Programs', 'blanc', 'Blanc.exe')
-  : path.resolve('dist/mac-arm64/Blanc.app/Contents/MacOS/Blanc');
+  ? path.join(process.env.LOCALAPPDATA || '', 'Programs', 'blanc', 'Gupta.exe')
+  : path.resolve('dist/mac-arm64/Gupta.app/Contents/MacOS/Blanc');
 const executable = process.env.BLANC_PACKAGED_EXECUTABLE || defaultExecutable;
 const baseline = process.env.BLANC_BASELINE_EXECUTABLE || '';
 const seedFrom = process.env.BLANC_SEED_FROM || '';
@@ -70,14 +70,14 @@ async function launch(exe, dir) {
     args: [`--user-data-dir=${dir}`, '--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1, EXCLUDE localhost'],
     env: { ...cleanEnv, BLANC_TEST: '0' }, timeoutMs: 40_000 });
   app.context.setDefaultTimeout(15_000);
-  chrome = await wait(() => Promise.resolve(app.pages().find(p => p.url() === 'blanc-chrome://index/')), Boolean, 'packaged chrome', 30_000);
+  chrome = await wait(() => Promise.resolve(app.pages().find(p => p.url() === 'gupta-chrome://index/')), Boolean, 'packaged chrome', 30_000);
   await settle();
 }
 const tabs = () => chrome.evaluate(() => window.browserAPI.getAllTabs());
 const settle = () => wait(tabs, value => value.tabs.length && value.tabs.every(tab => !tab.isLoading), 'settled tabs', 30_000);
 async function settingsPage() {
   await chrome.evaluate(() => window.browserAPI.openPage('settings'));
-  return wait(() => Promise.resolve(app.pages().find(p => p.url().startsWith('blanc://settings/'))), Boolean, 'settings page');
+  return wait(() => Promise.resolve(app.pages().find(p => p.url().startsWith('gupta://settings/'))), Boolean, 'settings page');
 }
 async function closeSettings(settings) { await settings.evaluate(() => window.bowserPages.surface.close()).catch(() => {}); }
 async function open(url) { const id = await chrome.evaluate(u => window.browserAPI.createTab(u), url); await settle(); return id; }
@@ -146,14 +146,14 @@ async function persistenceChecks(exe) {
   // navigation is held until then), confirm through the app itself, change
   // again, quit at once.
   await launch(exe, dir);
-  const prompt = await wait(() => Promise.resolve(app.pages().find(p => p.url().startsWith('blanc://newtab'))), Boolean, 'recovery prompt');
+  const prompt = await wait(() => Promise.resolve(app.pages().find(p => p.url().startsWith('gupta://newtab'))), Boolean, 'recovery prompt');
   // Restoring replaces the prompt page, which can close under the call.
   const recovered = await prompt.evaluate(() => window.bowserPages.start.recoverSession('restore'))
     .catch(error => { if (!/closed/i.test(error.message)) throw error; return { closed: true }; });
   assert.notEqual(recovered?.ok, false, `restore after unclean exit: ${JSON.stringify(recovered)}`);
   // Restoring replaces the recovery window too: pick up the restored one.
   await wait(async () => {
-    const live = app.pages().find(p => !p.isClosed() && p.url() === 'blanc-chrome://index/');
+    const live = app.pages().find(p => !p.isClosed() && p.url() === 'gupta-chrome://index/');
     if (!live) return false;
     chrome = live;
     return (await tabs().catch(() => ({ tabs: [] }))).tabs.some(tab => tab.url === page('gamma'));
@@ -188,7 +188,7 @@ async function persistenceChecks(exe) {
   const id = (await settings.evaluate(() => window.bowserPages.profiles.list())).profiles?.find?.(p => p.name === 'Persistence Probe')?.id
     ?? (await settings.evaluate(() => window.bowserPages.profiles.list())).find?.(p => p.name === 'Persistence Probe')?.id;
   assert.ok(id, `profile created: ${JSON.stringify(created)}`);
-  const profileChrome = await wait(() => Promise.resolve(app.pages().find(p => !before.has(p) && p.url() === 'blanc-chrome://index/')), Boolean, 'profile window');
+  const profileChrome = await wait(() => Promise.resolve(app.pages().find(p => !before.has(p) && p.url() === 'gupta-chrome://index/')), Boolean, 'profile window');
   await profileChrome.evaluate(u => window.browserAPI.createTab(u), page('profile-page'));
   const profileDir = path.join(dir, 'profiles', id);
   await wait(() => Promise.resolve(fs.existsSync(path.join(profileDir, 'history.json')) && has(readJson(profileDir, 'history.json'), page('profile-page'))), Boolean, 'profile history on disk', 15_000);

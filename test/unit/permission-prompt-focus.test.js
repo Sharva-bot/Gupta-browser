@@ -134,7 +134,7 @@ function createPromptView(focused) {
     rt: () => runtime,
     WebContentsView: class { constructor() { this.webContents = fakeWebContents(99); } setBackgroundColor() {} },
     CHROME_PARTITION: 'blanc-chrome',
-    CHROME_PERMISSION_URL: 'blanc-chrome://permission/',
+    CHROME_PERMISSION_URL: 'gupta-chrome://permission/',
     path,
     __dirname: path.join(ROOT, 'src/main'),
     windowRuntimes: { registerChromeSurface() {}, unregisterChromeSurface() {} },

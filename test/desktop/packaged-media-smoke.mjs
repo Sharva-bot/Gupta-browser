@@ -7,8 +7,8 @@ import process from 'node:process';
 import { launchPackagedOverCdp } from './support/packaged-cdp.mjs';
 
 const defaults = {
-  darwin: 'dist/mac-arm64/Blanc.app/Contents/MacOS/Blanc',
-  win32: 'dist/win-unpacked/Blanc.exe',
+  darwin: 'dist/mac-arm64/Gupta.app/Contents/MacOS/Blanc',
+  win32: 'dist/win-unpacked/Gupta.exe',
   linux: 'dist/linux-unpacked/blanc',
 };
 const executablePath = process.env.BLANC_PACKAGED_EXECUTABLE
@@ -97,7 +97,7 @@ try {
   await page.locator('#ask').click();
   const permissionPage = await poll(
     () => Promise.resolve(
-      app.pages().find((candidate) => candidate.url() === 'blanc-chrome://permission/') ?? null
+      app.pages().find((candidate) => candidate.url() === 'gupta-chrome://permission/') ?? null
     ),
     Boolean,
     'Blanc did not show its site microphone and camera prompt',

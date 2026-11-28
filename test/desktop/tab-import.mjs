@@ -45,13 +45,13 @@ async function waitForTabImportSheet(world) {
     (surface) =>
       surface?.visible === true &&
       surface.ready === true &&
-      surface.url === 'blanc://tab-import/',
+      surface.url === 'gupta://tab-import/',
     'Bring Your Tabs utility sheet',
   );
 }
 
 function importedSourceUrl(tab) {
-  if (!tab?.url?.startsWith('blanc://error/')) return tab?.url ?? '';
+  if (!tab?.url?.startsWith('gupta://error/')) return tab?.url ?? '';
   try { return new URL(tab.url).searchParams.get('url') ?? tab.url; } catch { return tab.url; }
 }
 
@@ -403,7 +403,7 @@ Given("I am on first-run onboarding's import step", async function () {
   await this.call('newTab');
   await this.waitForState((state) => {
     const active = state.tabs.find((tab) => tab.id === state.activeTabId);
-    return active?.loadedUrl?.startsWith('blanc://newtab');
+    return active?.loadedUrl?.startsWith('gupta://newtab');
   });
   await waitFor(
     () => this.call('readFirstRunMigrationDom'),
@@ -447,7 +447,7 @@ When('I choose Bring your open tabs before or after Favorites import', async fun
 
 Then('the same Bring Your Tabs sheet opens', async function () {
   const surface = await waitForTabImportSheet(this);
-  assert.equal(surface.url, 'blanc://tab-import/');
+  assert.equal(surface.url, 'gupta://tab-import/');
 });
 
 Then('Favorites import remains a separate F30 action', async function () {

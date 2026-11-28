@@ -48,7 +48,7 @@ test('cleanLink: URL with no query returned unchanged (trimmed)', () => {
 test('cleanLink: null for anything that is not an http(s) URL', () => {
   assert.equal(cleanLink('how tall is everest'), null);       // search query
   assert.equal(cleanLink('example.com/no-scheme'), null);     // scheme-less
-  assert.equal(cleanLink('blanc://settings/'), null);
+  assert.equal(cleanLink('gupta://settings/'), null);
   assert.equal(cleanLink('file:///Users/x/notes.html'), null);
   assert.equal(cleanLink('view-source:https://ex.com/'), null);
   assert.equal(cleanLink(''), null);

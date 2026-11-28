@@ -178,7 +178,7 @@ test('active private close keeps its native parent until WebContents destruction
     setWindowOpenHandler: () => {},
     close: () => calls.push('close'),
   };
-  const tab = { id: 'private', url: 'blanc://newtab/', private: true, view: { webContents: wc } };
+  const tab = { id: 'private', url: 'gupta://newtab/', private: true, view: { webContents: wc } };
   const runtime = {
     activeTabId: tab.id, tabOrder: [tab.id], tabsWantingAddressBarFocus: new Set([tab.id]),
     window: { isDestroyed: () => false, webContents: { focus: () => calls.push('focus-chrome') }, contentView: {

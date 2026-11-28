@@ -122,11 +122,11 @@ test('apply consequence copy pluralizes its exact tab and group counts', () => {
   const model = loadReviewModel();
   assert.equal(
     model.tabImportApplyLabel({ tabs: 4, groups: 1, ungrouped: 2 }),
-    'Open 4 tabs in Blanc',
+    'Open 4 tabs in Gupta',
   );
   assert.equal(
     model.tabImportApplyLabel({ tabs: 1, groups: 0, ungrouped: 1 }),
-    'Open 1 tab in Blanc',
+    'Open 1 tab in Gupta',
   );
 });
 

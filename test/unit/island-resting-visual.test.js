@@ -31,9 +31,9 @@ test('resting island tokens preserve the website material and canonical geometry
   assert.deepEqual(token('shadow-island-resting'), {
     common: 'inset 0 1px 0 rgba(255,255,255,.72), inset 0 -1px 0 rgba(14,14,14,.035), 0 5px 18px -12px rgba(14,14,14,.24)',
   });
-  assert.deepEqual(token('island-resting-height'), { common: '44px' });
-  assert.deepEqual(token('island-resting-radius'), { common: '17px' });
-  assert.deepEqual(token('strip-h'), { common: '68px' });
+  assert.deepEqual(token('island-resting-height'), { common: 'calc(44px * var(--chrome-density))' });
+  assert.deepEqual(token('island-resting-radius'), { common: 'var(--chrome-radius)' });
+  assert.deepEqual(token('strip-h'), { common: 'calc(68px * var(--chrome-density))' });
 });
 
 test('resting island counter-scales fixed geometry and grows every element together', () => {

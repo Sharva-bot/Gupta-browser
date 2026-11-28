@@ -8,7 +8,7 @@ import { launchPackagedOverCdp } from './support/packaged-cdp.mjs';
 const stableExecutable = process.env.BLANC_STABLE_EXECUTABLE;
 const candidateExecutable =
   process.env.BLANC_CANDIDATE_EXECUTABLE ||
-  path.resolve('dist/mac-arm64/Blanc.app/Contents/MacOS/Blanc');
+  path.resolve('dist/mac-arm64/Gupta.app/Contents/MacOS/Blanc');
 const stableExpectsQuiet = process.env.BLANC_STABLE_EXPECTS_QUIET === '1';
 
 for (const [label, executable] of [
@@ -32,13 +32,13 @@ const writeJson = (name, value) => fs.writeFileSync(
   JSON.stringify(value, null, 2)
 );
 
-// Older public Blanc builds predate the privileged blanc-chrome:// scheme and
+// Older public Blanc builds predate the privileged gupta-chrome:// scheme and
 // render packaged chrome from file://…/src/renderer/index.html. The migration
 // gate starts with a real public build, then hands the same profile to the
 // candidate, so it recognizes both trusted chrome locations.
 const isChromePage = (page) => {
   const url = page.url();
-  if (url === 'blanc-chrome://index/') return true;
+  if (url === 'gupta-chrome://index/') return true;
   try {
     const parsed = new URL(url);
     return parsed.protocol === 'file:' && parsed.pathname.endsWith('/src/renderer/index.html');

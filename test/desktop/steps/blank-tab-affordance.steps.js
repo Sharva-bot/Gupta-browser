@@ -23,14 +23,14 @@ Given('a blank new tab is active', async function () {
 Given('a blank new tab is active with page content focused', async function () {
   this.blankTabId = await this.call('newTab');
   // Wait for the page itself, not just the tab record. A tab created a
-  // moment ago has not run blanc://newtab's scripts yet, so its keydown
+  // moment ago has not run gupta://newtab's scripts yet, so its keydown
   // listener does not exist and a keystroke lands on nothing — which fails
   // as "the island never opened" and looks like a product bug.
   await this.waitForState((s) => {
     const tab = s.tabs.find((t) => t.id === this.blankTabId);
     return s.activeTabId === this.blankTabId
       && tab && !tab.loading
-      && String(tab.loadedUrl || '').startsWith('blanc://newtab');
+      && String(tab.loadedUrl || '').startsWith('gupta://newtab');
   });
   // Reproduce cold launch. main activates the startup tab with
   // focusContent: true; Cmd/Ctrl+T deliberately does the opposite

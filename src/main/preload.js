@@ -12,9 +12,10 @@ const ONE_PASSWORD_AVAILABLE = ['darwin', 'win32', 'linux'].includes(process.pla
 // chrome surfaces. Re-check the committed document before exposing anything:
 // a future accidental reuse of this preload must fail closed.
 const TRUSTED_CHROME_DOCUMENTS = new Set([
-  'blanc-chrome://index/',
-  'blanc-chrome://overlay/',
-  'blanc-chrome://permission/',
+  'gupta-chrome://index/',
+  'gupta-chrome://overlay/',
+  'gupta-chrome://permission/',
+  'gupta-chrome://mindful/',
 ]);
 
 if (TRUSTED_CHROME_DOCUMENTS.has(window.location.href)) {
@@ -43,6 +44,8 @@ if (TRUSTED_CHROME_DOCUMENTS.has(window.location.href)) {
   promoteGlance: () => ipcRenderer.invoke('tabs:promote-glance'),
   setTabGroup: (id, groupId) => ipcRenderer.invoke('tabs:set-group', id, groupId),
   groupTabByName: (id, name) => ipcRenderer.invoke('tabs:group-by-name', id, name),
+  showDropGroupMenu: (request) =>
+    ipcRenderer.invoke('tabs:drop-group-menu', request),
   toggleGroupCollapsed: (groupId) => ipcRenderer.invoke('tabs:toggle-group-collapsed', groupId),
   focusGroup: (groupId) => ipcRenderer.invoke('tabs:focus-group', groupId),
   closeGroup: (groupId) => ipcRenderer.invoke('tabs:close-group', groupId),
@@ -52,6 +55,7 @@ if (TRUSTED_CHROME_DOCUMENTS.has(window.location.href)) {
   toggleTabMuted: (id) => ipcRenderer.invoke('tabs:toggle-muted', id),
   duplicateTab: (id) => ipcRenderer.invoke('tabs:duplicate', id),
   openPage: (name, section) => ipcRenderer.invoke('tabs:open-page', name, section),
+  showPageQr: () => ipcRenderer.invoke('chrome:show-qr'),
   getAllTabs: () => ipcRenderer.invoke('tabs:get-all'),
   findInPage: (id, query, options) => ipcRenderer.invoke('tabs:find', id, query, options),
   stopFindInPage: (id) => ipcRenderer.invoke('tabs:find-stop', id),
@@ -61,6 +65,15 @@ if (TRUSTED_CHROME_DOCUMENTS.has(window.location.href)) {
     const listener = (_e, payload) => callback(payload);
     ipcRenderer.on('permissions:prompt', listener);
     return () => ipcRenderer.removeListener('permissions:prompt', listener);
+  },
+
+  // Mindful Pause surface: main pushes one prompt ({host, hasRedirect}) and
+  // the two well-formed buttons answer exactly once via the send channel.
+  mindfulRespond: (action) => ipcRenderer.send('mindful:respond', { action }),
+  onMindfulPrompt: (callback) => {
+    const listener = (_e, payload) => callback(payload);
+    ipcRenderer.on('mindful:prompt', listener);
+    return () => ipcRenderer.removeListener('mindful:prompt', listener);
   },
 
   reportChromeLayout: (height) => ipcRenderer.send('chrome:layout', { height }),
@@ -80,6 +93,8 @@ if (TRUSTED_CHROME_DOCUMENTS.has(window.location.href)) {
     ipcRenderer.send('chrome:preview-vertical-tabs-width', width),
   setVerticalTabsWidth: (width) =>
     ipcRenderer.invoke('chrome:set-vertical-tabs-width', width),
+  setRailRevealed: (revealed) => ipcRenderer.send('chrome:set-rail-revealed', revealed),
+  setRailAutoHide: (enabled) => ipcRenderer.invoke('chrome:set-rail-auto-hide', enabled),
   onVerticalTabsWidth: (callback) => {
     const listener = (_event, metrics) => callback(metrics);
     ipcRenderer.on('chrome:vertical-tabs-width', listener);
@@ -102,6 +117,15 @@ if (TRUSTED_CHROME_DOCUMENTS.has(window.location.href)) {
   openIslandCommands: () => ipcRenderer.send('chrome:open-island-commands'),
   openIslandTyping: (char) => ipcRenderer.send('chrome:open-island-typing', char),
   openFindBar: () => ipcRenderer.send('chrome:open-find'),
+  pickPageColor: () => ipcRenderer.send('chrome:pick-page-color'),
+  identifyPageFont: () => ipcRenderer.send('chrome:identify-page-font'),
+  openAssistantPopup: () => ipcRenderer.send('chrome:open-assistant'),
+  assistantAsk: (question) => ipcRenderer.invoke('assistant:ask', question),
+  openMediaPopup: () => ipcRenderer.send('chrome:open-media'),
+  openImage: () => ipcRenderer.send('chrome:open-image'),
+  mediaState: () => ipcRenderer.invoke('media:state'),
+  mediaControl: (action, seconds) => ipcRenderer.invoke('media:control', action, seconds),
+  openExternal: (url) => ipcRenderer.send('chrome:open-external', url),
   openShieldPopover: (anchor) => ipcRenderer.send('chrome:open-shield', anchor),
   selectBlockingProvider: (provider, restart = false) => ipcRenderer.invoke('chrome:blocking-provider', provider, restart),
   openBlockingPopup: () => ipcRenderer.invoke('chrome:blocking-popup'),
@@ -112,7 +136,10 @@ if (TRUSTED_CHROME_DOCUMENTS.has(window.location.href)) {
   stopDisplayShare: (shareId) => ipcRenderer.send('display-capture:stop', { shareId }),
   resolveDisplayPicker: (choice) => ipcRenderer.send('display-capture:picker-resolve', choice),
   openMainMenu: (point) => ipcRenderer.invoke('chrome:open-main-menu', point),
+  openLayoutMenu: (point) => ipcRenderer.invoke('chrome:open-layout-menu', point),
   closeOverlay: (reason) => ipcRenderer.send('overlay:close', reason),
+  /** Pick an entry from the HTML context menu; main owns the action. */
+  invokeContextMenu: (id) => ipcRenderer.send('overlay:context-action', id),
   reportPanelDrawn: () => ipcRenderer.send('overlay:panel-drawn'),
   /** Keep main's Escape handler in sync with the footer workspace popover so
    * Esc can cancel an editor / close the menu without dismissing the island. */

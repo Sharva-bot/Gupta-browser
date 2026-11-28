@@ -19,7 +19,7 @@ test('about panel metadata comes from the running Blanc build', () => {
     applicationName: ABOUT_APPLICATION_NAME,
     applicationVersion: '1.0.2-dev.3',
     copyright: ABOUT_COPYRIGHT,
-    credits: 'Independent browser by Bananify.',
+    credits: t('about.credits'),
     authors: ['Bananify'],
     website: ABOUT_WEBSITE,
     iconPath: path.join(__dirname, '../../src/renderer/pages/icon-sunrise.png'),

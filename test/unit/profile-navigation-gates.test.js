@@ -41,7 +41,7 @@ test('POST, private and stale documents are never replayed', () => {
 test('local navigation or profile deletion forgets the deferred page', () => {
   for (const deletion of [true, false]) {
     const f = fixture(); f.request(1);
-    if (deletion) f.gates.forget('a'); else assert(!f.request(1, 'blanc://newtab/'));
+    if (deletion) f.gates.forget('a'); else assert(!f.request(1, 'gupta://newtab/'));
     f.phases.set('a', 'ready'); f.gates.reconcile(); assert.equal(f.loaded.length, 0); assert(!f.queued.has(1));
   }
 });

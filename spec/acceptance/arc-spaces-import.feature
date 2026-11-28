@@ -28,9 +28,8 @@ Feature: Arc Spaces import
     And no space is created
 
   @F45-4 @desktop
-  Scenario: Arc Spaces become spaces without Blanc Patron
-    Given Blanc Patron is not active
-    And an Arc sidebar with Spaces named "Work" and "Reading"
+  Scenario: Arc Spaces become spaces
+    Given an Arc sidebar with Spaces named "Work" and "Reading"
     When I bring both Spaces from Arc
     Then Blanc creates spaces named "Work" and "Reading" in one write
     And no window is switched to either space

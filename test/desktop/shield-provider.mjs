@@ -58,7 +58,7 @@ function observePageErrors(page) {
   if (observedPages.has(page)) return;
   observedPages.add(page);
   page.on('pageerror', error => {
-    if ((page.url().startsWith('blanc-chrome://') || page.url().includes('/popup-fenix.html')) && uiErrors.length < 20) {
+    if ((page.url().startsWith('gupta-chrome://') || page.url().includes('/popup-fenix.html')) && uiErrors.length < 20) {
       uiErrors.push({ stage, surface: page.url(), message: error.message });
     }
   });
@@ -117,16 +117,16 @@ async function launch(supported) {
 }
 async function openShield() {
   await popupFocusTrace.focusFixtureWindow(electron);
-  const chrome = await waitForValue(async () => (await electron.windows()).find(page => page.url() === 'blanc-chrome://index/'), Boolean, 'chrome');
+  const chrome = await waitForValue(async () => (await electron.windows()).find(page => page.url() === 'gupta-chrome://index/'), Boolean, 'chrome');
   await clickWhenSettled(chrome.locator('#pillShield'), 'Island shield');
-  const overlay = await waitForValue(async () => (await electron.windows()).find(page => page.url() === 'blanc-chrome://overlay/'), Boolean, 'overlay');
+  const overlay = await waitForValue(async () => (await electron.windows()).find(page => page.url() === 'gupta-chrome://overlay/'), Boolean, 'overlay');
   await overlay.locator('#shieldPop').waitFor({ state: 'visible' });
   await summary(overlay);
   await assertAnchored(overlay);
   return overlay;
 }
 async function assertAnchored(overlay) {
-  const chrome = (await electron.windows()).find(page => page.url() === 'blanc-chrome://index/');
+  const chrome = (await electron.windows()).find(page => page.url() === 'gupta-chrome://index/');
   await overlay.locator('#shieldPopPointer').waitFor({ state: 'visible' });
   await waitForValue(async () => {
     const anchor = await chrome.locator('#pillShield').boundingBox();
@@ -168,7 +168,7 @@ async function closeShield(overlay, key = false) {
   if (key) await overlay.locator(':focus').press('Escape');
   else await clickWhenSettled(overlay.locator('#shieldPopClose'), 'shield close');
   await waitForValue(() => call('overlayMode'), mode => mode === null, 'shield dismissed');
-  const chrome = (await electron.windows()).find(page => page.url() === 'blanc-chrome://index/');
+  const chrome = (await electron.windows()).find(page => page.url() === 'gupta-chrome://index/');
   assert(chrome);
   await chrome.waitForFunction(() => document.activeElement?.id === 'pillShield' && document.querySelector('#pillShield').getAttribute('aria-expanded') === 'false');
 }
@@ -464,7 +464,7 @@ try {
     wc.sendInputEvent({ type: 'keyDown', keyCode: 'Escape' });
   });
   await waitForValue(async () => (await electron.windows()).some(page => page.url().includes('/popup-fenix.html')), open => !open, 'popup dismissed');
-  const uboChrome = (await electron.windows()).find(page => page.url() === 'blanc-chrome://index/');
+  const uboChrome = (await electron.windows()).find(page => page.url() === 'gupta-chrome://index/');
   await uboChrome.waitForFunction(() => document.activeElement?.id === 'pillShield' && document.querySelector('#pillShield').getAttribute('aria-expanded') === 'false');
 
   stage = 'original uBO popup to Island panel';
@@ -532,12 +532,12 @@ try {
         focused: win.isFocused(), chromeFocused: win.webContents.isFocused(),
       })),
     })).catch(() => null));
-    const chrome = (await Promise.resolve().then(() => electron.windows()).catch(() => [])).find(page => page.url() === 'blanc-chrome://index/');
+    const chrome = (await Promise.resolve().then(() => electron.windows()).catch(() => [])).find(page => page.url() === 'gupta-chrome://index/');
     console.error('Chrome animation frame:', await Promise.race([
       chrome?.evaluate(() => new Promise(resolve => requestAnimationFrame(() => resolve('produced')))),
       new Promise(resolve => setTimeout(() => resolve('none within 2 s'), 2000)),
     ]).catch(error => error.message));
-    const overlayPage = (await Promise.resolve().then(() => electron.windows()).catch(() => [])).find(page => page.url() === 'blanc-chrome://overlay/');
+    const overlayPage = (await Promise.resolve().then(() => electron.windows()).catch(() => [])).find(page => page.url() === 'gupta-chrome://overlay/');
     console.error('Overlay animation frame:', await Promise.race([
       overlayPage?.evaluate(() => new Promise(resolve => requestAnimationFrame(() => resolve('produced')))),
       new Promise(resolve => setTimeout(() => resolve('none within 2 s'), 2000)),

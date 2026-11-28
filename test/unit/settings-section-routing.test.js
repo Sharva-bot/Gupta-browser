@@ -10,8 +10,8 @@ const read = (p) => fs.readFileSync(path.join(root, p), 'utf8');
 
 test('main owns one allowlisted resolver for Settings sections', () => {
   const main = read('src/main/main.js');
-  assert.match(main, /const SETTINGS_SECTION_FRAGMENTS = Object\.freeze\(\{\s*blocking: '#group-privacy',\s*patron: '#group-patron',\s*sync: '#group-sync',\s*onepassword: '#onePasswordSettings',?\s*\}\);/);
-  assert.match(main, /function openSettingsSection\(section\) \{[\s\S]*?openInternalPage\(`blanc:\/\/settings\/\$\{fragment\}`\);/);
+  assert.match(main, /const SETTINGS_SECTION_FRAGMENTS = Object\.freeze\(\{\s*blocking: '#group-privacy',\s*sync: '#group-sync',\s*onepassword: '#onePasswordSettings',?\s*\}\);/);
+  assert.match(main, /function openSettingsSection\(section\) \{[\s\S]*?openInternalPage\(`gupta:\/\/settings\/\$\{fragment\}`\);/);
   assert.doesNotMatch(main, /const sectionMap = /, 'the handler-local map must be gone');
   const handler = main.match(/chromeHandle\('tabs:open-page', \(_e, name, section\) => \{([\s\S]*?)\n  \}\);/)?.[1] ?? '';
   assert.match(handler, /if \(name === 'settings'\) return openSettingsSection\(section\);/);

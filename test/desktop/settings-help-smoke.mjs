@@ -26,7 +26,7 @@ let app;
 try {
   app=await _electron.launch({args:[path.resolve('.'),`--user-data-dir=${dir}`],env:{...env,BLANC_TEST:'0'}});
   await app.firstWindow();
-  const start=await waitForValue(async()=>app.windows().find(p=>p.url().startsWith('blanc://newtab/')),Boolean,'start page');
+  const start=await waitForValue(async()=>app.windows().find(p=>p.url().startsWith('gupta://newtab/')),Boolean,'start page');
   await start.locator('#onboardDialog').waitFor({state:'visible'});
   for(let i=0;i<2;i++) await start.locator('#obNext').click();
   assert.equal(await start.locator('#onboardDialog').getAttribute('data-step'),'2');
@@ -67,7 +67,7 @@ try {
       await start.waitForFunction(width=>innerWidth===width,width);
       for(const zoom of (width===1280 ? [1,2] : [1])) {
         // The start page is a WebContentsView, separate from window chrome.
-        await app.evaluate(({webContents},zoom)=>webContents.getAllWebContents().find(wc=>wc.getURL()==='blanc://newtab/').setZoomFactor(zoom),zoom);
+        await app.evaluate(({webContents},zoom)=>webContents.getAllWebContents().find(wc=>wc.getURL()==='gupta://newtab/').setZoomFactor(zoom),zoom);
         assert.equal(await start.evaluate(()=>window.devicePixelRatio),displayScale*zoom);
         const overflow=await start.evaluate(()=>{
           const dialog=document.getElementById('onboardDialog');
@@ -88,7 +88,7 @@ try {
     }
   } finally {
     await app.evaluate(({BrowserWindow,webContents,nativeTheme},state)=>{
-      webContents.getAllWebContents().find(wc=>wc.getURL()==='blanc://newtab/').setZoomFactor(1);
+      webContents.getAllWebContents().find(wc=>wc.getURL()==='gupta://newtab/').setZoomFactor(1);
       const win=BrowserWindow.getAllWindows()[0];
       win.setBounds(state.bounds); win.setMinimumSize(...state.minimum); nativeTheme.themeSource=state.theme;
     },initialWindow);
@@ -107,7 +107,7 @@ try {
   await start.locator('.ob-privacy-details a').click();
   const explanation = await waitForValue(async () => (await app.windows()).find(page => page.url() === explanationURL), Boolean, 'separate explanation tab');
   assert.notEqual(explanation, start);
-  assert.equal(start.url(), 'blanc://newtab/');
+  assert.equal(start.url(), 'gupta://newtab/');
   assert.equal(await start.locator('#onboardDialog').getAttribute('data-step'), '4');
   assert.equal(await start.locator('#obSuggestions').getAttribute('aria-checked'), 'false');
   assert.equal(await start.locator('#obPing').getAttribute('aria-checked'), 'false');
@@ -119,7 +119,7 @@ try {
     const item=find(Menu.getApplicationMenu().items).find(i=>i.label.startsWith('Settings'));
     if(!item)throw new Error('Settings menu item missing'); item.click();
   });
-  const settings=await waitForValue(async()=>app.windows().find(p=>p.url().startsWith('blanc://settings/')),Boolean,'Settings');
+  const settings=await waitForValue(async()=>app.windows().find(p=>p.url().startsWith('gupta://settings/')),Boolean,'Settings');
   await settings.locator('a[data-group="help"]').click();
   await settings.locator('#appAboutCard').waitFor({state:'visible'});
   const info=await settings.evaluate(()=>window.bowserPages.settings.get());
@@ -133,7 +133,7 @@ try {
   await waitForValue(()=>app.evaluate(()=>globalThis.__trustDialogs.at(-1)),Boolean,'manual update dialog');
   assert.match(await app.evaluate(()=>globalThis.__trustDialogs.at(-1).message),/packaged builds/);
   await settings.evaluate(()=>window.bowserPages.settings.welcomeTour());
-  const tour=await waitForValue(async()=>app.windows().find(p=>p.url().includes('blanc://newtab/?tour=1')),Boolean,'replayed tour');
+  const tour=await waitForValue(async()=>app.windows().find(p=>p.url().includes('gupta://newtab/?tour=1')),Boolean,'replayed tour');
   for(let i=0;i<4;i++) await tour.locator('#obNext').click();
   assert.equal(await tour.locator('#obSuggestions').getAttribute('aria-checked'),'false');
   assert.equal(await tour.locator('#obPing').getAttribute('aria-checked'),'false');

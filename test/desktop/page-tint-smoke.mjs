@@ -28,8 +28,8 @@ let app;
 try {
   app = await _electron.launch({ chromiumSandbox: true, args: [path.resolve('.'), `--user-data-dir=${profile}`], env: { ...env, BLANC_TEST: '1', BLANC_TEST_UNCAUGHT_LOG: uncaught } });
   await waitForValue(() => app.evaluate(() => globalThis.__blanc?.startupReady()), Boolean, 'startup ready', 30000);
-  const chrome = await waitForValue(async () => (await app.windows()).find(p => p.url() === 'blanc-chrome://index/'), Boolean, 'chrome');
-  const start = await waitForValue(async () => (await app.windows()).find(p => p.url() === 'blanc://newtab/'), Boolean, 'start page');
+  const chrome = await waitForValue(async () => (await app.windows()).find(p => p.url() === 'gupta-chrome://index/'), Boolean, 'chrome');
+  const start = await waitForValue(async () => (await app.windows()).find(p => p.url() === 'gupta://newtab/'), Boolean, 'start page');
   // Test-only: a macOS automation host can occlude the fixture window.
   // Keep renderer-frame observations running while the test owns its view.
   await app.evaluate(({ webContents }) => webContents.getAllWebContents().forEach(wc => wc.setBackgroundThrottling(false)));
@@ -141,7 +141,7 @@ try {
   const secondPage = await waitForValue(async () => (await app.windows()).find(p => p.url() === origin + '/second'), Boolean, 'second window fixture');
   const secondWindowId = await app.evaluate(({ BrowserWindow, webContents }, id) => BrowserWindow.fromWebContents(webContents.fromId(id)).id, (await tabInfo(secondId)).webContentsId);
   const secondChrome = await waitForValue(async () => {
-    for (const p of await app.windows()) if (p.url() === 'blanc-chrome://index/') {
+    for (const p of await app.windows()) if (p.url() === 'gupta-chrome://index/') {
       const handle = await app.browserWindow(p);
       if (await handle.evaluate(w => w.id) === secondWindowId) return p;
     }

@@ -13,7 +13,7 @@ test('packaged Blanc registers a separate tab-import protocol', () => {
   const registrations = pkg.build.protocols.filter((entry) => entry.schemes?.includes('blanc-import'));
   assert.equal(registrations.length, 1);
   assert.deepEqual(registrations[0].schemes, ['blanc-import']);
-  assert.equal(pkg.build.appId, 'me.bnfy.bowser');
+  assert.equal(pkg.build.appId, 'com.sharva.gupta');
 });
 
 test('packaged platform validation invokes each installed tab-import handler', () => {
@@ -24,7 +24,7 @@ test('packaged platform validation invokes each installed tab-import handler', (
   assert.match(smoke, /HKEY_CURRENT_USER\\\\Software\\\\Classes\\\\blanc-import/);
   assert.match(smoke, /x-scheme-handler\/blanc-import/);
   assert.match(smoke, /xdg-open/);
-  assert.match(smoke, /blanc:\/\/tab-handoff\//);
+  assert.match(smoke, /gupta:\/\/tab-handoff\//);
   assert.match(smoke, /startsWith\('blanc-import:'\)/);
 
   const workflow = read('.github/workflows/release-windows-linux.yml');

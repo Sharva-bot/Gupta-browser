@@ -33,7 +33,7 @@ async function chromePage() {
   for (;;) {
     const page = ctx.app.windows().find((candidate) =>
       !candidate.isClosed() &&
-      candidate.url() === 'blanc-chrome://index/'
+      candidate.url() === 'gupta-chrome://index/'
     );
     if (page) {
       await page.waitForLoadState('domcontentloaded');
@@ -75,13 +75,13 @@ async function showRail(world) {
 // default fixture's site-owned sessionStorage load counter does not represent
 // unsaved user input and therefore does not keep a tab awake.
 async function openLoadedTab(world, name, { private: isPrivate = false, query = '' } = {}) {
-  const url = isPrivate ? 'blanc://newtab/?private=1' : `${world.fixtureUrl(name)}${query}`;
+  const url = isPrivate ? 'gupta://newtab/?private=1' : `${world.fixtureUrl(name)}${query}`;
   const id = await world.call('openTab', url, isPrivate ? { private: true } : {});
   await world.waitForState((state) => {
     const tab = state.tabs.find((candidate) => candidate.id === id);
     return tab && !tab.loading && (
       isPrivate
-        ? tab.loadedUrl === 'blanc://newtab/?private=1'
+        ? tab.loadedUrl === 'gupta://newtab/?private=1'
         : tab.loadedUrl === url
     );
   });
@@ -1066,7 +1066,7 @@ async function expectAttribute(locator, name, value) {
 // ---------- F28-7: row state and accessible naming ----------
 
 Given('local tabs cover active, loading, private, pinned, audible, muted, and quiet states', async function () {
-  // The startup tab is blanc://newtab. Production setFavicon paints that with
+  // The startup tab is gupta://newtab. Production setFavicon paints that with
   // the themed `.internal` mark and ignores any stored PNG — so the decode
   // assertion below would fail if we left it on a Blanc URL. Navigate to an
   // external fixture page first, then seed the production-accepted PNG.

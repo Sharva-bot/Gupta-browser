@@ -83,7 +83,7 @@ test('ensureGameId adds only an opaque id with replaceState and preserves privat
     replaceState(...args) { calls.push(args); },
   };
   const result = S.ensureGameId({
-    href: 'blanc://mahjong/?private=1',
+    href: 'gupta://mahjong/?private=1',
     history,
     uuid: () => uuid(4),
   });
@@ -104,7 +104,7 @@ test('ensureGameId adds only an opaque id with replaceState and preserves privat
 test('forkGameId always replaces a valid existing id', () => {
   let replacement = null;
   const result = S.forkGameId({
-    href: `blanc://mahjong/?game=${uuid(1)}#board`,
+    href: `gupta://mahjong/?game=${uuid(1)}#board`,
     history: { state: null, replaceState(_state, _title, url) { replacement = url; } },
     uuid: () => uuid(2),
   });
@@ -116,7 +116,7 @@ test('share deal links build canonically and parse every rule exactly', () => {
   const classic = S.buildShareDealUrl({
     layoutId: 'butterfly', seed: 0, mode: 'classic', zen: true,
   });
-  assert.equal(classic, 'blanc://mahjong/?deal=butterfly-0&mode=classic&zen=on');
+  assert.equal(classic, 'gupta://mahjong/?deal=butterfly-0&mode=classic&zen=on');
   assert.deepEqual(S.parseShareDeal(classic), {
     status: 'valid',
     deal: { layoutId: 'butterfly', seed: 0, mode: 'classic', burstRules: 'auto', zen: true },
@@ -125,33 +125,33 @@ test('share deal links build canonically and parse every rule exactly', () => {
   const manual = S.buildShareDealUrl({
     layoutId: 'arch', seed: 0xffffffff, mode: 'tray', burstRules: 'manual', zen: false,
   });
-  assert.equal(manual, 'blanc://mahjong/?deal=arch-4294967295&mode=burst&auto=off');
+  assert.equal(manual, 'gupta://mahjong/?deal=arch-4294967295&mode=burst&auto=off');
   assert.deepEqual(S.parseShareDeal(manual), {
     status: 'valid',
     deal: { layoutId: 'arch', seed: 0xffffffff, mode: 'tray', burstRules: 'manual', zen: false },
   });
   assert.equal(
     S.buildShareDealUrl({ layoutId: 'cross', seed: 7, mode: 'tray', burstRules: 'auto' }),
-    'blanc://mahjong/?deal=cross-7&mode=burst&auto=on'
+    'gupta://mahjong/?deal=cross-7&mode=burst&auto=on'
   );
 });
 
 test('share parsing rejects malformed or inconsistent links as a whole', () => {
   const invalid = [
     'https://example.com/?deal=arch-1&mode=classic&zen=off',
-    'blanc://newtab/?deal=arch-1&mode=classic&zen=off',
-    'blanc://mahjong/?deal=missing-1&mode=classic&zen=off',
-    'blanc://mahjong/?deal=arch-01&mode=classic&zen=off',
-    'blanc://mahjong/?deal=arch-4294967296&mode=classic&zen=off',
-    'blanc://mahjong/?deal=arch-1&mode=classic&auto=on',
-    'blanc://mahjong/?deal=arch-1&mode=burst&zen=off',
-    'blanc://mahjong/?deal=arch-1&mode=burst&auto=maybe',
-    'blanc://mahjong/?deal=arch-1&mode=classic&zen=off&private=1',
-    'blanc://mahjong/?deal=arch-1&deal=peaks-2&mode=classic&zen=off',
-    'blanc://mahjong/?deal=arch-1&mode=classic&zen=off#progress',
+    'gupta://newtab/?deal=arch-1&mode=classic&zen=off',
+    'gupta://mahjong/?deal=missing-1&mode=classic&zen=off',
+    'gupta://mahjong/?deal=arch-01&mode=classic&zen=off',
+    'gupta://mahjong/?deal=arch-4294967296&mode=classic&zen=off',
+    'gupta://mahjong/?deal=arch-1&mode=classic&auto=on',
+    'gupta://mahjong/?deal=arch-1&mode=burst&zen=off',
+    'gupta://mahjong/?deal=arch-1&mode=burst&auto=maybe',
+    'gupta://mahjong/?deal=arch-1&mode=classic&zen=off&private=1',
+    'gupta://mahjong/?deal=arch-1&deal=peaks-2&mode=classic&zen=off',
+    'gupta://mahjong/?deal=arch-1&mode=classic&zen=off#progress',
   ];
   for (const link of invalid) assert.equal(S.parseShareDeal(link).status, 'invalid', link);
-  assert.deepEqual(S.parseShareDeal(`blanc://mahjong/?game=${uuid(1)}&private=1`), { status: 'absent' });
+  assert.deepEqual(S.parseShareDeal(`gupta://mahjong/?game=${uuid(1)}&private=1`), { status: 'absent' });
   assert.throws(() => S.buildShareDealUrl({ layoutId: 'arch', seed: -1, mode: 'classic' }));
   assert.throws(() => S.buildShareDealUrl({ layoutId: 'arch', seed: 1, mode: 'tray', zen: true }));
 });

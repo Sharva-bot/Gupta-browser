@@ -65,7 +65,7 @@ async function install(electron) {
 async function focusFixtureWindow(electron) {
   const target = await electron.evaluate(({ app, BrowserWindow }) => {
     const win = BrowserWindow.getAllWindows().sort((a, b) => a.id - b.id)
-      .find(win => win.webContents.getURL() === 'blanc-chrome://index/');
+      .find(win => win.webContents.getURL() === 'gupta-chrome://index/');
     if (!win) throw new Error('Fixture chrome window unavailable');
     win.show(); app.focus({ steal: true }); win.focus();
     // BrowserWindow focus can remain in its child webpage. Native input tests

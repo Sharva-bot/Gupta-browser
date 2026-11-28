@@ -17,6 +17,8 @@ const COMMANDS = Object.freeze({
   settings: { labelKey: 'menu.settings', primary: 'CmdOrCtrl+,' },
   'next-tab': { labelKey: 'menu.nextTab', primary: 'Ctrl+Tab', aliases: ['Ctrl+PageDown'] },
   'previous-tab': { labelKey: 'menu.previousTab', primary: 'Ctrl+Shift+Tab', aliases: ['Ctrl+PageUp'] },
+  screenshot: { labelKey: 'menu.screenshot', primary: 'CmdOrCtrl+Shift+S' },
+  'screenshot-full': { labelKey: 'menu.screenshotFullPage', primary: 'CmdOrCtrl+Shift+Alt+S' },
 });
 
 function browserCommandDefinition(id, platform = process.platform) {

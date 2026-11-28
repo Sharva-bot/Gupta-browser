@@ -27,7 +27,7 @@ try {
   // Positive control: a normal open loads, attaches, and closes cleanly.
   await callTestHook(app, 'openSettings');
   const sheetId = await waitForValue(() => callTestHook(app, 'utilitySheetContentsId'), Boolean, 'sheet contents');
-  await waitForValue(async () => (await app.windows()).find(p => p.url().startsWith('blanc://settings')), Boolean, 'settings loaded');
+  await waitForValue(async () => (await app.windows()).find(p => p.url().startsWith('gupta://settings')), Boolean, 'settings loaded');
   assert.equal(await attached(sheetId), true);
   await callTestHook(app, 'closeUtilitySurface');
   assert.equal(await attached(sheetId), false);
@@ -48,7 +48,7 @@ try {
   await callTestHook(app, 'openSettings');
   const freshId = await waitForValue(() => callTestHook(app, 'utilitySheetContentsId'), Boolean, 'fresh sheet');
   assert.notEqual(freshId, sheetId);
-  await waitForValue(async () => (await app.windows()).find(p => p.url().startsWith('blanc://settings')), Boolean, 'fresh settings loaded');
+  await waitForValue(async () => (await app.windows()).find(p => p.url().startsWith('gupta://settings')), Boolean, 'fresh settings loaded');
   await new Promise(resolve => setTimeout(resolve, 9000));
   assert.equal(await attached(freshId), true, 'a loaded sheet outlives the deadline');
   console.log(JSON.stringify({ ok: true, removedAfterMs: elapsed }));

@@ -8,7 +8,7 @@ import polling from './support/poll.js';
 import runtime from '../../scripts/preflight-electron-runtime.js';
 const { waitForValue: wait } = polling;
 const expected = runtime.lockedElectronVersion();
-const executablePath = process.env.BLANC_PACKAGED_EXECUTABLE || path.resolve('dist/mac-arm64/Blanc.app/Contents/MacOS/Blanc');
+const executablePath = process.env.BLANC_PACKAGED_EXECUTABLE || path.resolve('dist/mac-arm64/Gupta.app/Contents/MacOS/Blanc');
 const scratch = fs.mkdtempSync(path.join(os.tmpdir(), 'blanc-packaged-browser-'));
 fs.writeFileSync(path.join(scratch, 'settings.json'), JSON.stringify({ onboardingVersion: 1, adblockEnabled: false, usagePing: false, searchSuggestions: false }));
 const server = http.createServer((_req, res) => { res.setHeader('Content-Type', 'text/html'); res.end('<!doctype html><title>Packaged browser fixture</title><input>'); });
@@ -17,7 +17,7 @@ const origin = `http://127.0.0.1:${server.address().port}`;
 let app;
 try {
   app = await launchPackagedOverCdp({ executablePath, args: [`--user-data-dir=${scratch}`, `${origin}/one`], env: { ...process.env, BLANC_TEST: '0' } });
-  const chrome = await wait(() => Promise.resolve(app.pages().find(page => page.url() === 'blanc-chrome://index/')), Boolean, 'packaged chrome');
+  const chrome = await wait(() => Promise.resolve(app.pages().find(page => page.url() === 'gupta-chrome://index/')), Boolean, 'packaged chrome');
   const state = () => chrome.evaluate(() => window.browserAPI.getAllTabs());
   await wait(state, value => value.tabs.some(tab => tab.url === `${origin}/one`), 'initial packaged tab');
   const initialCount = (await state()).tabs.length;
@@ -25,7 +25,7 @@ try {
   // process evaluation in the source harness deliberately suppresses blur.
   await chrome.evaluate(() => window.browserAPI.createTab());
   const typedTab = await wait(state, value => value.tabs.length === initialCount + 1 && value, 'typed packaged tab');
-  const overlay = await wait(() => Promise.resolve(app.pages().find(page => page.url() === 'blanc-chrome://overlay/')), Boolean, 'packaged address surface');
+  const overlay = await wait(() => Promise.resolve(app.pages().find(page => page.url() === 'gupta-chrome://overlay/')), Boolean, 'packaged address surface');
   const address = overlay.locator('#addressInput');
   await address.waitFor({ state: 'visible' });
   await overlay.keyboard.type('https://example.com');
@@ -37,8 +37,8 @@ try {
   await chrome.evaluate(id => window.browserAPI.closeTab(id), typedTab.activeTabId);
   await wait(state, value => value.tabs.length === initialCount, 'typed packaged tab closed');
   const openSettings = async () => {
-    await chrome.evaluate(() => window.browserAPI.createTab('blanc://settings/'));
-    const page = await wait(() => Promise.resolve(app.pages().find(page => page.url().startsWith('blanc://settings/'))), Boolean, 'packaged Settings');
+    await chrome.evaluate(() => window.browserAPI.createTab('gupta://settings/'));
+    const page = await wait(() => Promise.resolve(app.pages().find(page => page.url().startsWith('gupta://settings/'))), Boolean, 'packaged Settings');
     await page.locator('#aboutElectron').waitFor({ state: 'attached' });
     const info = await page.evaluate(() => window.bowserPages.settings.get());
     assert.equal(info.appInfo.electronVersion, expected, 'actual packaged runtime matches the lock');

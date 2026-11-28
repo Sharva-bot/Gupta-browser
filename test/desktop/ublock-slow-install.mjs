@@ -3,7 +3,7 @@
 // its managed copy is delayed in this child process only, for the awaited and
 // the synchronous file APIs alike. `--control` installs synchronously on the
 // same slow disk and must fail: that proves the check detects a blocked main
-// process (CI job 111905234502 waited 18+ s for blanc://newtab).
+// process (CI job 111905234502 waited 18+ s for gupta://newtab).
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
@@ -68,8 +68,8 @@ try {
   assert.equal(installing.stage, 'install', `the main process must answer while the uBO install runs; it next answered at ${JSON.stringify(installing.timings)}`);
   const before = new Set(await electron.windows());
   const opened = Date.now();
-  await call('openTab', 'blanc://newtab/');
-  const page = await waitForValue(async () => (await electron.windows()).find(item => !before.has(item) && item.url() === 'blanc://newtab/'), Boolean, 'new start page', 10000);
+  await call('openTab', 'gupta://newtab/');
+  const page = await waitForValue(async () => (await electron.windows()).find(item => !before.has(item) && item.url() === 'gupta://newtab/'), Boolean, 'new start page', 10000);
   // The footer is filled from main-process start data, not static HTML.
   await page.waitForFunction(() => document.readyState === 'complete'
     && /ads blocked this week/.test(document.getElementById('footerLeft')?.textContent || ''), null, { timeout: 10000 });

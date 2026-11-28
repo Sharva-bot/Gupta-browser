@@ -27,7 +27,7 @@ test('Duplicate Tab retains a granted local HTML URL, but cannot grant an arbitr
     liveContents: () => ({ navigationHistory: { getAllEntries: () => [], getActiveIndex: () => 0 } }),
     createTab: (url, options) => {
       const admitted = options.allowLocalFile && isSupportedLocalHtmlUrl(url);
-      created.push(isForbiddenTopLevelUrl(url) && !admitted ? 'blanc://newtab/' : url);
+      created.push(isForbiddenTopLevelUrl(url) && !admitted ? 'gupta://newtab/' : url);
       return String(created.length);
     },
     reorderTab: () => {},
@@ -35,7 +35,7 @@ test('Duplicate Tab retains a granted local HTML URL, but cannot grant an arbitr
   vm.runInNewContext(`${duplicateSource}\nthis.duplicate = duplicateTab;`, sandbox);
   sandbox.duplicate('granted');
   sandbox.duplicate('ungranted');
-  assert.deepEqual(created, [opened, 'blanc://newtab/']);
+  assert.deepEqual(created, [opened, 'gupta://newtab/']);
 });
 
 test('startup and named-workspace restore require an explicit persisted grant', () => {

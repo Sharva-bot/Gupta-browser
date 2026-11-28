@@ -5,8 +5,8 @@
 })(typeof self !== 'undefined' ? self : this, () => {
   'use strict';
   const ARTWORK = Object.freeze({
-    dawn: 'start-page-sunrise.png', day: 'start-page-day.png',
-    dusk: 'start-page-dusk.png', night: 'start-page-night.png',
+    dawn: 'bg/archimedes-dawn.png', day: 'bg/archimedes-day.png',
+    dusk: 'bg/archimedes-dusk.png', night: 'bg/archimedes-night.png',
   });
   function phaseForTime(date) {
     const hour = date.getHours();

@@ -33,8 +33,8 @@ function runMode(tab) {
   return sandbox.__fn(tab);
 }
 
-const BLANK = { url: 'blanc://newtab/', isLoading: false, private: false };
-const BLANK_PRIVATE = { url: 'blanc://newtab/?private=1', isLoading: false, private: true };
+const BLANK = { url: 'gupta://newtab/', isLoading: false, private: false };
+const BLANK_PRIVATE = { url: 'gupta://newtab/?private=1', isLoading: false, private: true };
 const LOADED = { url: 'https://example.com/x', isLoading: false, private: false };
 const LOADING = { url: 'https://example.com/x', isLoading: true, private: false };
 

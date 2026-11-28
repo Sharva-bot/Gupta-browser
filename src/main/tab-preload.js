@@ -6,7 +6,7 @@ const { contextBridge, ipcRenderer } = require('electron');
 // and no DOM values, URLs, colors, or pixels cross this channel. Main chooses
 // its own live foreground view and coalesces all requests before sampling.
 if (typeof process !== 'undefined' && process.isMainFrame && (/^https?:$/.test(window.location.protocol)
-  || (window.location.protocol === 'blanc:' && window.location.host === 'newtab'))) {
+  || (window.location.protocol === 'gupta:' && window.location.host === 'newtab'))) {
   let pending = null;
   let lastSignal = -Infinity;
   let observing = false;
@@ -57,7 +57,7 @@ if (typeof process !== 'undefined' && process.isMainFrame && (/^https?:$/.test(w
 }
 
 
-if (window.location.protocol === 'blanc:') {
+if (window.location.protocol === 'gupta:') {
   const host = window.location.host;
   const invoke = (channel, ...args) => ipcRenderer.invoke(channel, ...args);
   const surface = {
@@ -98,7 +98,6 @@ if (window.location.protocol === 'blanc:') {
         completePrivacy: (choices) => invoke('pages:start:privacy-complete', choices),
         openSettings: (section) => invoke('pages:start:open-settings', section),
         dismissMigrationChecklist: () => invoke('pages:start:migration-checklist-dismiss'),
-        dismissPatronCallout: () => invoke('pages:start:patron-callout-dismiss'),
         onUtilitySheetVisibility: (callback) => {
           ipcRenderer.on('pages:start:utility-sheet-visibility', (_event, visible) => callback(visible === true));
         },
@@ -177,6 +176,46 @@ if (window.location.protocol === 'blanc:') {
       surface,
       shortcuts: { list: () => invoke('pages:shortcuts:list') },
     };
+  } else if (host === 'reminders') {
+    api = {
+      surface,
+      reminders: {
+        list: () => invoke('pages:reminders:list'),
+        add: (input) => invoke('pages:reminders:add', input),
+        remove: (id) => invoke('pages:reminders:remove', id),
+        markDone: (id) => invoke('pages:reminders:mark-done', id),
+        clearDone: () => invoke('pages:reminders:clear-done'),
+      },
+    };
+  } else if (host === 'todos') {
+    api = {
+      todos: {
+        list: () => invoke('pages:todos:list'),
+        summary: () => invoke('pages:todos:summary'),
+        add: (input) => invoke('pages:todos:add', input),
+        remove: (id) => invoke('pages:todos:remove', id),
+        toggle: (id) => invoke('pages:todos:toggle', id),
+        clearDone: () => invoke('pages:todos:clear-done'),
+      },
+    };
+  } else if (host === 'weather') {
+    api = {
+      weather: { lookup: (city) => invoke('pages:weather:lookup', city) },
+    };
+  } else if (host === 'alarms') {
+    api = {
+      alarms: {
+        list: () => invoke('pages:alarms:list'),
+        add: (input) => invoke('pages:alarms:add', input),
+        remove: (id) => invoke('pages:alarms:remove', id),
+        toggle: (id) => invoke('pages:alarms:toggle', id),
+      },
+    };
+  } else if (host === 'qr') {
+    api = {
+      surface,
+      qr: { encode: (url) => invoke('pages:qr:encode', url) },
+    };
   } else if (host === 'tab-import') {
     api = {
       surface,
@@ -212,12 +251,16 @@ if (window.location.protocol === 'blanc:') {
           ipcRenderer.on('pages:blocking:status', (_event, status) => callback(status));
         },
         checkForUpdates: () => invoke('pages:settings:check-for-updates'),
+        mcpStatus: () => invoke('pages:mcp:status'),
+        mcpRevoke: () => invoke('pages:mcp:revoke'),
         set: (partial) => invoke('pages:settings:set', partial),
         language: (code, restart) => invoke('pages:settings:language', code, restart),
         onAppearance: (callback) => {
           ipcRenderer.on('pages:settings:appearance', (_event, status) => callback(status));
         },
-        activateSupporter: (key) => invoke('pages:settings:supporter-activate', key),
+        onCursorStyle: (callback) => {
+          ipcRenderer.on('pages:cursor:style', (_event, style) => callback(style));
+        },
         syncGet: () => invoke('pages:settings:sync-get'),
         syncEnable: (payload) => invoke('pages:settings:sync-enable', payload),
         syncPreflight: (payload) => invoke('pages:settings:sync-preflight', payload),

@@ -207,6 +207,35 @@ function retryDownload(id) {
   broadcast();
 }
 
+/** Register a file the app itself wrote (screenshots today) so the Transfers
+ * page and the download pill treat it like any other completed download. */
+function recordLocalFile({ filename, savedPath, size = 0, url = '' } = {}) {
+  if (!filename || !savedPath) return null;
+  const record = {
+    id: crypto.randomUUID(),
+    url,
+    filename,
+    savePath: savedPath,
+    state: 'completed',
+    canResume: false,
+    receivedBytes: Number(size) || 0,
+    totalBytes: Number(size) || 0,
+    startedAt: Date.now(),
+    finishedAt: Date.now(),
+    private: false,
+    local: true,
+  };
+  ensureStore().update((d) => {
+    d.items.unshift(record);
+    if (d.items.length > MAX_PERSISTED) d.items.length = MAX_PERSISTED;
+  });
+  const profileId = activeLocalProfileId();
+  recentProfileIds.add(profileId);
+  lastCompletedAtByProfile.set(profileId, record.finishedAt);
+  broadcast();
+  return record;
+}
+
 function isRetryableUrl(url) {
   try {
     const { protocol } = new URL(url);
@@ -286,4 +315,6 @@ module.exports = {
   showDownloadInFolder,
   clearFinishedDownloads,
   discardProfileDownloads,
+  recordLocalFile,
 };
+

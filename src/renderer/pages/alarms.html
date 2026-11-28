@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'" />
+    <link rel="icon" type="image/png" href="icon-sunrise.png" />
+    <script src="strings.js"></script>
+    <script src="i18n.js"></script>
+    <script src="cursor.js"></script>
+    <link rel="stylesheet" href="pages.css" />
+    <link rel="stylesheet" href="todos.css" />
+    <title data-i18n="alarms.title">Alarms</title>
+  </head>
+  <body class="todo-body">
+    <header class="todo-header">
+      <div class="todo-brand">
+        <span class="todo-mark" aria-hidden="true">
+          <svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="8" cy="8" r="5.6"/><path d="M8 4.6V8l2.2 1.4"/></svg>
+        </span>
+        <h1 data-i18n="alarms.title">Alarms</h1>
+      </div>
+    </header>
+
+    <main class="todo-main">
+      <form id="addForm" class="todo-form" autocomplete="off">
+        <input id="time" type="time" required aria-label="Time" data-i18n-aria-label="alarms.time" />
+        <input id="label" type="text" maxlength="120" data-i18n-placeholder="alarms.label" placeholder="Label" />
+        <label class="todo-when">
+          <input id="repeat" type="checkbox" />
+          <span data-i18n="alarms.repeat">Repeat daily</span>
+        </label>
+        <button type="submit" data-i18n="alarms.add">Add alarm</button>
+      </form>
+
+      <ul id="list" class="todo-list"></ul>
+      <p id="empty" class="todo-empty" data-i18n="alarms.empty">No alarms yet.</p>
+    </main>
+
+    <script src="alarms.js"></script>
+  </body>
+</html>

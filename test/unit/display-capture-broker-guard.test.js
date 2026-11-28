@@ -17,7 +17,7 @@ test('authorized helper sender requires live wc, exact URL, and token', () => {
   assert.equal(auth.isAuthorizedHelperSender(wc, CHROME_DISPLAY_CAPTURE_HELPER_URL), false);
   auth.authorize(wc);
   assert.equal(auth.isAuthorizedHelperSender(wc, CHROME_DISPLAY_CAPTURE_HELPER_URL), true);
-  assert.equal(auth.isAuthorizedHelperSender(wc, 'blanc-chrome://index/'), false);
+  assert.equal(auth.isAuthorizedHelperSender(wc, 'gupta-chrome://index/'), false);
   assert.equal(auth.isAuthorizedHelperSender(fakeWc({ url: 'https://meet.example/' }), CHROME_DISPLAY_CAPTURE_HELPER_URL), false);
   assert.equal(auth.isAuthorizedHelperSender(fakeWc({ destroyed: true }), CHROME_DISPLAY_CAPTURE_HELPER_URL), false);
   assert.equal(auth.isAuthorizedHelperSender(null, CHROME_DISPLAY_CAPTURE_HELPER_URL), false);

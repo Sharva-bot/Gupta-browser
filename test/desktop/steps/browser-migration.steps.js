@@ -91,7 +91,7 @@ Given('a fresh first run is awaiting setup', async function () {
   await this.call('newTab');
   await this.waitForState((state) => {
     const active = state.tabs.find((tab) => tab.id === state.activeTabId);
-    return active?.loadedUrl?.startsWith('blanc://newtab');
+    return active?.loadedUrl?.startsWith('gupta://newtab');
   });
   await waitForValue(
     () => this.call('readFirstRunMigrationDom'),

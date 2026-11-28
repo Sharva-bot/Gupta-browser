@@ -20,7 +20,7 @@ test('resting Island places a matching Plus beside the slash shortcut', () => {
     /newTabBtn\.classList\.add\('pill-shortcut'\)[\s\S]*?pillSlash\.after\(newTabBtn\)/
   );
   assert.match(html, /<span id="pillShortcuts" class="pill-shortcuts">\s*<button id="pillSlash"/);
-  assert.match(renderer, /pillActions\.append\(reloadBtn, favoriteBtn, closeBtn\)/);
+  assert.match(renderer, /pillActions\.append\(layoutBtn, reloadBtn, favoriteBtn, closeBtn\)/);
 });
 
 test('Plus creates a regular blank tab and focuses the address input', () => {

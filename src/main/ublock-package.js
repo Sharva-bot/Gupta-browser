@@ -8,7 +8,7 @@ const hash = bytes => crypto.createHash('sha256').update(bytes).digest('hex');
 // Every filesystem step below is yielded rather than called, so each integrity
 // check exists once. Build and release scripts run the steps synchronously.
 // The browser awaits each one instead: a synchronous install blocks the main
-// process, which also serves blanc://newtab, and on a slow disk with
+// process, which also serves gupta://newtab, and on a slow disk with
 // antivirus scanning that kept the start page from loading for 18+ s.
 const SYNC = {
   readFile: fs.readFileSync, readdir: fs.readdirSync, lstat: fs.lstatSync, exists: fs.existsSync,

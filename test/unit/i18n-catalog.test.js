@@ -103,7 +103,7 @@ test('a fixed term counts only as a whole word', () => {
 
 test('missing fixed pattern (slash command) fails, but a URL path does not count', () => {
   assert.match(problemsFor(en('Type /sleep'), 'Tippe /ruhe').join(), /\/sleep/);
-  assert.deepEqual(problemsFor(en('Open blanc://settings'), 'blanc://settings öffnen'), []);
+  assert.deepEqual(problemsFor(en('Open gupta://settings'), 'gupta://settings öffnen'), []);
 });
 
 test('missing glossary stem fails (case-insensitive term match in English)', () => {

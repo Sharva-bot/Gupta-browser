@@ -2,7 +2,7 @@
 
 # browserAPI reference
 
-108 members, exposed only to `blanc-chrome://index/`, `blanc-chrome://overlay/`, `blanc-chrome://permission/`.
+125 members, exposed only to `gupta-chrome://index/`, `gupta-chrome://overlay/`, `gupta-chrome://permission/`, `gupta-chrome://mindful/`.
 
 | Member | Group | Kind | Channel | Signature | Platforms |
 | --- | --- | --- | --- | --- | --- |
@@ -29,6 +29,7 @@
 | `promoteGlance` | glance | invoke | `tabs:promote-glance` | `() => Promise<boolean>` | all |
 | `setTabGroup` | groups | invoke | `tabs:set-group` | `(id: TabId, groupId: GroupId \| null) => Promise<void>` | all |
 | `groupTabByName` | groups | invoke | `tabs:group-by-name` | `(id: TabId, name: string) => Promise<void>` | all |
+| `showDropGroupMenu` | groups | invoke | `tabs:drop-group-menu` | `(request: DropGroupRequest) => Promise<void>` | all |
 | `toggleGroupCollapsed` | groups | invoke | `tabs:toggle-group-collapsed` | `(groupId: GroupId) => Promise<void>` | all |
 | `focusGroup` | groups | invoke | `tabs:focus-group` | `(groupId: GroupId) => Promise<void>` | all |
 | `closeGroup` | groups | invoke | `tabs:close-group` | `(groupId: GroupId) => Promise<void>` | all |
@@ -38,18 +39,24 @@
 | `toggleTabMuted` | tabs | invoke | `tabs:toggle-muted` | `(id: TabId) => Promise<boolean>` | all |
 | `duplicateTab` | tabs | invoke | `tabs:duplicate` | `(id: TabId) => Promise<TabId \| undefined>` | all |
 | `openPage` | pages | invoke | `tabs:open-page` | `(name: string, section?: string) => Promise<void>` | all |
+| `showPageQr` | pages | invoke | `chrome:show-qr` | `() => Promise<boolean>` | all |
 | `getAllTabs` | tabs | invoke | `tabs:get-all` | `() => Promise<TabsSnapshot>` | all |
 | `findInPage` | find | invoke | `tabs:find` | `(id: TabId, query: string, options?: FindInPageOptions) => Promise<number \| boolean \| undefined>` | all |
 | `stopFindInPage` | find | invoke | `tabs:find-stop` | `(id: TabId) => Promise<void>` | all |
 | `respondPermission` | permissions | send | `permissions:respond` | `(id: PermissionPromptId, allow: boolean)` | all |
 | `onPermissionPrompt` | permissions | event | `permissions:prompt` | `(payload: PermissionPromptPayload) => void` | all |
+| `mindfulRespond` | mindful | send | `mindful:respond` | `(action: 'continue' \| 'redirect')` | all |
+| `onMindfulPrompt` | mindful | event | `mindful:prompt` | `(payload: MindfulPromptPayload) => void` | all |
 | `reportChromeLayout` | layout | send | `chrome:layout` | `(height: number)` | all |
 | `reportIslandRect` | layout | send | `chrome:island-rect` | `(rect: IslandRectReport)` | all |
 | `onShieldAnchor` | layout | event | `overlay:shield-anchor` | `(payload: ShieldAnchorUpdate) => void` | all |
 | `onIslandProximity` | layout | event | `chrome:island-proximity` | `(payload: number) => void` | all |
 | `setTabLayout` | layout | invoke | `chrome:set-tab-layout` | `(layout: TabLayout) => Promise<TabLayout>` | all |
+| `openLayoutMenu` | layout | invoke | `chrome:open-layout-menu` | `(point: Point) => Promise<boolean>` | all |
 | `previewVerticalTabsWidth` | layout | send | `chrome:preview-vertical-tabs-width` | `(width: number)` | all |
 | `setVerticalTabsWidth` | layout | invoke | `chrome:set-vertical-tabs-width` | `(width: number) => Promise<number>` | all |
+| `setRailRevealed` | layout | send | `chrome:set-rail-revealed` | `(revealed: boolean)` | all |
+| `setRailAutoHide` | layout | invoke | `chrome:set-rail-auto-hide` | `(enabled: boolean) => Promise<boolean>` | all |
 | `onVerticalTabsWidth` | layout | event | `chrome:vertical-tabs-width` | `(payload: VerticalTabsMetrics) => void` | all |
 | `resizeGlance` | glance | send | `chrome:resize-glance` | `(point: Point)` | all |
 | `resetGlance` | glance | invoke | `chrome:reset-glance` | `() => Promise<number \| null>` | all |
@@ -59,6 +66,15 @@
 | `openIslandCommands` | island | send | `chrome:open-island-commands` | `()` | all |
 | `openIslandTyping` | island | send | `chrome:open-island-typing` | `(char: string)` | all |
 | `openFindBar` | island | send | `chrome:open-find` | `()` | all |
+| `pickPageColor` | island | send | `chrome:pick-page-color` | `()` | all |
+| `identifyPageFont` | island | send | `chrome:identify-page-font` | `()` | all |
+| `openAssistantPopup` | island | send | `chrome:open-assistant` | `()` | all |
+| `assistantAsk` | island | invoke | `assistant:ask` | `(question: string) => Promise<AssistantSummary>` | all |
+| `openMediaPopup` | island | send | `chrome:open-media` | `()` | all |
+| `openImage` | island | send | `chrome:open-image` | `()` | all |
+| `mediaState` | island | invoke | `media:state` | `() => Promise<MediaState>` | all |
+| `mediaControl` | island | invoke | `media:control` | `(action: string, seconds?: number) => Promise<boolean>` | all |
+| `openExternal` | island | send | `chrome:open-external` | `(url: string)` | all |
 | `openShieldPopover` | blocking | send | `chrome:open-shield` | `(anchor: ShieldAnchor)` | all |
 | `selectBlockingProvider` | blocking | invoke | `chrome:blocking-provider` | `(provider: string, restart?: boolean) => Promise<boolean>` | all |
 | `openBlockingPopup` | blocking | invoke | `chrome:blocking-popup` | `() => Promise<boolean>` | all |
@@ -70,6 +86,7 @@
 | `resolveDisplayPicker` | capture | send | `display-capture:picker-resolve` | `(choice: DisplayPickerChoice)` | all |
 | `openMainMenu` | window | invoke | `chrome:open-main-menu` | `(point: Point) => Promise<boolean>` | all |
 | `closeOverlay` | overlay | send | `overlay:close` | `(reason?: string)` | all |
+| `invokeContextMenu` | overlay | send | `overlay:context-action` | `(id: string)` | all |
 | `reportPanelDrawn` | overlay | send | `overlay:panel-drawn` | `()` | all |
 | `setWorkspaceSwitcherOpen` | workspaces | send | `chrome:workspace-switcher` | `(open: boolean)` | all |
 | `setOverlayDragState` | overlay | send | `overlay:drag-state` | `(active: boolean)` | all |
@@ -181,7 +198,25 @@ Connection claim for a committed URL. null in a payload means no claim (loading,
 
 Tab presentation; main ignores other values.
 
-`'island' \| 'vertical'`
+`'island' \| 'vertical' \| 'flyout' \| 'drawer' \| 'cards'`
+
+### `ChromeAppearance`
+
+Tab-chrome glass material; only frosted (translucent blur) remains.
+
+`'frosted'`
+
+### `CursorStyle`
+
+Selectable mouse cursor; system keeps the OS cursor, the others ship the Gupta cursor set.
+
+`'system' \| 'ink' \| 'snow' \| 'sunrise'`
+
+### `ChromeCustomization`
+
+Settings → Customize sliders projected to the chrome renderers; each is an integer in its own range, 100 is the neutral default.
+
+`{ glassStrength: number; chromeRadius: number; chromeOpacity: number; chromeGlow: number; chromeDensity: number }`
 
 ### `ThemePreference`
 
@@ -245,6 +280,15 @@ A pending permission prompt, built by the permission prompter in main.js.
 | `origin` | `string` |  |
 | `permission` | `string` | Electron permission name, such as media or geolocation. |
 | `mediaTypes` | `string[]` | Requested media types, per the prompter JSDoc in permissions.js. |
+
+### `MindfulPromptPayload`
+
+A pending mindful-pause open, pushed by main.js over the page pane.
+
+| Field | Type | Notes |
+| --- | --- | --- |
+| `host` | `string` | The lowercased listed host the user is about to open. |
+| `hasRedirect` | `boolean` | Whether a Settings redirect target is configured; shows the second button. |
 
 ### `TabCapture`
 
@@ -325,13 +369,30 @@ One tab in tabs:updated, projected by serializeTabs() in main.js. Main-only stat
 
 ### `TabGroup`
 
-A tab group. Groups have names, not colors.
+A tab group. Groups have names and an optional palette color.
 
 | Field | Type | Notes |
 | --- | --- | --- |
 | `id` | `GroupId` |  |
 | `name` | `string` |  |
 | `collapsed` | `boolean` |  |
+| `color` | `GroupColor \| null` | Display-only palette color id; null reads as uncolored. |
+
+### `GroupColor`
+
+Stable identifier for one tab-group palette slot (values mirror src/main/group-colors.js).
+
+`'grey' \| 'blue' \| 'teal' \| 'green' \| 'yellow' \| 'orange' \| 'red' \| 'pink' \| 'purple'`
+
+### `DropGroupRequest`
+
+The dot-drop handoff: the dragged tab, the dot it landed on, and the window-relative drop point.
+
+| Field | Type | Notes |
+| --- | --- | --- |
+| `sourceId` | `TabId` |  |
+| `targetId` | `TabId` |  |
+| `point` | `Point` |  |
 
 ### `ClosedEntrySummary`
 
@@ -441,11 +502,18 @@ Result of getAllTabs, built by the tabs:get-all handler in main.js.
 | `groups` | `TabGroup[]` |  |
 | `closed` | `ClosedEntrySummary[]` |  |
 | `tabLayout` | `TabLayout` |  |
+| `tabLayoutsEnabled` | `boolean` | Beta gate mirror: switchable tab layouts are opt-in; chrome hides its switch affordances while false. |
+| `chromeAppearance` | `ChromeAppearance` |  |
+| `chromeCustomization` | `ChromeCustomization` |  |
+| `cursorStyle` | `CursorStyle` |  |
+| `accentColor` | `string \| null` | Hex accent color a renderer paints chrome highlights with; null = theme default. |
 | `verticalTabsWidth` | `number` |  |
 | `verticalTabsPreferredWidth` | `number` |  |
 | `verticalTabsMinWidth` | `number` |  |
 | `verticalTabsMaxWidth` | `number` |  |
 | `verticalTabsDefaultWidth` | `number` |  |
+| `verticalTabsCollapsed` | `boolean` |  |
+| `verticalTabsCollapsedWidth` | `number` |  |
 
 ### `TabsUpdatedPayload`
 
@@ -459,6 +527,11 @@ The tabs:updated broadcast, built by currentTabsPayload() in main.js.
 | `groups` | `TabGroup[]` |  |
 | `closed` | `ClosedEntrySummary[]` |  |
 | `tabLayout` | `TabLayout` |  |
+| `tabLayoutsEnabled` | `boolean` | Beta gate mirror: switchable tab layouts are opt-in; chrome hides its switch affordances while false. |
+| `chromeAppearance` | `ChromeAppearance` |  |
+| `chromeCustomization` | `ChromeCustomization` |  |
+| `cursorStyle` | `CursorStyle` |  |
+| `accentColor` | `string \| null` |  |
 | `adblockEnabled` | `boolean` |  |
 | `shieldPopover` | `ShieldPopover \| null` |  |
 | `captureChip` | `CaptureChip` |  |
@@ -469,6 +542,10 @@ The tabs:updated broadcast, built by currentTabsPayload() in main.js.
 | `verticalTabsMinWidth` | `number` |  |
 | `verticalTabsMaxWidth` | `number` |  |
 | `verticalTabsDefaultWidth` | `number` |  |
+| `verticalTabsCollapsed` | `boolean` |  |
+| `verticalTabsCollapsedWidth` | `number` |  |
+| `railAutoHide` | `boolean` | Whether the vertical rail sleeps as a thin reveal strip when not hovered or focused. |
+| `railCollapsed` | `boolean` | Whether the rail is currently asleep. False when auto-hide is off or the layout is not vertical. |
 
 ### `ShieldAnchorUpdate`
 
@@ -490,6 +567,8 @@ Vertical tab rail widths, from verticalTabsMetrics() in main.js.
 | `verticalTabsMinWidth` | `number` |  |
 | `verticalTabsMaxWidth` | `number` |  |
 | `verticalTabsDefaultWidth` | `number` |  |
+| `verticalTabsCollapsed` | `boolean` |  |
+| `verticalTabsCollapsedWidth` | `number` |  |
 
 ### `GlanceLayout`
 
@@ -626,7 +705,7 @@ Download activity for the strip, from downloadsActivity() in downloads.js.
 
 Overlay modes; every showOverlay() call in main.js passes one of these literals.
 
-`'panel' \| 'palette' \| 'find' \| 'shield' \| 'capture' \| 'glance' \| 'display-share' \| 'spaces'`
+`'panel' \| 'palette' \| 'find' \| 'shield' \| 'capture' \| 'glance' \| 'display-share' \| 'spaces' \| 'switcher' \| 'assistant' \| 'media'`
 
 ### `ShieldTrigger`
 
@@ -734,6 +813,17 @@ A history entry, from listHistory() in history.js: the stored visit plus the sit
 | `title` | `string` | The page title, or the URL when the page had none. |
 | `visitedAt` | `number` | Epoch milliseconds of the latest visit. |
 | `favicon` | `string \| null` | A sanitized PNG data URL, or null. |
+
+### `AssistantSummary`
+
+A Wikipedia quick-summary result. Either {title, extract, url} or exactly one error reason; the renderer shows its own localized text for the reasons.
+
+| Field | Type | Notes |
+| --- | --- | --- |
+| `title?` | `string` | The Wikipedia page title. |
+| `extract?` | `string` | The plain-text summary extract. |
+| `url?` | `string` | The canonical article URL. |
+| `error?` | `string` | 'again' (no such page or bad term) or 'error' (service or network failure). |
 
 ### `FavoriteItem`
 
@@ -910,3 +1000,17 @@ The overlay's answer to the screen-share picker, read by display-capture-picker.
 | `sourceId?` | `string \| null` | The chosen source. Ignored on Linux, where the system portal chooses. |
 | `computerAudioApproved?` | `boolean` | Only honored when the page asked for audio. |
 | `cancelled?` | `boolean` | true cancels the request. The overlay cancels through closeOverlay instead. |
+
+### `MediaState`
+
+State of the active tab's first HTML5 media element.
+
+| Field | Type | Notes |
+| --- | --- | --- |
+| `present` | `boolean` | Whether a media element was found. |
+| `title` | `string` | Track title from the element or media session metadata. |
+| `artist` | `string` | Artist from media session metadata. |
+| `src` | `string` | Current media source URL. |
+| `duration` | `number` | Duration in seconds, or 0 when unknown. |
+| `currentTime` | `number` | Playback position in seconds. |
+| `paused` | `boolean` | True while playback is paused. |

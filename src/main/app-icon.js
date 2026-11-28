@@ -27,7 +27,7 @@ function windowsDevelopmentIconPath({
   projectRoot = path.join(__dirname, '../..'),
 }) {
   if (platform !== 'win32' || app.isPackaged) return null;
-  return path.join(projectRoot, 'build/windows-icons/icon-sunrise.ico');
+  return path.join(projectRoot, 'build/windows-icons/icon-gupta.ico');
 }
 
 /**

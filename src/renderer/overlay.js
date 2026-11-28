@@ -12,6 +12,7 @@
   const modShiftKey = isMac ? '⌘⇧' : `${keyWord(blancI18n.t('key.ctrl'))}+${keyWord(blancI18n.t('key.shift'))}+`;
 
   const backdrop = document.getElementById('backdrop');
+  const contextMenuEl = document.getElementById('contextMenu');
   const panelAnchor = document.getElementById('panelAnchor');
   const islandPanel = document.getElementById('islandPanel');
   const addressInput = document.getElementById('addressInput');
@@ -94,9 +95,31 @@
   const glancePickerState = document.getElementById('glancePickerState');
   const glancePickerClose = document.getElementById('glancePickerClose');
   const glancePickerLive = document.getElementById('glancePickerLive');
+  const mruSwitcherEl = document.getElementById('mruSwitcher');
+  const mruList = document.getElementById('mruList');
+  const assistantPop = document.getElementById('assistantPop');
+  const assistantLog = document.getElementById('assistantLog');
+  const assistantInput = document.getElementById('assistantInput');
+  const assistantForm = document.getElementById('assistantForm');
+  const assistantAskBtn = document.getElementById('assistantAskBtn');
+  const mediaPop = document.getElementById('mediaPop');
+  const mediaEmpty = document.getElementById('mediaEmpty');
+  const mediaBody = document.getElementById('mediaBody');
+  const mediaTitle = document.getElementById('mediaTitle');
+  const mediaArtist = document.getElementById('mediaArtist');
+  const mediaSeek = document.getElementById('mediaSeek');
+  const mediaTime = document.getElementById('mediaTime');
+  const mediaDuration = document.getElementById('mediaDuration');
+  const mediaToggle = document.getElementById('mediaToggle');
+  const mediaCloseBtn = document.getElementById('mediaCloseBtn');
+  let mediaTimer = 0;
+  let mediaBuffering = false;
+  let assistantBusy = false;
+  let assistantRequestGeneration = 0;
+  let assistantThread = [];
 
   let state = { tabs: [], activeTabId: null, glanceTabId: null, groups: [], closed: [] };
-  /** @type {null | 'panel' | 'palette' | 'glance' | 'find' | 'shield' | 'capture' | 'spaces'} */
+  /** @type {null | 'panel' | 'palette' | 'glance' | 'find' | 'shield' | 'capture' | 'spaces' | 'assistant'} */
   let mode = null;
   let glancePickerPurpose = null;
   let glancePickerSelectedId = null;
@@ -305,10 +328,10 @@
 
   function addressDisplayValue(tab) {
     if (!tab) return '';
-    if (tab.url.startsWith('blanc://newtab') || tab.url.startsWith('file://')) return '';
+    if (tab.url.startsWith('gupta://newtab') || tab.url.startsWith('file://')) return '';
     // The error page carries the failed URL in its query — show that, so
     // the user sees (and can edit/retry) the address they typed.
-    if (tab.url.startsWith('blanc://error')) {
+    if (tab.url.startsWith('gupta://error')) {
       try {
         return new URL(tab.url).searchParams.get('url') || tab.url;
       } catch {
@@ -334,10 +357,10 @@
    * "www." carries in a list this dense), page name for internal ones,
    * empty for a blank new tab. */
   function tabDomain(tab) {
-    if (!tab?.url || tab.url.startsWith('blanc://newtab')) return '';
+    if (!tab?.url || tab.url.startsWith('gupta://newtab')) return '';
     try {
       const u = new URL(viewSourceTarget(tab.url) ?? tab.url);
-      return u.protocol === 'blanc:' ? `blanc://${u.host}` : u.host.replace(/^www\./, '');
+      return u.protocol === 'gupta:' ? `gupta://${u.host}` : u.host.replace(/^www\./, '');
     } catch {
       return tab.url;
     }
@@ -359,7 +382,7 @@
     el.style.backgroundImage = '';
     el.textContent = '';
     if (!tab || tab.isLoading) return;
-    if (tab.url.startsWith('blanc://')) {
+    if (tab.url.startsWith('gupta://')) {
       // CSS supplies the reviewed internal-page artwork consistently across
       // the resting pill, glance picker, overlay rows, and dot peeks.
       el.classList.add('internal');
@@ -562,6 +585,8 @@
     panelSiteInfo.setAttribute('aria-expanded', String(visible && siteInfoOpen));
     if (!visible) siteInfoOpen = false;
 
+    const layoutsEnabled = state.tabLayoutsEnabled === true;
+    footerTabLayout.hidden = !layoutsEnabled;
     const verticalTabsActive = state.tabLayout === 'vertical';
     footerTabLayout.title = verticalTabsActive
       ? blancI18n.t('rail.islandLayout')
@@ -774,7 +799,11 @@
   /** "work — 3  ⌘1": click folds/unfolds. Collapsed groups are this one line. */
   function groupHeaderRow(group, count, clusterIndex) {
     const row = document.createElement('div');
-    row.className = 'island-ghead';
+    row.className =
+      'island-ghead' +
+      // The group's palette color shows as a small dot before the name (the
+      // same vocabulary the resting pill's hairlines use).
+      (group.color ? ` group-${group.color}` : '');
     row.innerHTML = `${CARET}<span class="ghead-name"></span><span class="ghead-n"></span><span class="ghead-kbd">${modKey}${clusterIndex + 1}</span>`;
     row.querySelector('.caret').classList.toggle('open', !group.collapsed);
     row.querySelector('.ghead-name').textContent = group.name;
@@ -927,7 +956,7 @@
   }
 
   const COMMANDS = [
-    // Also listed on blanc://shortcuts/ — update SLASH_COMMANDS in
+    // Also listed on gupta://shortcuts/ — update SLASH_COMMANDS in
     // pages/shortcuts.js when adding or changing a command here.
     { cmd: '/favorites', hint: blancI18n.t('slash.favorites.hint'), run: () => window.browserAPI.openPage('bookmarks') },
     { cmd: '/bring-tabs', hint: blancI18n.t('slash.bringTabs.hint'), run: () => window.browserAPI.openPage('tab-import') },
@@ -971,7 +1000,6 @@
       const requested = (input ?? '').replace(/^\/theme\s*/, '').trim();
       window.browserAPI.cycleTheme(requested || null);
     } },
-    { cmd: '/patron', hint: blancI18n.t('slash.patron.hint'), run: () => window.browserAPI.openPage('settings', 'patron') },
     // /workspace was the command before the Blanc Spaces rename; it still works.
     { cmd: '/space', hint: blancI18n.t('slash.space.hint'), aliases: ['/workspace'], keepOverlay: true, clearInput: true, run: runWorkspaceCommand },
   ];
@@ -1613,7 +1641,9 @@
         wrap.append(...furniture);
         rows.push(wrap);
       }
+      islandDrag?.flipCapture?.();
       islandList.replaceChildren(...rows);
+      islandDrag?.flipApply?.();
       // Only the resting tab list preserves row focus; the "/" command and
       // switcher branches drive focus from the input, not the rows.
       restoreRowFocus(rowAnchor);
@@ -1753,7 +1783,142 @@
 
   // --- Mode switching (driven by main via overlay:show / overlay:hide) ---
 
+  // --- HTML context menu (page right-click) -------------------------------
+  // Main sends a flat descriptor (labels, ids, accelerators); the click
+  // closures never leave the main process. Keeping it in the overlay means it
+  // inherits the app theme, typography, radius and shadow for free.
+  function contextMenuButtons() {
+    return [...contextMenuEl.querySelectorAll('.context-menu-item:not(:disabled)')];
+  }
+
+  function focusContextMenuItem(step) {
+    const buttons = contextMenuButtons();
+    if (!buttons.length) return;
+    const current = buttons.indexOf(document.activeElement);
+    const next = current < 0 ? 0 : (current + step + buttons.length) % buttons.length;
+    buttons[next].focus();
+  }
+
+  function clearContextMenu() {
+    contextMenuEl.replaceChildren();
+    contextMenuEl.hidden = true;
+    contextMenuEl.style.left = '';
+    contextMenuEl.style.top = '';
+  }
+
+  function renderContextMenu(purpose) {
+    contextMenuEl.replaceChildren();
+    const items = Array.isArray(purpose?.items) ? purpose.items : [];
+    for (const item of items) {
+      if (item.type === 'separator') {
+        const line = document.createElement('div');
+        line.className = 'context-menu-separator';
+        line.setAttribute('role', 'separator');
+        contextMenuEl.appendChild(line);
+        continue;
+      }
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'context-menu-item';
+      button.setAttribute('role', 'menuitem');
+      button.dataset.id = item.id;
+      if (item.enabled === false) button.disabled = true;
+      if (item.checked === true) {
+        button.classList.add('context-menu-item-checked');
+        button.setAttribute('aria-checked', 'true');
+      }
+      const label = document.createElement('span');
+      label.className = 'context-menu-label';
+      label.textContent = item.label ?? '';
+      button.appendChild(label);
+      if (item.accelerator) {
+        const key = document.createElement('kbd');
+        key.className = 'context-menu-key';
+        key.textContent = item.accelerator;
+        button.appendChild(key);
+      }
+      button.addEventListener('click', () => {
+        if (item.enabled === false) return;
+        window.browserAPI.invokeContextMenu(item.id);
+      });
+      contextMenuEl.appendChild(button);
+    }
+    contextMenuEl.hidden = false;
+    // Measure only after unhiding, then clamp inside the window so a
+    // right-click near an edge still shows every entry.
+    const rect = contextMenuEl.getBoundingClientRect();
+    const margin = 8;
+    const anchorX = Number.isFinite(purpose?.x) ? purpose.x : margin;
+    const anchorY = Number.isFinite(purpose?.y) ? purpose.y : margin;
+    const maxX = Math.max(margin, window.innerWidth - rect.width - margin);
+    const maxY = Math.max(margin, window.innerHeight - rect.height - margin);
+    contextMenuEl.style.left = `${Math.round(Math.min(Math.max(margin, anchorX), maxX))}px`;
+    contextMenuEl.style.top = `${Math.round(Math.min(Math.max(margin, anchorY), maxY))}px`;
+    contextMenuButtons()[0]?.focus();
+  }
+
+  contextMenuEl.addEventListener('keydown', (event) => {
+    if (event.key === 'ArrowDown') { event.preventDefault(); focusContextMenuItem(1); }
+    else if (event.key === 'ArrowUp') { event.preventDefault(); focusContextMenuItem(-1); }
+    else if (event.key === 'Home') { event.preventDefault(); contextMenuButtons()[0]?.focus(); }
+    else if (event.key === 'End') { event.preventDefault(); contextMenuButtons().at(-1)?.focus(); }
+  });
+
+  const MEDIA_PLAY_ICON = '<svg viewBox="0 0 16 16"><path d="M5.5 3.5 12 8l-6.5 4.5z"/></svg>';
+  const MEDIA_PAUSE_ICON = '<svg viewBox="0 0 16 16"><path d="M5.5 3.5h2v9h-2zM8.5 3.5h2v9h-2z"/></svg>';
+
+  function formatMediaTime(seconds) {
+    const total = Number.isFinite(seconds) && seconds > 0 ? Math.floor(seconds) : 0;
+    const minutes = Math.floor(total / 60);
+    return `${minutes}:${String(total % 60).padStart(2, '0')}`;
+  }
+
+  function renderMedia(snapshot) {
+    const present = snapshot?.present === true;
+    mediaEmpty.hidden = present;
+    mediaBody.hidden = !present;
+    if (!present) return;
+    mediaTitle.textContent = snapshot.title || snapshot.src || blancI18n.t('media.title');
+    mediaArtist.textContent = snapshot.artist || '';
+    if (!mediaBuffering) {
+      mediaSeek.max = String(snapshot.duration || 100);
+      mediaSeek.value = String(snapshot.currentTime || 0);
+      mediaSeek.disabled = !snapshot.duration;
+      mediaTime.textContent = formatMediaTime(snapshot.currentTime);
+    }
+    mediaDuration.textContent = formatMediaTime(snapshot.duration);
+    mediaToggle.innerHTML = snapshot.paused ? MEDIA_PLAY_ICON : MEDIA_PAUSE_ICON;
+    const label = blancI18n.t(snapshot.paused ? 'media.play' : 'media.pause');
+    mediaToggle.setAttribute('aria-label', label);
+    mediaToggle.title = label;
+  }
+
+  async function refreshMedia() {
+    if (mode !== 'media') return;
+    try {
+      renderMedia(await window.browserAPI.mediaState());
+    } catch {
+      renderMedia(null);
+    }
+  }
+
+  function stopMediaPolling() {
+    if (mediaTimer) clearInterval(mediaTimer);
+    mediaTimer = 0;
+    mediaBuffering = false;
+  }
+
+  async function controlMedia(action, seconds) {
+    try {
+      await window.browserAPI.mediaControl(action, seconds);
+    } catch {
+      return;
+    }
+    await refreshMedia();
+  }
+
   function applyMode(next, prefill, purpose) {
+    if (next !== 'media') stopMediaPolling();
     const reshow = mode === next;
     // A press the overlay never saw released (dismissed mid-click) must not
     // leave the list frozen behind a stale hold.
@@ -1769,7 +1934,11 @@
     document.body.dataset.mode = next ?? '';
     document.body.dataset.glancePurpose = glancePickerPurpose ?? '';
     if (next !== 'panel' && next !== 'palette' && next !== 'spaces') closeWorkspaceSwitcher();
-    backdrop.hidden = next !== 'panel' && next !== 'palette';
+    mruSwitcherEl.hidden = next !== 'switcher';
+    backdrop.hidden = next !== 'panel' && next !== 'palette' && next !== 'switcher'
+      && next !== 'context-menu';
+    if (next === 'context-menu') renderContextMenu(purpose);
+    else clearContextMenu();
     panelAnchor.hidden = next !== 'panel' && next !== 'palette';
     findBar.hidden = next !== 'find';
     if (next !== 'shield' || !reshow) resetShieldChoice();
@@ -1779,6 +1948,8 @@
     displayShareBackdrop.hidden = next !== 'display-share';
     if (next !== 'display-share') displayShareModel = null;
     glancePickerEl.hidden = next !== 'glance';
+    assistantPop.hidden = next !== 'assistant';
+    mediaPop.hidden = next !== 'media';
 
     if (next === 'panel' || next === 'palette') {
       if (!reshow) {
@@ -1847,6 +2018,8 @@
       }
       renderGlancePicker({ announce: !reshow });
       glancePickerInput.focus();
+    } else if (next === 'switcher') {
+      renderMruSwitcher(purpose);
     } else if (next === 'spaces') {
       // The menu is the whole overlay here; data refreshes behind the first paint.
       refreshSwitcherData();
@@ -1859,8 +2032,149 @@
     } else if (next === 'capture') {
       renderCapturePop();
       capturePopRows.querySelector('.capture-pop-stop, .display-share-stop')?.focus();
+    } else if (next === 'assistant') {
+      renderAssistant(assistantBusy || assistantVerifyBusy);
+      assistantInput.focus();
+    } else if (next === 'media') {
+      stopMediaPolling();
+      renderMedia(null);
+      refreshMedia();
+      mediaTimer = setInterval(refreshMedia, 500);
+      mediaToggle.focus();
     }
   }
+
+  // MRU switcher rows: the ids (recency order) come from the overlay:show
+  // purpose; titles/favicons render from the tabs broadcast this document
+  // already holds, exactly like the panel's list rows.
+  // Real rows, capped hard at nine (same as main's object budget).
+  function renderMruSwitcher(purpose) {
+    const ids = Array.isArray(purpose?.ids) ? purpose.ids : [];
+    let index = purpose?.index ?? 0;
+    const known = new Set(state.tabs.map((t) => t.id));
+    const entries = ids.filter((id) => known.has(id)).slice(0, 9);
+    if (index >= entries.length) index = Math.max(0, entries.length - 1);
+    mruList.replaceChildren();
+    entries.forEach((id, i) => {
+      const tab = state.tabs.find((t) => t.id === id);
+      if (!tab) return;
+      const li = document.createElement('li');
+      const row = document.createElement('button');
+      row.className = 'mru-row' + (i === index ? ' selected' : '');
+      row.setAttribute('role', 'option');
+      row.setAttribute('aria-selected', String(i === index));
+      if (i === index) row.dataset.i18nIgnore = 'aria-label'; // selected state
+      row.type = 'button';
+      const faviconWrap = document.createElement('span');
+      faviconWrap.className = 'row-favicon-wrap';
+      const favicon = document.createElement('span');
+      setFavicon(favicon, tab);
+      faviconWrap.append(favicon);
+      const label = tab.isLoading ? blancI18n.t('tab.loading') : tab.title || blancI18n.t('tab.untitled');
+      const title = document.createElement('span');
+      title.className = 'row-title';
+      title.textContent = label;
+      if (tab.title && !tab.isLoading) title.dataset.i18nIgnore = ''; // a page title is data
+      row.setAttribute('aria-label', label);
+      if (tab.title && !tab.isLoading) row.dataset.i18nIgnore = '';
+      // Commit with a click too; main resolves the hold immediately.
+      row.addEventListener('click', () => {
+        window.browserAPI.switchTab(tab.id);
+        window.browserAPI.closeOverlay();
+      });
+      li.append(row);
+      mruList.append(li);
+    });
+    // The commit lands the real focus change; this card is a visual hold —
+    // no live region, no focus() (the OS modifier is still down).
+  }
+
+  // --- Quick ask (top-right bot button) ---
+
+  const ASSISTANT_THREAD_LIMIT = 8; // last four question/answer pairs
+  function assistantPairNode(entry) {
+    const pair = document.createElement('div');
+    pair.className = 'assistant-pair';
+    const q = document.createElement('div');
+    q.className = 'assistant-q';
+    q.textContent = entry.q;
+    q.dataset.i18nIgnore = '';
+    pair.append(q);
+    const a = document.createElement('div');
+    if (entry.v) {
+      // A selection verification waiting for its verdict.
+      a.className = 'assistant-a pending';
+      a.textContent = '…';
+      a.setAttribute('aria-hidden', 'true');
+    } else if (entry.error) {
+      a.className = 'assistant-a error';
+      a.textContent = blancI18n.t('assistant.error');
+    } else {
+      a.className = 'assistant-a';
+      a.textContent = entry.a;
+      a.dataset.i18nIgnore = '';
+    }
+    pair.append(a);
+    return pair;
+  }
+
+  function renderAssistant(pending) {
+    const rows = assistantThread.slice(-ASSISTANT_THREAD_LIMIT).map(assistantPairNode);
+    const lastEntry = assistantThread[assistantThread.length - 1];
+    // A pending verify pair already renders its own '…' — don't double it.
+    if (pending && !lastEntry?.v) {
+      const a = document.createElement('div');
+      a.className = 'assistant-a pending';
+      a.textContent = '…';
+      a.setAttribute('aria-hidden', 'true');
+      rows.push(a);
+    }
+    assistantLog.replaceChildren(...rows);
+    assistantLog.scrollTop = assistantLog.scrollHeight;
+    assistantAskBtn.disabled = assistantBusy || assistantVerifyBusy;
+    assistantInput.disabled = assistantBusy || assistantVerifyBusy;
+  }
+
+  assistantForm.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    if (assistantBusy) return;
+    const question = assistantInput.value.trim();
+    if (!question) return;
+    const generation = ++assistantRequestGeneration;
+    assistantBusy = true;
+    assistantInput.value = '';
+    renderAssistant(true);
+    let reply;
+    try {
+      reply = await window.browserAPI.assistantAsk(question);
+    } catch {
+      reply = { error: 'error' };
+    }
+    if (generation !== assistantRequestGeneration) return;
+    assistantBusy = false;
+    if (mode === 'assistant') {
+      assistantThread.push(reply?.answer ? { q: question, a: reply.answer } : { q: question, error: true });
+      renderAssistant();
+      assistantInput.focus();
+    }
+  });
+  document.getElementById('assistantCloseBtn').addEventListener('click', () => window.browserAPI.closeOverlay('cancel'));
+  mediaCloseBtn.addEventListener('click', () => window.browserAPI.closeOverlay('cancel'));
+  mediaToggle.addEventListener('click', () => controlMedia('toggle'));
+  mediaSeek.addEventListener('pointerdown', () => { mediaBuffering = true; });
+  mediaSeek.addEventListener('pointerup', () => { mediaBuffering = false; });
+  mediaSeek.addEventListener('input', () => { mediaTime.textContent = formatMediaTime(Number(mediaSeek.value)); });
+  mediaSeek.addEventListener('change', () => {
+    mediaBuffering = false;
+    controlMedia('seek', Number(mediaSeek.value));
+  });
+
+  // --- One-click selection verification (context-menu item) ---
+
+  let assistantVerifyBusy = false;
+
+  // Selection verification is not wired into the bridge yet; without the
+  // listeners this state stays idle and the rest of the overlay still boots.
 
   // Static glyph geometry, built via the namespace API — never innerHTML, so
   // row data (host names are site-controlled text) can't ever ride into
@@ -2043,7 +2357,7 @@
   shieldPopDarkToggle.addEventListener('click', () => {
     window.browserAPI.toggleDarkSiteOnActiveSite();
   });
-  function providerName(provider) { return provider === 'ublock-origin' ? 'uBlock Origin' : 'Blanc Blocker'; }
+  function providerName(provider) { return provider === 'ublock-origin' ? 'uBlock Origin' : 'Gupta Blocker'; }
 
   function resetShieldChoice() {
     shieldSaveGeneration += 1;
@@ -2270,6 +2584,29 @@
       morphPanelFromPill(pillRect);
       reportPanelDrawn();
     }
+    // Native focus can settle after the show IPC: the click that opened the
+    // panel may hand focus back to the page view, leaving the address field
+    // visibly ready but deaf to the keyboard. Re-assert it once the frame is
+    // laid out unless the panel deliberately handed focus to an editor.
+    if (next === 'panel' || next === 'palette') {
+      requestAnimationFrame(() => {
+        if (mode !== next) return;
+        if (workspacePopoverEditing() || pendingPostImportWorkspacePrompt) return;
+        if (document.activeElement === addressInput) return;
+        const active = document.activeElement;
+        if (active && active !== document.body
+            && active.matches?.('input, textarea, [contenteditable="true"]')) return;
+        addressInput.focus();
+      });
+    }
+  });
+  // The OS can move keyboard focus back into the overlay after a menu closes
+  // or the window is reactivated without restoring the DOM focus inside it.
+  window.addEventListener('focus', () => {
+    if ((mode === 'panel' || mode === 'palette')
+        && document.activeElement === document.body) {
+      addressInput.focus();
+    }
   });
   // Main's overlay before-input owns Escape; when the workspace popover is
   // open it forwards here instead of hideOverlay so editors dismiss first.
@@ -2325,6 +2662,7 @@
   }
 
   window.browserAPI.onOverlayHide((payload) => {
+    stopMediaPolling();
     islandDrag.cancel();
     drawnGeneration += 1;
     const retracting = payload?.retract && (mode === 'panel' || mode === 'palette')
@@ -2343,6 +2681,7 @@
     document.body.dataset.mode = '';
     document.body.dataset.glancePurpose = '';
     backdrop.hidden = true;
+    clearContextMenu();
     if (retracting) {
       // The anchor stays up until the panel has shrunk away. pointer-events
       // are dropped in CSS so the page underneath is clickable straight away.
@@ -2357,6 +2696,10 @@
     shieldPopPointer.hidden = true;
     shieldConnected = false;
     glancePickerEl.hidden = true;
+    assistantPop.hidden = true;
+    assistantInput.value = '';
+    assistantInput.disabled = false;
+    assistantAskBtn.disabled = assistantBusy;
     inputTouched = false;
     siteInfoOpen = false;
     commandResultGeneration += 1;
@@ -2638,6 +2981,7 @@
   window.browserAPI.onTabsUpdated((payload) => {
     const activeTabChanged = payload.activeTabId !== state.activeTabId;
     state = payload;
+    window.blancChromeAppearance?.apply(payload);
     islandDrag.notePayload(payload);
     if (mode === 'panel' || mode === 'palette') {
       if (!inputTouched) addressInput.value = addressDisplayValue(activeTab());

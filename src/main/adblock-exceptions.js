@@ -4,7 +4,7 @@ const MUTATION_OBSERVER_CHANNEL = '@ghostery/adblocker/is-mutation-observer-enab
 /**
  * The exception-list hostname for a URL, or null when it has none to match.
  * Only http(s) pages have one: exceptions exist to let a *website* serve ads,
- * so a `blanc://`/`devtools://` page must never match the list — otherwise
+ * so a `gupta://`/`devtools://` page must never match the list — otherwise
  * "/allow-ads" on a new tab files a bogus "newtab" exception that then
  * quietly disables cosmetic filtering on the internal pages.
  */

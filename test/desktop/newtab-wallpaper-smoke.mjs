@@ -29,7 +29,7 @@ const openCustomize = async (target) => {
 };
 try {
   app = await _electron.launch({ chromiumSandbox: true, args: [path.resolve('.'), `--user-data-dir=${profile}`], env: { ...env, BLANC_TEST: '1', BLANC_TEST_UNCAUGHT_LOG: uncaught } });
-  const page = await waitForValue(async () => (await app.windows()).find((p) => p.url() === 'blanc://newtab/'), Boolean, 'new tab');
+  const page = await waitForValue(async () => (await app.windows()).find((p) => p.url() === 'gupta://newtab/'), Boolean, 'new tab');
   const footerToggle = page.getByRole('button', { name: 'Time-of-day wallpaper', exact: true });
   await page.waitForLoadState('domcontentloaded'); // found by URL while <head> scripts may still load
   await page.waitForFunction(() => !document.getElementById('dynamicWallpaperToggle').disabled);
@@ -50,14 +50,14 @@ try {
     'footer enables the free setting without Patron');
   assert.equal(JSON.parse(fs.readFileSync(path.join(`${profile}-Dev`, 'settings.json'))).usagePing, false);
   await app.evaluate(({ BrowserWindow }) => BrowserWindow.getAllWindows()[0].setContentSize(1200, 820));
-  const privateId = await callTestHook(app, 'openTab', ['blanc://newtab/?private=1', { private: true }]);
-  const privatePage = await waitForValue(async () => (await app.windows()).find((p) => p.url() === 'blanc://newtab/?private=1'), Boolean, 'private start page');
+  const privateId = await callTestHook(app, 'openTab', ['gupta://newtab/?private=1', { private: true }]);
+  const privatePage = await waitForValue(async () => (await app.windows()).find((p) => p.url() === 'gupta://newtab/?private=1'), Boolean, 'private start page');
   // The page is found by URL while its <head> scripts may still be loading, so
   // document.body can be null until the DOM is parsed.
   await privatePage.waitForLoadState('domcontentloaded');
   await privatePage.waitForFunction(() => document.body.dataset.wallpaperPhase);
   await page.waitForFunction(() => document.body.dataset.wallpaperVisible === 'false');
-  const publicId = (await callTestHook(app, 'state')).tabs.find((tab) => tab.url === 'blanc://newtab/').id;
+  const publicId = (await callTestHook(app, 'state')).tabs.find((tab) => tab.url === 'gupta://newtab/').id;
   for (const style of ['light', 'dark', 'private']) {
     const current = style === 'private' ? privatePage : page;
     await callTestHook(app, 'activateTab', [style === 'private' ? privateId : publicId, true]);
@@ -193,7 +193,7 @@ try {
     && document.body.dataset.wallpaperPhase);
   await callTestHook(app, 'activateTab', [privateId, true]);
   await callTestHook(app, 'openSettings');
-  const sheet = await waitForValue(async () => (await app.windows()).find((p) => p.url() === 'blanc://settings/'), Boolean, 'settings sheet');
+  const sheet = await waitForValue(async () => (await app.windows()).find((p) => p.url() === 'gupta://settings/'), Boolean, 'settings sheet');
   const toggle = sheet.locator('#newtabDynamicWallpaper');
   await toggle.waitFor({ state: 'visible' });
   assert.equal(await toggle.isEnabled(), true, 'free setting is enabled without Patron');
@@ -245,7 +245,7 @@ try {
   assert.equal((await privatePage.evaluate(() => window.bowserPages.start.data())).dynamicWallpaperEnabled, true);
   if (process.platform === 'darwin') {
     const contentsId = await app.evaluate(({ webContents }) => webContents.getAllWebContents()
-      .find((wc) => wc.getURL() === 'blanc://newtab/?private=1').id);
+      .find((wc) => wc.getURL() === 'gupta://newtab/?private=1').id);
     const closedWindowId = await app.evaluate(({ BrowserWindow }) => {
       const window = BrowserWindow.getAllWindows()[0];
       const id = window.id;
@@ -269,7 +269,7 @@ try {
       && document.body.dataset.wallpaperPhase === 'dawn');
     assert.equal(await privatePage.evaluate(() => wallpaperMinuteTimers.size), 1, 'Dock reopen refreshes time and starts one timer');
     assert.equal(await app.evaluate(({ webContents }, id) => webContents.fromId(id)?.getURL(), contentsId),
-      'blanc://newtab/?private=1', 'Dock reopen preserves the same start-page WebContents');
+      'gupta://newtab/?private=1', 'Dock reopen preserves the same start-page WebContents');
   }
   console.log(`newtab-wallpaper-smoke PASS: free entitlement, 48 rendered combinations, footer mouse/keyboard toggles in all layouts and styles, 60 responsive footer placement checks, on/off opacity fades and rapid reversal, reduced-motion settlement, persistence and Settings parity, strict footer IPC, main-owned hidden-tab visibility, live opt-in/out and resume status${process.platform === 'darwin' ? ', Dock close/reopen timer suspension' : ''}`);
 } finally {

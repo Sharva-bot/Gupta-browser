@@ -1,7 +1,7 @@
 'use strict';
 // F41 Blanc Spaces redesign: the Island's space mark, the Spaces menu opened
 // from it, live editing, Undo, keyboard use, Reduce Motion and the Quick
-// Switcher. Spaces and Patron state are reset between scenarios by the
+// Switcher. Spaces state is reset between scenarios by the
 // global Before hook.
 const assert = require('node:assert/strict');
 const { After, Given, When, Then } = require('@cucumber/cucumber');

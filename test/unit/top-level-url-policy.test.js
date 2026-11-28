@@ -9,14 +9,14 @@ const {
 
 test('active and local top-level schemes fail closed', () => {
   for (const url of [
-    'blanc-chrome://index/',
+    'gupta-chrome://index/',
     'file:///etc/passwd',
     'data:text/html,hello',
     'javascript:alert(1)',
     'vbscript:msgbox(1)',
   ]) assert.equal(isForbiddenTopLevelUrl(url), true, url);
 
-  for (const url of ['https://example.com/', 'http://localhost/', 'blanc://newtab/']) {
+  for (const url of ['https://example.com/', 'http://localhost/', 'gupta://newtab/']) {
     assert.equal(isForbiddenTopLevelUrl(url), false, url);
   }
 });
@@ -25,12 +25,12 @@ test('homepage accepts only web URLs and the exact start-page surface', () => {
   assert.equal(normalizeHomepage(''), '');
   assert.equal(normalizeHomepage('https://example.com/a'), 'https://example.com/a');
   assert.equal(normalizeHomepage('http://localhost:3000'), 'http://localhost:3000/');
-  assert.equal(normalizeHomepage('blanc://newtab/'), 'blanc://newtab/');
+  assert.equal(normalizeHomepage('gupta://newtab/'), 'gupta://newtab/');
   for (const value of [
     'file:///tmp/start.html',
     'data:text/html,hello',
     'javascript:alert(1)',
-    'blanc://settings/',
+    'gupta://settings/',
     'not a URL',
-  ]) assert.equal(normalizeHomepage(value), 'blanc://newtab/', value);
+  ]) assert.equal(normalizeHomepage(value), 'gupta://newtab/', value);
 });

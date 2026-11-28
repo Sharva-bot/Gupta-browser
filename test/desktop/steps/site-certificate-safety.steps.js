@@ -5,7 +5,7 @@ Given('I navigate to a site with an untrusted certificate', async function () {
   this.untrustedCertificateTabId = await this.call('openTab', this.untrustedFixtureUrl('bad-cert'));
   await this.waitForState((state) => state.tabs.some((tab) =>
     tab.id === this.untrustedCertificateTabId &&
-    tab.loadedUrl.startsWith('blanc://error/') &&
+    tab.loadedUrl.startsWith('gupta://error/') &&
     tab.loadedUrl.includes('kind=certificate')),
   { timeout: 10_000 });
 });
@@ -38,7 +38,7 @@ const ctx = require('../support/context');
 
 async function waitForCertificatePage(world, tabId) {
   await world.waitForState((state) => state.tabs.some((tab) =>
-    tab.id === tabId && tab.loadedUrl.startsWith('blanc://error/') && tab.loadedUrl.includes('kind=certificate')),
+    tab.id === tabId && tab.loadedUrl.startsWith('gupta://error/') && tab.loadedUrl.includes('kind=certificate')),
   { timeout: 10_000 });
 }
 async function waitForSiteState(world, tabId, expected) {

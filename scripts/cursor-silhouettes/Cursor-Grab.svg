@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32">
+  <!-- HOTSPOT (14,14) palm center - open hand: four upright spread fingers with
+       flat-bottom valleys, palm bottom, a thumb heel on the lower left. -->
+  <g fill="#000000" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M 11.6 6.0
+             Q 11.6 4.2 12.9 4.2
+             Q 14.2 4.2 14.2 6.0
+             L 14.2 14.4
+             L 15.6 14.4
+             L 15.6 5.0
+             Q 15.6 3.2 16.9 3.2
+             Q 18.2 3.2 18.2 5.0
+             L 18.2 14.4
+             L 19.6 14.4
+             L 19.6 6.6
+             Q 19.6 4.9 20.9 4.9
+             Q 22.2 4.9 22.2 6.6
+             L 22.2 14.4
+             L 23.6 14.4
+             L 23.6 9.2
+             Q 23.6 7.6 24.8 7.6
+             Q 26.0 7.6 26.0 9.2
+             L 26.0 20.4
+             Q 26.0 25.9 20.0 25.9
+             L 12.4 25.9
+             Q 8.8 25.7 7.6 22.8
+             Q 7.1 20.6 9.1 19.4
+             Q 10.2 18.9 11.1 19.5
+             L 11.6 20.0
+             L 11.6 16.6 Z"/>
+  </g>
+</svg>

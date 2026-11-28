@@ -6,6 +6,7 @@ const {
   VERTICAL_TABS_MIN_WIDTH,
   VERTICAL_TABS_MAX_WIDTH,
   VERTICAL_TABS_MIN_PAGE_WIDTH,
+  VERTICAL_TABS_COLLAPSED_WIDTH,
   CAPTURE_POPOVER_CHROME,
   CAPTURE_ROW_HEIGHT,
   normalizeTabLayout,
@@ -21,6 +22,22 @@ test('invalid or missing layout values preserve Island as the default', () => {
   assert.equal(normalizeTabLayout(), 'island');
   assert.equal(normalizeTabLayout('horizontal'), 'island');
   assert.equal(normalizeTabLayout('vertical'), 'vertical');
+});
+
+test('floating layouts normalize and keep full-width Island geometry', () => {
+  for (const layout of ['flyout', 'drawer', 'cards']) {
+    assert.equal(normalizeTabLayout(layout), layout);
+    const floating = calculateChromeLayout({
+      width: 1280,
+      height: 800,
+      chromeHeight: CHROME_HEIGHT,
+      tabLayout: layout,
+      verticalTabsWidth: 248,
+    });
+    assert.equal(floating.tabLayout, layout);
+    assert.equal(floating.railWidth, 0, `${layout} must not reserve Chromium pane width`);
+    assert.deepEqual(floating.pageBounds, { x: 0, y: CHROME_HEIGHT, width: 1280, height: 732 });
+  }
 });
 
 test('vertical width normalizes to the supported persisted range', () => {
@@ -220,4 +237,36 @@ test('measured shield clamps sideways and keeps its short-window view on screen'
   const bounds = calculateShieldBounds({ windowWidth: 1280, stripHeight: 68,
     anchorCenter: 718, anchorBottom: 500 });
   assert.equal(bounds.y, 68, 'vertical geometry cannot exceed the chrome strip');
+});
+
+test('a collapsed auto-hide rail reserves only the reveal strip', () => {
+  const collapsed = calculateChromeLayout({
+    width: 1280,
+    height: 800,
+    chromeHeight: CHROME_HEIGHT,
+    tabLayout: 'vertical',
+    verticalTabsWidth: 320,
+    railCollapsed: true,
+  });
+
+  assert.equal(collapsed.railCollapsed, true);
+  assert.equal(collapsed.railWidth, VERTICAL_TABS_COLLAPSED_WIDTH);
+  assert.deepEqual(collapsed.railBounds, { x: 0, y: 0, width: 20, height: 800 });
+  assert.deepEqual(collapsed.pageBounds, { x: 20, y: 68, width: 1260, height: 732 });
+  // The user's chosen width survives the collapse so revealing restores it.
+  assert.equal(collapsed.verticalTabsPreferredWidth, 320);
+
+  // Collapsing is vertical-only: every other layout ignores it entirely.
+  for (const layout of ['island', 'flyout', 'drawer', 'cards']) {
+    const floating = calculateChromeLayout({
+      width: 1280,
+      height: 800,
+      chromeHeight: CHROME_HEIGHT,
+      tabLayout: layout,
+      railCollapsed: true,
+    });
+    assert.equal(floating.railCollapsed, false, `${layout} cannot collapse a rail`);
+    assert.equal(floating.railWidth, 0);
+    assert.deepEqual(floating.pageBounds, { x: 0, y: 68, width: 1280, height: 732 });
+  }
 });

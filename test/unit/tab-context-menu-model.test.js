@@ -55,14 +55,14 @@ test('pin/mute/favorite labels reflect state', () => {
 test('save-to-favorites disabled for private and non-http tabs', () => {
   assert.equal(byId(build(), 'toggle-favorite').enabled, true);
   assert.equal(byId(build({ tab: { private: true } }), 'toggle-favorite').enabled, false);
-  assert.equal(byId(build({ tab: { url: 'blanc://newtab/' } }), 'toggle-favorite').enabled, false);
+  assert.equal(byId(build({ tab: { url: 'gupta://newtab/' } }), 'toggle-favorite').enabled, false);
 });
 
 test('copy-clean-link appears only when cleaning would change the url', () => {
   assert.ok(byId(build(), 'copy-clean-link')); // has utm_source → differs
   // cleanLink returns non-http(s) input as null and tracker-free URLs
   // unchanged — the item is OMITTED (spec §4: hidden), not disabled, in both.
-  assert.equal(byId(build({ tab: { url: 'blanc://newtab/' } }), 'copy-clean-link'), undefined);
+  assert.equal(byId(build({ tab: { url: 'gupta://newtab/' } }), 'copy-clean-link'), undefined);
   assert.equal(byId(build({ tab: { url: 'https://example.com/plain' } }), 'copy-clean-link'), undefined);
 });
 

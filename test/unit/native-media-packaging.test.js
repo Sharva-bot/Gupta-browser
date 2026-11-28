@@ -14,7 +14,7 @@ test('macOS package declares microphone and camera usage descriptions', () => {
   assert.match(info.NSCameraUsageDescription ?? '', /camera/i);
   assert.equal(
     info.NSAudioCaptureUsageDescription,
-    'Blanc lets you share this Mac’s screen and system audio with a website after you choose a source.'
+    'Gupta lets you share this Mac’s screen and system audio with a website after you choose a source.'
   );
 });
 

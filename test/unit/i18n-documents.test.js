@@ -11,7 +11,7 @@ const documents = [
 ];
 
 test('every chrome and internal document exists in the expected count', () => {
-  assert.equal(documents.length, 15, documents.join('\n'));
+  assert.equal(documents.length, 25, documents.join('\n'));
 });
 
 // The display-capture helper loads in a never-shown BrowserWindow and has no
@@ -39,7 +39,7 @@ for (const file of documents.filter((f) => !DEFERRED.has(path.relative(renderer,
 test('standalone formatting sites pass the runtime formatting locale', () => {
   const sites = {
     'overlay.js': 2, 'pages/newtab.js': 4, 'pages/error.js': 1, 'pages/bookmarks.js': 1,
-    'pages/settings-sync-setup-model.js': 1, 'pages/settings.js': 1, 'pages/mahjong.js': 3,
+    'pages/settings-sync-setup-model.js': 1, 'pages/mahjong.js': 3,
   };
   for (const [rel, count] of Object.entries(sites)) {
     const js = fs.readFileSync(path.join(renderer, rel), 'utf8');

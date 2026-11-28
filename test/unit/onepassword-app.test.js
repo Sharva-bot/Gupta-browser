@@ -172,8 +172,8 @@ test('the Linux launch drops AppImage, loader and Electron overrides only', () =
     LD_LIBRARY_PATH: '/tmp/.mount_Blanc/usr/lib',
     LD_PRELOAD: '/tmp/evil.so',
     APPDIR: '/tmp/.mount_Blanc',
-    APPIMAGE: '/home/alice/Blanc.AppImage',
-    ARGV0: 'Blanc.AppImage',
+    APPIMAGE: '/home/alice/Gupta.appImage',
+    ARGV0: 'Gupta.appImage',
     OWD: '/home/alice',
     ELECTRON_RUN_AS_NODE: '1',
   }), {

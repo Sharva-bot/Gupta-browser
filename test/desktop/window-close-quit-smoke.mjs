@@ -84,7 +84,7 @@ const closeWindows = (app, ids) => app.evaluate(({ BrowserWindow }, targets) => 
 }, ids);
 
 const visibleChromeWindowIds = async (app) => (await describeWindows(app))
-  .filter((w) => w.visible && w.url === 'blanc-chrome://index/')
+  .filter((w) => w.visible && w.url === 'gupta-chrome://index/')
   .map((w) => w.id)
   .sort((a, b) => a - b);
 

@@ -1,4 +1,4 @@
-// blanc://mahjong — board rendering and interaction. All game rules live in
+// gupta://mahjong — board rendering and interaction. All game rules live in
 // MahjongEngine; this file owns DOM, timer, best time, and the sound toggle.
 'use strict';
 
@@ -14,7 +14,7 @@ const isPrivate = new URLSearchParams(location.search).has('private');
 if (isPrivate) {
   document.documentElement.dataset.theme = 'private';
   // Keep private presentation on the way back to the start page too.
-  document.querySelector('.mj-title').href = 'blanc://newtab/?private=1';
+  document.querySelector('.mj-title').href = 'gupta://newtab/?private=1';
 }
 
 // Geometry: half-unit -> px. Layout descriptors all use the same coordinate

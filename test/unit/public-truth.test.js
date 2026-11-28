@@ -195,7 +195,7 @@ test('public Patron copy states the free Blanc Spaces boundary consistently', ()
   for (const relativePath of publicCopyFiles) {
     const source = read(relativePath);
     assert.doesNotMatch(source, staleClaims, `${relativePath} must not overstate the free feature boundary`);
-    assert.match(source, /\b(?:Blanc Spaces|named workspaces?)\b/i, `${relativePath} must name Blanc Spaces`);
+    assert.match(source, /\b(?:Blanc Spaces|Gupta Spaces|named workspaces?)\b/i, `${relativePath} must name Spaces`);
     assert.doesNotMatch(source, retiredColorwayClaim, `${relativePath} must not advertise retired Patron colorways`);
   }
 

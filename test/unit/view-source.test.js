@@ -17,9 +17,9 @@ test('canViewSource: ordinary web pages qualify', () => {
 test('canViewSource: local and privileged schemes are refused', () => {
   assert.equal(canViewSource('file:///etc/passwd'), false);
   assert.equal(canViewSource('file:///Users/me/notes.html'), false);
-  assert.equal(canViewSource('blanc://settings/'), false);
-  assert.equal(canViewSource('blanc://newtab/'), false);
-  assert.equal(canViewSource('blanc://newtab/?private=1'), false);
+  assert.equal(canViewSource('gupta://settings/'), false);
+  assert.equal(canViewSource('gupta://newtab/'), false);
+  assert.equal(canViewSource('gupta://newtab/?private=1'), false);
 });
 
 test('canViewSource: script-executing and opaque schemes are refused', () => {

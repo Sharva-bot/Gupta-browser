@@ -10,16 +10,16 @@ const {
 } = require('../../src/main/trust-receipt');
 
 test('mac signature parsing requires the exact app identity', () => {
-  assert.equal(macAppPath('/Applications/Blanc.app/Contents/MacOS/Blanc'), '/Applications/Blanc.app');
+  assert.equal(macAppPath('/Applications/Gupta.app/Contents/MacOS/Gupta'), '/Applications/Gupta.app');
   assert.deepEqual(parseMacIdentity([
-    'Executable=/Applications/Blanc.app/Contents/MacOS/Blanc',
-    'Identifier=me.bnfy.bowser',
+    'Executable=/Applications/Gupta.app/Contents/MacOS/Blanc',
+    'Identifier=com.sharva.gupta',
     'Authority=Developer ID Application: Anthony Loria (XYGUCY4498)',
     'TeamIdentifier=XYGUCY4498',
   ].join('\n')), {
     publisher: 'Developer ID Application: Anthony Loria (XYGUCY4498)',
     teamId: 'XYGUCY4498',
-    bundleId: 'me.bnfy.bowser',
+    bundleId: 'com.sharva.gupta',
   });
 });
 
@@ -53,6 +53,6 @@ test('settings bridge and main expose only a fixed trust-link enum', () => {
   assert.match(pages, /Object\.hasOwn\(trustLinks, kind\)/);
   assert.match(pages, /shell\.openExternal\(trustLinks\[kind\]\)/);
   assert.match(pages, /releases\/tag\/v\$\{release\}/);
-  assert.match(pages, /releases\/download\/v\$\{release\}\/Blanc-\$\{release\}\.cdx\.json/);
+  assert.match(pages, /releases\/download\/v\$\{release\}\/Gupta-\$\{release\}\.cdx\.json/);
   assert.doesNotMatch(pages, /open-trust-link[^\n]+openExternal\([^)]*kind/);
 });

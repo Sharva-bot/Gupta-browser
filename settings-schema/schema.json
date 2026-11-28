@@ -1,30 +1,154 @@
 {
-  "$note": "Single source of truth for the settings schema (substrate S5). Guards src/main/settings.js against drift (npm run settings:check) and generates mobile Swift/Kotlin enums + defaults (npm run settings:build). Enums and defaults MUST NOT fork across platforms; labels are shared copy. The `appIcon` value is sanitized on read the same way it is validated on write. `supporter` is written only by the activation flow, never by generic setSettings.",
+  "$note": "Single source of truth for the settings schema (substrate S5). Guards src/main/settings.js against drift (npm run settings:check) and generates mobile Swift/Kotlin enums + defaults (npm run settings:build). Enums and defaults MUST NOT fork across platforms; labels are shared copy. The `appIcon` value is sanitized on read the same way it is validated on write.",
   "source": "src/main/settings.js",
   "searchEngines": [
-    { "id": "duckduckgo", "label": "DuckDuckGo" },
-    { "id": "google", "label": "Google" },
-    { "id": "bing", "label": "Bing" },
-    { "id": "brave", "label": "Brave Search" },
-    { "id": "kagi", "label": "Kagi" },
-    { "id": "custom", "label": "Custom" }
+    {
+      "id": "duckduckgo",
+      "label": "DuckDuckGo"
+    },
+    {
+      "id": "google",
+      "label": "Google"
+    },
+    {
+      "id": "bing",
+      "label": "Bing"
+    },
+    {
+      "id": "brave",
+      "label": "Brave Search"
+    },
+    {
+      "id": "kagi",
+      "label": "Kagi"
+    },
+    {
+      "id": "custom",
+      "label": "Custom"
+    }
   ],
-  "themes": ["system", "light", "dark"],
+  "themes": [
+    "system",
+    "light",
+    "dark"
+  ],
   "$newtabLayouts": "Start-page layouts (Bowser Design System, 'New tab v2' handoff). Synced, like the theme — it describes the browser you want, not the device you are on.",
-  "newtabLayouts": ["ledger", "billboard", "shelf", "tally"],
-  "$tabLayouts": "Desktop-only, device-local tab presentation. Default: island. Never included in Profile Sync or generated mobile settings.",
-  "tabLayouts": ["island", "vertical"],
-  "webrtcPolicies": ["standard", "compatibility", "strict"],
-  "$webrtcAudioBuffers": "Device-local WebRTC receiver playout policy. Stable targets 400 ms and Resilient targets 1000 ms through RTCRtpReceiver.jitterBufferTarget; Automatic leaves the engine default untouched.",
-  "webrtcAudioBuffers": ["automatic", "stable", "resilient"],
-  "secureDnsOptions": ["auto", "off", "cloudflare", "quad9", "mullvad", "custom"],
-  "$tabSleepDelays": "Quiet Tabs idle delay (F31). Device-local memory policy: never in Profile Sync. 'off' disables automatic quieting; the manual /sleep command still works.",
-  "tabSleepDelays": ["off", "30m", "1h", "6h"],
-  "appIcons": [
-    { "id": "sunrise", "label": "Sunrise" },
-    { "id": "sunrise-dark", "label": "Sunrise Dark" }
+  "newtabLayouts": [
+    "ledger",
+    "billboard",
+    "shelf",
+    "tally"
   ],
-  "supporterIcons": [],
+  "$newtabWallpaperModes": "Start-page wallpaper: 'still' shows the chosen artwork, 'dynamic' follows the local time-of-day phases. Synced like newtabLayout.",
+  "newtabWallpaperModes": [
+    "still",
+    "dynamic"
+  ],
+  "$newtabWallpaperStills": "Static wallpaper choice for the billboard start page: the four archimedes-* time-of-day artwork phases, then bundled photo wallpapers (photo01..photo20) credited in Settings, then the atelier art set (art01..art10) labelled in Settings.",
+  "newtabWallpaperStills": [
+    "night",
+    "dawn",
+    "day",
+    "dusk",
+    "photo01",
+    "photo02",
+    "photo03",
+    "photo04",
+    "photo05",
+    "photo06",
+    "photo07",
+    "photo08",
+    "photo09",
+    "photo10",
+    "photo11",
+    "photo12",
+    "photo13",
+    "photo14",
+    "photo15",
+    "photo16",
+    "photo17",
+    "photo18",
+    "photo19",
+    "photo20",
+    "art01",
+    "art02",
+    "art03",
+    "art04",
+    "art05",
+    "art06",
+    "art07",
+    "art08",
+    "art09",
+    "art10"
+  ],
+  "$newtabClockFonts": "Billboard clock typefaces bundled for the start page; 'default' keeps the system stack.",
+  "newtabClockFonts": [
+    "default",
+    "lavishly-yours",
+    "cormorant-garamond",
+    "tangerine",
+    "libre-caslon-text",
+    "manrope",
+    "instrument-serif"
+  ],
+  "$uiFonts": "Browser interface typeface identifiers; 'default' keeps the shipped Inter stack. Device-local, never Profile Synced.",
+  "uiFonts": [
+    "default",
+    "inter",
+    "manrope",
+    "newsreader",
+    "jetbrains-mono",
+    "caveat",
+    "lavishly-yours",
+    "cormorant-garamond",
+    "tangerine",
+    "libre-caslon-text",
+    "instrument-serif"
+  ],
+  "$tabLayouts": "Desktop-only, device-local tab presentation. Default: island. 'vertical' reserves a left pane or a top tab strip; 'flyout', 'drawer' and 'cards' float tab lists over the website pane. Never included in Profile Sync or generated mobile settings.",
+  "tabLayouts": [
+    "island",
+    "vertical",
+    "flyout",
+    "drawer",
+    "cards"
+  ],
+  "webrtcPolicies": [
+    "standard",
+    "compatibility",
+    "strict"
+  ],
+  "$webrtcAudioBuffers": "Device-local WebRTC receiver playout policy. Stable targets 400 ms and Resilient targets 1000 ms through RTCRtpReceiver.jitterBufferTarget; Automatic leaves the engine default untouched.",
+  "webrtcAudioBuffers": [
+    "automatic",
+    "stable",
+    "resilient"
+  ],
+  "secureDnsOptions": [
+    "auto",
+    "off",
+    "cloudflare",
+    "quad9",
+    "mullvad",
+    "custom"
+  ],
+  "$tabSleepDelays": "Quiet Tabs idle delay (F31). Device-local memory policy: never in Profile Sync. 'off' disables automatic quieting; the manual /sleep command still works.",
+  "tabSleepDelays": [
+    "off",
+    "30m",
+    "1h",
+    "6h"
+  ],
+  "appIcons": [
+    {
+      "id": "sunrise",
+      "label": "Sunrise"
+    },
+    {
+      "id": "sunrise-dark",
+      "label": "Sunrise Dark"
+    }
+  ],
   "defaults": {
     "searchEngine": "duckduckgo",
     "searchEngineTemplate": "",
@@ -34,6 +158,9 @@
     "theme": "system",
     "newtabLayout": "billboard",
     "newtabDynamicWallpaper": false,
+    "newtabWallpaperMode": "still",
+    "newtabWallpaperStill": "night",
+    "newtabClockFont": "default",
     "appIcon": "sunrise",
     "adblockExceptions": [],
     "webrtcPolicy": "standard",
@@ -42,30 +169,171 @@
     "secureDnsTemplate": "",
     "usagePing": true,
     "tabSleep": "1h",
-    "onboardingVersion": 0,
-    "supporter": null,
-    "patron": null
+    "onboardingVersion": 0
   },
   "$internalDefaults": "Keys present in settings.js DEFAULTS that are intentionally desktop-only (not mobile-parity settings); settings:check allowlists these instead of requiring them in the schema. uiLanguage is desktop-only: mobile uses the OS per-app language setting (D27).",
-  "internalDefaults": ["adblockProvider", "tabLayout", "islandSiteColors", "darkWebsites", "darkWebsitesExceptions", "verticalTabsWidth", "onePasswordEnabled", "onePasswordAccount", "mouseGesturesEnabled", "mouseGestureMapping", "onboardingVersion", "presentationDefaultsResetVersion", "migrationChecklistDismissed", "syncMigrationCompleted", "tabImportCompleted", "spaceMigrationCompleted", "spaceChecklistIntroduced", "patronCalloutDismissedAt", "uiLanguage", "_syncMeta", "_syncTieBreakers"],
+  "internalDefaults": [
+    "adblockProvider",
+    "tabLayout",
+    "betaTabLayouts",
+    "chromeAppearance",
+    "glassStrength",
+    "chromeRadius",
+    "chromeOpacity",
+    "chromeGlow",
+    "chromeDensity",
+    "accentColor",
+    "cursorStyle",
+    "islandSiteColors",
+    "darkWebsites",
+    "darkWebsitesExceptions",
+    "mindfulPauseEnabled",
+    "mindfulPauseSites",
+    "mindfulPauseRedirectUrl",
+    "searchPlace",
+    "verticalTabsWidth",
+    "railAutoHide",
+    "onePasswordEnabled",
+    "onePasswordAccount",
+    "mouseGesturesEnabled",
+    "mouseGestureMapping",
+    "onboardingVersion",
+    "presentationDefaultsResetVersion",
+    "migrationChecklistDismissed",
+    "syncMigrationCompleted",
+    "tabImportCompleted",
+    "spaceMigrationCompleted",
+    "spaceChecklistIntroduced",
+    "uiFont",
+    "uiLanguage",
+    "_syncMeta",
+    "_syncTieBreakers",
+    "mcpEnabled",
+    "mcpToken"
+  ],
   "settings": [
-    { "key": "searchEngine", "type": "enum", "enum": "searchEngines", "default": "duckduckgo", "note": "'custom' uses searchEngineTemplate; custom without a valid template, or an unknown id, reads as duckduckgo" },
-    { "key": "searchEngineTemplate", "type": "string", "default": "", "note": "custom search address with exactly one lowercase %s after the host and port; https://, or http:// to a local-network host; at most 2048 characters; synced with searchEngine; stored trimmed, not URL-normalized" },
-    { "key": "searchSuggestions", "type": "boolean", "default": true, "note": "device-local; not synced; private tabs override off" },
-    { "key": "adblockEnabled", "type": "boolean", "default": true },
-    { "key": "homePage", "type": "string", "default": "", "note": "normalized on read/write; only HTTP(S) or blanc://newtab; empty = blanc://newtab" },
-    { "key": "theme", "type": "enum", "enum": "themes", "default": "system", "note": "drives nativeTheme.themeSource" },
-    { "key": "newtabLayout", "type": "enum", "enum": "newtabLayouts", "default": "billboard", "note": "start-page layout; synced" },
-    { "key": "newtabDynamicWallpaper", "type": "boolean", "default": false, "note": "synced opt-in; phase uses device local time and is never synced" },
-    { "key": "webrtcPolicy", "type": "enum", "enum": "webrtcPolicies", "default": "standard", "note": "maps to webContents.setWebRTCIPHandlingPolicy; compatibility = default (widest candidate discovery, local-address exposure); strict = disable_non_proxied_udp" },
-    { "key": "webrtcAudioBuffer", "type": "enum", "enum": "webrtcAudioBuffers", "default": "automatic", "note": "device-local; Stable targets 400 ms and Resilient targets 1000 ms for audio receivers through the W3C jitterBufferTarget API; Automatic leaves Chromium untouched" },
-    { "key": "secureDns", "type": "enum", "enum": "secureDnsOptions", "default": "auto", "note": "app.configureHostResolver secureDnsMode; strict positions hard-fail" },
-    { "key": "secureDnsTemplate", "type": "string", "default": "", "note": "custom DoH RFC8484 template; validated raw (not URL-normalized)" },
-    { "key": "appIcon", "type": "enum", "enum": "appIcons", "default": "sunrise", "note": "system-adaptive Sunrise is the macOS default; Sunrise Dark remains explicitly selectable; sanitize-on-read == validate-on-write" },
-    { "key": "adblockExceptions", "type": "string[]", "default": [], "normalize": "trim, lowercase, strip leading www., dedupe" },
-    { "key": "usagePing", "type": "boolean", "default": true },
-    { "key": "tabSleep", "type": "enum", "enum": "tabSleepDelays", "default": "1h", "note": "device-local; not synced; 'off' stops future quieting and never wakes an already-quiet tab" },
-    { "key": "supporter", "type": "opaque", "default": null, "note": "written only by the Polar activation flow (setSupporter), never generic setSettings" },
-    { "key": "patron", "type": "opaque", "default": null, "note": "canonical entitlement record; written only by the Polar activation flow (setPatron), never generic setSettings; supersedes supporter for entitlement" }
+    {
+      "key": "searchEngine",
+      "type": "enum",
+      "enum": "searchEngines",
+      "default": "duckduckgo",
+      "note": "'custom' uses searchEngineTemplate; custom without a valid template, or an unknown id, reads as duckduckgo"
+    },
+    {
+      "key": "searchEngineTemplate",
+      "type": "string",
+      "default": "",
+      "note": "custom search address with exactly one lowercase %s after the host and port; https://, or http:// to a local-network host; at most 2048 characters; synced with searchEngine; stored trimmed, not URL-normalized"
+    },
+    {
+      "key": "searchSuggestions",
+      "type": "boolean",
+      "default": true,
+      "note": "device-local; not synced; private tabs override off"
+    },
+    {
+      "key": "adblockEnabled",
+      "type": "boolean",
+      "default": true
+    },
+    {
+      "key": "homePage",
+      "type": "string",
+      "default": "",
+      "note": "normalized on read/write; only HTTP(S) or blanc://newtab; empty = blanc://newtab"
+    },
+    {
+      "key": "theme",
+      "type": "enum",
+      "enum": "themes",
+      "default": "system",
+      "note": "drives nativeTheme.themeSource"
+    },
+    {
+      "key": "newtabLayout",
+      "type": "enum",
+      "enum": "newtabLayouts",
+      "default": "billboard",
+      "note": "start-page layout; synced"
+    },
+    {
+      "key": "newtabDynamicWallpaper",
+      "type": "boolean",
+      "default": false,
+      "note": "synced legacy carrier for newtabWallpaperMode; kept in step on writes"
+    },
+    {
+      "key": "newtabWallpaperMode",
+      "type": "enum",
+      "enum": "newtabWallpaperModes",
+      "default": "still",
+      "note": "start-page wallpaper: 'still' shows the chosen artwork, 'dynamic' follows the local time phases; synced; phase uses device local time and is never synced"
+    },
+    {
+      "key": "newtabWallpaperStill",
+      "type": "enum",
+      "enum": "newtabWallpaperStills",
+      "default": "night",
+      "note": "static wallpaper artwork shown when newtabWallpaperMode is 'still'; synced"
+    },
+    {
+      "key": "newtabClockFont",
+      "type": "enum",
+      "enum": "newtabClockFonts",
+      "default": "default",
+      "note": "billboard clock typeface; 'default' keeps the system stack; synced"
+    },
+    {
+      "key": "webrtcPolicy",
+      "type": "enum",
+      "enum": "webrtcPolicies",
+      "default": "standard",
+      "note": "maps to webContents.setWebRTCIPHandlingPolicy; compatibility = default (widest candidate discovery, local-address exposure); strict = disable_non_proxied_udp"
+    },
+    {
+      "key": "webrtcAudioBuffer",
+      "type": "enum",
+      "enum": "webrtcAudioBuffers",
+      "default": "automatic",
+      "note": "device-local; Stable targets 400 ms and Resilient targets 1000 ms for audio receivers through the W3C jitterBufferTarget API; Automatic leaves Chromium untouched"
+    },
+    {
+      "key": "secureDns",
+      "type": "enum",
+      "enum": "secureDnsOptions",
+      "default": "auto",
+      "note": "app.configureHostResolver secureDnsMode; strict positions hard-fail"
+    },
+    {
+      "key": "secureDnsTemplate",
+      "type": "string",
+      "default": "",
+      "note": "custom DoH RFC8484 template; validated raw (not URL-normalized)"
+    },
+    {
+      "key": "appIcon",
+      "type": "enum",
+      "enum": "appIcons",
+      "default": "sunrise",
+      "note": "system-adaptive Sunrise is the macOS default; Sunrise Dark remains explicitly selectable; sanitize-on-read == validate-on-write"
+    },
+    {
+      "key": "adblockExceptions",
+      "type": "string[]",
+      "default": [],
+      "normalize": "trim, lowercase, strip leading www., dedupe"
+    },
+    {
+      "key": "usagePing",
+      "type": "boolean",
+      "default": true
+    },
+    {
+      "key": "tabSleep",
+      "type": "enum",
+      "enum": "tabSleepDelays",
+      "default": "1h",
+      "note": "device-local; not synced; 'off' stops future quieting and never wakes an already-quiet tab"
+    }
   ]
 }

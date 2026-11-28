@@ -16,7 +16,7 @@ const PRELOAD = path.join(ROOT, 'src/main/dark-websites-preload.js');
 test('only http(s) pages have a dark-site hostname', () => {
   assert.equal(policy.darkSiteHostname('https://www.Example.com/a?b'), 'example.com');
   assert.equal(policy.darkSiteHostname('http://news.example.org/'), 'news.example.org');
-  for (const url of ['blanc://newtab/', 'blanc-chrome://index/', 'chrome-extension://x/y', 'file:///tmp/a.html', '', null, 'nope']) {
+  for (const url of ['gupta://newtab/', 'gupta-chrome://index/', 'chrome-extension://x/y', 'file:///tmp/a.html', '', null, 'nope']) {
     assert.equal(policy.darkSiteHostname(url), null, String(url));
   }
 });
@@ -27,7 +27,7 @@ test('pages are darkened only when on, Blanc is dark, and the site is not except
   assert.equal(policy.shouldDarken({ ...base, enabled: false }), false);
   assert.equal(policy.shouldDarken({ ...base, systemDark: false }), false);
   assert.equal(policy.shouldDarken({ ...base, exceptions: ['example.com'] }), false);
-  assert.equal(policy.shouldDarken({ ...base, url: 'blanc://newtab/' }), false);
+  assert.equal(policy.shouldDarken({ ...base, url: 'gupta://newtab/' }), false);
   assert.equal(policy.shouldDarken({ ...base, enabled: 'yes' }), false);
 });
 
@@ -58,7 +58,7 @@ test('/dark-site flips a normal site through the saved site list', () => {
     hostname: 'example.com', darkened: true, privateOverride: null,
     settings: { darkWebsites: true, darkWebsitesExceptions: [] },
   });
-  assert.equal(policy.resolveDarkSiteCommand({ url: 'blanc://settings/', enabled: true, exceptions: [] }), null);
+  assert.equal(policy.resolveDarkSiteCommand({ url: 'gupta://settings/', enabled: true, exceptions: [] }), null);
 });
 
 test('/dark-site in a private tab never writes the site to settings', () => {
@@ -94,7 +94,7 @@ test('stylesheet URLs are limited to public http(s) hosts without credentials', 
   assert.equal(policy.parseStylesheetUrl('https://cdn.example.com/site.css').host, 'cdn.example.com');
   assert.equal(policy.parseStylesheetUrl('http://8.8.8.8/a.css').literal, true);
   for (const url of [
-    'file:///etc/passwd', 'data:text/css,body{}', 'ftp://example.com/a.css', 'blanc://newtab/x.css',
+    'file:///etc/passwd', 'data:text/css,body{}', 'ftp://example.com/a.css', 'gupta://newtab/x.css',
     'https://user:pw@example.com/a.css', 'http://localhost/a.css', 'http://app.localhost/a.css',
     'http://intranet/a.css', 'http://printer.local/a.css', 'http://svc.internal/a.css',
     'http://127.0.0.1/a.css', 'http://127.1/a.css', 'http://[::1]/a.css', 'http://0x7f000001/a.css',
@@ -244,7 +244,7 @@ test('main answers the preload only for http(s) main frames', () => {
   const h = serviceHarness();
   assert.deepEqual(h.get('https://example.com/'), { on: true });
   assert.deepEqual(h.get('https://example.com/', { parent: {} }), { on: false });
-  assert.deepEqual(h.get('blanc://settings/'), { on: false });
+  assert.deepEqual(h.get('gupta://settings/'), { on: false });
   assert.deepEqual(serviceHarness({ dark: false }).get('https://example.com/'), { on: false });
   assert.deepEqual(serviceHarness({ exceptions: ['example.com'] }).get('https://example.com/'), { on: false });
 });
@@ -256,7 +256,7 @@ test('the stylesheet channel serves only pages that are being darkened', async (
   assert.equal(await call('https://example.com/'), 'a{color:red}');
   assert.equal(await call('https://kept.example/'), null);
   assert.equal(await call('https://example.com/', { parent: {} }), null);
-  assert.equal(await call('blanc://newtab/'), null);
+  assert.equal(await call('gupta://newtab/'), null);
   assert.deepEqual(h.allowAsked, [['https://example.com/', 'https://cdn.example.com/a.css']]);
   const blockedCall = await fetchCss({ sender: h.contents('https://example.com/'), senderFrame: { url: 'https://example.com/', parent: null } }, 'https://tracker.example/t.css');
   assert.equal(blockedCall, null);
@@ -264,7 +264,7 @@ test('the stylesheet channel serves only pages that are being darkened', async (
 
 test('theme changes and private /dark-site choices reach open tabs without touching settings', () => {
   const h = serviceHarness();
-  h.tabs.push(h.contents('https://example.com/', { id: 1 }), h.contents('https://secret.example/', { persistent: false, id: 2 }), h.contents('blanc://newtab/', { id: 3 }));
+  h.tabs.push(h.contents('https://example.com/', { id: 1 }), h.contents('https://secret.example/', { persistent: false, id: 2 }), h.contents('gupta://newtab/', { id: 3 }));
   h.nativeTheme.shouldUseDarkColors = false;
   h.nativeTheme.emit('updated');
   assert.deepEqual(h.sent.map((m) => [m.url, m.payload.on]), [['https://example.com/', false], ['https://secret.example/', false]]);
@@ -288,7 +288,7 @@ test('theme changes and private /dark-site choices reach open tabs without touch
 test('the shield popover switch shows the site\'s state while dark, in normal and private tabs', () => {
   const h = serviceHarness({ darkWebsites: false, dark: false });
   assert.equal(h.service.siteState(null), null);
-  assert.equal(h.service.siteState({ url: 'blanc://newtab/' }), null);
+  assert.equal(h.service.siteState({ url: 'gupta://newtab/' }), null);
   // Feature off: every site reads off, and the note shows while Blanc is light.
   assert.deepEqual(h.service.siteState({ url: 'https://example.com/' }), { on: false, appliesNow: false });
 
@@ -360,7 +360,7 @@ test('the preload runs the engine only in a darkened http(s) main frame, in its 
   assert.equal(off.execute.length, 3);
   assert.match(off.execute[2][1][0].code, /apply\(\{ on: false \}\)/);
 
-  for (const calls of [runPreload({ url: 'blanc://newtab/' }), runPreload({ top: false }), runPreload({ url: 'file:///a.html' })]) {
+  for (const calls of [runPreload({ url: 'gupta://newtab/' }), runPreload({ top: false }), runPreload({ url: 'file:///a.html' })]) {
     assert.equal(calls.sync, undefined);
     assert.equal(calls.execute.length, 0);
   }

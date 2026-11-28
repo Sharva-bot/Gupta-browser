@@ -1,7 +1,7 @@
 'use strict';
 
 const FORBIDDEN_TOP_LEVEL_PROTOCOLS = new Set([
-  'blanc-chrome:',
+  'gupta-chrome:',
   'data:',
   'file:',
   'javascript:',
@@ -23,13 +23,13 @@ function isForbiddenTopLevelUrl(value) {
 }
 
 /** Settings and synced state may select only a web homepage or Blanc's start page. */
-function normalizeHomepage(value, fallback = 'blanc://newtab/') {
+function normalizeHomepage(value, fallback = 'gupta://newtab/') {
   if (value === '' || value == null) return '';
   const parsed = parsedUrl(value);
   if (!parsed) return fallback;
   if (parsed.protocol === 'https:' || parsed.protocol === 'http:') return parsed.href;
   if (
-    parsed.protocol === 'blanc:'
+    parsed.protocol === 'gupta:'
     && parsed.hostname === 'newtab'
     && parsed.pathname === '/'
     && !parsed.username

@@ -90,7 +90,7 @@ try {
   assert.equal(trackpadResult.afterAltClicks, 1, 'Alt/Option-drag should not click the page');
   const privateResult = await electronApp.evaluate(async () => {
     const hook = globalThis.__blanc;
-    const id = hook.openTab('blanc://newtab/?private=1', { private: true });
+    const id = hook.openTab('gupta://newtab/?private=1', { private: true });
     hook.sendMouseInput(id, { type: 'mouseDown', x: 300, y: 300, button: 'right', clickCount: 1 });
     hook.sendMouseInput(id, { type: 'mouseMove', x: 340, y: 300, button: 'right' });
     hook.sendMouseInput(id, { type: 'mouseUp', x: 340, y: 300, button: 'right', clickCount: 1 });
@@ -98,7 +98,7 @@ try {
     return hook.state().tabs.find((tab) => tab.id === hook.state().activeTabId);
   });
   assert.equal(privateResult.private, true, 'gesture new tab should retain private mode');
-  assert.equal(privateResult.url, 'blanc://newtab/?private=1', 'private gesture new tab should use the private start page');
+  assert.equal(privateResult.url, 'gupta://newtab/?private=1', 'private gesture new tab should use the private start page');
   const settingsFocus = await electronApp.evaluate(async ({ webContents }) => {
     const hook = globalThis.__blanc;
     hook.setMouseGestures(true, { L: 'back', R: 'forward', U: 'newTab', D: 'closeTab' });

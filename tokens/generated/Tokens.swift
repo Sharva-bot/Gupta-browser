@@ -74,6 +74,13 @@ public enum BlancTokens {
         case .privateBrowsing: return "rgba(245, 245, 245, 0.12)"
         }
     }
+    public static func onAccent(_ theme: BlancTheme) -> String {
+        switch theme {
+        case .light: return "#ffffff"
+        case .dark: return "#121212"
+        case .privateBrowsing: return "#121212"
+        }
+    }
     public static func sunriseBg(_ theme: BlancTheme) -> String {
         switch theme {
         case .light: return "#f7f0e5"
@@ -144,6 +151,34 @@ public enum BlancTokens {
         case .privateBrowsing: return "#0a0a0a"
         }
     }
+    public static func glassFace(_ theme: BlancTheme) -> String {
+        switch theme {
+        case .light: return "rgba(255, 255, 255, calc(0.12 * var(--glass-opacity)))"
+        case .dark: return "rgba(24, 24, 28, calc(0.42 * var(--glass-opacity)))"
+        case .privateBrowsing: return "rgba(24, 24, 28, calc(0.42 * var(--glass-opacity)))"
+        }
+    }
+    public static func glassFaceStrong(_ theme: BlancTheme) -> String {
+        switch theme {
+        case .light: return "rgba(255, 255, 255, calc(0.2 * var(--glass-opacity)))"
+        case .dark: return "rgba(38, 38, 44, calc(0.5 * var(--glass-opacity)))"
+        case .privateBrowsing: return "rgba(38, 38, 44, calc(0.5 * var(--glass-opacity)))"
+        }
+    }
+    public static func glassEdge(_ theme: BlancTheme) -> String {
+        switch theme {
+        case .light: return "rgba(255, 255, 255, 0.35)"
+        case .dark: return "rgba(255, 255, 255, 0.18)"
+        case .privateBrowsing: return "rgba(255, 255, 255, 0.18)"
+        }
+    }
+    public static func glassEdgeStrong(_ theme: BlancTheme) -> String {
+        switch theme {
+        case .light: return "rgba(255, 255, 255, 0.5)"
+        case .dark: return "rgba(255, 255, 255, 0.3)"
+        case .privateBrowsing: return "rgba(255, 255, 255, 0.3)"
+        }
+    }
     public static func selectCaret(_ theme: BlancTheme) -> String {
         switch theme {
         case .light: return "url(\"select-caret.svg\")"
@@ -151,7 +186,6 @@ public enum BlancTokens {
         case .privateBrowsing: return "url(\"select-caret-dark.svg\")"
         }
     }
-    public static let patronGold = "#d4ad66"
     public static let spaceSage = "#426c4c"
     public static let spaceSky = "#376694"
     public static let spaceIris = "#6757a3"
@@ -175,7 +209,7 @@ public enum BlancTokens {
     public static let shadowPopover = "inset 0 1px 0 rgba(255,255,255,0.55), inset 0 -6px 10px -8px rgba(14,14,14,0.12), inset 0 -1px 0 rgba(14,14,14,0.035), 0 10px 44px -4px rgba(14,14,14,0.12)"
     public static let shadowPill = "inset 0 1px 0 rgba(255,255,255,0.65), inset 1px 0 0.5px -0.5px rgba(255,255,255,0.28), inset -1px 0 0.5px -0.5px rgba(255,255,255,0.28), inset 0 -5px 7px -6px rgba(14,14,14,0.16), inset 0 -1px 0 rgba(14,14,14,0.045), 0 2px 16px -3px rgba(14,14,14,0.10)"
     public static let shadowIslandResting = "inset 0 1px 0 rgba(255,255,255,.72), inset 0 -1px 0 rgba(14,14,14,.035), 0 5px 18px -12px rgba(14,14,14,.24)"
-    public static let stripH = "68px"
+    public static let stripH = "calc(68px * var(--chrome-density))"
     public static let pillZoom = "1.15"
     public static let radius = "6px"
     public static let radiusSm = "8px"
@@ -183,7 +217,22 @@ public enum BlancTokens {
     public static let radiusLg = "14px"
     public static let radiusXl = "20px"
     public static let radiusFull = "999px"
-    public static let islandRestingHeight = "44px"
-    public static let islandRestingRadius = "17px"
+    public static let islandRestingHeight = "calc(44px * var(--chrome-density))"
+    public static let islandRestingRadius = "var(--chrome-radius)"
     public static let islandPanelRadius = "18px"
+    public static let glassStrength = "1"
+    public static let glassOpacity = "1"
+    public static let glassGlow = "1"
+    public static let chromeRadius = "17px"
+    public static let chromeDensity = "1"
+    public static let cursorDefault = "default"
+    public static let cursorPointer = "pointer"
+    public static let cursorText = "text"
+    public static let cursorCrosshair = "crosshair"
+    public static let cursorGrab = "grab"
+    public static let cursorGrabbing = "grabbing"
+    public static let cursorColResize = "col-resize"
+    public static let cursorRowResize = "row-resize"
+    public static let cursorWait = "wait"
+    public static let cursorNotAllowed = "not-allowed"
 }

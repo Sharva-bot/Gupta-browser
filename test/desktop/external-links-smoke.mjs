@@ -58,16 +58,16 @@ try {
     for (const mode of ['hidden', 'minimized', 'hidden-minimized']) {
       if (mode.includes('minimized')) {
         await app.evaluate(({ BrowserWindow }) => BrowserWindow.getAllWindows()
-          .find((window) => window.webContents.getURL() !== 'blanc-chrome://display-capture-helper/').minimize());
+          .find((window) => window.webContents.getURL() !== 'gupta-chrome://display-capture-helper/').minimize());
         // Hiding during the native minimize animation can cancel that
         // transition. Establish each precondition before requesting the next.
         await waitForValue(() => app.evaluate(({ BrowserWindow }) => BrowserWindow.getAllWindows()
-          .find((window) => window.webContents.getURL() !== 'blanc-chrome://display-capture-helper/').isMinimized()), Boolean, 'native minimize completed');
+          .find((window) => window.webContents.getURL() !== 'gupta-chrome://display-capture-helper/').isMinimized()), Boolean, 'native minimize completed');
       }
       if (mode.includes('hidden')) await app.evaluate(({ app }) => app.hide());
       await waitForValue(() => app.evaluate(({ app, BrowserWindow }) => {
         const window = BrowserWindow.getAllWindows()
-          .find((candidate) => candidate.webContents.getURL() !== 'blanc-chrome://display-capture-helper/');
+          .find((candidate) => candidate.webContents.getURL() !== 'gupta-chrome://display-capture-helper/');
         return { hidden: app.isHidden(), minimized: window.isMinimized() };
       }), (s) => (!mode.includes('hidden') || s.hidden)
         && (!mode.includes('minimized') || s.minimized), `prepare ${mode}`);
@@ -77,7 +77,7 @@ try {
       assert.equal(after.tabs.length, before.tabs.length + 1);
       await waitForValue(() => app.evaluate(({ app, BrowserWindow }) => {
         const window = BrowserWindow.getAllWindows()
-          .find((candidate) => candidate.webContents.getURL() !== 'blanc-chrome://display-capture-helper/');
+          .find((candidate) => candidate.webContents.getURL() !== 'gupta-chrome://display-capture-helper/');
         return {
           hidden: app.isHidden(), active: app.isActive(),
           minimized: window.isMinimized(), focused: window.isFocused(),
@@ -86,9 +86,9 @@ try {
       console.log(`external-links ${mode} PASS`);
     }
     await app.evaluate(({ BrowserWindow }) => BrowserWindow.getAllWindows()
-      .find((window) => window.webContents.getURL() !== 'blanc-chrome://display-capture-helper/').close());
+      .find((window) => window.webContents.getURL() !== 'gupta-chrome://display-capture-helper/').close());
     await waitForValue(() => app.evaluate(({ BrowserWindow }) => BrowserWindow.getAllWindows()
-      .some((window) => window.webContents.getURL() !== 'blanc-chrome://display-capture-helper/')),
+      .some((window) => window.webContents.getURL() !== 'gupta-chrome://display-capture-helper/')),
     (exists) => !exists, 'last browser window closed');
     // No app.activate event accompanies this injection: URL handling itself
     // must create chrome and flush the queued URL exactly once.
@@ -106,7 +106,7 @@ try {
       const chrome = session.fromPartition('blanc-chrome');
       chrome.protocol.unhandle('blanc-chrome');
       chrome.protocol.handle('blanc-chrome', async (request) => {
-        if (request.url === 'blanc-chrome://index/') {
+        if (request.url === 'gupta-chrome://index/') {
           await new Promise((resolve) => { globalThis.releaseExternalLinkChrome = resolve; });
         }
         return original(request);
@@ -115,9 +115,9 @@ try {
     try {
       for (const mode of ['hidden', 'minimized']) {
         await app.evaluate(({ BrowserWindow }) => BrowserWindow.getAllWindows()
-          .find((window) => window.webContents.getURL() !== 'blanc-chrome://display-capture-helper/').close());
+          .find((window) => window.webContents.getURL() !== 'gupta-chrome://display-capture-helper/').close());
         await waitForValue(() => app.evaluate(({ BrowserWindow }) => BrowserWindow.getAllWindows()
-          .some((window) => window.webContents.getURL() !== 'blanc-chrome://display-capture-helper/')),
+          .some((window) => window.webContents.getURL() !== 'gupta-chrome://display-capture-helper/')),
         (exists) => !exists, 'close browser window before delayed chrome');
         const before = await read();
         const url = `${origin}/cancel-during-chrome-${mode}`;
@@ -127,13 +127,13 @@ try {
         assert.equal((await read()).tabs.length, before.tabs.length, 'URL waits for chrome readiness');
         await app.evaluate(({ app, BrowserWindow }, mode) => {
           const window = BrowserWindow.getAllWindows()
-            .find((candidate) => candidate.webContents.getURL() !== 'blanc-chrome://display-capture-helper/');
+            .find((candidate) => candidate.webContents.getURL() !== 'gupta-chrome://display-capture-helper/');
           if (mode === 'hidden') app.hide();
           else window.minimize();
         }, mode);
         const nativeState = () => app.evaluate(({ app, BrowserWindow }) => {
           const window = BrowserWindow.getAllWindows()
-            .find((candidate) => candidate.webContents.getURL() !== 'blanc-chrome://display-capture-helper/');
+            .find((candidate) => candidate.webContents.getURL() !== 'gupta-chrome://display-capture-helper/');
           return { hidden: app.isHidden(), minimized: window.isMinimized() };
         });
         await waitForValue(nativeState, (s) => mode === 'hidden' ? s.hidden : s.minimized,

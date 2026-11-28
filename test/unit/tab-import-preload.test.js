@@ -11,7 +11,7 @@ const PRELOAD_SOURCE = fs.readFileSync(
   'utf8',
 );
 
-function loadForHost(host, protocol = 'blanc:') {
+function loadForHost(host, protocol = 'gupta:') {
   let exposed = null;
   const invocations = [];
   const electron = {

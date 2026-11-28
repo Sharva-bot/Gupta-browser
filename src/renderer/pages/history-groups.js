@@ -1,5 +1,5 @@
 'use strict';
-// Day groups and time labels for blanc://history. Served flat via <script>
+// Day groups and time labels for gupta://history. Served flat via <script>
 // and require-able by node tests. Days are local calendar days.
 (function (root, factory) {
   // The interface language's translator: the page's blancI18n in the app,

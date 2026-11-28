@@ -177,12 +177,12 @@ async function versionMarkerIs(expected) {
       const response = await fetch(`http://127.0.0.1:${cdpPort}/json/list`);
       if (!response.ok) return null;
       const list = await response.json();
-      return list.some((target) => target.url.startsWith('blanc://newtab/')) ? list : null;
+      return list.some((target) => target.url.startsWith('gupta://newtab/')) ? list : null;
     } catch {
       return null;
     }
   }, 500);
-  const newTab = targets.find((target) => target.url.startsWith('blanc://newtab/'));
+  const newTab = targets.find((target) => target.url.startsWith('gupta://newtab/'));
   return new Promise((resolve, reject) => {
     const socket = new WebSocket(newTab.webSocketDebuggerUrl);
     const timeout = setTimeout(() => { socket.close(); reject(new Error('timed out reading the N-1 version marker')); }, 15000);

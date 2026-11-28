@@ -37,7 +37,7 @@ test('the header row holds the brand, in flow', () => {
   const html = withoutInterfaceKeys(read('src/renderer/pages/newtab.html'));
   assert.match(
     html,
-    /<header class="start-header" aria-label="Blanc start page">\s*<div class="start-brand">[\s\S]*?id="startDate" class="start-brand-date"><\/span>\s*<\/div>\s*<\/header>/,
+    /<header class="start-header" aria-label="Gupta start page">\s*<div class="start-brand">[\s\S]*?id="startDate" class="start-brand-date"><\/span>\s*<\/div>\s*<\/header>/,
   );
   const css = frameCss();
   assert.match(css, /\.start-header \{[^}]*display: flex;[^}]*justify-content: space-between;/s);
@@ -72,20 +72,8 @@ test('the checklist is a footer pill with an anchored popover', () => {
     'no per-layout checklist offsets remain');
 });
 
-test('layouts no longer carry their own Patron chip', () => {
-  const html = withoutInterfaceKeys(read('src/renderer/pages/newtab.html'));
-  for (const main of html.match(/<main [\s\S]*?<\/main>/g)) {
-    assert.doesNotMatch(main, /js-patron-callout/, `${main.slice(0, 60)}… leaves the upgrade to the footer`);
-  }
-});
-
-test('private tabs never show the Patron chip or blocked counts', () => {
+test('private tabs never show blocked counts', () => {
   const js = read('src/renderer/pages/newtab.js');
-  assert.match(js, /function renderPatronCallout\(\) \{[\s\S]*?const hide = patronCallout\.active \|\| Date\.now\(\) < patronCallout\.snoozedUntil \|\| isPrivate;/);
-  assert.match(js, /patronCalloutHide\.addEventListener\('click', \(\) => \{\s*patronCallout\.snoozedUntil = Infinity;\s*renderPatronCallout\(\);\s*window\.bowserPages\?\.start\.dismissPatronCallout\(\)/,
-    'closing hides the pill at once, then main records the 90-day snooze');
-  assert.match(js, /document\.addEventListener\('visibilitychange', \(\) => \{\s*if \(!document\.hidden\) renderPatronCallout\(\);/,
-    'a start page shown again re-checks whether the snooze has ended');
   assert.match(js, /document\.getElementById\('shBlocked'\)\.closest\('\.shelf-card'\)\.hidden = isPrivate;/);
   assert.match(js, /document\.querySelector\('\.tally-right'\)\.hidden = isPrivate;/);
 });

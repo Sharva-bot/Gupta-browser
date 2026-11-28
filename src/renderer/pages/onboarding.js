@@ -284,7 +284,7 @@
 
   function openBringTabs() {
     dismissForHandoff();
-    window.location.href = 'blanc://tab-import/';
+    window.location.href = 'gupta://tab-import/';
   }
 
   async function finish() {

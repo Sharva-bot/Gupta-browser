@@ -33,7 +33,7 @@ try {
   const sourceId = before.activeTabId;
   await app.evaluate(async ({ webContents }) => {
     const wc = webContents.getAllWebContents()
-      .find((candidate) => candidate.getURL().startsWith('blanc://newtab/'));
+      .find((candidate) => candidate.getURL().startsWith('gupta://newtab/'));
     if (!wc) throw new Error('a start page should exist');
     await wc.executeJavaScript(`(() => {
       const link = document.getElementById('mahjongLink');
@@ -45,14 +45,14 @@ try {
   const launched = await waitFor(
     () => app.evaluate(() => globalThis.__blanc.state()),
     (state) => state.tabs.length === before.tabs.length + 1 &&
-      state.tabs.find((tab) => tab.id === state.activeTabId)?.loadedUrl?.startsWith('blanc://mahjong/'),
+      state.tabs.find((tab) => tab.id === state.activeTabId)?.loadedUrl?.startsWith('gupta://mahjong/'),
     'a standalone managed Mahjong tab',
   );
-  assert.ok(launched.tabs.find((tab) => tab.id === sourceId)?.loadedUrl?.startsWith('blanc://newtab/'));
+  assert.ok(launched.tabs.find((tab) => tab.id === sourceId)?.loadedUrl?.startsWith('gupta://newtab/'));
   const played = await waitFor(
     () => app.evaluate(async ({ webContents }) => {
       const wc = webContents.getAllWebContents()
-        .find((candidate) => candidate.getURL().startsWith('blanc://mahjong/'));
+        .find((candidate) => candidate.getURL().startsWith('gupta://mahjong/'));
       if (!wc) return false;
       return wc.executeJavaScript(`(() => {
         const free = [...document.querySelectorAll('.mj-tile:not([data-blocked]):not([hidden])')];
@@ -73,12 +73,12 @@ try {
   assert.equal(played, true);
   const savedGameUrl = (await app.evaluate(() => globalThis.__blanc.state()))
     .tabs.find((tab) => tab.id === launched.activeTabId)?.loadedUrl;
-  assert.ok(savedGameUrl?.startsWith('blanc://mahjong/'));
-  const directId = await app.evaluate(() => globalThis.__blanc.openTab('blanc://mahjong/'));
+  assert.ok(savedGameUrl?.startsWith('gupta://mahjong/'));
+  const directId = await app.evaluate(() => globalThis.__blanc.openTab('gupta://mahjong/'));
   await waitFor(
     () => app.evaluate(() => globalThis.__blanc.state()),
     (state) => state.activeTabId === directId &&
-      state.tabs.find((tab) => tab.id === directId)?.loadedUrl?.startsWith('blanc://mahjong/'),
+      state.tabs.find((tab) => tab.id === directId)?.loadedUrl?.startsWith('gupta://mahjong/'),
     'direct game URL in a new managed tab',
   );
   const resumeOffered = await waitFor(

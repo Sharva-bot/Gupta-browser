@@ -19,7 +19,7 @@ test('ping-worker dl pure logic', async (t) => {
     { name: 'Blanc-1.9.1-arm64.dmg', browser_download_url: 'u2' },
     { name: 'Blanc-1.9.1-arm64.dmg.blockmap', browser_download_url: 'u3' },
     { name: 'Blanc-1.9.1.AppImage', browser_download_url: 'u4' },
-    { name: 'Blanc-Setup-1.9.1.exe', browser_download_url: 'u5' },
+    { name: 'Gupta-Setup-1.9.1.exe', browser_download_url: 'u5' },
     { name: 'SHA256SUMS', browser_download_url: 'u6' },
   ];
 

@@ -10,7 +10,7 @@ const pages = fs.readFileSync(require.resolve('../../src/main/pages'), 'utf8');
 const lift = (start, end) => main.slice(main.indexOf(start), main.indexOf(end, main.indexOf(start)));
 
 function harness() {
-  const runtime = { id: 'window', surfaceGeneration: 1, utilitySheetUrl: 'blanc://tab-import/', window: { isDestroyed: () => false } };
+  const runtime = { id: 'window', surfaceGeneration: 1, utilitySheetUrl: 'gupta://tab-import/', window: { isDestroyed: () => false } };
   const reads = [];
   const opened = [];
   const forgotten = [];
@@ -46,7 +46,7 @@ test('a source read settling after replacement cannot recreate the canceled loca
   const { context: c, runtime, opened, finish } = harness();
   const pending = c.openSource('old');
   c.discardUtilityImportState(runtime);
-  runtime.utilitySheetUrl = 'blanc://tab-handoff/';
+  runtime.utilitySheetUrl = 'gupta://tab-handoff/';
   finish(0);
   assert.equal((await pending).error, 'session-unavailable');
   assert.equal(opened.length, 0);
@@ -97,9 +97,9 @@ test('sheet cleanup is owner-specific and preserves an explicitly refreshed hand
   c.discardUtilityImportState(runtime);
   assert.deepEqual(forgotten, ['window']);
   // F45: closing Bring Your Tabs also drops a parsed Arc sidebar.
-  assert.deepEqual(arcDiscards, ['blanc://tab-import/']);
+  assert.deepEqual(arcDiscards, ['gupta://tab-import/']);
   assert.ok(c.pendingTabHandoff, 'replacing a local sheet must not discard the incoming handoff');
-  runtime.utilitySheetUrl = 'blanc://tab-handoff/';
+  runtime.utilitySheetUrl = 'gupta://tab-handoff/';
   c.discardUtilityImportState(runtime, { discardTabHandoff: false });
   assert.ok(c.pendingTabHandoff, 'loading-to-review refresh keeps the pending claim');
   c.pendingTabHandoff = { runtimeId: 'another-window' };
@@ -108,5 +108,5 @@ test('sheet cleanup is owner-specific and preserves an explicitly refreshed hand
   c.pendingTabHandoff = { runtimeId: runtime.id };
   c.discardUtilityImportState(runtime);
   assert.equal(c.pendingTabHandoff, null);
-  assert.deepEqual(arcDiscards, ['blanc://tab-import/'], 'other sheets leave the Arc import alone');
+  assert.deepEqual(arcDiscards, ['gupta://tab-import/'], 'other sheets leave the Arc import alone');
 });

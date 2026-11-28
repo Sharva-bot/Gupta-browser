@@ -394,7 +394,7 @@ function installDisplayCaptureBroker({
       if (stubPicker && isPackaged !== true) {
         Promise.resolve().then(() => {
           ipcMain.emit?.('display-capture:picker-resolve', {
-            sender: { getURL: () => 'blanc-chrome://overlay/' },
+            sender: { getURL: () => 'gupta-chrome://overlay/' },
           }, {
             requestId: started.requestId,
             sourceId: trusted.sources?.[0]?.id || 'screen:stub',

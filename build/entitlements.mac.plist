@@ -22,10 +22,10 @@
        must never list these. -->
   <key>keychain-access-groups</key>
   <array>
-    <string>XYGUCY4498.me.bnfy.bowser</string>
+    <string>XYGUCY4498.com.sharva.gupta</string>
   </array>
   <key>com.apple.application-identifier</key>
-  <string>XYGUCY4498.me.bnfy.bowser</string>
+  <string>XYGUCY4498.com.sharva.gupta</string>
   <key>com.apple.developer.team-identifier</key>
   <string>XYGUCY4498</string>
 </dict>

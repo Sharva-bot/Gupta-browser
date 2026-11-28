@@ -52,12 +52,12 @@ test('constants match the approved spec', () => {
 
 test('a reload target exists only for the error page carrying that exact token', () => {
   const page = 'https://example.org/a?b=1';
-  const error = token => `blanc://error/?${new URLSearchParams({ url: page, code: '-20', desc: 'ERR_BLOCKED_BY_CLIENT', outage: token })}`;
+  const error = token => `gupta://error/?${new URLSearchParams({ url: page, code: '-20', desc: 'ERR_BLOCKED_BY_CLIENT', outage: token })}`;
   assert.equal(recovery.outageReloadTarget(error('abc'), 'abc'), page);
   assert.equal(recovery.outageReloadTarget(error('abc'), 'other'), null);
-  assert.equal(recovery.outageReloadTarget(`blanc://error/?${new URLSearchParams({ url: page, code: '-20' })}`, 'abc'), null);
-  assert.equal(recovery.outageReloadTarget(`blanc://error/?${new URLSearchParams({ url: page, code: '-105', outage: 'abc' })}`, 'abc'), null);
+  assert.equal(recovery.outageReloadTarget(`gupta://error/?${new URLSearchParams({ url: page, code: '-20' })}`, 'abc'), null);
+  assert.equal(recovery.outageReloadTarget(`gupta://error/?${new URLSearchParams({ url: page, code: '-105', outage: 'abc' })}`, 'abc'), null);
   assert.equal(recovery.outageReloadTarget(page, 'abc'), null);
-  assert.equal(recovery.outageReloadTarget(`blanc://error/?${new URLSearchParams({ url: 'javascript:alert(1)', code: '-20', outage: 'abc' })}`, 'abc'), null);
+  assert.equal(recovery.outageReloadTarget(`gupta://error/?${new URLSearchParams({ url: 'javascript:alert(1)', code: '-20', outage: 'abc' })}`, 'abc'), null);
   assert.equal(recovery.outageReloadTarget(error(''), ''), null);
 });

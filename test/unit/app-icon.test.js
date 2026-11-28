@@ -18,7 +18,6 @@ const {
   ICON_SIZES,
   SOURCE_ICON,
   WINDOWS_PIXEL_DELTA_TOLERANCE,
-  WINDOWS_SOURCE_CROP_HEIGHT,
   WINDOWS_VISIBLE_SCALE,
   createIco,
   sameIcoPixels,
@@ -79,18 +78,18 @@ test('packaging wires the Icon Composer source and multi-colorway compiler', () 
   assert.equal(generated.groups[0].layers[0]['image-name'], 'sunrise-mark.png');
 });
 
-test('packaging wires fixed Sunrise icons on Windows and Linux', () => {
+test('packaging wires the Gupta icon on Windows and keeps Sunrise on Linux', () => {
   const pkg = JSON.parse(fs.readFileSync(path.join(root, 'package.json'), 'utf8'));
   assert.equal(pkg.build.appId, require('../../src/main/app-identity').APP_ID);
-  assert.equal(pkg.build.win.icon, 'build/windows-icons/icon-sunrise.ico');
+  assert.equal(pkg.build.win.icon, 'build/windows-icons/icon-gupta.ico');
   assert.equal(pkg.build.linux.icon, 'build/icon.png');
   assert.equal(pkg.build.win.extraResources, undefined);
   assert.deepEqual(
     fs.readdirSync(path.join(root, 'build/windows-icons')).filter((file) => file.endsWith('.ico')),
-    ['icon-sunrise.ico'],
+    ['icon-gupta.ico'],
   );
 
-  const ico = fs.readFileSync(path.join(root, 'build/windows-icons/icon-sunrise.ico'));
+  const ico = fs.readFileSync(path.join(root, 'build/windows-icons/icon-gupta.ico'));
   assert.equal(ico.readUInt16LE(0), 0);
   assert.equal(ico.readUInt16LE(2), 1);
   assert.equal(ico.readUInt16LE(4), ICON_SIZES.length);
@@ -101,14 +100,13 @@ test('packaging wires fixed Sunrise icons on Windows and Linux', () => {
   assert.deepEqual(sizes, ICON_SIZES);
 });
 
-test('Windows ICOs preserve the canonical Sunrise proportions while omitting three short reflections', async () => {
+test('Windows ICO renders the Gupta logo with transparent corners', async () => {
   assert.equal(
     path.relative(root, SOURCE_ICON),
-    path.join('build/app-icons/Icon.icon/Assets/sunrise-mark.png'),
+    path.join('assets/gupta-app-icon.png'),
   );
-  assert.equal(WINDOWS_SOURCE_CROP_HEIGHT, 784);
   assert.equal(WINDOWS_VISIBLE_SCALE, 1);
-  const ico = fs.readFileSync(path.join(root, 'build/windows-icons/icon-sunrise.ico'));
+  const ico = fs.readFileSync(path.join(root, 'build/windows-icons/icon-gupta.ico'));
   const frameIndex = ICON_SIZES.indexOf(32);
   const entryOffset = 6 + (frameIndex * 16);
   const byteLength = ico.readUInt32LE(entryOffset + 8);
@@ -126,8 +124,8 @@ test('Windows ICOs preserve the canonical Sunrise proportions while omitting thr
       opaqueBounds.maxY = Math.max(opaqueBounds.maxY, y);
     }
   }
-  assert.equal(opaqueBounds.minX, 0);
-  assert.equal(opaqueBounds.maxX, 31);
+  assert.ok(opaqueBounds.minX <= 1, `left edge is ${opaqueBounds.minX}px`);
+  assert.ok(opaqueBounds.maxX >= 30, `right edge is ${opaqueBounds.maxX}px`);
   assert.ok(opaqueBounds.minY <= 2, `top inset is ${opaqueBounds.minY}px`);
   assert.ok(opaqueBounds.maxY >= 28, `bottom edge is ${opaqueBounds.maxY}px`);
 
@@ -136,8 +134,8 @@ test('Windows ICOs preserve the canonical Sunrise proportions while omitting thr
   }
 });
 
-test('Windows ICO carries the gold Sunrise artwork', async () => {
-  const ico = fs.readFileSync(path.join(root, 'build/windows-icons/icon-sunrise.ico'));
+test('Windows ICO carries the gold Gupta artwork', async () => {
+  const ico = fs.readFileSync(path.join(root, 'build/windows-icons/icon-gupta.ico'));
   const frameIndex = ICON_SIZES.indexOf(256);
   const entryOffset = 6 + (frameIndex * 16);
   const byteLength = ico.readUInt32LE(entryOffset + 8);
@@ -371,12 +369,12 @@ test('unknown ids safely resolve to Sunrise', () => {
   assert.equal(macOSMajorVersion('n/a'), 0);
 });
 
-test('uses the fixed Sunrise ICO only for unpackaged Windows development', () => {
+test('uses the fixed Gupta ICO only for unpackaged Windows development', () => {
   assert.equal(windowsDevelopmentIconPath({
     app: { isPackaged: false },
     platform: 'win32',
     projectRoot: 'C:\\project',
-  }), path.join('C:\\project', 'build/windows-icons/icon-sunrise.ico'));
+  }), path.join('C:\\project', 'build/windows-icons/icon-gupta.ico'));
   assert.equal(windowsDevelopmentIconPath({
     app: { isPackaged: true },
     platform: 'win32',
@@ -393,7 +391,7 @@ test('sets Blanc’s packaged Windows AppUserModelID before creating taskbar but
     app: { isPackaged: true, setAppUserModelId: (id) => calls.push(id) },
     platform: 'win32',
   }), true);
-  assert.deepEqual(calls, ['me.bnfy.bowser']);
+  assert.deepEqual(calls, ['com.sharva.gupta']);
   assert.equal(setWindowsAppUserModelId({
     app: { isPackaged: false, setAppUserModelId: () => calls.push('unexpected') },
     platform: 'win32',
@@ -402,7 +400,7 @@ test('sets Blanc’s packaged Windows AppUserModelID before creating taskbar but
     app: { isPackaged: true, setAppUserModelId: () => calls.push('unexpected') },
     platform: 'darwin',
   }), false);
-  assert.deepEqual(calls, ['me.bnfy.bowser']);
+  assert.deepEqual(calls, ['com.sharva.gupta']);
 });
 
 // Flat PNGs paint an 824px tile inside the 1024px canvas. Icon Composer paints
@@ -480,16 +478,3 @@ test('the adaptive Sunrise artwork matches the flat icon scale and omits the det
   assert.ok(lowestMaxX - lowestMinX < 100, 'the removed detached baseline must not return');
 });
 
-test('settings exposes icon colorways only on macOS; Patron activation is cross-platform', () => {
-  const renderer = fs.readFileSync(
-    path.join(root, 'src/renderer/pages/settings.js'),
-    'utf8',
-  );
-  assert.match(renderer, /const supportsNativeAppIcon = appIconPlatform\.startsWith\('Mac'\);/);
-  assert.doesNotMatch(renderer, /supportsNativeAppIcon[^;]+startsWith\('Win'\)/);
-  // Colorways stay macOS-only; Patron checkout + license activation must remain
-  // available on every platform (workspaces and founding keys are not Dock-bound).
-  assert.match(renderer, /supports\('appIcon'\) \|\| !supportsNativeAppIcon/);
-  assert.match(renderer, /if \(supports\('supporter'\)\)/);
-  assert.doesNotMatch(renderer, /supports\('supporter'\)\s*&&\s*supportsNativeAppIcon/);
-});

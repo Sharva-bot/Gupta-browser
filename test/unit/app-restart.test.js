@@ -90,12 +90,12 @@ test('packaged AppImage restart targets the persistent launcher after irreversib
   app.relaunch = options => relaunches.push(options);
   const args = ['/tmp/.mount_Blanc/blanc', '--user-data-dir=/tmp/disposable', '--remote-debugging-port=1234'];
   const restart = createAppRestarter({ app, webContents: { getAllWebContents: () => [page] },
-    platform: 'linux', env: { APPIMAGE: '/tmp/Applications/Blanc.AppImage' }, argv: args });
+    platform: 'linux', env: { APPIMAGE: '/tmp/Applications/Gupta.appImage' }, argv: args });
   const pending = restart();
   assert.deepEqual(relaunches, []);
   app.emit('quit');
   assert.equal(await pending, true);
-  assert.deepEqual(relaunches, [{ execPath: '/tmp/Applications/Blanc.AppImage', args: ['--appimage-extract-and-run', ...args.slice(1)] }]);
+  assert.deepEqual(relaunches, [{ execPath: '/tmp/Applications/Gupta.appImage', args: ['--appimage-extract-and-run', ...args.slice(1)] }]);
   assert.deepEqual(args, ['/tmp/.mount_Blanc/blanc', '--user-data-dir=/tmp/disposable', '--remote-debugging-port=1234']);
 });
 test('Stay never arms the AppImage launcher', async () => {
@@ -104,14 +104,14 @@ test('Stay never arms the AppImage launcher', async () => {
   app.quit = () => page.emit('will-prevent-unload', { defaultPrevented: false });
   app.relaunch = () => relaunches++;
   const restart = createAppRestarter({ app, webContents: { getAllWebContents: () => [page] },
-    platform: 'linux', env: { APPIMAGE: '/tmp/Applications/Blanc.AppImage' } });
+    platform: 'linux', env: { APPIMAGE: '/tmp/Applications/Gupta.appImage' } });
   assert.equal(await restart(), false);
   app.emit('quit'); assert.equal(relaunches, 0);
 });
 test('ordinary launches and malformed AppImage metadata retain the normal relaunch path', async () => {
   for (const [platform, packaged, image] of [
-    ['darwin', true, '/tmp/Blanc.AppImage'], ['win32', true, '/tmp/Blanc.AppImage'],
-    ['linux', false, '/tmp/Blanc.AppImage'], ['linux', true, undefined],
+    ['darwin', true, '/tmp/Gupta.appImage'], ['win32', true, '/tmp/Gupta.appImage'],
+    ['linux', false, '/tmp/Gupta.appImage'], ['linux', true, undefined],
     ['linux', true, 'relative.AppImage'], ['linux', true, '/tmp/invalid\0.AppImage'],
   ]) {
     const app = new EventEmitter(); let options;
@@ -129,7 +129,7 @@ test('AppImage restart keeps one extraction switch across repeated restarts', as
   app.isPackaged = true; app.quit = () => app.emit('quit');
   app.relaunch = value => { options = value; };
   const restart = createAppRestarter({ app, webContents: { getAllWebContents: () => [] },
-    platform: 'linux', env: { APPIMAGE: '/tmp/Blanc.AppImage' },
+    platform: 'linux', env: { APPIMAGE: '/tmp/Gupta.appImage' },
     argv: ['/tmp/extracted/blanc', '--appimage-extract-and-run', '--user-data-dir=/tmp/disposable'] });
   assert.equal(await restart(), true);
   assert.deepEqual(options.args, ['--appimage-extract-and-run', '--user-data-dir=/tmp/disposable']);

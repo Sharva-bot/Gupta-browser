@@ -77,7 +77,7 @@ async function waitFor(read, predicate, label, timeout = 8_000) {
 async function openSheet(world) {
   await world.call('openTabImport');
   await waitFor(() => world.call('utilitySurface'),
-    (s) => s?.visible === true && s.ready === true && s.url === 'blanc://tab-import/', 'Bring Your Tabs sheet');
+    (s) => s?.visible === true && s.ready === true && s.url === 'gupta://tab-import/', 'Bring Your Tabs sheet');
 }
 
 /** Read the Arc row and preview from the sheet's DOM. */
@@ -161,10 +161,6 @@ Given('there is room for three more spaces', async function () {
 
 Given('there is room for one more space', async function () {
   await setRoom(this, 1);
-});
-
-Given('Blanc Patron is not active', async function () {
-  await this.call('clearSupporter');
 });
 
 Given('an Arc sidebar with Spaces named {string} and {string}', function (first, second) {

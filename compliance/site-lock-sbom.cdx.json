@@ -5,8 +5,8 @@
   "metadata": {
     "component": {
       "type": "application",
-      "bom-ref": "application:site:blanc-site@0",
-      "name": "blanc-site dependency lock",
+      "bom-ref": "application:site:gupta-site@0",
+      "name": "gupta-site dependency lock",
       "version": "0",
       "description": "Complete site npm supply-chain inventory, including development and optional packages."
     },
@@ -13819,7 +13819,7 @@
   ],
   "dependencies": [
     {
-      "ref": "application:site:blanc-site@0",
+      "ref": "application:site:gupta-site@0",
       "dependsOn": [
         "pkg:npm/%40fontsource-variable/inter@5.3.0",
         "pkg:npm/%40fontsource-variable/newsreader@5.3.0",

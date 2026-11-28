@@ -51,8 +51,8 @@ test('a changed default argument is reported', () => {
 
 test('an extra trusted document is reported', () => {
   const problems = api.checkPreload(api.loadContract(),
-    mutate("'blanc-chrome://permission/',", "'blanc-chrome://permission/',\n  'blanc-chrome://fill-status/',"));
-  assert.ok(problems.some((p) => p.includes('untrusted document blanc-chrome://fill-status/')), problems.join('\n'));
+    mutate("'gupta-chrome://permission/',", "'gupta-chrome://permission/',\n  'gupta-chrome://fill-status/',"));
+  assert.ok(problems.some((p) => p.includes('untrusted document gupta-chrome://fill-status/')), problems.join('\n'));
 });
 
 test('a platform-gated member leaking to other platforms is reported', () => {

@@ -3,7 +3,7 @@
 function parseInternalDocument(value) {
   try {
     const parsed = new URL(value);
-    if (parsed.protocol !== 'blanc:' || parsed.pathname !== '/') return null;
+    if (parsed.protocol !== 'gupta:' || parsed.pathname !== '/') return null;
     return parsed;
   } catch {
     return null;
@@ -12,7 +12,7 @@ function parseInternalDocument(value) {
 
 /** A pages:* capability belongs to an exact top-level internal document and
  * an exact main-process-owned surface. URL trust alone is insufficient: all
- * blanc:// pages share a scheme and preload, and a compromised page must not
+ * gupta:// pages share a scheme and preload, and a compromised page must not
  * inherit another surface's powers. */
 function isTrustedPagesEvent(event, { hosts, sessions, ownsSender }) {
   if (!event?.sender || event.senderFrame !== event.sender.mainFrame) return false;

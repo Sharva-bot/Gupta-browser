@@ -101,7 +101,6 @@ Feature: Bring Your Tabs
   @F40-13 @desktop
   Scenario: Workspace save stays separate from migration
     Given I successfully imported reviewed tabs and groups
-    Then the imported state is available without Patron
     When I choose to save that setup as a Named Workspace
     Then Blanc uses the existing space flow as a separate gesture
 

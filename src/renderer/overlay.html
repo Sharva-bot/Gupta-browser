@@ -5,11 +5,12 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; font-src 'self'; img-src 'self' data: blanc:;" />
   <script src="strings.js"></script>
   <script src="i18n.js"></script>
-  <title data-i18n="overlay.surfaceTitle">Blanc Overlay</title>
+  <title data-i18n="overlay.surfaceTitle">Gupta Overlay</title>
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body class="overlay-body">
   <div id="backdrop" hidden></div>
+  <div id="contextMenu" class="context-menu" role="menu" hidden></div>
   <div id="displayShareBackdrop" hidden>
     <section id="displaySharePicker" class="display-share-picker" role="dialog" aria-modal="true"
       aria-labelledby="displayShareTitle" aria-describedby="displayShareOrigin displayShareStatus">
@@ -48,7 +49,7 @@
           </button>
         </div>
       </div>
-      <div id="islandList"></div>
+      <div id="islandList" data-drag-root></div>
       <div id="islandFooter">
         <div class="footer-launchers">
         <button id="footerNewTab" class="footer-new">
@@ -160,6 +161,13 @@
       <svg viewBox="0 0 16 16"><path d="M4.75 4.75l6.5 6.5M11.25 4.75l-6.5 6.5"/></svg>
     </button>
   </div>
+  <section id="mruSwitcher" role="dialog" aria-labelledby="mruSwitcherTitle" hidden>
+    <header class="mru-head">
+      <h2 id="mruSwitcherTitle" data-i18n="mru.header">Switch tabs</h2>
+      <p class="mru-hint" data-i18n="mru.hint">⇧Tab to cycle · release to stay</p>
+    </header>
+    <ul id="mruList" role="listbox" aria-labelledby="mruSwitcherTitle"></ul>
+  </section>
   <div id="shieldPopPointer" aria-hidden="true" hidden></div>
   <section id="shieldPop" role="dialog" aria-labelledby="shieldPopTitle" aria-describedby="shieldPopHost" hidden>
     <header class="shield-pop-header">
@@ -172,7 +180,7 @@
     <div id="shieldPopSummary">
       <div class="shield-pop-provider-summary">
         <div class="shield-pop-provider-row">
-          <div><p class="shield-pop-eyebrow" data-i18n="shield.currentBlocker">Current blocker</p><strong id="shieldPopCurrentProvider">Blanc Blocker</strong></div>
+          <div><p class="shield-pop-eyebrow" data-i18n="shield.currentBlocker">Current blocker</p><strong id="shieldPopCurrentProvider">Gupta Blocker</strong></div>
           <button id="shieldPopChangeProvider" class="shield-pop-change" aria-label="Change blocker" data-i18n-aria-label="shield.changeLabel"><span data-i18n="shield.change">Change</span> <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg></button>
         </div>
         <p id="shieldPopProviderStatus" role="status"></p>
@@ -191,7 +199,7 @@
           <div class="shield-pop-state"><span data-i18n="shield.dark">Dark website</span> <strong id="shieldPopDarkOnOff" data-i18n="shield.off">off</strong></div>
           <button id="shieldPopDarkToggle" role="switch" aria-checked="false" aria-label="Dark website for this site" data-i18n-aria-label="shield.darkLabel" aria-describedby="shieldPopDarkNote"><span class="knob"></span></button>
         </div>
-        <p id="shieldPopDarkNote" class="shield-pop-note" hidden data-i18n="shield.darkNote">Applies while Blanc is dark.</p>
+        <p id="shieldPopDarkNote" class="shield-pop-note" hidden data-i18n="shield.darkNote">Applies while Gupta is dark.</p>
       </div>
       <div class="shield-pop-metadata">
         <div id="shieldPopConnection" hidden><span data-i18n="shield.connection">Connection</span><span id="shieldPopConnectionValue"></span></div>
@@ -202,12 +210,12 @@
     <div id="shieldPopChooser" hidden>
       <fieldset id="shieldPopProvider" aria-describedby="shieldPopRestartNote shieldPopPrivateNote shieldPopAvailability">
         <legend class="sr-only" data-i18n="shield.chooseBlocker">Choose a blocker</legend>
-        <label><span class="shield-provider-name"><span class="shield-provider-heading"><strong>Blanc Blocker</strong><span class="shield-provider-active" data-provider="blanc" hidden data-i18n="shield.active">Active</span></span><small>EasyList + EasyPrivacy</small></span><input type="radio" name="shieldProvider" value="blanc" /></label>
+        <label><span class="shield-provider-name"><span class="shield-provider-heading"><strong>Gupta Blocker</strong><span class="shield-provider-active" data-provider="blanc" hidden data-i18n="shield.active">Active</span></span><small>EasyList + EasyPrivacy</small></span><input type="radio" name="shieldProvider" value="blanc" /></label>
         <label><span class="shield-provider-name"><span class="shield-provider-heading"><strong>uBlock Origin</strong><span class="shield-provider-active" data-provider="ublock-origin" hidden data-i18n="shield.active">Active</span></span><small data-i18n="shield.uboTagline">Advanced filtering and controls</small></span><input type="radio" name="shieldProvider" value="ublock-origin" /></label>
       </fieldset>
       <div class="shield-pop-chooser-note">
-        <p id="shieldPopRestartNote" data-i18n="shield.restartNote">Changes take effect after restarting Blanc.</p>
-        <p id="shieldPopPrivateNote" data-i18n="shield.privateNote">Private tabs use Blanc Blocker; uBO isn’t supported in temporary private sessions.</p>
+        <p id="shieldPopRestartNote" data-i18n="shield.restartNote">Changes take effect after restarting Gupta.</p>
+        <p id="shieldPopPrivateNote" data-i18n="shield.privateNote">Private tabs use Gupta Blocker; uBO isn’t supported in temporary private sessions.</p>
       </div>
       <p id="shieldPopAvailability" class="shield-pop-note" hidden></p>
       <p id="shieldPopChooserError" role="alert" hidden></p>
@@ -218,8 +226,38 @@
     <header id="capturePopHead" class="capture-pop-head" data-i18n="capture.pop.inUse">in use</header>
     <ul id="capturePopRows" class="capture-pop-rows"></ul>
   </section>
-  <script src="tab-drag.js"></script>
-  <script src="space-identity.js"></script>
+  <section id="assistantPop" class="assistant-pop" role="dialog" aria-label="Quick ask" data-i18n-aria-label="assistant.open" hidden>
+    <header class="assistant-head">
+      <h2 data-i18n="assistant.title">Quick ask</h2>
+      <button id="assistantCloseBtn" class="assistant-close" aria-label="Close" data-i18n-aria-label="window.close">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m5 5 6 6m0-6-6 6"/></svg>
+      </button>
+    </header>
+    <div id="assistantLog" class="assistant-log" role="log" aria-live="polite"></div>
+    <form id="assistantForm" class="assistant-form">
+      <input id="assistantInput" type="text" autocomplete="off" spellcheck="true"
+             placeholder="Ask a quick question" data-i18n-placeholder="assistant.placeholder" />
+      <button id="assistantAskBtn" type="submit" data-i18n="assistant.ask">Ask</button>
+    </form>
+  </section>
+  <section id="mediaPop" class="media-pop" role="dialog" aria-label="Now playing" data-i18n-aria-label="media.title" hidden>
+    <header class="assistant-head">
+      <h2 data-i18n="media.title">Now playing</h2>
+      <button id="mediaCloseBtn" class="assistant-close" aria-label="Close" data-i18n-aria-label="window.close">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m5 5 6 6m0-6-6 6"/></svg>
+      </button>
+    </header>
+    <div id="mediaEmpty" class="media-empty" data-i18n="media.empty">Nothing is playing in this tab</div>
+    <div id="mediaBody" class="media-body" hidden>
+      <div class="media-track"><span id="mediaTitle"></span><span id="mediaArtist"></span></div>
+      <input id="mediaSeek" class="media-seek" type="range" min="0" max="100" value="0" step="1" aria-label="Seek" data-i18n-aria-label="media.seek" />
+      <div class="media-times"><span id="mediaTime">0:00</span><span id="mediaDuration">0:00</span></div>
+      <div class="media-actions"><button id="mediaToggle" class="media-toggle" type="button" aria-label="Play" data-i18n-aria-label="media.play"><svg viewBox="0 0 16 16"><path d="M5.5 3.5 12 8l-6.5 4.5z"/></svg></button></div>
+    </div>
+  </section>
+<script src="tab-drag.js"></script>
+<script src="chrome-appearance.js"></script>
+<script src="space-identity.js"></script>
   <script src="space-picker.js"></script>
   <script src="workspace-ui.js"></script>
   <script src="overlay.js"></script>

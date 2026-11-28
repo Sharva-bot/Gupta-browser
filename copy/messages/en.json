@@ -1,5 +1,30 @@
 {
-  "$note": "Source of every Blanc-authored interface string. Edit here, translate in the same PR, run copy:ack for the keys you translated, then copy:build.",
+  "$note": "Source of every Gupta-authored interface string. Edit here, translate in the same PR, run copy:ack for the keys you translated, then copy:build.",
+  "media.title": {
+    "message": "Now playing",
+    "note": "Now-playing card: heading.",
+    "source": ""
+  },
+  "media.empty": {
+    "message": "Nothing is playing in this tab",
+    "note": "Now-playing card: shown when the active tab has no media element.",
+    "source": ""
+  },
+  "media.play": {
+    "message": "Play",
+    "note": "Now-playing card: play button tooltip and accessible label.",
+    "source": ""
+  },
+  "media.pause": {
+    "message": "Pause",
+    "note": "Now-playing card: pause button tooltip and accessible label.",
+    "source": ""
+  },
+  "media.seek": {
+    "message": "Seek",
+    "note": "Now-playing card: seek slider accessible label.",
+    "source": ""
+  },
   "slash.favorites.hint": {
     "message": "Open favorites",
     "note": "Slash command hint shown in the ⌘L palette for /favorites."
@@ -14,7 +39,7 @@
   },
   "slash.save.doc": {
     "message": "Save this page to favorites, into a folder if you name one",
-    "note": "Reference description of /save [folder] on blanc://shortcuts and in Help → Slash Commands."
+    "note": "Reference description of /save [folder] on gupta://shortcuts and in Help → Slash Commands."
   },
   "slash.history.hint": {
     "message": "Open browsing history",
@@ -70,7 +95,7 @@
   },
   "slash.group.doc": {
     "message": "Move this tab into a group, creating it on first use",
-    "note": "Reference description of /group <name> on blanc://shortcuts and in Help → Slash Commands."
+    "note": "Reference description of /group <name> on gupta://shortcuts and in Help → Slash Commands."
   },
   "slash.ungroup.hint": {
     "message": "Take this tab out of its group",
@@ -106,11 +131,7 @@
   },
   "slash.theme.doc": {
     "message": "Cycle appearance, or switch directly to system, light, or dark",
-    "note": "Reference description of /theme [system|light|dark] on blanc://shortcuts and in Help → Slash Commands. system, light and dark are the command’s literal arguments: keep them in English."
-  },
-  "slash.patron.hint": {
-    "message": "Support Blanc with a Patron subscription",
-    "note": "Slash command hint shown in the ⌘L palette for /patron."
+    "note": "Reference description of /theme [system|light|dark] on gupta://shortcuts and in Help → Slash Commands. system, light and dark are the command’s literal arguments: keep them in English."
   },
   "slash.space.hint": {
     "message": "Switch to a space, or type a new name to save this window",
@@ -132,7 +153,7 @@
   },
   "settings.language.relaunch": {
     "message": "Relaunch to apply",
-    "note": "Button that restarts Blanc so a new interface language takes effect.",
+    "note": "Button that restarts Gupta so a new interface language takes effect.",
     "maxLength": 28
   },
   "key.ctrl": {
@@ -146,7 +167,7 @@
     "maxLength": 8
   },
   "app.title": {
-    "message": "Blanc",
+    "message": "Gupta",
     "note": "Window title of the browser chrome."
   },
   "menu.main.title": {
@@ -220,6 +241,14 @@
   "pill.forward": {
     "message": "Forward",
     "note": "Pill button: go forward in this tab's history."
+  },
+  "pill.pickColor": {
+    "message": "Pick a color from the page",
+    "note": "Pill eyedropper button; the sampled color is copied to the clipboard."
+  },
+  "pill.identifyFont": {
+    "message": "Identify the font on the page",
+    "note": "Pill letter-A button; the element's font family is copied to the clipboard."
   },
   "pill.newTab.title": {
     "message": "New tab ({shortcut})",
@@ -391,6 +420,14 @@
   "rail.widthReset": {
     "message": "Vertical tabs width reset to {width} pixels",
     "note": "Announced after resetting the rail width."
+  },
+  "rail.autoHide": {
+    "message": "Auto-hide",
+    "note": "Toggle chip in the strip that collapses the vertical tabs rail to a thin strip."
+  },
+  "rail.autoHideHint": {
+    "message": "Hide the vertical tabs rail and bring it back when you point at the left edge",
+    "note": "Tooltip for the auto-hide toggle chip."
   },
   "rail.tab.current": {
     "message": "Current tab {title}",
@@ -587,7 +624,7 @@
     "note": "Fill capsule title when 1Password fill is turned off in Settings."
   },
   "fill.setupEnable.body": {
-    "message": "Turn on “Fill logins from 1Password” in Settings. Blanc only reads a matching login when you ask.",
+    "message": "Turn on “Fill logins from 1Password” in Settings. Gupta reads only when you ask.",
     "note": "Fill capsule body; the quoted text is the Settings toggle's label and must match it exactly.",
     "maxLength": 100
   },
@@ -625,7 +662,7 @@
     "note": "Fill capsule question when the page did not clearly mark its password field."
   },
   "fill.confirmHeuristic.body": {
-    "message": "This page didn’t clearly mark its password field. Blanc re-checks the exact fields before filling.",
+    "message": "Unclear password field here. Gupta re-checks the exact fields before filling.",
     "note": "Fill capsule body.",
     "maxLength": 100
   },
@@ -668,7 +705,7 @@
     "note": "Fill notice title."
   },
   "fill.noForm.body": {
-    "message": "Blanc couldn’t find a safe username or password field here.",
+    "message": "Gupta couldn’t find a safe username or password field here.",
     "note": "Fill notice body."
   },
   "fill.noMatch.title": {
@@ -692,7 +729,7 @@
     "note": "Fill notice title."
   },
   "fill.nothingFilled.body": {
-    "message": "The selected login had no value for the fields Blanc found.",
+    "message": "The selected login had no value for the fields Gupta found.",
     "note": "Fill notice body."
   },
   "fill.unexpected.title": {
@@ -713,10 +750,10 @@
   },
   "fill.unsupportedDevice.title": {
     "message": "1Password fill isn’t available on this PC",
-    "note": "Fill notice title on a PC where 1Password fill can’t work (x64 Blanc on Windows on Arm)."
+    "note": "Fill notice title on a PC where 1Password fill can’t work (x64 Gupta on Windows on Arm)."
   },
   "fill.unsupportedDevice.body": {
-    "message": "On Windows on Arm, Blanc runs as an x64 app, and the Arm version of 1Password can’t connect to it.",
+    "message": "On Windows on Arm, Gupta runs as an x64 app, and the Arm version of 1Password can’t connect to it.",
     "note": "Fill notice body. “Windows on Arm” is Microsoft’s name for Windows on Arm-based PCs; keep “x64” and “Arm” as written."
   },
   "fill.accountNotFound.title": {
@@ -724,16 +761,16 @@
     "note": "Fill notice title."
   },
   "fill.accountNotFound.body": {
-    "message": "Check your 1Password email address in Blanc Settings, then try again.",
+    "message": "Check your 1Password email address in Gupta Settings, then try again.",
     "note": "Fill notice body."
   },
   "fill.notAuthorized.title": {
-    "message": "1Password didn’t authorize Blanc",
+    "message": "1Password didn’t authorize Gupta",
     "note": "Fill notice title."
   },
   "fill.notAuthorized.body": {
-    "message": "Unlock 1Password and approve Blanc, then try again.",
-    "note": "Fill notice body; \"Blanc\" is the name 1Password shows in its approval prompt (macOS: \"Blanc Browser\")."
+    "message": "Unlock 1Password and approve Gupta, then try again.",
+    "note": "Fill notice body; \"Gupta\" is the name 1Password shows in its approval prompt (macOS: \"Gupta Browser\")."
   },
   "fill.sessionExpired.title": {
     "message": "Authorization expired",
@@ -780,7 +817,7 @@
     "note": "Fill success confirmation (title only)."
   },
   "overlay.surfaceTitle": {
-    "message": "Blanc Overlay",
+    "message": "Gupta Overlay",
     "note": "Title of the hidden document that hosts the Island's expanded states."
   },
   "common.cancel": {
@@ -862,7 +899,7 @@
   },
   "footer.workspaces": {
     "message": "Spaces",
-    "note": "Island footer button and dialog name for Blanc Spaces."
+    "note": "Island footer button and dialog name for Gupta Spaces."
   },
   "footer.favorites": {
     "message": "Favorites",
@@ -897,7 +934,7 @@
     "note": "Space switcher error when the chosen space was removed meanwhile."
   },
   "ws.error.readFailed": {
-    "message": "Couldn’t read your spaces file. Restart Blanc after checking that the file is accessible.",
+    "message": "Couldn’t read your spaces file. Restart Gupta after checking that the file is accessible.",
     "note": "Space switcher error when the saved space file cannot be read."
   },
   "ws.error.storageFailed": {
@@ -905,12 +942,12 @@
     "note": "Space switcher error when saving spaces to disk fails."
   },
   "ws.error.futureFormat": {
-    "message": "These spaces need a newer version of Blanc. Your saved file has not been changed.",
-    "note": "Space switcher error when the space file was written by a newer Blanc."
+    "message": "These spaces need a newer version of Gupta. Your saved file has not been changed.",
+    "note": "Space switcher error when the space file was written by a newer Gupta."
   },
   "ws.error.repairFailed": {
     "message": "Couldn’t preserve a recovery copy. Your space file has not been changed.",
-    "note": "Space switcher error when Blanc cannot back up a damaged space file before repairing it."
+    "note": "Space switcher error when Gupta cannot back up a damaged space file before repairing it."
   },
   "ws.error.busy": {
     "message": "Another space action is still finishing. Try again.",
@@ -921,7 +958,7 @@
     "note": "Space switcher error when switching to a space fails."
   },
   "ws.error.savedNotOpened": {
-    "message": "The space was saved, but Blanc couldn’t open it. It remains in your space list.",
+    "message": "The space was saved, but Gupta couldn’t open it. It remains in your space list.",
     "note": "Space switcher error when a new space was saved but switching to it failed."
   },
   "ws.error.recoveryDuplicate": {
@@ -1079,6 +1116,14 @@
     "message": "Open another tab to use Glance",
     "note": "Glance picker empty state with no other tab."
   },
+  "mru.header": {
+    "message": "Switch tabs",
+    "note": "Title of the MRU switcher card (Ctrl/Cmd+Shift+Tab)."
+  },
+  "mru.hint": {
+    "message": "⇧Tab to cycle · release to stay",
+    "note": "Keyboard hint in the MRU switcher card."
+  },
   "glance.picker.available": {
     "message": "{count, plural, one {# tab available} other {# tabs available}}",
     "note": "Screen-reader announcement of the Glance picker's result count."
@@ -1176,7 +1221,7 @@
     "note": "Accessible name of the per-site dark website switch."
   },
   "shield.darkNote": {
-    "message": "Applies while Blanc is dark.",
+    "message": "Applies while Gupta is dark.",
     "note": "Note under the dark website switch."
   },
   "shield.connection": {
@@ -1201,15 +1246,15 @@
     "note": "Description of uBlock Origin in the blocker chooser."
   },
   "shield.restartNote": {
-    "message": "Changes take effect after restarting Blanc.",
+    "message": "Changes take effect after restarting Gupta.",
     "note": "Note in the blocker chooser."
   },
   "shield.restartNeeded": {
-    "message": "Restart Blanc to use your selected blocker.",
+    "message": "Restart Gupta to use your selected blocker.",
     "note": "Note in the blocker chooser when the choice differs from the active blocker."
   },
   "shield.privateNote": {
-    "message": "Private tabs use Blanc Blocker; uBO isn’t supported in temporary private sessions.",
+    "message": "Private tabs use Gupta Blocker; uBO isn’t supported in temporary private sessions.",
     "note": "Note in the blocker chooser."
   },
   "shield.done": {
@@ -1218,7 +1263,7 @@
     "maxLength": 14
   },
   "shield.restart": {
-    "message": "Restart Blanc",
+    "message": "Restart Gupta",
     "note": "Blocker chooser button that restarts to apply the choice.",
     "maxLength": 20
   },
@@ -1465,7 +1510,7 @@
     "note": "Certificate detail label."
   },
   "siteInfo.blocked": {
-    "message": "{count, plural, one {Blanc blocked # request} other {Blanc blocked # requests}}",
+    "message": "{count, plural, one {Gupta blocked # request} other {Gupta blocked # requests}}",
     "note": "Site information blocking summary."
   },
   "siteInfo.noneBlocked": {
@@ -1544,6 +1589,14 @@
   "menu.reopenClosedTab": {
     "message": "Reopen Closed Tab",
     "note": "Menu command (app menu, tab context menu) that reopens the most recently closed tab."
+  },
+  "menu.screenshot": {
+    "message": "Take Screenshot",
+    "note": "View menu item and shortcut list entry."
+  },
+  "menu.screenshotFullPage": {
+    "message": "Take Full-Page Screenshot",
+    "note": "View menu item and shortcut list entry."
   },
   "menu.searchCommands": {
     "message": "Search & Commands",
@@ -1645,6 +1698,10 @@
     "message": "Add to Dictionary",
     "note": "Page context menu command that adds a misspelled word to the spelling dictionary."
   },
+  "contextMenu.verifyWithGupta": {
+    "message": "Verify with Gupta AI",
+    "note": "Page context menu command for selected text: one-click fact check in the quick-ask popup."
+  },
   "contextMenu.searchFor": {
     "message": "Search for “{query}”",
     "note": "Page context menu command for selected text; {query} is the selection, shortened to 30 characters."
@@ -1742,7 +1799,7 @@
     "note": "Site information title when the page origin cannot be read."
   },
   "siteSecurity.unavailable.summary": {
-    "message": "Blanc could not identify this page origin.",
+    "message": "Gupta could not identify this page origin.",
     "note": "Site information summary when the page origin cannot be read."
   },
   "siteSecurity.certError.title": {
@@ -1754,7 +1811,7 @@
     "note": "Site information title after the person chose to continue past a certificate error."
   },
   "siteSecurity.certException.summary": {
-    "message": "You chose to continue even though this site’s certificate isn’t trusted. Blanc will warn you again after it restarts.",
+    "message": "You chose to continue even though this site’s certificate isn’t trusted. Gupta will warn you again after it restarts.",
     "note": "Site information summary after continuing past a certificate error."
   },
   "siteSecurity.secure.title": {
@@ -1786,12 +1843,12 @@
     "note": "Site information summary for a plain http:// website."
   },
   "siteSecurity.internal.title": {
-    "message": "Blanc page",
-    "note": "Site information title for Blanc’s own pages."
+    "message": "Gupta page",
+    "note": "Site information title for Gupta’s own pages."
   },
   "siteSecurity.internal.summary": {
-    "message": "This page is part of Blanc.",
-    "note": "Site information summary for Blanc’s own pages."
+    "message": "This page is part of Gupta.",
+    "note": "Site information summary for Gupta’s own pages."
   },
   "siteSecurity.neutral.title": {
     "message": "Connection information",
@@ -1846,19 +1903,19 @@
     "note": "Shield chip tooltip with uBlock Origin’s blocked request count on this page."
   },
   "shield.chip.siteOff": {
-    "message": "Blanc Blocker off for this site — click for site controls",
+    "message": "Gupta Blocker off for this site — click for site controls",
     "note": "Shield chip tooltip when ads are allowed on this site."
   },
   "shield.chip.globalOff": {
-    "message": "Blanc Blocker is off everywhere — click for details",
+    "message": "Gupta Blocker is off everywhere — click for details",
     "note": "Shield chip tooltip when ad blocking is turned off in Settings."
   },
   "shield.chip.count": {
-    "message": "{count, plural, one {Blanc Blocker — # ad or tracker blocked here — click for site controls} other {Blanc Blocker — # ads & trackers blocked here — click for site controls}}",
+    "message": "{count, plural, one {Gupta Blocker — # ad or tracker blocked here — click for site controls} other {Gupta Blocker — # ads & trackers blocked here — click for site controls}}",
     "note": "Shield chip tooltip with the number of ads and trackers blocked on this page."
   },
   "shield.chip.quiet": {
-    "message": "Blanc Blocker — protected, nothing blocked yet — click for site controls",
+    "message": "Gupta Blocker — protected, nothing blocked yet — click for site controls",
     "note": "Shield chip tooltip when nothing has been blocked on this page yet."
   },
   "shield.count.globalOff": {
@@ -1905,20 +1962,20 @@
     "note": "Shield popover blocker status when the blocker is running normally."
   },
   "shield.provider.privateProtects": {
-    "message": "Blanc Blocker protects this private tab.",
+    "message": "Gupta Blocker protects this private tab.",
     "note": "Shield popover blocker status in a private tab."
   },
   "shield.provider.privateNoUbo": {
-    "message": "Blanc’s browser engine can’t load uBO in temporary private sessions. Blanc Blocker protects this tab.",
+    "message": "Gupta’s browser engine can’t load uBO in temporary private sessions. Gupta Blocker protects this tab.",
     "note": "Shield popover blocker status in a private tab when uBlock Origin is the regular blocker."
   },
   "shield.provider.unavailable": {
     "message": "{provider} is unavailable. Open blocking settings to recover.",
-    "note": "Shield popover blocker status; {provider} is Blanc Blocker or uBlock Origin."
+    "note": "Shield popover blocker status; {provider} is Gupta Blocker or uBlock Origin."
   },
   "shield.provider.unavailableOff": {
     "message": "{provider} is unavailable. Blocking is off. Open blocking settings to recover.",
-    "note": "Shield popover blocker status when the blocker cannot run and blocking is off; {provider} is Blanc Blocker or uBlock Origin."
+    "note": "Shield popover blocker status when the blocker cannot run and blocking is off; {provider} is Gupta Blocker or uBlock Origin."
   },
   "shield.provider.off": {
     "message": "Blocking is off.",
@@ -1926,31 +1983,31 @@
   },
   "shield.provider.starting": {
     "message": "{provider} is starting…",
-    "note": "Shield popover blocker status while it starts; {provider} is Blanc Blocker or uBlock Origin."
+    "note": "Shield popover blocker status while it starts; {provider} is Gupta Blocker or uBlock Origin."
   },
   "shield.provider.protecting": {
-    "message": "Blanc Blocker is protecting this tab.",
-    "note": "Shield popover sentence when Blanc Blocker stands in for uBlock Origin."
+    "message": "Gupta Blocker is protecting this tab.",
+    "note": "Shield popover sentence when Gupta Blocker stands in for uBlock Origin."
   },
   "shield.provider.engineNoUbo": {
     "message": "This browser engine can’t run uBlock Origin.",
-    "note": "Shield popover sentence when this Blanc build’s engine cannot load uBlock Origin."
+    "note": "Shield popover sentence when this Gupta build’s engine cannot load uBlock Origin."
   },
   "shield.provider.buildNoUbo": {
     "message": "uBlock Origin isn’t available in this build.",
-    "note": "Shield popover sentence when this Blanc build does not include uBlock Origin."
+    "note": "Shield popover sentence when this Gupta build does not include uBlock Origin."
   },
   "shield.provider.fallback": {
     "message": "{reason} {current} Your uBO settings are saved.",
-    "note": "Shield popover status when Blanc Blocker stands in for uBlock Origin. {reason} is why uBlock Origin is not running and {current} the current blocker status; both are full sentences."
+    "note": "Shield popover status when Gupta Blocker stands in for uBlock Origin. {reason} is why uBlock Origin is not running and {current} the current blocker status; both are full sentences."
   },
   "shield.provider.stillActive": {
     "message": "{provider} is still active.",
-    "note": "Sentence used in {current} of the restart status; {provider} is Blanc Blocker or uBlock Origin."
+    "note": "Sentence used in {current} of the restart status; {provider} is Gupta Blocker or uBlock Origin."
   },
   "shield.provider.restartPending": {
-    "message": "{selected} selected. Restart Blanc to apply; {current}",
-    "note": "Shield popover status after choosing another blocker. {selected} is Blanc Blocker or uBlock Origin; {current} is a full sentence about the blocker running now."
+    "message": "{selected} selected. Restart Gupta to apply; {current}",
+    "note": "Shield popover status after choosing another blocker. {selected} is Gupta Blocker or uBlock Origin; {current} is a full sentence about the blocker running now."
   },
   "shield.provider.availability": {
     "message": "uBlock Origin is unavailable on this build.",
@@ -2037,7 +2094,7 @@
     "note": "Passkey picker message when the website’s domain is unknown."
   },
   "passkey.detail": {
-    "message": "This website has more than one passkey available in Blanc on this Mac.",
+    "message": "This website has more than one passkey available in Gupta on this Mac.",
     "note": "Passkey picker detail."
   },
   "passkey.fallbackLabel": {
@@ -2053,7 +2110,7 @@
     "note": "File type name in the import dialog for bookmarks HTML files exported from other browsers."
   },
   "diagnostics.export.title": {
-    "message": "Export Blanc diagnostics",
+    "message": "Export Gupta diagnostics",
     "note": "Title of the save dialog for the diagnostics report."
   },
   "settings.trust.release": {
@@ -2062,7 +2119,7 @@
   },
   "settings.trust.verification": {
     "message": "Verification guide",
-    "note": "Settings link to the guide for verifying a Blanc download."
+    "note": "Settings link to the guide for verifying a Gupta download."
   },
   "settings.trust.sbom": {
     "message": "Release SBOM",
@@ -2073,27 +2130,27 @@
     "note": "Settings link to the release’s build provenance attestations."
   },
   "linuxSandbox.refusal": {
-    "message": "Blanc refused to start because Chromium sandboxing was disabled. Use a Linux environment that permits Chromium sandboxing and launch Blanc without sandbox-disabling options.",
-    "note": "Linux dialog when Blanc is launched with sandboxing disabled. Shown before Blanc can read the interface language, so it is always English."
+    "message": "Gupta refused to start because Chromium sandboxing was disabled. Use a Linux environment that permits Chromium sandboxing and launch Gupta without sandbox-disabling options.",
+    "note": "Linux dialog when Gupta is launched with sandboxing disabled. Shown before Gupta can read the interface language, so it is always English."
   },
   "linuxSandbox.guidance": {
     "message": "{refusal} Setup guidance: {url}",
-    "note": "Terminal output when Blanc refuses a Linux launch with sandboxing disabled; {refusal} is linuxSandbox.refusal and {url} the setup guide’s address (always English)."
+    "note": "Terminal output when Gupta refuses a Linux launch with sandboxing disabled; {refusal} is linuxSandbox.refusal and {url} the setup guide’s address (always English)."
   },
   "linuxSandbox.message": {
-    "message": "Blanc requires Chromium sandboxing",
-    "note": "Linux dialog message when Blanc is launched with sandboxing disabled (always English)."
+    "message": "Gupta requires Chromium sandboxing",
+    "note": "Linux dialog message when Gupta is launched with sandboxing disabled (always English)."
   },
   "linuxSandbox.detail": {
     "message": "{refusal}\n\nSetup guide: {url}",
     "note": "Linux dialog detail; {refusal} is linuxSandbox.refusal and {url} the setup guide’s address (always English)."
   },
   "linuxSandbox.detailCopy": {
-    "message": "{refusal}\n\nBlanc can’t open the setup guide itself while it can’t start. Copy the link and open it in another browser.\n\n{url}",
+    "message": "{refusal}\n\nGupta can’t open the setup guide itself while it can’t start. Copy the link and open it in another browser.\n\n{url}",
     "note": "Linux dialog detail when the guide cannot open (always English)."
   },
   "linuxSandbox.detailOpenElsewhere": {
-    "message": "{refusal}\n\nBlanc can’t open the setup guide itself while it can’t start. Open this address in another browser.\n\n{url}",
+    "message": "{refusal}\n\nGupta can’t open the setup guide itself while it can’t start. Open this address in another browser.\n\n{url}",
     "note": "Linux dialog detail when the guide cannot open and the link cannot be copied (always English)."
   },
   "linuxSandbox.openGuide": {
@@ -2118,27 +2175,27 @@
   },
   "menu.checkForUpdates": {
     "message": "Check for Updates…",
-    "note": "App menu command that checks for a newer Blanc; also named in update dialogs."
+    "note": "App menu command that checks for a newer Gupta; also named in update dialogs."
   },
   "update.stalled.message": {
     "message": "Update download stalled",
     "note": "Dialog when an update the person asked for stopped downloading."
   },
   "update.stalled.detail": {
-    "message": "The update download stopped making progress. You can retry with “{command}”, or reinstall from blanc.day.",
+    "message": "The update download stopped making progress. You can retry with “{command}”, or reinstall from gupta.day.",
     "note": "Dialog detail; {command} is the Check for Updates… menu command’s name."
   },
   "update.ready.message": {
     "message": "Update {version} downloaded",
-    "note": "Dialog when an update is ready; {version} is Blanc’s new version number."
+    "note": "Dialog when an update is ready; {version} is Gupta’s new version number."
   },
   "update.ready.detail": {
-    "message": "Restart to apply it. Blanc will reopen when installation completes.",
+    "message": "Restart to apply it. Gupta will reopen when installation completes.",
     "note": "Dialog detail when an update is ready."
   },
   "update.ready.restart": {
     "message": "Restart Now",
-    "note": "Button that restarts Blanc to install the update."
+    "note": "Button that restarts Gupta to install the update."
   },
   "update.ready.later": {
     "message": "Later",
@@ -2149,7 +2206,7 @@
     "note": "Dialog when an update the person asked for failed to download."
   },
   "update.failed.detail": {
-    "message": "{error}\n\nYou can retry with “{command}”, or reinstall from blanc.day.",
+    "message": "{error}\n\nYou can retry with “{command}”, or reinstall from gupta.day.",
     "note": "Dialog detail; {error} is the technical error and {command} the Check for Updates… menu command’s name."
   },
   "update.devOnly": {
@@ -2157,11 +2214,11 @@
     "note": "Dialog in development builds, which cannot update."
   },
   "update.flatpak.message": {
-    "message": "Flatpak keeps Blanc up to date",
+    "message": "Flatpak keeps Gupta up to date",
     "note": "Dialog in the Flatpak build, whose updates come from Flatpak."
   },
   "update.flatpak.detail": {
-    "message": "Update Blanc from your software center, or run \"flatpak update\" in a terminal.",
+    "message": "Update Gupta from your software center, or run \"flatpak update\" in a terminal.",
     "note": "Dialog detail in the Flatpak build; flatpak update is a terminal command, keep it as is."
   },
   "update.disabled.message": {
@@ -2173,7 +2230,7 @@
     "note": "Dialog while Windows verifies a downloaded update’s signature."
   },
   "update.verifying.detail": {
-    "message": "Blanc will prompt you when the update is ready to restart.",
+    "message": "Gupta will prompt you when the update is ready to restart.",
     "note": "Dialog detail while an update is verified."
   },
   "update.current.message": {
@@ -2181,60 +2238,24 @@
     "note": "Dialog when no newer version exists."
   },
   "update.current.detail": {
-    "message": "Blanc {version} is the latest version.",
+    "message": "Gupta {version} is the latest version.",
     "note": "Dialog detail; {version} is the running version number."
   },
   "update.downloading.message": {
-    "message": "Downloading Blanc {version}",
+    "message": "Downloading Gupta {version}",
     "note": "Dialog when a newer version starts downloading; {version} is its version number."
   },
   "update.downloading.detail": {
-    "message": "The update is downloading in the background. Blanc will prompt you as soon as it is ready to restart.",
+    "message": "The update is downloading in the background. Gupta will prompt you as soon as it is ready to restart.",
     "note": "Dialog detail while an update downloads."
   },
   "update.checkFailed.message": {
     "message": "Update check failed",
     "note": "Dialog when checking for updates failed; the detail is the technical error."
   },
-  "patron.error.empty": {
-    "message": "Enter a license key.",
-    "note": "Blanc Patron activation error in Settings when the key field is empty."
-  },
-  "patron.error.tooLong": {
-    "message": "That key is too long.",
-    "note": "Blanc Patron activation error."
-  },
-  "patron.error.offline": {
-    "message": "Could not reach Polar. Check your connection and try again.",
-    "note": "Blanc Patron activation error; Polar is the payment service."
-  },
-  "patron.error.unavailable": {
-    "message": "Polar is not responding right now. Try again in a few minutes.",
-    "note": "Blanc Patron activation error when Polar is busy or down."
-  },
-  "patron.error.notActivated": {
-    "message": "That license key could not be activated.",
-    "note": "Blanc Patron activation error."
-  },
-  "patron.error.notRecognized": {
-    "message": "That license key is not recognized.",
-    "note": "Blanc Patron activation error for a key that is not a Blanc Patron key."
-  },
-  "patron.error.inactive": {
-    "message": "That subscription is not currently active.",
-    "note": "Blanc Patron activation error."
-  },
-  "patron.error.invalidExpiry": {
-    "message": "That subscription has an invalid expiry.",
-    "note": "Blanc Patron activation error."
-  },
-  "patron.error.expired": {
-    "message": "That subscription has expired.",
-    "note": "Blanc Patron activation error."
-  },
   "sync.error.serviceUnavailable": {
-    "message": "Sync is available only in official Blanc builds.",
-    "note": "Profile Sync error in builds that cannot reach Blanc’s sync service."
+    "message": "Sync is available only in official Gupta builds.",
+    "note": "Profile Sync error in builds that cannot reach Gupta’s sync service."
   },
   "sync.error.nameTooShort": {
     "message": "Choose a sync name (at least 2 characters).",
@@ -2350,7 +2371,7 @@
   },
   "menu.app.about": {
     "message": "About {app}",
-    "note": "App menu (macOS) item and Windows/Linux Help menu item; {app} is Blanc."
+    "note": "App menu (macOS) item and Windows/Linux Help menu item; {app} is Gupta."
   },
   "menu.app.services": {
     "message": "Services",
@@ -2358,7 +2379,7 @@
   },
   "menu.app.hide": {
     "message": "Hide {app}",
-    "note": "App menu (macOS) item; {app} is Blanc."
+    "note": "App menu (macOS) item; {app} is Gupta."
   },
   "menu.app.hideOthers": {
     "message": "Hide Others",
@@ -2370,15 +2391,15 @@
   },
   "menu.app.quit": {
     "message": "Quit {app}",
-    "note": "App menu (macOS) item; {app} is Blanc."
+    "note": "App menu (macOS) item; {app} is Gupta."
   },
   "menu.exit": {
     "message": "Exit",
-    "note": "Windows File menu item that quits Blanc."
+    "note": "Windows File menu item that quits Gupta."
   },
   "menu.quit": {
     "message": "Quit",
-    "note": "Linux File menu item that quits Blanc."
+    "note": "Linux File menu item that quits Gupta."
   },
   "menu.closeWindow": {
     "message": "Close Window",
@@ -2459,6 +2480,21 @@
   "menu.print": {
     "message": "Print…",
     "note": "File menu item."
+  },
+  "menu.openPdf": {
+    "message": "Open PDF…",
+    "note": "File menu item that opens a local PDF in the built-in annotator.",
+    "source": ""
+  },
+  "menu.openImage": {
+    "message": "Open Image…",
+    "note": "File menu item that opens a local image in the built-in editor.",
+    "source": ""
+  },
+  "menu.calculator": {
+    "message": "Calculator…",
+    "note": "File menu item that opens the built-in calculator and unit converter.",
+    "source": ""
   },
   "menu.manageProfiles": {
     "message": "Manage Profiles…",
@@ -2633,7 +2669,7 @@
     "note": "Arc row hint on Linux. StorableSidebar.json is a file name."
   },
   "arcImport.entry.permission": {
-    "message": "Blanc can’t open Arc’s folder. Choose its StorableSidebar.json file instead.",
+    "message": "Gupta can’t open Arc’s folder. Choose its StorableSidebar.json file instead.",
     "note": "Arc row hint when the operating system denied access to Arc's folder."
   },
   "arcImport.entry.read": {
@@ -2658,7 +2694,7 @@
   },
   "arcImport.reading": {
     "message": "Reading Arc’s Spaces…",
-    "note": "Status while Blanc reads Arc's file."
+    "note": "Status while Gupta reads Arc's file."
   },
   "arcImport.progress": {
     "message": "Arc Spaces",
@@ -2669,12 +2705,12 @@
     "note": "Heading of the Arc Spaces preview."
   },
   "arcImport.mode.spaces": {
-    "message": "Each Arc Space becomes a space in Blanc Spaces. Folders become groups, and tabs load only when you open them.",
-    "note": "Bring Your Tabs → Arc preview: what the import does. Blanc Spaces is the feature; a space is one saved set."
+    "message": "Each Arc Space becomes a space in Gupta Spaces. Folders become groups, and tabs load only when you open them.",
+    "note": "Bring Your Tabs → Arc preview: what the import does. Gupta Spaces is the feature; a space is one saved set."
   },
   "arcImport.room": {
     "message": "{count, plural, one {You can add # more space.} other {You can add # more spaces.}}",
-    "note": "How many more Blanc spaces fit in this profile."
+    "note": "How many more Gupta spaces fit in this profile."
   },
   "arcImport.space.separateProfile": {
     "message": "Used its own Arc profile, so you may need to sign in again.",
@@ -2689,7 +2725,7 @@
     "note": "Easels is an Arc feature name."
   },
   "arcImport.stays": {
-    "message": "Sign-ins, passwords, history and archived tabs stay in Arc. Blanc only reads Arc’s file and changes nothing there.",
+    "message": "Sign-ins, passwords, history and archived tabs stay in Arc. Gupta only reads Arc’s file and changes nothing there.",
     "note": "What the Arc import does not bring."
   },
   "arcImport.back": {
@@ -2733,7 +2769,7 @@
     "note": "Read error."
   },
   "arcImport.error.permission": {
-    "message": "Blanc couldn’t open that file. Check its permissions and try again.",
+    "message": "Gupta couldn’t open that file. Check its permissions and try again.",
     "note": "Read error."
   },
   "arcImport.error.notArc": {
@@ -2825,8 +2861,8 @@
     "note": "Settings → Profiles message; {name} is the profile’s name, which must be typed to confirm deletion."
   },
   "profile.error.newerWorkspace": {
-    "message": "This Blanc build cannot safely remove a newer saved workspace.",
-    "note": "Settings → Profiles message when a newer Blanc saved the workspace file."
+    "message": "This Gupta build cannot safely remove a newer saved workspace.",
+    "note": "Settings → Profiles message when a newer Gupta saved the workspace file."
   },
   "profile.error.deleteStartFailed": {
     "message": "Couldn’t safely start profile deletion.",
@@ -2837,11 +2873,11 @@
     "note": "Settings → Profiles message."
   },
   "profile.error.registryNewer": {
-    "message": "This Blanc build cannot modify a newer local-profile registry",
-    "note": "Settings → Profiles message when a newer Blanc saved the profile list (no final period)."
+    "message": "This Gupta build cannot modify a newer local-profile registry",
+    "note": "Settings → Profiles message when a newer Gupta saved the profile list (no final period)."
   },
   "profile.error.limit": {
-    "message": "Blanc supports up to {limit} local profiles",
+    "message": "Gupta supports up to {limit} local profiles",
     "note": "Settings → Profiles message; {limit} is the maximum number of profiles (no final period)."
   },
   "profile.error.nameRequired": {
@@ -2897,7 +2933,7 @@
     "note": "Dialog when a window’s workspace could not be saved before closing."
   },
   "window.closeFailed.detail": {
-    "message": "Blanc couldn’t save its latest workspace state. Check available disk space and try again.",
+    "message": "Gupta couldn’t save its latest workspace state. Check available disk space and try again.",
     "note": "Dialog detail when a window could not close safely."
   },
   "session.error.replaceFailed": {
@@ -2925,7 +2961,7 @@
     "note": "Tab handoff error."
   },
   "handoff.error.unverified": {
-    "message": "Blanc could not verify this handoff. It may have been changed or opened with the wrong link.",
+    "message": "Gupta could not verify this handoff. It may have been changed or opened with the wrong link.",
     "note": "Tab handoff error."
   },
   "handoff.error.unavailable": {
@@ -2933,19 +2969,19 @@
     "note": "Tab handoff error."
   },
   "handoff.error.offline": {
-    "message": "Blanc could not reach the tab handoff service. Check your connection and try again.",
+    "message": "Gupta could not reach the tab handoff service. Check your connection and try again.",
     "note": "Tab handoff error."
   },
   "handoff.error.serviceUnavailable": {
-    "message": "Tab handoff is available only in official Blanc builds.",
-    "note": "Tab handoff error in builds that cannot reach Blanc’s handoff service."
+    "message": "Tab handoff is available only in official Gupta builds.",
+    "note": "Tab handoff error in builds that cannot reach Gupta’s handoff service."
   },
   "handoff.error.generic": {
-    "message": "Blanc could not import these tabs.",
+    "message": "Gupta could not import these tabs.",
     "note": "Tab handoff error for any other failure."
   },
   "import.permissionGuidance": {
-    "message": "macOS blocked access to this browser’s profile folder. Grant Blanc Full Disk Access in System Settings → Privacy & Security, then try again.",
+    "message": "macOS blocked access to this browser’s profile folder. Grant Gupta Full Disk Access in System Settings → Privacy & Security, then try again.",
     "note": "Shown when importing from another browser on macOS needs Full Disk Access; System Settings → Privacy & Security is macOS’s own menu path, use its localized names."
   },
   "import.folder.bookmarksBar": {
@@ -2961,8 +2997,8 @@
     "note": "Folder name for favorites imported from another browser’s mobile bookmarks; saved as the folder’s name."
   },
   "about.credits": {
-    "message": "Independent browser by Bananify.",
-    "note": "macOS About panel credits line; Bananify is the company name."
+    "message": "Independent browser by Sharva Gavalkar.",
+    "note": "macOS About panel credits line."
   },
   "settings.page.title": {
     "message": "Settings",
@@ -2970,22 +3006,22 @@
   },
   "pagesNav.settings": {
     "message": "Settings",
-    "note": "Navigation link to Settings at the top of Blanc’s utility pages.",
+    "note": "Navigation link to Settings at the top of Gupta’s utility pages.",
     "maxLength": 16
   },
   "pagesNav.bookmarks": {
     "message": "Favorites",
-    "note": "Navigation link to Favorites at the top of Blanc’s utility pages.",
+    "note": "Navigation link to Favorites at the top of Gupta’s utility pages.",
     "maxLength": 13
   },
   "pagesNav.history": {
     "message": "History",
-    "note": "Navigation link to History at the top of Blanc’s utility pages.",
+    "note": "Navigation link to History at the top of Gupta’s utility pages.",
     "maxLength": 12
   },
   "pagesNav.downloads": {
     "message": "Downloads",
-    "note": "Navigation link to Downloads at the top of Blanc’s utility pages.",
+    "note": "Navigation link to Downloads at the top of Gupta’s utility pages.",
     "maxLength": 16
   },
   "settings.page.heading": {
@@ -3022,10 +3058,10 @@
     "note": "Settings → Settings page: section link in the Settings sidebar.",
     "maxLength": 16
   },
-  "settings.nav.patron": {
-    "message": "Patron",
+  "settings.nav.customize": {
+    "message": "Customize",
     "note": "Settings → Settings page: section link in the Settings sidebar.",
-    "maxLength": 12
+    "maxLength": 16
   },
   "settings.nav.help": {
     "message": "Help",
@@ -3072,7 +3108,7 @@
     "note": "Settings → General: setting name."
   },
   "settings.general.darkWebsites.hint": {
-    "message": "While Blanc is dark, darken websites that have no dark mode of their own. Uses the open-source Dark Reader engine.",
+    "message": "While Gupta is dark, darken websites that have no dark mode of their own. Uses the open-source Dark Reader engine.",
     "note": "Settings → General: explanation under a setting."
   },
   "settings.general.sitesListedHereKeep": {
@@ -3124,12 +3160,76 @@
     "message": "Wallpaper follows this machine’s local time.",
     "note": "Settings → General: explanation under a setting."
   },
+  "settings.general.newtabWallpaperStill.label": {
+    "message": "Static wallpaper",
+    "note": "Settings → General: setting name."
+  },
+  "settings.general.newtabWallpaperStill.hint": {
+    "message": "Choose one image instead of the time-of-day cycle",
+    "note": "Settings → General: explanation under a setting."
+  },
+  "settings.general.newtabWallpaperStill.night": {
+    "message": "Night",
+    "note": "Settings → General: static wallpaper artwork option; shown when the wallpaper mode is 'still'."
+  },
+  "settings.general.newtabWallpaperStill.dawn": {
+    "message": "Dawn",
+    "note": "Settings → General: static wallpaper artwork option; shown when the wallpaper mode is 'still'."
+  },
+  "settings.general.newtabWallpaperStill.day": {
+    "message": "Day",
+    "note": "Settings → General: static wallpaper artwork option; shown when the wallpaper mode is 'still'."
+  },
+  "settings.general.newtabWallpaperStill.dusk": {
+    "message": "Dusk",
+    "note": "Settings → General: static wallpaper artwork option; shown when the wallpaper mode is 'still'."
+  },
+  "settings.general.newtabWallpaper.credit": {
+    "message": "Photo by {name}",
+    "note": "Settings → General: label under a bundled Unsplash wallpaper thumbnail. {name} is the photographer credited by the photo's author."
+  },
+  "settings.general.newtabWallpaper.creditHint": {
+    "message": "Sunset and landscape photos from Unsplash, credited with their photographer.",
+    "note": "Settings → General: hint under the static wallpaper gallery explaining the source and credit of the photos."
+  },
+  "settings.general.newtabClockFont.label": {
+    "message": "Start page clock font",
+    "note": "Settings → General: setting name."
+  },
+  "settings.general.newtabClockFont.hint": {
+    "message": "Typeface for the billboard clock",
+    "note": "Settings → General: explanation under a setting."
+  },
+  "settings.general.newtabClockFont.default": {
+    "message": "Default",
+    "note": "Settings → General: keeps the built-in system font stack."
+  },
+  "settings.general.newtabClockFont.tangerine": {
+    "message": "Tangerine",
+    "note": "Settings → General: clock font name; a proper font name kept in English."
+  },
+  "settings.general.newtabClockFont.manrope": {
+    "message": "Manrope",
+    "note": "Settings → General: clock font name; a proper font name kept in English."
+  },
+  "settings.general.betaBadge": {
+    "message": "Beta",
+    "note": "Settings → General: badge marking an opt-in experimental feature."
+  },
+  "settings.general.betaTabLayouts.label": {
+    "message": "Switchable tab layouts",
+    "note": "Settings → General: opt-in beta gate for the tab layouts beyond the Island."
+  },
+  "settings.general.betaTabLayouts.hint": {
+    "message": "The tab layouts beyond the Island are experimental and are switched off by default. Turn this on to choose one below or from the Island.",
+    "note": "Settings → General: explanation under the beta gate checkbox."
+  },
   "settings.general.tabLayout.label": {
     "message": "Tab layout",
     "note": "Settings → General: setting name."
   },
   "settings.general.tabLayout.hint": {
-    "message": "Keep tabs in the Island or show them in a left rail; search and commands always stay in the Island",
+    "message": "Choose where tabs live: in the Island pill, a left rail, or one of the three floating popups; search and commands always stay in the Island",
     "note": "Settings → General: explanation under a setting."
   },
   "settings.general.tabLayout.island": {
@@ -3142,12 +3242,27 @@
     "note": "Settings → General: choice in a dropdown.",
     "maxLength": 19
   },
+  "settings.general.tabLayout.flyout": {
+    "message": "Tab popup",
+    "note": "Settings → General: choice in a dropdown — a floating tab card popup.",
+    "maxLength": 16
+  },
+  "settings.general.tabLayout.drawer": {
+    "message": "Bottom drawer",
+    "note": "Settings → General: choice in a dropdown — a horizontal card drawer at the bottom.",
+    "maxLength": 20
+  },
+  "settings.general.tabLayout.cards": {
+    "message": "Card rail",
+    "note": "Settings → General: choice in a dropdown — large floating tab cards anchored top-left.",
+    "maxLength": 16
+  },
   "settings.general.tabSleep.label": {
     "message": "Quiet inactive tabs",
     "note": "Settings → General: setting name."
   },
   "settings.general.tabSleep.hint": {
-    "message": "Blanc frees the memory of tabs you have not opened in a while, and reloads them when you come back to them.",
+    "message": "Gupta frees the memory of tabs you have not opened in a while, and reloads them when you come back to them.",
     "note": "Settings → General: explanation under a setting."
   },
   "settings.general.tabSleep.off": {
@@ -3227,7 +3342,7 @@
     "note": "Settings → General: setting name."
   },
   "settings.general.appIconSetting.hint": {
-    "message": "Choose the Blanc icon shown by your system",
+    "message": "Choose the Gupta icon shown by your system",
     "note": "Settings → General: explanation under a setting."
   },
   "settings.general.defaultBrowserBtn.label": {
@@ -3235,7 +3350,7 @@
     "note": "Settings → General: setting name."
   },
   "settings.general.defaultBrowserBtn.hint": {
-    "message": "Open web links from other apps in Blanc",
+    "message": "Open web links from other apps in Gupta",
     "note": "Settings → General: explanation under a setting."
   },
   "settings.general.defaultBrowserBtn": {
@@ -3244,7 +3359,7 @@
     "maxLength": 19
   },
   "settings.general.defaultBrowserState": {
-    "message": "Blanc is your default browser",
+    "message": "Gupta is your default browser",
     "note": "Settings → General: text (span)."
   },
   "settings.general.showWelcomeTour.label": {
@@ -3285,6 +3400,19 @@
     "message": "That address isn't valid — your previous search engine is still in use.",
     "note": "Settings → General: error shown when the custom search address is invalid."
   },
+  "settings.general.searchPlace.label": {
+    "message": "Search place",
+    "note": "Settings → General: setting name. Together with Search engine, it decides where address-bar searches land."
+  },
+  "settings.general.searchPlace.hint": {
+    "message": "Where searches go: your default search engine, or one site's own search on Reddit, Quora, YouTube or Wikipedia",
+    "note": "Settings → General: explanation under a setting."
+  },
+  "settings.general.searchPlace.default": {
+    "message": "Default search engine",
+    "note": "Settings → General: the first choice in the Search place dropdown — defer to the selected search engine.",
+    "maxLength": 24
+  },
   "settings.general.searchSuggestions.label": {
     "message": "Search suggestions",
     "note": "Settings → General: setting name."
@@ -3310,7 +3438,7 @@
     "note": "Settings → Sync → Set up Sync: card heading."
   },
   "settings.sync.syncSetupIntro": {
-    "message": "Sync your favorites and settings across your devices, and, if you choose, open tabs. Everything is end-to-end encrypted — Blanc can’t read it, and can’t recover it if you forget your passphrase.",
+    "message": "Sync your favorites and settings across your devices, and, if you choose, open tabs. Everything is end-to-end encrypted — Gupta can’t read it, and can’t recover it if you forget your passphrase.",
     "note": "Settings → Sync → Set up Sync: text (p)."
   },
   "settings.sync.syncPaths.ariaLabel": {
@@ -3342,7 +3470,7 @@
     "note": "Settings → Sync → Set up Sync: text (strong)."
   },
   "settings.sync.iYourPassphraseStays": {
-    "message": "<0>i</0> Your passphrase stays on your devices. It’s never sent to Blanc.",
+    "message": "<0>i</0> Your passphrase stays on your devices. It’s never sent to Gupta.",
     "note": "Settings → Sync: privacy note in the setup form; <0>i</0> is an information icon, keep it as “i”."
   },
   "settings.sync.syncFinishTitle": {
@@ -3408,7 +3536,7 @@
     "note": "Settings → Profiles: section heading."
   },
   "settings.profiles.namedProfilesKeepSeparate": {
-    "message": "Named profiles keep separate cookies, site data, Favorites, history, downloads, and remembered permissions. Device settings and Patron status stay shared; Sync belongs to Personal only.",
+    "message": "Named profiles keep separate cookies, site data, Favorites, history, downloads, and remembered permissions. Device settings stay shared; Sync belongs to Personal only.",
     "note": "Settings → Profiles: explanation under a setting."
   },
   "settings.profiles.newProfileName.placeholder": {
@@ -3433,7 +3561,7 @@
     "note": "Settings → Privacy & Security → Blocking: setting name."
   },
   "settings.privacy.adblockProvider.hint": {
-    "message": "Changes take effect after restarting Blanc. uBlock Origin protects regular tabs. Blanc’s browser engine can load uBO only in saved sessions, so private sessions stay in memory and use Blanc Blocker. Each provider keeps separate site settings.",
+    "message": "Changes take effect after restarting Gupta. uBlock Origin protects regular tabs. Gupta’s browser engine can load uBO only in saved sessions, so private sessions stay in memory and use Gupta Blocker. Each provider keeps separate site settings.",
     "note": "Settings → Privacy & Security → Blocking: explanation under a setting."
   },
   "settings.privacy.ublockDashboard": {
@@ -3452,7 +3580,7 @@
     "maxLength": 12
   },
   "settings.privacy.ublockUseBlanc": {
-    "message": "Use Blanc Blocker after restart",
+    "message": "Use Gupta Blocker after restart",
     "note": "Settings → Privacy & Security → Blocking: button.",
     "maxLength": 44
   },
@@ -3462,7 +3590,7 @@
     "maxLength": 35
   },
   "settings.privacy.ublockLimits": {
-    "message": "Filter lists update automatically. Executable resources update with Blanc releases; custom resource URLs and cloud storage are unavailable. Turning blocking off removes cosmetic CSS; reload a page to undo changes already made by scriptlets.",
+    "message": "Filter lists update automatically. Executable resources update with Gupta releases; custom resource URLs and cloud storage are unavailable. Turning blocking off removes cosmetic CSS; reload a page to undo changes already made by scriptlets.",
     "note": "Settings → Privacy & Security → Blocking: explanation under a setting."
   },
   "settings.privacy.adblockEnabled.label": {
@@ -3569,7 +3697,7 @@
     "note": "Settings → Privacy & Security → Calls and connections: explanation under a setting."
   },
   "settings.privacy.fillAMatchingLogin": {
-    "message": "Fill a matching Login item from your installed 1Password app when you ask. While this is on, Blanc checks pages for a login form so the island can offer Fill — it never reads what you type and never contacts 1Password until you ask.",
+    "message": "Fill a matching Login item from your installed 1Password app when you ask. While this is on, Gupta checks pages for a login form so the island can offer Fill — it never reads what you type and never contacts 1Password until you ask.",
     "note": "Settings → Privacy & Security → 1Password: explanation under a setting."
   },
   "settings.privacy.onePasswordOpenApp.label": {
@@ -3619,11 +3747,11 @@
     "note": "Settings → Privacy & Security → Usage and data: card heading."
   },
   "settings.privacy.usagePing.label": {
-    "message": "Help improve Blanc",
+    "message": "Help improve Gupta",
     "note": "Settings → Privacy & Security → Usage and data: setting name."
   },
   "settings.privacy.usagePing.hint": {
-    "message": "Counts active users and which start-page layouts and local features get used. Sends a random install and session id, app version, platform, architecture, coarse OS major, and fixed feature names; never URLs, searches, page content, or private-tab activity. This is pseudonymous measurement sent to a Blanc-owned Cloudflare collector. It stores a keyed hash of the install id; an optional Google Analytics mirror receives that hash and the same limited fields. Turn this off to stop future events.",
+    "message": "Counts active users and which start-page layouts and local features get used. Sends a random install and session id, app version, platform, architecture, coarse OS major, and fixed feature names; never URLs, searches, page content, or private-tab activity. This is pseudonymous measurement sent to a Gupta-owned Cloudflare collector. It stores a keyed hash of the install id; an optional Google Analytics mirror receives that hash and the same limited fields. Turn this off to stop future events.",
     "note": "Settings → Privacy & Security → Usage and data: explanation under a setting."
   },
   "settings.privacy.resetInstallId": {
@@ -3657,7 +3785,7 @@
     "note": "Settings → Diagnostics: section heading."
   },
   "settings.diagnostics.blancKeepsALocal": {
-    "message": "Blanc keeps a local, 50-event crash ledger with timestamps, process type, and failure reason. It never includes URLs, page titles, history, profile names, account data, identifiers, quiet-tab state, or closed-tab state, and nothing is sent automatically.",
+    "message": "Gupta keeps a local, 50-event crash ledger with timestamps, process type, and failure reason. It never includes URLs, page titles, history, profile names, account data, identifiers, quiet-tab state, or closed-tab state, and nothing is sent automatically.",
     "note": "Settings → Diagnostics: explanation under a setting."
   },
   "settings.diagnostics.diagnosticsSummary": {
@@ -3674,75 +3802,49 @@
     "note": "Settings → Diagnostics: button.",
     "maxLength": 27
   },
-  "settings.patron.title": {
-    "message": "Blanc Patron",
-    "note": "Settings → Blanc Patron: section heading."
-  },
-  "settings.patron.supportsBlanc": {
-    "message": "Blanc Patron is how you support Blanc’s development. Every feature, including Blanc Spaces, is free for everyone. A one-time founding license activates once, with no further contact. A monthly or annual subscription checks in with Polar about once a day — your license key and activation id only, never browsing data — to confirm it’s still active.",
-    "note": "Settings → Blanc Patron: explanation under the heading. Patron is optional support; it unlocks nothing."
-  },
-  "settings.patron.patronCheckout": {
-    "message": "Become a Patron — $4/month or $30/year",
-    "note": "Settings → Blanc Patron: button that opens checkout; keep the prices and currency as written.",
-    "maxLength": 54
-  },
-  "settings.patron.patronActivateHint": {
-    "message": "Already a Patron? Enter the license key available under Purchases in Polar to activate this device.",
-    "note": "Settings → Blanc Patron: explanation under a setting."
-  },
-  "settings.patron.patronKey.placeholder": {
-    "message": "License key",
-    "note": "Settings → Blanc Patron: placeholder of a input."
-  },
-  "settings.patron.patronActivate": {
-    "message": "Activate",
-    "note": "Settings → Blanc Patron: button.",
-    "maxLength": 12
-  },
   "settings.help.title": {
     "message": "Help",
     "note": "Settings → Help: section heading."
   },
   "settings.help.aboutBlanc.title": {
-    "message": "About Blanc",
-    "note": "Settings → Help → About Blanc: card heading."
+    "message": "About Gupta",
+    "note": "Settings → Help → About Gupta: card heading."
   },
   "settings.help.platform": {
     "message": "Platform",
-    "note": "Settings → Help → About Blanc: text (dt)."
+    "note": "Settings → Help → About Gupta: text (dt)."
   },
   "settings.help.architecture": {
     "message": "Architecture",
-    "note": "Settings → Help → About Blanc: text (dt)."
+    "note": "Settings → Help → About Gupta: text (dt)."
   },
   "settings.help.blancUsesChromiumThrough": {
-    "message": "Blanc uses Chromium through Electron to render websites. Updates to Electron and Chromium arrive with new Blanc releases and replace the whole app. Applying an update requires restarting Blanc.",
-    "note": "Settings → Help → About Blanc: explanation under a setting."
+    "message": "Gupta uses Chromium through Electron to render websites. Updates to Electron and Chromium arrive with new Gupta releases and replace the whole app. Applying an update requires restarting Gupta.",
+    "note": "Settings → Help → About Gupta: explanation under a setting."
   },
   "settings.help.checkForUpdates": {
     "message": "Check for updates…",
-    "note": "Settings → Help → About Blanc: button.",
+    "note": "Settings → Help → About Gupta: button.",
     "maxLength": 26
   },
   "settings.help.howBlancWorks": {
-    "message": "How Blanc works ↗",
-    "note": "Settings → Help → About Blanc: link.",
+    "message": "How Gupta works ↗",
+    "note": "Settings → Help → About Gupta: link.",
     "maxLength": 24
   },
   "settings.help.sourceCode": {
     "message": "Source code ↗",
-    "note": "Settings → Help → About Blanc: link.",
+    "note": "Settings → Help → About Gupta: link.",
     "maxLength": 19
   },
   "settings.help.privacyPolicy": {
     "message": "Privacy policy ↗",
-    "note": "Settings → Help → About Blanc: link.",
+    "note": "Settings → Help → About Gupta: link.",
     "maxLength": 23
   },
   "settings.help.releaseNotes": {
     "message": "Release notes ↗",
-    "note": "Settings → Help → About Blanc: link.",
+    "note": "Settings → Help → About Gupta: link.",
     "maxLength": 21
   },
   "settings.help.extensionsAndPasswordManagers.title": {
@@ -3750,32 +3852,32 @@
     "note": "Settings → Help → Extensions and password managers: card heading."
   },
   "settings.help.youCanBrowseChrome": {
-    "message": "You can browse Chrome Web Store pages, but Blanc cannot install Chrome extensions.",
+    "message": "You can browse Chrome Web Store pages, but Gupta cannot install Chrome extensions.",
     "note": "Settings → Help → Extensions and password managers: explanation under a setting."
   },
   "settings.help.onMacOSWindowsAnd": {
-    "message": "On macOS, Windows and Linux, Blanc offers explicit login fill from the installed 1Password app. This integration does not save passwords or fill automatically.",
+    "message": "On macOS, Windows and Linux, Gupta offers explicit login fill from the installed 1Password app. This integration does not save passwords or fill automatically.",
     "note": "Settings → Help → Extensions and password managers: explanation under a setting."
   },
   "settings.help.connectionsBlancCanMake.title": {
-    "message": "Connections Blanc can make",
-    "note": "Settings → Help → Connections Blanc can make: card heading."
+    "message": "Connections Gupta can make",
+    "note": "Settings → Help → Connections Gupta can make: card heading."
   },
   "settings.help.blancConnectsToWebsites": {
-    "message": "Blanc connects to websites you open and GitHub for app updates. Searches and enabled suggestions go to your selected search provider; DNS lookups use your system or selected DNS provider. Selecting Google sends searches and eligible suggestion prefixes to Google.",
-    "note": "Settings → Help → Connections Blanc can make: explanation under a setting."
+    "message": "Gupta connects to websites you open and GitHub for app updates. Searches and enabled suggestions go to your selected search provider; DNS lookups use your system or selected DNS provider. Selecting Google sends searches and eligible suggestion prefixes to Google.",
+    "note": "Settings → Help → Connections Gupta can make: explanation under a setting."
   },
   "settings.help.enabledUsageMeasurementGoes": {
-    "message": "Enabled usage measurement goes to a Blanc-owned Cloudflare collector and, when configured, its Google Analytics mirror. Sync, Patron, 1Password and tab handoff make separate connections when configured or requested. This describes behavior; it is not a live network monitor.",
-    "note": "Settings → Help → Connections Blanc can make: explanation under a setting."
+    "message": "Enabled usage measurement goes to a Gupta-owned Cloudflare collector and, when configured, its Google Analytics mirror. Sync, 1Password and tab handoff make separate connections when configured or requested. This describes behavior; it is not a live network monitor.",
+    "note": "Settings → Help → Connections Gupta can make: explanation under a setting."
   },
   "settings.help.dataRecipientsAndControls": {
     "message": "Data, recipients and controls ↗",
-    "note": "Settings → Help → Connections Blanc can make: link.",
+    "note": "Settings → Help → Connections Gupta can make: link.",
     "maxLength": 44
   },
   "settings.help.somethingBrokenOrWorking": {
-    "message": "Something broken, or working in a way it shouldn’t? Reports go to Blanc’s public issue tracker on GitHub. Saying which version you’re on, which operating system, and what page you were looking at makes a report much faster to act on.",
+    "message": "Something broken, or working in a way it shouldn’t? Reports go to Gupta’s public issue tracker on GitHub. Saying which version you’re on, which operating system, and what page you were looking at makes a report much faster to act on.",
     "note": "Settings → Help: explanation under a setting."
   },
   "settings.help.reportAnIssue": {
@@ -3927,7 +4029,7 @@
   },
   "settings.help.unavailable": {
     "message": "Unavailable",
-    "note": "Settings → Help → About Blanc: shown in place of a version or platform value that could not be read."
+    "note": "Settings → Help → About Gupta: shown in place of a version or platform value that could not be read."
   },
   "settings.help.updateCheckFailed": {
     "message": "Could not start an update check. Try again from the app menu.",
@@ -3939,38 +4041,38 @@
   },
   "settings.blockingStatus.ready": {
     "message": "{provider} ready.",
-    "note": "Settings → Privacy → Blocking: status line under the blocker choice; {provider} is the blocker name, “Blanc Blocker” or “uBlock Origin”."
+    "note": "Settings → Privacy → Blocking: status line under the blocker choice; {provider} is the blocker name, “Gupta Blocker” or “uBlock Origin”."
   },
   "settings.blockingStatus.initializing": {
     "message": "{provider} initializing.",
-    "note": "Settings → Privacy → Blocking: status line under the blocker choice, while the blocker starts; {provider} is the blocker name, “Blanc Blocker” or “uBlock Origin”."
+    "note": "Settings → Privacy → Blocking: status line under the blocker choice, while the blocker starts; {provider} is the blocker name, “Gupta Blocker” or “uBlock Origin”."
   },
   "settings.blockingStatus.disabled": {
     "message": "{provider} disabled.",
-    "note": "Settings → Privacy → Blocking: status line under the blocker choice, when blocking is turned off; {provider} is the blocker name, “Blanc Blocker” or “uBlock Origin”."
+    "note": "Settings → Privacy → Blocking: status line under the blocker choice, when blocking is turned off; {provider} is the blocker name, “Gupta Blocker” or “uBlock Origin”."
   },
   "settings.blockingStatus.phase": {
     "message": "{provider}: {phase}.",
-    "note": "Settings → Privacy → Blocking: status line under the blocker choice, for an unusual state; {provider} is the blocker name, “Blanc Blocker” or “uBlock Origin”; {phase} is an internal state name shown as is."
+    "note": "Settings → Privacy → Blocking: status line under the blocker choice, for an unusual state; {provider} is the blocker name, “Gupta Blocker” or “uBlock Origin”; {phase} is an internal state name shown as is."
   },
   "settings.blockingStatus.restartPending": {
-    "message": "{selected} selected. Restart Blanc to apply; {active} is active.",
-    "note": "Settings → Privacy → Blocking: status line under the blocker choice, after choosing another blocker; {selected} and {active} are blocker names (“Blanc Blocker” or “uBlock Origin”)."
+    "message": "{selected} selected. Restart Gupta to apply; {active} is active.",
+    "note": "Settings → Privacy → Blocking: status line under the blocker choice, after choosing another blocker; {selected} and {active} are blocker names (“Gupta Blocker” or “uBlock Origin”)."
   },
   "settings.blockingStatus.recovering": {
     "message": "{provider} is restarting. New requests are paused.",
-    "note": "Settings → Privacy → Blocking: status line under the blocker choice; {provider} is the blocker name, “Blanc Blocker” or “uBlock Origin”."
+    "note": "Settings → Privacy → Blocking: status line under the blocker choice; {provider} is the blocker name, “Gupta Blocker” or “uBlock Origin”."
   },
   "settings.blockingStatus.failed": {
     "message": "{provider} could not continue ({error}). Affected requests remain blocked.",
-    "note": "Settings → Privacy → Blocking: status line under the blocker choice, after the blocker failed while blocking is on; {provider} is the blocker name, “Blanc Blocker” or “uBlock Origin”; {error} is an internal error code shown as is."
+    "note": "Settings → Privacy → Blocking: status line under the blocker choice, after the blocker failed while blocking is on; {provider} is the blocker name, “Gupta Blocker” or “uBlock Origin”; {error} is an internal error code shown as is."
   },
   "settings.blockingStatus.failedOff": {
     "message": "{provider} could not continue ({error}). Blocking is disabled.",
-    "note": "Settings → Privacy → Blocking: status line under the blocker choice, after the blocker failed while blocking is off; {provider} is the blocker name, “Blanc Blocker” or “uBlock Origin”; {error} is an internal error code shown as is."
+    "note": "Settings → Privacy → Blocking: status line under the blocker choice, after the blocker failed while blocking is off; {provider} is the blocker name, “Gupta Blocker” or “uBlock Origin”; {error} is an internal error code shown as is."
   },
   "settings.blockingStatus.fallbackActive": {
-    "message": "Blanc Blocker is active.",
+    "message": "Gupta Blocker is active.",
     "note": "Settings → Privacy → Blocking: status line under the blocker choice, when uBlock Origin was chosen but cannot run."
   },
   "settings.blockingStatus.off": {
@@ -3991,7 +4093,7 @@
   },
   "settings.blockingStatus.retry": {
     "message": "Retry {provider}",
-    "note": "Settings → Privacy → Blocking: button that restarts a failed blocker; {provider} is the blocker name, “Blanc Blocker” or “uBlock Origin”.",
+    "note": "Settings → Privacy → Blocking: button that restarts a failed blocker; {provider} is the blocker name, “Gupta Blocker” or “uBlock Origin”.",
     "maxLength": 24
   },
   "settings.onePassword.error.accountNotFound": {
@@ -3999,8 +4101,8 @@
     "note": "Settings → Privacy → 1Password: Verify result."
   },
   "settings.onePassword.error.notAuthorized": {
-    "message": "1Password didn’t authorize Blanc. Unlock 1Password, approve Blanc, and try again.",
-    "note": "Settings → Privacy → 1Password: Verify result. “Blanc” is the name 1Password shows in its approval prompt (macOS: “Blanc Browser”)."
+    "message": "1Password didn’t authorize Gupta. Unlock 1Password, approve Gupta, and try again.",
+    "note": "Settings → Privacy → 1Password: Verify result. “Gupta” is the name 1Password shows in its approval prompt (macOS: “Gupta Browser”)."
   },
   "settings.onePassword.error.sessionExpired": {
     "message": "Authorization expired — try again.",
@@ -4011,7 +4113,7 @@
     "note": "Settings → Privacy → 1Password: Verify result. The path names the 1Password app’s own settings; use the labels the 1Password app shows in this language."
   },
   "settings.onePassword.error.unsupportedDevice": {
-    "message": "1Password fill isn’t available on this PC. On Windows on Arm, Blanc runs as an x64 app, and the Arm version of 1Password can’t connect to it.",
+    "message": "1Password fill isn’t available on this PC. On Windows on Arm, Gupta runs as an x64 app, and the Arm version of 1Password can’t connect to it.",
     "note": "Settings → Privacy → 1Password: shown in place of the app hint and as the Verify result on a PC where fill can’t work. Keep “Windows on Arm”, “x64” and “Arm” as written."
   },
   "settings.onePassword.error.timedOut": {
@@ -4020,7 +4122,7 @@
   },
   "settings.onePassword.error.brokerStopped": {
     "message": "The 1Password helper stopped — try again.",
-    "note": "Settings → Privacy → 1Password: Verify result when Blanc’s helper process for 1Password stopped."
+    "note": "Settings → Privacy → 1Password: Verify result when Gupta’s helper process for 1Password stopped."
   },
   "settings.onePassword.error.sdkError": {
     "message": "1Password couldn’t complete the check — try again.",
@@ -4043,11 +4145,11 @@
     "note": "Settings → Privacy → 1Password: hint when the 1Password app was found on Windows or Linux."
   },
   "settings.onePassword.notFoundMac": {
-    "message": "Blanc couldn’t find the 1Password app in Applications — if it’s installed elsewhere, Verify below still works.",
+    "message": "Gupta couldn’t find the 1Password app in Applications — if it’s installed elsewhere, Verify below still works.",
     "note": "Settings → Privacy → 1Password: hint on a Mac when the app is not in the Applications folder. “Verify” is the button below."
   },
   "settings.onePassword.notFound": {
-    "message": "Blanc couldn’t find the 1Password app in its usual install location — if it’s installed elsewhere, Verify below still works.",
+    "message": "Gupta couldn’t find the 1Password app in its usual install location — if it’s installed elsewhere, Verify below still works.",
     "note": "Settings → Privacy → 1Password: hint on Windows or Linux when the app is not in its usual place. “Verify” is the button below."
   },
   "settings.privacy.resetInstallId.done": {
@@ -4102,24 +4204,8 @@
     "message": "{permission} — Blocked",
     "note": "Settings → Privacy → Site permissions: a saved decision under the site name; {permission} is a permission name such as “Location”."
   },
-  "settings.patron.thanks": {
-    "message": "You’re a Patron — thank you.",
-    "note": "Settings → Blanc Patron: status once Patron is active."
-  },
-  "settings.patron.thanksSince": {
-    "message": "You’re a Patron — thank you. Activated {date}.",
-    "note": "Settings → Blanc Patron: status once Patron is active; {date} is the activation date, already formatted."
-  },
-  "settings.patron.activating": {
-    "message": "Activating…",
-    "note": "Settings → Blanc Patron: shown while a license key is checked."
-  },
-  "settings.patron.failed": {
-    "message": "Something went wrong. Please try again.",
-    "note": "Settings → Blanc Patron: error when activation could not run."
-  },
   "settings.profiles.personalMeta": {
-    "message": "Your original Blanc data · permanent",
+    "message": "Your original Gupta data · permanent",
     "note": "Settings → Profiles: line under the built-in Personal profile."
   },
   "settings.profiles.currentWindow": {
@@ -4233,7 +4319,7 @@
   },
   "settings.sync.checking": {
     "message": "Checking…",
-    "note": "Settings → Sync setup: shown while Blanc looks for an existing sync."
+    "note": "Settings → Sync setup: shown while Gupta looks for an existing sync."
   },
   "settings.sync.checkFailed": {
     "message": "Could not check sync. Try again.",
@@ -4260,7 +4346,7 @@
     "note": "Settings → Sync setup: heading when joining a sync from another device."
   },
   "settings.sync.setup.joinIntro": {
-    "message": "Use the same sync name and passphrase as your other device. Blanc checks them before saving anything here.",
+    "message": "Use the same sync name and passphrase as your other device. Gupta checks them before saving anything here.",
     "note": "Settings → Sync setup: introduction when joining a sync from another device."
   },
   "settings.sync.setup.handleHint": {
@@ -4272,7 +4358,7 @@
     "note": "Settings → Sync setup: hint under the sync name field when joining."
   },
   "settings.sync.setup.passphraseHint": {
-    "message": "16+ characters, or 10+ mixing letters, numbers and symbols. Blanc can’t recover it if you forget it.",
+    "message": "16+ characters, or 10+ mixing letters, numbers and symbols. Gupta can’t recover it if you forget it.",
     "note": "Settings → Sync setup: hint under the passphrase field when starting a new sync."
   },
   "settings.sync.setup.joinPassphraseHint": {
@@ -4285,7 +4371,7 @@
     "maxLength": 12
   },
   "settings.sync.setup.joinFinishHint": {
-    "message": "Blanc will look for your encrypted sync before saving these credentials on this device.",
+    "message": "Gupta will look for your encrypted sync before saving these credentials on this device.",
     "note": "Settings → Sync setup: hint above the submit button when joining."
   },
   "settings.sync.ago.justNow": {
@@ -4453,7 +4539,7 @@
     "note": "Settings → Diagnostics: error."
   },
   "settings.diagnostics.clearConfirm": {
-    "message": "Clear Blanc’s local crash history?",
+    "message": "Clear Gupta’s local crash history?",
     "note": "Settings → Diagnostics: confirmation dialog before clearing the crash history."
   },
   "settings.diagnostics.cleared": {
@@ -4487,7 +4573,7 @@
     "note": "Start page → blocker startup card: heading while the filters are prepared."
   },
   "newtab.startup.preparingMessage": {
-    "message": "Blanc is preparing its local ad and tracker filters before opening web pages.",
+    "message": "Gupta is preparing its local ad and tracker filters before opening web pages.",
     "note": "Start page → blocker startup card: explanation while the filters are prepared."
   },
   "newtab.startup.retrying": {
@@ -4499,7 +4585,7 @@
     "note": "Start page → blocker startup card: heading when the filters failed to start."
   },
   "newtab.startup.failedMessage": {
-    "message": "Blanc has not opened queued web pages because its ad and tracker filters are unavailable. Retry, or explicitly continue with blocking turned off. Diagnostic: {error}",
+    "message": "Gupta has not opened queued web pages because its ad and tracker filters are unavailable. Retry, or explicitly continue with blocking turned off. Diagnostic: {error}",
     "note": "Start page → blocker startup card: explanation when the filters failed; {error} is a technical error message."
   },
   "newtab.startup.unknownError": {
@@ -4518,32 +4604,32 @@
   },
   "newtab.recovery.title": {
     "message": "Pick up where you left off?",
-    "note": "Start page → card shown after Blanc quit unexpectedly: heading."
+    "note": "Start page → card shown after Gupta quit unexpectedly: heading."
   },
   "newtab.recovery.message": {
-    "message": "Blanc did not close normally. Restore {tabs} {windows}, or start with a clean Personal window. No saved website will open until you choose.",
-    "note": "Start page → card shown after Blanc quit unexpectedly: explanation; {tabs} is “3 tabs” (newtab.recovery.tabs), {windows} is “across 2 windows” (newtab.recovery.windows). “Personal” is the name of the built-in profile."
+    "message": "Gupta did not close normally. Restore {tabs} {windows}, or start with a clean Personal window. No saved website will open until you choose.",
+    "note": "Start page → card shown after Gupta quit unexpectedly: explanation; {tabs} is “3 tabs” (newtab.recovery.tabs), {windows} is “across 2 windows” (newtab.recovery.windows). “Personal” is the name of the built-in profile."
   },
   "newtab.recovery.tabs": {
     "message": "{count, plural, one {# tab} other {# tabs}}",
-    "note": "Start page → card shown after Blanc quit unexpectedly: fills {tabs} in “Restore {tabs} {windows}”."
+    "note": "Start page → card shown after Gupta quit unexpectedly: fills {tabs} in “Restore {tabs} {windows}”."
   },
   "newtab.recovery.windows": {
     "message": "{count, plural, one {across # window} other {across # windows}}",
-    "note": "Start page → card shown after Blanc quit unexpectedly: fills {windows} in “Restore {tabs} {windows}”; include the preposition your sentence needs."
+    "note": "Start page → card shown after Gupta quit unexpectedly: fills {windows} in “Restore {tabs} {windows}”; include the preposition your sentence needs."
   },
   "newtab.recovery.restore": {
     "message": "Restore tabs",
-    "note": "Start page → card shown after Blanc quit unexpectedly: button.",
+    "note": "Start page → card shown after Gupta quit unexpectedly: button.",
     "maxLength": 22
   },
   "newtab.recovery.fresh": {
     "message": "Start fresh",
-    "note": "Start page → card shown after Blanc quit unexpectedly: button.",
+    "note": "Start page → card shown after Gupta quit unexpectedly: button.",
     "maxLength": 16
   },
   "newtab.header": {
-    "message": "Blanc start page",
+    "message": "Gupta start page",
     "note": "Start page: accessible name of the page header."
   },
   "newtab.ledger.heading": {
@@ -4676,15 +4762,6 @@
     "message": "{task} — not completed",
     "note": "Start page footer → “Finish setup” checklist: accessible name of an open task; {task} is the task name."
   },
-  "newtab.patron.become": {
-    "message": "Become a Blanc Patron",
-    "note": "Start page footer: pill linking to Blanc Patron in Settings. Patron is optional support for Blanc; it unlocks nothing.",
-    "maxLength": 33
-  },
-  "newtab.patron.hide": {
-    "message": "Hide the Blanc Patron invitation for 90 days",
-    "note": "Start page footer: accessible name of the × on the Patron pill."
-  },
   "newtab.customize.button": {
     "message": "Customize",
     "note": "Start page footer: button that opens the layout and wallpaper popover.",
@@ -4733,11 +4810,11 @@
   },
   "newtab.private.footer": {
     "message": "no history · separate from regular tabs · ends at quit, passkeys made here too",
-    "note": "Start page footer in a private tab, lowercase by design: nothing is recorded, private tabs are kept apart, and everything (including passkeys created here) stops working when Blanc quits."
+    "note": "Start page footer in a private tab, lowercase by design: nothing is recorded, private tabs are kept apart, and everything (including passkeys created here) stops working when Gupta quits."
   },
   "newtab.version": {
-    "message": "v{version}",
-    "note": "Start page footer: app version, e.g. v1.31.0."
+    "message": "v{version} · Gupta by Sharva Gavalkar",
+    "note": "Start page footer: app version plus product credit, e.g. v1.31.0 · Gupta by Sharva Gavalkar."
   },
   "newtab.favorites.empty": {
     "message": "Favorite a page with ♥ to pin it here",
@@ -4777,7 +4854,7 @@
     "note": "Onboarding dialog: name of step 6, lowercase by design."
   },
   "onboarding.default.title": {
-    "message": "Make Blanc your default",
+    "message": "Make Gupta your default",
     "note": "Onboarding dialog → step 1: heading."
   },
   "onboarding.default.body": {
@@ -4790,13 +4867,13 @@
     "maxLength": 20
   },
   "onboarding.default.done": {
-    "message": "Blanc is your default",
-    "note": "Onboarding dialog → step 1: the button once Blanc is the default browser.",
+    "message": "Gupta is your default",
+    "note": "Onboarding dialog → step 1: the button once Gupta is the default browser.",
     "maxLength": 30
   },
   "onboarding.import.title": {
     "message": "Bring your bookmarks",
-    "note": "Onboarding → step 2 (import): heading; “bookmarks” are the other browser’s, which become Favorites in Blanc."
+    "note": "Onboarding → step 2 (import): heading; “bookmarks” are the other browser’s, which become Favorites in Gupta."
   },
   "onboarding.import.body": {
     "message": "Imports happen on this device — nothing is uploaded.",
@@ -4905,11 +4982,11 @@
     "note": "Onboarding dialog → step 4: accessible name of the switch."
   },
   "onboarding.privacy.title": {
-    "message": "Choose what Blanc may send",
+    "message": "Choose what Gupta may send",
     "note": "Onboarding → step 5 (privacy choices): heading."
   },
   "onboarding.privacy.body": {
-    "message": "Blanc checks for app updates and ships its blocking lists with each release. These optional choices start sending only after you save them by continuing. You can turn either off now or later in Settings:",
+    "message": "Gupta checks for app updates and ships its blocking lists with each release. These optional choices start sending only after you save them by continuing. You can turn either off now or later in Settings:",
     "note": "Onboarding → step 5 (privacy choices): explanation; it ends with a colon before the two choices."
   },
   "onboarding.privacy.suggestions": {
@@ -4921,11 +4998,11 @@
     "note": "Onboarding → step 5 (privacy choices): accessible name of the switch."
   },
   "onboarding.privacy.ping": {
-    "message": "Help improve Blanc<0>Pseudonymous launch and feature counts go to Blanc’s Cloudflare collector and its optional Google Analytics mirror: random install/session IDs (install ID hashed by the collector), version, platform, architecture, coarse OS and fixed feature names. No browsing data; private-tab feature activity is excluded.</0>",
+    "message": "Help improve Gupta<0>Pseudonymous launch and feature counts go to Gupta’s Cloudflare collector and its optional Google Analytics mirror: random install/session IDs (install ID hashed by the collector), version, platform, architecture, coarse OS and fixed feature names. No browsing data; private-tab feature activity is excluded.</0>",
     "note": "Onboarding → step 5 (privacy choices): switch name, then (tag 0) its explanation in smaller type."
   },
   "onboarding.privacy.pingLabel": {
-    "message": "Help improve Blanc",
+    "message": "Help improve Gupta",
     "note": "Onboarding → step 5 (privacy choices): accessible name of the switch."
   },
   "onboarding.privacy.details": {
@@ -5029,7 +5106,7 @@
     "maxLength": 12
   },
   "error.certificate.warning": {
-    "message": "This site’s certificate isn’t trusted, so Blanc can’t confirm who you’re talking to. Someone on your network could be impersonating it. Only continue if you know this device — for example, a router, NAS or server on your own network.",
+    "message": "This site’s certificate isn’t trusted, so Gupta can’t confirm who you’re talking to. Someone on your network could be impersonating it. Only continue if you know this device — for example, a router, NAS or server on your own network.",
     "note": "Error page for an untrusted certificate: warning above the continue button."
   },
   "error.certificate.continue": {
@@ -5078,7 +5155,7 @@
   },
   "favorites.import.permissionNeeded": {
     "message": "{source} — permission needed",
-    "note": "Favorites page → import: a browser profile Blanc may not read yet; {source} is its name."
+    "note": "Favorites page → import: a browser profile Gupta may not read yet; {source} is its name."
   },
   "favorites.import.looking": {
     "message": "Looking for other browsers…",
@@ -5347,11 +5424,11 @@
   },
   "tabImport.source.needsAccess": {
     "message": "{browser} needs access",
-    "note": "Bring Your Tabs page → step 1 (choose a browser and profile): heading when Blanc may not read that browser yet; {browser} is its name."
+    "note": "Bring Your Tabs page → step 1 (choose a browser and profile): heading when Gupta may not read that browser yet; {browser} is its name."
   },
   "tabImport.source.permissionNeeded": {
     "message": "Permission needed",
-    "note": "Bring Your Tabs page → step 1 (choose a browser and profile): state of a browser Blanc may not read yet."
+    "note": "Bring Your Tabs page → step 1 (choose a browser and profile): state of a browser Gupta may not read yet."
   },
   "tabImport.source.profiles": {
     "message": "{count, plural, one {# profile} other {# profiles}}",
@@ -5363,7 +5440,7 @@
   },
   "tabImport.source.waiting": {
     "message": "Waiting…",
-    "note": "Bring Your Tabs page → step 1 (choose a browser and profile): shown on a profile while Blanc waits for the browser to quit."
+    "note": "Bring Your Tabs page → step 1 (choose a browser and profile): shown on a profile while Gupta waits for the browser to quit."
   },
   "tabImport.source.loading": {
     "message": "Loading browser profiles…",
@@ -5374,7 +5451,7 @@
     "note": "Bring Your Tabs page → step 1 (choose a browser and profile): error."
   },
   "tabImport.source.none": {
-    "message": "Blanc can bring open tabs from {browsers}, but none of them has a profile on this device. To bring bookmarks from another browser, export them to an HTML file, then use “Import HTML…” in Favorites.",
+    "message": "Gupta can bring open tabs from {browsers}, but none of them has a profile on this device. To bring bookmarks from another browser, export them to an HTML file, then use “Import HTML…” in Favorites.",
     "note": "Bring Your Tabs page → step 1 (choose a browser and profile): shown when no supported browser is found; {browsers} is a list such as “Google Chrome, Brave and Chromium”. “Import HTML…” is the Favorites page button (favorites.import.html); use its translation."
   },
   "tabImport.quit.title": {
@@ -5382,11 +5459,11 @@
     "note": "Bring Your Tabs page → step 1, when the other browser is still open: heading; {browser} is its name."
   },
   "tabImport.quit.body": {
-    "message": "{count, plural, one {Blanc found a saved, restorable session with # tab. Quit {browser} normally so it can finish saving the latest session. Blanc only reads it and never removes tabs from {browser}.} other {Blanc found a saved, restorable session with # tabs. Quit {browser} normally so it can finish saving the latest session. Blanc only reads it and never removes tabs from {browser}.}}",
+    "message": "{count, plural, one {Gupta found a saved, restorable session with # tab. Quit {browser} normally so it can finish saving the latest session. Gupta only reads it and never removes tabs from {browser}.} other {Gupta found a saved, restorable session with # tabs. Quit {browser} normally so it can finish saving the latest session. Gupta only reads it and never removes tabs from {browser}.}}",
     "note": "Bring Your Tabs page → step 1, when the other browser is still open: explanation; {browser} is its name."
   },
   "tabImport.quit.bodyNoCount": {
-    "message": "Blanc found a saved, restorable session. Quit {browser} normally so it can finish saving the latest session. Blanc only reads it and never removes tabs from {browser}.",
+    "message": "Gupta found a saved, restorable session. Quit {browser} normally so it can finish saving the latest session. Gupta only reads it and never removes tabs from {browser}.",
     "note": "Bring Your Tabs page → step 1, when the other browser is still open: explanation when the tab count is unknown; {browser} is its name."
   },
   "tabImport.quit.note": {
@@ -5406,7 +5483,7 @@
     "note": "Bring Your Tabs page → step 1 (choose a browser and profile): status; {source} names the browser and profile."
   },
   "tabImport.error.notReadable": {
-    "message": "The latest {source} session is not safely readable. Reopen {browser}; Blanc will not use an older snapshot.",
+    "message": "The latest {source} session is not safely readable. Reopen {browser}; Gupta will not use an older snapshot.",
     "note": "Bring Your Tabs page → step 1, when the other browser is still open: error after the browser quit; {source} names the browser and profile, {browser} the browser."
   },
   "tabImport.error.sourceGone": {
@@ -5414,7 +5491,7 @@
     "note": "Bring Your Tabs page → step 1 (choose a browser and profile): error."
   },
   "tabImport.error.permission": {
-    "message": "macOS blocked this profile. Grant Blanc Full Disk Access, then try again.",
+    "message": "macOS blocked this profile. Grant Gupta Full Disk Access, then try again.",
     "note": "Bring Your Tabs page → step 1 (choose a browser and profile): error on macOS; “Full Disk Access” is the macOS privacy setting, use its name in this language."
   },
   "tabImport.error.sessionTooLarge": {
@@ -5426,7 +5503,7 @@
     "note": "Bring Your Tabs page → step 1 (choose a browser and profile): error; {limit} is the maximum (500)."
   },
   "tabImport.error.encrypted": {
-    "message": "{source} uses an encrypted session format Blanc does not access.",
+    "message": "{source} uses an encrypted session format Gupta does not access.",
     "note": "Bring Your Tabs page → step 1 (choose a browser and profile): error; {source} names the browser and profile."
   },
   "tabImport.error.empty": {
@@ -5434,11 +5511,11 @@
     "note": "Bring Your Tabs page → step 1 (choose a browser and profile): error; {source} names the browser and profile."
   },
   "tabImport.error.unreadable": {
-    "message": "Blanc couldn’t read the saved {source} session.",
+    "message": "Gupta couldn’t read the saved {source} session.",
     "note": "Bring Your Tabs page → step 1 (choose a browser and profile): error; {source} names the browser and profile."
   },
   "tabImport.error.readFailed": {
-    "message": "Blanc couldn’t read open tabs from {source}.",
+    "message": "Gupta couldn’t read open tabs from {source}.",
     "note": "Bring Your Tabs page → step 1 (choose a browser and profile): error; {source} names the browser and profile."
   },
   "tabImport.status.expired": {
@@ -5668,12 +5745,12 @@
     "maxLength": 22
   },
   "tabImport.review.apply": {
-    "message": "Open tabs in Blanc",
+    "message": "Open tabs in Gupta",
     "note": "Bring Your Tabs page → step 4 (review): button before the count is known.",
     "maxLength": 25
   },
   "tabImport.review.applyCount": {
-    "message": "{count, plural, one {Open # tab in Blanc} other {Open # tabs in Blanc}}",
+    "message": "{count, plural, one {Open # tab in Gupta} other {Open # tabs in Gupta}}",
     "note": "Bring Your Tabs page → step 4 (review): button.",
     "maxLength": 30
   },
@@ -5695,7 +5772,7 @@
   },
   "tabImport.review.focusFirst": {
     "message": "Focus the first imported tab",
-    "note": "Bring Your Tabs page → step 4 (review): button shown when Blanc could not switch to the first tab.",
+    "note": "Bring Your Tabs page → step 4 (review): button shown when Gupta could not switch to the first tab.",
     "maxLength": 38
   },
   "tabImport.status.opening": {
@@ -5703,119 +5780,119 @@
     "note": "Bring Your Tabs page → step 4 (review): status."
   },
   "tabImport.status.focusFailed": {
-    "message": "Your tabs are ready, but Blanc could not focus the first one.",
+    "message": "Your tabs are ready, but Gupta could not focus the first one.",
     "note": "Bring Your Tabs page → step 4 (review): status."
   },
   "tabImport.status.openFailed": {
-    "message": "Blanc couldn’t open these tabs. Nothing was partially imported.",
+    "message": "Gupta couldn’t open these tabs. Nothing was partially imported.",
     "note": "Bring Your Tabs page → step 4 (review): error."
   },
   "tabHandoff.title": {
     "message": "Import tabs",
-    "note": "Tab handoff page (tabs sent to Blanc from another browser): browser tab title."
+    "note": "Tab handoff page (tabs sent to Gupta from another browser): browser tab title."
   },
   "tabHandoff.nav": {
     "message": "Tab handoff",
-    "note": "Tab handoff page (tabs sent to Blanc from another browser): accessible name of the top bar."
+    "note": "Tab handoff page (tabs sent to Gupta from another browser): accessible name of the top bar."
   },
   "tabHandoff.kicker": {
     "message": "one-time handoff",
-    "note": "Tab handoff page (tabs sent to Blanc from another browser): small label in the top bar, lowercase by design."
+    "note": "Tab handoff page (tabs sent to Gupta from another browser): small label in the top bar, lowercase by design."
   },
   "tabHandoff.heading": {
-    "message": "Bring these tabs to Blanc?",
-    "note": "Tab handoff page (tabs sent to Blanc from another browser): heading."
+    "message": "Bring these tabs to Gupta?",
+    "note": "Tab handoff page (tabs sent to Gupta from another browser): heading."
   },
   "tabHandoff.checking": {
     "message": "Checking the handoff…",
-    "note": "Tab handoff page (tabs sent to Blanc from another browser): status while it loads."
+    "note": "Tab handoff page (tabs sent to Gupta from another browser): status while it loads."
   },
   "tabHandoff.loading": {
     "message": "Retrieving and verifying the one-time handoff…",
-    "note": "Tab handoff page (tabs sent to Blanc from another browser): status."
+    "note": "Tab handoff page (tabs sent to Gupta from another browser): status."
   },
   "tabHandoff.waiting": {
     "message": "Waiting for the canceled retrieval to finish before opening this handoff…",
-    "note": "Tab handoff page (tabs sent to Blanc from another browser): status."
+    "note": "Tab handoff page (tabs sent to Gupta from another browser): status."
   },
   "tabHandoff.list": {
     "message": "Tabs to import",
-    "note": "Tab handoff page (tabs sent to Blanc from another browser): accessible name of the tab list."
+    "note": "Tab handoff page (tabs sent to Gupta from another browser): accessible name of the tab list."
   },
   "tabHandoff.newWindow": {
     "message": "Open in a new window",
-    "note": "Tab handoff page (tabs sent to Blanc from another browser): checkbox label."
+    "note": "Tab handoff page (tabs sent to Gupta from another browser): checkbox label."
   },
   "tabHandoff.openHere": {
     "message": "Open in this window",
-    "note": "Tab handoff page (tabs sent to Blanc from another browser): main button.",
+    "note": "Tab handoff page (tabs sent to Gupta from another browser): main button.",
     "maxLength": 26
   },
   "tabHandoff.openNew": {
     "message": "Open in new window",
-    "note": "Tab handoff page (tabs sent to Blanc from another browser): main button when the checkbox is on.",
+    "note": "Tab handoff page (tabs sent to Gupta from another browser): main button when the checkbox is on.",
     "maxLength": 26
   },
   "tabHandoff.opening": {
     "message": "Opening…",
-    "note": "Tab handoff page (tabs sent to Blanc from another browser): main button while the tabs open.",
+    "note": "Tab handoff page (tabs sent to Gupta from another browser): main button while the tabs open.",
     "maxLength": 26
   },
   "tabHandoff.summaryHere": {
     "message": "{count, plural, one {# tab from {source} will open in this {profile} window. Only the selected imported tab loads now; the rest start quiet.} other {# tabs from {source} will open in this {profile} window. Only the selected imported tab loads now; the rest start quiet.}}",
-    "note": "Tab handoff page (tabs sent to Blanc from another browser): summary; {source} is a browser name or “your other browser”, {profile} a Blanc profile name such as “Personal”. Quiet tabs are Quiet Tabs."
+    "note": "Tab handoff page (tabs sent to Gupta from another browser): summary; {source} is a browser name or “your other browser”, {profile} a Gupta profile name such as “Personal”. Quiet tabs are Quiet Tabs."
   },
   "tabHandoff.summaryNew": {
     "message": "{count, plural, one {# tab from {source} will open in a new {profile} window. Only the selected imported tab loads now; the rest start quiet.} other {# tabs from {source} will open in a new {profile} window. Only the selected imported tab loads now; the rest start quiet.}}",
-    "note": "Tab handoff page (tabs sent to Blanc from another browser): summary when the new-window checkbox is on; {source} is a browser name or “your other browser”, {profile} a Blanc profile name such as “Personal”."
+    "note": "Tab handoff page (tabs sent to Gupta from another browser): summary when the new-window checkbox is on; {source} is a browser name or “your other browser”, {profile} a Gupta profile name such as “Personal”."
   },
   "tabHandoff.otherBrowser": {
     "message": "your other browser",
-    "note": "Tab handoff page (tabs sent to Blanc from another browser): fills {source} in the summary when the browser is unknown."
+    "note": "Tab handoff page (tabs sent to Gupta from another browser): fills {source} in the summary when the browser is unknown."
   },
   "tabHandoff.personalProfile": {
     "message": "Personal",
-    "note": "Tab handoff page (tabs sent to Blanc from another browser): fills {profile} in the summary when no profile name is known; the name of the built-in profile."
+    "note": "Tab handoff page (tabs sent to Gupta from another browser): fills {profile} in the summary when no profile name is known; the name of the built-in profile."
   },
   "tabHandoff.untitled": {
     "message": "Imported tab",
-    "note": "Tab handoff page (tabs sent to Blanc from another browser): name of a tab with no title or domain."
+    "note": "Tab handoff page (tabs sent to Gupta from another browser): name of a tab with no title or domain."
   },
   "tabHandoff.opensFirst": {
     "message": "opens first",
-    "note": "Tab handoff page (tabs sent to Blanc from another browser): badge on the tab that loads first, lowercase by design."
+    "note": "Tab handoff page (tabs sent to Gupta from another browser): badge on the tab that loads first, lowercase by design."
   },
   "tabHandoff.skipped": {
     "message": "{count, plural, one {# unsupported or unsafe tab was left behind.} other {# unsupported or unsafe tabs were left behind.}}",
-    "note": "Tab handoff page (tabs sent to Blanc from another browser): note."
+    "note": "Tab handoff page (tabs sent to Gupta from another browser): note."
   },
   "tabHandoff.unavailable": {
     "message": "The tab handoff is unavailable.",
-    "note": "Tab handoff page (tabs sent to Blanc from another browser): summary when it cannot be shown."
+    "note": "Tab handoff page (tabs sent to Gupta from another browser): summary when it cannot be shown."
   },
   "tabHandoff.createNew": {
     "message": "Return to the source browser and create a new handoff.",
-    "note": "Tab handoff page (tabs sent to Blanc from another browser): error when no reason is known."
+    "note": "Tab handoff page (tabs sent to Gupta from another browser): error when no reason is known."
   },
   "tabHandoff.openFailed": {
-    "message": "Blanc could not open these tabs. Your existing tabs are unchanged. Try again.",
-    "note": "Tab handoff page (tabs sent to Blanc from another browser): error."
+    "message": "Gupta could not open these tabs. Your existing tabs are unchanged. Try again.",
+    "note": "Tab handoff page (tabs sent to Gupta from another browser): error."
   },
   "tabHandoff.gone": {
     "message": "This handoff is no longer available.",
-    "note": "Tab handoff page (tabs sent to Blanc from another browser): error."
+    "note": "Tab handoff page (tabs sent to Gupta from another browser): error."
   },
   "tabHandoff.openThrew": {
-    "message": "Blanc could not open this tab set. Try the handoff again.",
-    "note": "Tab handoff page (tabs sent to Blanc from another browser): error."
+    "message": "Gupta could not open this tab set. Try the handoff again.",
+    "note": "Tab handoff page (tabs sent to Gupta from another browser): error."
   },
   "tabHandoff.unsupported": {
-    "message": "Tab import is not available in this build of Blanc.",
-    "note": "Tab handoff page (tabs sent to Blanc from another browser): error."
+    "message": "Tab import is not available in this build of Gupta.",
+    "note": "Tab handoff page (tabs sent to Gupta from another browser): error."
   },
   "tabHandoff.readFailed": {
-    "message": "Blanc could not read this handoff.",
-    "note": "Tab handoff page (tabs sent to Blanc from another browser): error."
+    "message": "Gupta could not read this handoff.",
+    "note": "Tab handoff page (tabs sent to Gupta from another browser): error."
   },
   "mahjong.title": {
     "message": "Mahjong",
@@ -5827,7 +5904,7 @@
     "maxLength": 19
   },
   "mahjong.head.back": {
-    "message": "Back to Blanc new tab",
+    "message": "Back to Gupta new tab",
     "note": "Mahjong → header: accessible name of a a."
   },
   "mahjong.head.brand": {
@@ -6388,8 +6465,8 @@
     "note": "Mahjong: accessible tile name: picture on the green dragon tile (an ornamental swirl)."
   },
   "mahjong.tile.motif.blancMark": {
-    "message": "Blanc mark",
-    "note": "Mahjong: accessible tile name: picture on the white dragon tile (the Blanc logo)."
+    "message": "Gupta mark",
+    "note": "Mahjong: accessible tile name: picture on the white dragon tile (the Gupta logo)."
   },
   "mahjong.tile.motif.seal": {
     "message": "seal",
@@ -6673,7 +6750,7 @@
   },
   "ublock.popup.back": {
     "message": "Back to site protection",
-    "note": "uBlock Origin popup (opened from the shield popover): accessible name of the back button that returns to Blanc’s site protection popover."
+    "note": "uBlock Origin popup (opened from the shield popover): accessible name of the back button that returns to Gupta’s site protection popover."
   },
   "ublock.popup.close": {
     "message": "Close uBlock Origin controls",
@@ -6931,7 +7008,7 @@
     "maxLength": 12
   },
   "ws.error.invalidColor": {
-    "message": "That isn’t a color Blanc can use. Pick a swatch, or enter a hex color like #426C4C.",
+    "message": "That isn’t a color Gupta can use. Pick a swatch, or enter a hex color like #426C4C.",
     "note": "Space editor error for an unusable color value."
   },
   "ws.error.invalidSymbol": {
@@ -7086,5 +7163,662 @@
     "message": "Try again",
     "note": "Space editor: button that sends an edit again after it failed to save.",
     "maxLength": 16
+  },
+  "settings.general.newtabClockFont.lavishlyYours": {
+    "message": "Lavishly Yours",
+    "note": "Settings → General: clock font name; a proper font name kept in English."
+  },
+  "settings.general.newtabClockFont.cormorantGaramond": {
+    "message": "Cormorant Garamond",
+    "note": "Settings → General: clock font name; a proper font name kept in English."
+  },
+  "settings.general.newtabClockFont.libreCaslonText": {
+    "message": "Libre Caslon",
+    "note": "Settings → General: clock font name; a proper font name kept in English."
+  },
+  "settings.general.newtabClockFont.instrumentSerif": {
+    "message": "Instrument Serif",
+    "note": "Settings → General: clock font name; a proper font name kept in English."
+  },
+  "menu.layoutFlyout": {
+    "message": "Tab Popup",
+    "note": "Tab Layout choice: a floating tab card popup."
+  },
+  "menu.layoutDrawer": {
+    "message": "Bottom Drawer",
+    "note": "Tab Layout choice: a horizontal card drawer at the bottom."
+  },
+  "menu.layoutCards": {
+    "message": "Card Rail",
+    "note": "Tab Layout choice: large floating tab cards anchored top-left."
+  },
+  "settings.general.chromeAppearance.label": {
+    "message": "Glass effects",
+    "note": "Settings → General: glass/chrome appearance setting."
+  },
+  "settings.general.chromeAppearance.hint": {
+    "message": "How the tab chrome is materialized: a soft translucent frosted blur. Fine-tune it under Customize.",
+    "note": "Settings → General: glass/chrome appearance setting."
+  },
+  "settings.general.chromeAppearance.plain": {
+    "message": "Plain",
+    "note": "Settings → General: glass/chrome appearance setting."
+  },
+  "settings.general.chromeAppearance.frosted": {
+    "message": "Frosted glass",
+    "note": "Settings → General: glass/chrome appearance setting."
+  },
+  "settings.general.accentColor.label": {
+    "message": "Accent color",
+    "note": "Settings → General: glass/chrome appearance setting."
+  },
+  "settings.general.accentColor.hint": {
+    "message": "Pick a color for chrome highlights; the Themes choice resets to this theme default",
+    "note": "Settings → General: glass/chrome appearance setting."
+  },
+  "settings.general.accentColor.reset": {
+    "message": "Theme",
+    "note": "Settings → General: glass/chrome appearance setting."
+  },
+  "settings.customize.title": {
+    "message": "Customize",
+    "note": "Settings → Customize: section heading."
+  },
+  "settings.customize.hint": {
+    "message": "Tune the glass material. Every control previews live on the browser chrome as you drag, and is saved when you let go. The defaults reproduce the shipped look.",
+    "note": "Settings → Customize: section hint."
+  },
+  "settings.customize.glassStrength.label": {
+    "message": "Glass strength",
+    "note": "Settings → Customize: slider that scales the glass blur."
+  },
+  "settings.customize.glassStrength.hint": {
+    "message": "Scales how much the glass material blurs what is behind it",
+    "note": "Settings → Customize: slider that scales the glass blur."
+  },
+  "settings.customize.chromeOpacity.label": {
+    "message": "Transparency",
+    "note": "Settings → Customize: slider for how see-through the chrome material is."
+  },
+  "settings.customize.chromeOpacity.hint": {
+    "message": "How see-through the chrome material is. Lower is clearer, higher is milkier",
+    "note": "Settings → Customize: slider for how see-through the chrome material is."
+  },
+  "settings.customize.chromeGlow.label": {
+    "message": "Glow & shadow",
+    "note": "Settings → Customize: slider for the inner highlight and drop shadow."
+  },
+  "settings.customize.chromeGlow.hint": {
+    "message": "Strength of the inner highlight and the drop shadow under the chrome",
+    "note": "Settings → Customize: slider for the inner highlight and drop shadow."
+  },
+  "settings.customize.chromeRadius.label": {
+    "message": "Corner radius",
+    "note": "Settings → Customize: slider for how rounded the chrome surfaces are."
+  },
+  "settings.customize.chromeRadius.hint": {
+    "message": "How rounded the island and floating chrome surfaces are, in pixels",
+    "note": "Settings → Customize: slider for how rounded the chrome surfaces are."
+  },
+  "settings.customize.chromeDensity.label": {
+    "message": "Chrome density",
+    "note": "Settings → Customize: slider scaling the height of the strip and island."
+  },
+  "settings.customize.chromeDensity.hint": {
+    "message": "Scales the height of the strip and the island; 100 is the shipped size",
+    "note": "Settings → Customize: slider scaling the height of the strip and island."
+  },
+  "settings.customize.accentPresets.label": {
+    "message": "Accent presets",
+    "note": "Settings → Customize: one-click accent color swatches."
+  },
+  "settings.customize.accentPresets.hint": {
+    "message": "One-click colors for chrome highlights; the Accent color picker in General still accepts any color",
+    "note": "Settings → Customize: one-click accent color swatches."
+  },
+  "settings.customize.cursorStyle.label": {
+    "message": "Mouse cursor",
+    "note": "Settings → Customize: choose the mouse pointer set."
+  },
+  "settings.customize.cursorStyle.hint": {
+    "message": "Choose the pointer everywhere in Gupta. System keeps your operating system's cursor; the others ship a hand-drawn set with matching hotspots.",
+    "note": "Settings → Customize: choose the mouse pointer set."
+  },
+  "assistant.open": {
+    "message": "Quick questions",
+    "note": "Title of the top-right quick-ask bot button."
+  },
+  "assistant.title": {
+    "message": "Quick ask",
+    "note": "Header of the quick-ask popup."
+  },
+  "assistant.placeholder": {
+    "message": "Ask a quick question",
+    "note": "The quick-ask input placeholder."
+  },
+  "assistant.error": {
+    "message": "Could not answer right now — try again",
+    "note": "The quick-ask answer failed to appear."
+  },
+  "assistant.model": {
+    "message": "Model",
+    "note": "The quick-ask model picker label."
+  },
+  "assistant.ask": {
+    "message": "Ask",
+    "note": "The quick-ask send button."
+  },
+  "tabMenu.groupColor": {
+    "message": "Group color",
+    "note": "Context-menu color-picker submenu for the tab's group.",
+    "source": "sha256:9e92f6bf8b03ce4f8a02afbdcf463136fd5750d34074e5b237ab6804b34bebea"
+  },
+  "groupColor.grey": {
+    "message": "Grey",
+    "note": "Grey",
+    "source": "sha256:38f4a7bd82914431cae9d17352a7eab94d84035e9d0ea37020cb49d1c51f36ed"
+  },
+  "groupColor.blue": {
+    "message": "Blue",
+    "note": "Blue",
+    "source": "sha256:7f66c55a6892b3038d4ef1a7aad011f456a5bc37c4ae40f8476df14fff184b91"
+  },
+  "groupColor.teal": {
+    "message": "Teal",
+    "note": "Teal",
+    "source": "sha256:b3d2d0e3240650fe796020c776c02f355615540f89c608ed83bcd825cdd1d7df"
+  },
+  "groupColor.green": {
+    "message": "Green",
+    "note": "Green",
+    "source": "sha256:f5ad00e54f300ad117dc0195cdbf4e090869aa6a268d75e40b3aa96e42285015"
+  },
+  "groupColor.yellow": {
+    "message": "Yellow",
+    "note": "Yellow",
+    "source": "sha256:f74197ae6c4151004da786a92a8742ba9dc3ba4a3cffbdc808b7cea31f942b64"
+  },
+  "groupColor.orange": {
+    "message": "Orange",
+    "note": "Orange",
+    "source": "sha256:6762e2c572b498bd9457eb7c5c15863670b4f08e697f3cecacba295d3ef32a88"
+  },
+  "groupColor.red": {
+    "message": "Red",
+    "note": "Red",
+    "source": "sha256:671ed374b7b85fb568c76d8aeff45b18f33e695e40f865160e8200a6e99c8914"
+  },
+  "groupColor.pink": {
+    "message": "Pink",
+    "note": "Pink",
+    "source": "sha256:c5f384f149b25debb410bed98770160e039ee554bfcf836b592ec2da2c97c2b8"
+  },
+  "groupColor.purple": {
+    "message": "Purple",
+    "note": "Purple",
+    "source": "sha256:2c55c99af189eae9690bf8cb9bd9ca57da8322d792df918471e876b23d27e0ee"
+  },
+  "mindful.surfaceTitle": {
+    "message": "Mindful pause",
+    "note": "Document title and accessible name of the gupta-chrome://mindful breathing surface."
+  },
+  "mindful.pausePrompt": {
+    "message": "You’re opening {host}",
+    "note": "Shown above the breathing orb. {host} is the listed site about to open."
+  },
+  "mindful.breatheIn": {
+    "message": "Breathe in",
+    "note": "Breathing instruction during the first half of the ten-second pause."
+  },
+  "mindful.breatheOut": {
+    "message": "Breathe out",
+    "note": "Breathing instruction during the second half of the pause."
+  },
+  "mindful.continue": {
+    "message": "Continue to {host}",
+    "note": "First button after the pause: open the site. {host} is the listed site."
+  },
+  "mindful.redirect": {
+    "message": "Open the redirect page instead",
+    "note": "Second button after the pause: load the target address configured in Settings (for example a Slack or Teams channel). Hidden when no address is set."
+  },
+  "settings.general.mindfulPause.label": {
+    "message": "Mindful pause",
+    "note": "Settings → General toggle title. Enabling gates opens of listed sites behind a short breathing pause."
+  },
+  "settings.general.mindfulPause.hint": {
+    "message": "On listed sites, a ten-second breathing pause opens first, then a choice: continue to the site or open your redirect address.",
+    "note": "Settings → General → Mindful pause: explanation under the toggle."
+  },
+  "settings.general.sitesListedHerePause": {
+    "message": "Sites listed here open only after the pause.",
+    "note": "Settings → General → Mindful pause: explanation above the site list."
+  },
+  "settings.general.mindfulExceptionList.empty": {
+    "message": "No sites added.",
+    "note": "Settings → General → Mindful pause: empty site list."
+  },
+  "settings.general.mindfulExceptionInput.ariaLabel": {
+    "message": "Site to pause before opening",
+    "note": "Settings → General → Mindful pause: accessible name of the add-site field."
+  },
+  "settings.general.mindfulExceptionAdd": {
+    "message": "Add",
+    "note": "Settings → General → Mindful pause: button that adds a listed site."
+  },
+  "settings.general.mindfulPause.redirectLabel": {
+    "message": "Redirect address",
+    "note": "Settings → General → Mindful pause: label of the redirect target field."
+  },
+  "settings.general.mindfulPause.redirectHint": {
+    "message": "Where the redirect choice goes — for example a Slack or Teams channel. Leave empty to hide that choice.",
+    "note": "Settings → General → Mindful pause: explanation under the redirect field."
+  },
+  "settings.general.mindfulPause.redirectSave": {
+    "message": "Save",
+    "note": "Settings → General → Mindful pause: button that saves the redirect address."
+  },
+  "pagesNav.reminders": {
+    "message": "Reminders",
+    "note": "Navigation link to Reminders at the top of Gupta’s utility pages.",
+    "maxLength": 16
+  },
+  "reminders.title": {
+    "message": "Reminders",
+    "note": "Reminders page: heading and document title.",
+    "maxLength": 16
+  },
+  "reminders.add": {
+    "message": "Add reminder",
+    "note": "Reminders page: submit button that creates a reminder."
+  },
+  "reminders.placeholder": {
+    "message": "What should I remind you about?",
+    "note": "Reminders page: placeholder text in the note field."
+  },
+  "reminders.when": {
+    "message": "Remind me at",
+    "note": "Reminders page: label before the date-and-time field."
+  },
+  "reminders.empty": {
+    "message": "No reminders yet.",
+    "note": "Reminders page: shown when the list is empty."
+  },
+  "reminders.markDone": {
+    "message": "Mark done",
+    "note": "Reminders page: button that marks a reminder as finished."
+  },
+  "reminders.delete": {
+    "message": "Delete",
+    "note": "Reminders page: button that deletes a reminder.",
+    "maxLength": 12
+  },
+  "reminders.clearDone": {
+    "message": "Clear finished",
+    "note": "Reminders page: button that removes finished reminders from the list.",
+    "maxLength": 20
+  },
+  "reminders.due": {
+    "message": "Due {when}",
+    "note": "Reminders page: due line for a pending reminder; {when} is a formatted date and time."
+  },
+  "reminders.overdue": {
+    "message": "Overdue · {when}",
+    "note": "Reminders page: due line once the time has passed; {when} is a formatted date and time."
+  },
+  "reminders.finished": {
+    "message": "Done · {when}",
+    "note": "Reminders page: due line for a finished reminder; {when} is a formatted date and time."
+  },
+  "reminders.notificationTitle": {
+    "message": "Reminder",
+    "note": "Title of the desktop notification shown when a reminder is due.",
+    "maxLength": 24
+  },
+  "pill.qr": {
+    "message": "Show a QR code for this page",
+    "note": "Pill button tooltip: opens the QR sheet for the current web page."
+  },
+  "pill.calculator": {
+    "message": "Calculator",
+    "note": "Pill button tooltip: opens the built-in calculator and unit converter.",
+    "source": ""
+  },
+  "menu.todos": {
+    "message": "Todo list…",
+    "note": "File menu item that opens the built-in todo list with deadlines.",
+    "source": ""
+  },
+  "pill.todos": {
+    "message": "Todo list",
+    "note": "Pill button tooltip: opens the built-in todo list.",
+    "source": ""
+  },
+  "todos.title": {
+    "message": "Todo list",
+    "note": "Todo page: heading and document title.",
+    "source": ""
+  },
+  "todos.add": {
+    "message": "Add todo",
+    "note": "Todo page: add button.",
+    "source": ""
+  },
+  "todos.placeholder": {
+    "message": "What needs doing?",
+    "note": "Todo page: placeholder for the new todo text.",
+    "source": ""
+  },
+  "todos.deadline": {
+    "message": "Deadline",
+    "note": "Todo page: label for the deadline date and time input.",
+    "source": ""
+  },
+  "todos.noDeadline": {
+    "message": "No deadline",
+    "note": "Todo page: shown for a todo without a deadline.",
+    "source": ""
+  },
+  "todos.summary": {
+    "message": "{pending} pending · {overdue} overdue",
+    "note": "Todo page: pending and overdue counts.",
+    "source": ""
+  },
+  "todos.notificationTitle": {
+    "message": "Todo deadline",
+    "note": "Title of the desktop notification when a todo deadline arrives.",
+    "source": ""
+  },
+  "todos.empty": {
+    "message": "No todos yet.",
+    "note": "Todo page: shown when the list is empty.",
+    "source": ""
+  },
+  "todos.all": {
+    "message": "All",
+    "note": "Todo page: filter chip showing every todo.",
+    "source": ""
+  },
+  "todos.pending": {
+    "message": "Pending",
+    "note": "Todo page: filter chip showing unfinished todos.",
+    "source": ""
+  },
+  "todos.finished": {
+    "message": "Finished",
+    "note": "Todo page: filter chip showing finished todos.",
+    "source": ""
+  },
+  "menu.alarms": {
+    "message": "Alarms…",
+    "note": "File menu item that opens the built-in alarms.",
+    "source": ""
+  },
+  "pill.alarms": {
+    "message": "Alarms",
+    "note": "Pill button tooltip: opens the built-in alarms.",
+    "source": ""
+  },
+  "alarms.title": {
+    "message": "Alarms",
+    "note": "Alarms page: heading and document title.",
+    "source": ""
+  },
+  "alarms.add": {
+    "message": "Add alarm",
+    "note": "Alarms page: add button.",
+    "source": ""
+  },
+  "alarms.label": {
+    "message": "Label",
+    "note": "Alarms page: placeholder for an optional alarm label.",
+    "source": ""
+  },
+  "alarms.repeat": {
+    "message": "Repeat daily",
+    "note": "Alarms page: daily repeat checkbox.",
+    "source": ""
+  },
+  "alarms.empty": {
+    "message": "No alarms yet.",
+    "note": "Alarms page: shown when there are no alarms.",
+    "source": ""
+  },
+  "alarms.time": {
+    "message": "Alarm time",
+    "note": "Alarms page: accessible label for the time input.",
+    "source": ""
+  },
+  "alarms.enabled": {
+    "message": "Enable alarm",
+    "note": "Alarms page: accessible label for the enable checkbox.",
+    "source": ""
+  },
+  "alarms.notificationTitle": {
+    "message": "Alarm",
+    "note": "Title of the desktop notification when an alarm fires.",
+    "source": ""
+  },
+  "menu.worldClock": {
+    "message": "World Clock…",
+    "note": "File menu item that opens the built-in world clock.",
+    "source": ""
+  },
+  "pill.worldClock": {
+    "message": "World clock",
+    "note": "Pill button tooltip: opens the built-in world clock.",
+    "source": ""
+  },
+  "worldclock.title": {
+    "message": "World clock",
+    "note": "World clock page: heading and document title.",
+    "source": ""
+  },
+  "worldclock.local": {
+    "message": "Local time",
+    "note": "World clock page: label above the local time.",
+    "source": ""
+  },
+  "worldclock.city": {
+    "message": "City",
+    "note": "World clock page: accessible label for the city picker.",
+    "source": ""
+  },
+  "worldclock.add": {
+    "message": "Add city",
+    "note": "World clock page: add button.",
+    "source": ""
+  },
+  "worldclock.empty": {
+    "message": "No cities added.",
+    "note": "World clock page: shown when there are no cities.",
+    "source": ""
+  },
+  "menu.weather": {
+    "message": "Weather…",
+    "note": "File menu item that opens the built-in weather page.",
+    "source": ""
+  },
+  "pill.weather": {
+    "message": "Weather",
+    "note": "Pill button tooltip: opens the built-in weather page.",
+    "source": ""
+  },
+  "weather.title": {
+    "message": "Weather",
+    "note": "Weather page: heading and document title.",
+    "source": ""
+  },
+  "weather.placeholder": {
+    "message": "Enter a city",
+    "note": "Weather page: placeholder for the city input.",
+    "source": ""
+  },
+  "weather.lookup": {
+    "message": "Look up",
+    "note": "Weather page: lookup button.",
+    "source": ""
+  },
+  "weather.humidity": {
+    "message": "Humidity",
+    "note": "Weather page: humidity label.",
+    "source": ""
+  },
+  "weather.wind": {
+    "message": "Wind",
+    "note": "Weather page: wind label.",
+    "source": ""
+  },
+  "weather.clear": {
+    "message": "Clear",
+    "note": "Weather page: clear-sky condition.",
+    "source": ""
+  },
+  "weather.cloudy": {
+    "message": "Cloudy",
+    "note": "Weather page: partly cloudy condition.",
+    "source": ""
+  },
+  "weather.overcast": {
+    "message": "Overcast",
+    "note": "Weather page: overcast condition.",
+    "source": ""
+  },
+  "weather.fog": {
+    "message": "Fog",
+    "note": "Weather page: fog condition.",
+    "source": ""
+  },
+  "weather.rain": {
+    "message": "Rain",
+    "note": "Weather page: rain condition.",
+    "source": ""
+  },
+  "weather.snow": {
+    "message": "Snow",
+    "note": "Weather page: snow condition.",
+    "source": ""
+  },
+  "weather.storm": {
+    "message": "Storm",
+    "note": "Weather page: storm condition.",
+    "source": ""
+  },
+  "weather.unknown": {
+    "message": "Unknown conditions",
+    "note": "Weather page: fallback condition label.",
+    "source": ""
+  },
+  "weather.error.empty": {
+    "message": "Enter a city first.",
+    "note": "Weather page: empty-city error.",
+    "source": ""
+  },
+  "weather.error.notFound": {
+    "message": "City not found.",
+    "note": "Weather page: unknown-city error.",
+    "source": ""
+  },
+  "weather.error.network": {
+    "message": "Weather is unavailable right now.",
+    "note": "Weather page: network error.",
+    "source": ""
+  },
+  "settings.mcp.title": {
+    "message": "Gupta MCP",
+    "note": "Settings: title of the built-in MCP bridge card.",
+    "source": ""
+  },
+  "settings.mcp.hint": {
+    "message": "Let MCP-capable AI apps control this browser over a local connection. Nothing is sent to a remote service by Gupta.",
+    "note": "Settings: explanation of the local MCP bridge.",
+    "source": ""
+  },
+  "settings.mcp.enabled.label": {
+    "message": "Enable MCP server",
+    "note": "Settings: label for the MCP enable toggle.",
+    "source": ""
+  },
+  "settings.mcp.enabled.hint": {
+    "message": "Starts a localhost endpoint for AI clients. Only clients with your key can connect.",
+    "note": "Settings: hint for the MCP enable toggle.",
+    "source": ""
+  },
+  "settings.mcp.token.label": {
+    "message": "Your key (BYOK)",
+    "note": "Settings: label for the user-supplied MCP bearer token.",
+    "source": ""
+  },
+  "settings.mcp.token.hint": {
+    "message": "Choose a secret of at least 16 characters and give it to your AI clients as a bearer token. It is stored only on this device.",
+    "note": "Settings: hint for the BYOK MCP token.",
+    "source": ""
+  },
+  "settings.mcp.token.save": {
+    "message": "Save key",
+    "note": "Settings: button that saves the MCP key.",
+    "source": ""
+  },
+  "settings.mcp.clients": {
+    "message": "Connected AI clients",
+    "note": "Settings: heading for the connected MCP clients list.",
+    "source": ""
+  },
+  "settings.mcp.limit": {
+    "message": "Up to 10 AI clients can be connected at once.",
+    "note": "Settings: MCP client limit note.",
+    "source": ""
+  },
+  "settings.mcp.revoke": {
+    "message": "Disconnect all",
+    "note": "Settings: button that disconnects every MCP client.",
+    "source": ""
+  },
+  "settings.mcp.empty": {
+    "message": "No AI clients connected.",
+    "note": "Settings: shown when no MCP client is connected.",
+    "source": ""
+  },
+  "settings.mcp.status.on": {
+    "message": "Running",
+    "note": "Settings: MCP server status when running.",
+    "source": ""
+  },
+  "settings.mcp.status.off": {
+    "message": "Stopped",
+    "note": "Settings: MCP server status when stopped.",
+    "source": ""
+  },
+  "settings.mcp.needsToken": {
+    "message": "Enter a key of at least 16 characters first.",
+    "note": "Settings: shown when the MCP toggle is on but no valid key is stored.",
+    "source": ""
+  },
+  "qr.title": {
+    "message": "QR code",
+    "note": "QR sheet: heading and document title.",
+    "maxLength": 16
+  },
+  "qr.subtitle": {
+    "message": "Scan with your phone to open this page.",
+    "note": "QR sheet: one-line instruction above the code."
+  },
+  "qr.empty": {
+    "message": "Open a web page to share it as a QR code.",
+    "note": "QR sheet: shown when the active tab is not a web page or the address cannot be encoded."
+  },
+  "qr.canvasLabel": {
+    "message": "QR code for this page",
+    "note": "QR sheet: accessible name of the generated code image."
+  },
+  "qr.copy": {
+    "message": "Copy link",
+    "note": "QR sheet: button that copies the page address.",
+    "maxLength": 14
+  },
+  "qr.copied": {
+    "message": "Copied",
+    "note": "QR sheet: confirmation shown briefly after copying the address.",
+    "maxLength": 12
   }
 }

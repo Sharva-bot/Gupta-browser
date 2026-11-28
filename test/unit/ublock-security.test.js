@@ -91,7 +91,7 @@ test('native capability storage is bounded and a departed tab cannot hand off a 
 });
 test('privileged navigation rejects executable, local, internal and malformed URLs', () => {
   const f = host();
-  for (const input of ['javascript:alert(1)', 'data:text/html,<script>alert(1)</script>', 'file:///secret', 'blanc://settings/', 'chrome-extension://owned/settings.html', 'https%3A%2F%2Fexample.test', '//example.test', null, '']) {
+  for (const input of ['javascript:alert(1)', 'data:text/html,<script>alert(1)</script>', 'file:///secret', 'gupta://settings/', 'chrome-extension://owned/settings.html', 'https%3A%2F%2Fexample.test', '//example.test', null, '']) {
     assert.equal(f.self.BlancUboHost.navigationURL(input), null, String(input));
   }
   assert.equal(f.self.BlancUboHost.navigationURL('https://example.test/path?q=1#x'), 'https://example.test/path?q=1#x');

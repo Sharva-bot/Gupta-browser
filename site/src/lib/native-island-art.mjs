@@ -100,8 +100,8 @@ export function nativeShieldPopoverArt({ styles, overlay, mark, step, host, coun
     unhide('<span class="shield-provider-active" data-provider="blanc"');
     set(`value="${draft}" />`, `value="${draft}" checked />`);
     if (draft !== 'blanc') {
-      set('<p id="shieldPopRestartNote">Changes take effect after restarting Blanc.</p>', '<p id="shieldPopRestartNote">Restart Blanc to use your selected blocker.</p>');
-      set('class="shield-pop-primary">Done</button>', 'class="shield-pop-primary">Restart Blanc</button>');
+      set('<p id="shieldPopRestartNote">Changes take effect after restarting Gupta.</p>', '<p id="shieldPopRestartNote">Restart Gupta to use your selected blocker.</p>');
+      set('class="shield-pop-primary">Done</button>', 'class="shield-pop-primary">Restart Gupta</button>');
     }
   } else {
     set('<p id="shieldPopHost"></p>', `<p id="shieldPopHost">${host}</p>`);

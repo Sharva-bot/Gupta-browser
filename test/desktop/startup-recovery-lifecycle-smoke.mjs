@@ -42,7 +42,7 @@ async function withRecovery(windows, check) {
 }
 
 async function recoveryPage(app) {
-  const page = await waitForValue(async () => (await app.windows()).find((p) => p.url() === 'blanc://newtab/'), Boolean, 'recovery page');
+  const page = await waitForValue(async () => (await app.windows()).find((p) => p.url() === 'gupta://newtab/'), Boolean, 'recovery page');
   await page.waitForFunction(() => window.bowserPages?.start);
   await waitForValue(() => page.evaluate(async () => (await window.bowserPages.start.data()).recovery.required), Boolean, 'recovery pending');
   return page;
@@ -63,7 +63,7 @@ async function holdNextChrome(app) {
     chrome.protocol.unhandle('blanc-chrome');
     let first = true;
     chrome.protocol.handle('blanc-chrome', async (request) => {
-      if (request.url === 'blanc-chrome://index/' && first) {
+      if (request.url === 'gupta-chrome://index/' && first) {
         first = false;
         await new Promise((resolve) => { globalThis.releaseRecoveryTestChrome = resolve; });
       }

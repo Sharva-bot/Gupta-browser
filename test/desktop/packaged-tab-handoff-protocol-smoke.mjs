@@ -12,7 +12,7 @@ import { isTransientElectronEvaluationError } from './support/electron-evaluate.
 const execFileAsync = promisify(execFile);
 const pkg = JSON.parse(fs.readFileSync(path.resolve('package.json'), 'utf8'));
 const defaultExecutable = process.platform === 'darwin'
-  ? path.resolve('dist/mac-arm64/Blanc.app/Contents/MacOS/Blanc')
+  ? path.resolve('dist/mac-arm64/Gupta.app/Contents/MacOS/Blanc')
   : process.platform === 'win32'
     ? path.resolve('dist/win-unpacked', `${pkg.productName}.exe`)
     : process.platform === 'linux'
@@ -48,7 +48,7 @@ const poll = async (read, predicate, message, timeoutMs = 20_000) => {
 };
 
 const readSheet = async (app) => {
-  const sheet = app.pages().find((page) => page.url() === 'blanc://tab-handoff/');
+  const sheet = app.pages().find((page) => page.url() === 'gupta://tab-handoff/');
   if (!sheet) return { urls: app.pages().map((page) => page.url()) };
   return sheet.evaluate(() => ({
     readyState: document.readyState,
@@ -60,7 +60,7 @@ const readSheet = async (app) => {
 };
 
 const readTabs = async (app) => {
-  const chrome = app.pages().find((page) => page.url() === 'blanc-chrome://index/');
+  const chrome = app.pages().find((page) => page.url() === 'gupta-chrome://index/');
   if (!chrome) return null;
   return chrome.evaluate(() => window.browserAPI.getAllTabs());
 };
@@ -84,7 +84,7 @@ const configureLinuxProtocol = async (env) => {
   // Ubuntu's generic xdg-open backend does not parse a quoted executable in
   // Exec= consistently. Point a no-space test-local symlink at the exact
   // AppImage instead of weakening the test with shell evaluation.
-  const registeredExecutable = path.join(runtimeRoot, 'Blanc.AppImage');
+  const registeredExecutable = path.join(runtimeRoot, 'Gupta.appImage');
   fs.symlinkSync(executablePath, registeredExecutable);
   const registeredName = 'me.bnfy.blanc-tab-handoff-test.desktop';
   const registered = desktop
@@ -112,7 +112,7 @@ const invokeInstalledProtocol = async (deepLink, env) => {
       ['query', 'HKEY_CURRENT_USER\\Software\\Classes\\blanc-import\\shell\\open\\command', '/ve'],
       { env },
     );
-    assert.match(stdout, /blanc\.exe/i, 'installer registry handler must target Blanc.exe');
+    assert.match(stdout, /blanc\.exe/i, 'installer registry handler must target Gupta.exe');
     assert.match(stdout, /%1/, 'installer registry handler must forward the opaque URL');
     await execFileAsync(
       'powershell.exe',
@@ -184,7 +184,7 @@ try {
       'packaged Blanc did not finish startup before installed-protocol invocation',
     );
     assert.equal(
-      app.pages().some((page) => page.url() === 'blanc://tab-handoff/'),
+      app.pages().some((page) => page.url() === 'gupta://tab-handoff/'),
       false,
       'tab-handoff sheet should not exist before installed-protocol invocation',
     );

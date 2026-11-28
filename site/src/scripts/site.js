@@ -126,7 +126,7 @@ const openAIAttribution = (() => {
   // (Cards for artifacts the current release may lack — Mac Intel — ship
   // hidden in the static markup) so no card ever promises an artifact the
   // current release does not contain.
-  fetch('https://api.github.com/repos/bnfy/blanc/releases/latest')
+  fetch('https://api.github.com/repos/sharvagavalkar/gupta/releases/latest')
     .then((response) => response.ok ? response.json() : Promise.reject())
     .then((release) => {
       links.forEach((link) => {

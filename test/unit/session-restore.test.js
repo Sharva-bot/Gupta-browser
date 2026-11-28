@@ -9,7 +9,7 @@ const fs = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');
 
-const drop = (url) => url.startsWith('blanc://settings');
+const drop = (url) => url.startsWith('gupta://settings');
 
 test('local file grants stay zipped while ungranted and missing files are dropped', () => {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'blanc-session-html-'));
@@ -41,7 +41,7 @@ test('local file grants stay zipped while ungranted and missing files are droppe
 
 test('keeps zipped alignment when middle entries drop', () => {
   const out = filterRestoredSession({
-    urls: ['https://a/', 'blanc://settings/', 'https://b/'],
+    urls: ['https://a/', 'gupta://settings/', 'https://b/'],
     groupIds: ['g1', null, 'g2'],
     pinned: [true, false, false],
     meta: [
@@ -65,7 +65,7 @@ test('keeps zipped alignment when middle entries drop', () => {
 
 test('active entry removed: next surviving neighbor wins', () => {
   const out = filterRestoredSession({
-    urls: ['https://a/', 'blanc://settings/', 'https://b/'],
+    urls: ['https://a/', 'gupta://settings/', 'https://b/'],
     groupIds: [null, null, null],
     pinned: [false, false, false],
     activeIndex: 1,
@@ -75,7 +75,7 @@ test('active entry removed: next surviving neighbor wins', () => {
 
 test('active entry removed with no survivor after: last survivor before wins', () => {
   const out = filterRestoredSession({
-    urls: ['https://a/', 'https://b/', 'blanc://settings/'],
+    urls: ['https://a/', 'https://b/', 'gupta://settings/'],
     groupIds: [null, null, null],
     pinned: [false, false, false],
     activeIndex: 2,
@@ -85,7 +85,7 @@ test('active entry removed with no survivor after: last survivor before wins', (
 
 test('active survives a shift left', () => {
   const out = filterRestoredSession({
-    urls: ['blanc://settings/', 'https://a/'],
+    urls: ['gupta://settings/', 'https://a/'],
     groupIds: [null, 'g1'],
     pinned: [false, true],
     activeIndex: 1,
@@ -98,7 +98,7 @@ test('active survives a shift left', () => {
 
 test('everything removed: empty arrays, activeIndex 0', () => {
   const out = filterRestoredSession({
-    urls: ['blanc://settings/'], groupIds: [null], pinned: [false], activeIndex: 0,
+    urls: ['gupta://settings/'], groupIds: [null], pinned: [false], activeIndex: 0,
   }, drop);
   assert.deepEqual(out, { urls: [], groupIds: [], pinned: [], meta: [], activeIndex: 0 });
 });
@@ -142,7 +142,7 @@ test('a saved real title is never overwritten by the host', () => {
 
 test('a genuinely blank tab keeps its empty title (renders as New Tab)', () => {
   const out = filterRestoredSession({
-    urls: ['blanc://newtab/'],
+    urls: ['gupta://newtab/'],
     activeIndex: 0,
   }, drop);
   assert.deepEqual(out.meta, [{ title: '', favicon: null }]);

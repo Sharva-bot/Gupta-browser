@@ -5,7 +5,7 @@ const { createProviderHarness, until, plain } = require('./support/ublock-provid
 const { createRecoveryBudget } = require('../../src/main/ublock-recovery');
 
 const PAGE = 'https://example.org/article';
-const errorUrl = token => `blanc://error/?${new URLSearchParams({ url: PAGE, code: '-20', desc: 'ERR_BLOCKED_BY_CLIENT', ...(token ? { outage: token } : {}) })}`;
+const errorUrl = token => `gupta://error/?${new URLSearchParams({ url: PAGE, code: '-20', desc: 'ERR_BLOCKED_BY_CLIENT', ...(token ? { outage: token } : {}) })}`;
 function setup(t, extra = {}) {
   const reloads = [];
   const h = createProviderHarness(t, { recovery: { budget: createRecoveryBudget({ delaysMs: [0, 0, 0] }), deadlineMs: 60000, ...extra },

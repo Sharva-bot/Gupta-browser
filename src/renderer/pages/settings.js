@@ -2,6 +2,7 @@
   const {
     settings,
     searchEngines,
+    searchPlaces,
     appIcons,
     appInfo,
     capabilities,
@@ -22,6 +23,73 @@
   const { t } = blancI18n;
   const cap = capabilities ? new Set(capabilities) : null;
   const supports = (feature) => !cap || cap.has(feature);
+
+  // --- Built-in MCP bridge ---
+  const mcpToggle = document.getElementById('mcpEnabled');
+  if (mcpToggle) {
+    const tokenInput = document.getElementById('mcpToken');
+    const tokenSave = document.getElementById('mcpTokenSave');
+    const statusEl = document.getElementById('mcpStatus');
+    const clientsEl = document.getElementById('mcpClients');
+    const revokeBtn = document.getElementById('mcpRevoke');
+    let clientSignature = null;
+
+    async function refreshMcp() {
+      const status = await window.bowserPages.settings.mcpStatus?.();
+      if (!status) return;
+      statusEl.textContent = status.running
+        ? `${t('settings.mcp.status.on')} — ${status.url}`
+        : t('settings.mcp.status.off');
+      if (status.enabled && !status.tokenSet) {
+        statusEl.textContent += ` ${t('settings.mcp.needsToken')}`;
+      }
+      const signature = JSON.stringify(status.clients);
+      if (signature === clientSignature) return;
+      clientSignature = signature;
+      clientsEl.replaceChildren();
+      if (!status.clients?.length) {
+        const empty = document.createElement('div');
+        empty.className = 'empty';
+        empty.textContent = t('settings.mcp.empty');
+        clientsEl.append(empty);
+        return;
+      }
+      for (const client of status.clients) {
+        const row = document.createElement('div');
+        row.className = 'row';
+        const name = document.createElement('div');
+        name.className = 'title';
+        name.dataset.i18nIgnore = '';
+        name.textContent = [client.name, client.version].filter(Boolean).join(' ');
+        row.append(name);
+        clientsEl.append(row);
+      }
+    }
+
+    mcpToggle.addEventListener('change', async () => {
+      await window.bowserPages.settings.set({ mcpEnabled: mcpToggle.checked });
+      settings.mcpEnabled = mcpToggle.checked;
+      refreshMcp();
+    });
+    tokenSave.addEventListener('click', async () => {
+      const value = tokenInput.value.trim();
+      if (value.length < 16) {
+        statusEl.textContent = t('settings.mcp.needsToken');
+        return;
+      }
+      await window.bowserPages.settings.set({ mcpToken: value });
+      tokenInput.value = '';
+      refreshMcp();
+    });
+    revokeBtn.addEventListener('click', async () => {
+      await window.bowserPages.settings.mcpRevoke();
+      refreshMcp();
+    });
+    setInterval(() => {
+      if (!document.hidden) refreshMcp();
+    }, 1000);
+    refreshMcp();
+  }
 
   // The Dark websites and blocker exception lists share one shape: a row per
   // site with an always-visible × named for that site. After a removal, focus
@@ -67,37 +135,119 @@
   function renderWallpaperSetting() {
     if (!supports('newtabDynamicWallpaper')) return;
     const control = document.getElementById('newtabDynamicWallpaper');
-    control.checked = settings.newtabDynamicWallpaper === true;
+    control.checked = settings.newtabWallpaperMode === 'dynamic';
     document.getElementById('dynamicWallpaperHint').textContent =
       t('settings.general.newtabDynamicWallpaper.syncedHint');
   }
+  const WALLPAPER_DEFAULTS = ['night', 'dawn', 'day', 'dusk'];
+  let wallpaperThemes = null;
+  function wallpaperTile(id, file, label) {
+    const tile = document.createElement('button');
+    tile.type = 'button';
+    tile.className = 'wallpaper-tile';
+    tile.setAttribute('role', 'radio');
+    tile.dataset.wallpaperStill = id;
+    const image = document.createElement('img');
+    image.src = file;
+    image.loading = 'lazy';
+    image.alt = '';
+    const caption = document.createElement('span');
+    caption.className = 'wallpaper-tile-label';
+    caption.textContent = label;
+    tile.append(image, caption);
+    return tile;
+  }
+  async function loadWallpaperThemes() {
+    if (wallpaperThemes) return wallpaperThemes;
+    try {
+      const response = await fetch('bg/themes.json');
+      wallpaperThemes = response.ok ? await response.json() : [];
+    } catch {
+      wallpaperThemes = [];
+    }
+    return wallpaperThemes;
+  }
+  function renderWallpaperStill() {
+    if (!supports('newtabDynamicWallpaper')) return;
+    const gallery = document.getElementById('wallpaperGallery');
+    if (!gallery || gallery.dataset.ready !== 'true') return;
+    const selected = settings.newtabWallpaperStill ?? 'night';
+    for (const tile of gallery.querySelectorAll('.wallpaper-tile')) {
+      const on = tile.dataset.wallpaperStill === selected;
+      tile.setAttribute('aria-checked', String(on));
+      tile.tabIndex = on ? 0 : -1;
+    }
+  }
+  async function buildWallpaperGallery() {
+    const gallery = document.getElementById('wallpaperGallery');
+    if (!gallery) return;
+    for (const id of WALLPAPER_DEFAULTS) {
+      gallery.append(wallpaperTile(id, `bg/archimedes-${id}.png`, t(`settings.general.newtabWallpaperStill.${id}`)));
+    }
+    for (const theme of await loadWallpaperThemes()) {
+      const label = theme.label ?? t('settings.general.newtabWallpaper.credit', { name: theme.photographer });
+      gallery.append(wallpaperTile(theme.id, theme.file, label));
+    }
+    gallery.dataset.ready = 'true';
+    renderWallpaperStill();
+  }
+  function renderClockFont() {
+    document.getElementById('clockFont').value = settings.newtabClockFont ?? 'default';
+  }
   if (supports('newtabDynamicWallpaper')) {
     renderWallpaperSetting();
+    buildWallpaperGallery();
     document.getElementById('newtabDynamicWallpaper').addEventListener('change', async (event) => {
-      const result = await window.bowserPages.settings.set({ newtabDynamicWallpaper: event.target.checked });
-      settings.newtabDynamicWallpaper = result.newtabDynamicWallpaper;
+      const result = await window.bowserPages.settings.set({
+        newtabWallpaperMode: event.target.checked ? 'dynamic' : 'still',
+      });
+      settings.newtabWallpaperMode = result.newtabWallpaperMode;
       renderWallpaperSetting();
     });
-    window.bowserPages.settings.onAppearance?.((status) => {
-      settings.newtabDynamicWallpaper = status.newtabDynamicWallpaper === true;
+    document.getElementById('wallpaperGallery').addEventListener('click', async (event) => {
+      const tile = event.target.closest('.wallpaper-tile');
+      if (!tile) return;
+      const result = await window.bowserPages.settings.set({
+        newtabWallpaperMode: 'still',
+        newtabWallpaperStill: tile.dataset.wallpaperStill,
+      });
+      settings.newtabWallpaperMode = result.newtabWallpaperMode;
+      settings.newtabWallpaperStill = result.newtabWallpaperStill;
       renderWallpaperSetting();
+      renderWallpaperStill();
+    });
+    window.bowserPages.settings.onAppearance?.((status) => {
+      if ('newtabWallpaperMode' in status) settings.newtabWallpaperMode = status.newtabWallpaperMode;
+      if ('newtabWallpaperStill' in status) settings.newtabWallpaperStill = status.newtabWallpaperStill;
+      if ('newtabClockFont' in status) settings.newtabClockFont = status.newtabClockFont;
+      if ('newtabDynamicWallpaper' in status) settings.newtabDynamicWallpaper = status.newtabDynamicWallpaper === true;
+      renderWallpaperSetting();
+      renderWallpaperStill();
+      renderClockFont();
     });
   } else {
     document.getElementById('dynamicWallpaperSetting')?.remove();
+    document.getElementById('wallpaperStillSetting')?.remove();
   }
+  renderClockFont();
+  document.getElementById('clockFont').addEventListener('change', async (event) => {
+    const result = await window.bowserPages.settings.set({ newtabClockFont: event.target.value });
+    settings.newtabClockFont = result.newtabClockFont;
+  });
 
   // About is a read-only projection of the running desktop build. Other
   // platforms can omit it and the updater method without gaining a new call.
   if (appInfo) {
     const platforms = { darwin: 'macOS', win32: 'Windows', linux: 'Linux' };
     for (const [id, value] of Object.entries({
-      aboutBlanc: appInfo.blancVersion,
+      aboutGupta: appInfo.guptaVersion,
       aboutElectron: appInfo.electronVersion,
       aboutChromium: appInfo.chromiumVersion,
       aboutPlatform: platforms[appInfo.platform] || appInfo.platform,
       aboutArchitecture: appInfo.architecture,
     })) {
       const element = document.getElementById(id);
+      if (!element) continue;
       element.textContent = value || t('settings.help.unavailable');
       // Versions and platform names are the same in every language.
       if (value) element.dataset.i18nIgnore = '';
@@ -130,7 +280,7 @@
   const adblockEnabled = document.getElementById('adblockEnabled');
   if (typeof window.bowserPages.settings.blockingStatus === 'function') {
     const selector = document.getElementById('adblockProvider');
-    const label = id => id === 'ublock-origin' ? 'uBlock Origin' : 'Blanc Blocker';
+    const label = id => id === 'ublock-origin' ? 'uBlock Origin' : 'Gupta Blocker';
     const renderBlocking = (state) => {
       if (!state) return;
       document.getElementById('blockingProviderSetting').hidden = state.exposed === false;
@@ -210,6 +360,30 @@
     }
     searchEngine.append(opt);
   }
+  // --- Search place: the engine above, or one site's own search ---
+  const searchPlace = document.getElementById('searchPlace');
+  if (searchPlace) {
+    // The first choice IS the selected search engine, translated; the other
+    // options are proper site names that never translate.
+    const defaultOpt = document.createElement('option');
+    defaultOpt.value = 'default';
+    defaultOpt.textContent = t('settings.general.searchPlace.default');
+    searchPlace.append(defaultOpt);
+    for (const [key, label] of Object.entries(searchPlaces ?? {})) {
+      const opt = document.createElement('option');
+      opt.value = key;
+      opt.textContent = label;
+      opt.dataset.i18nIgnore = ''; // site names are proper names
+      searchPlace.append(opt);
+    }
+    searchPlace.value = settings.searchPlace ?? 'default';
+    searchPlace.addEventListener('change', async () => {
+      // Main is the sole validator: reflect what was stored, so a refused
+      // value can never masquerade as the chosen place.
+      const next = await window.bowserPages.settings.set({ searchPlace: searchPlace.value });
+      if (next) searchPlace.value = next.searchPlace ?? 'default';
+    });
+  }
   theme.value = settings.theme ?? 'system';
   newtabLayout.value = settings.newtabLayout ?? 'billboard';
   searchSuggestions.checked = settings.searchSuggestions ?? false;
@@ -220,13 +394,119 @@
   newtabLayout.addEventListener('change', () =>
     window.bowserPages.settings.set({ newtabLayout: newtabLayout.value }));
   // The tour opens as a real tab in the sheet's window — main creates and
-  // activates it (the sheet's own navigation is default-deny for blanc://).
+  // activates it (the sheet's own navigation is default-deny for gupta://).
   showWelcomeTour.addEventListener('click', () =>
     window.bowserPages.settings.welcomeTour());
   searchSuggestions.addEventListener('change', () =>
     window.bowserPages.settings.set({ searchSuggestions: searchSuggestions.checked }));
   adblockEnabled.addEventListener('change', () =>
     window.bowserPages.settings.set({ adblockEnabled: adblockEnabled.checked }));
+
+  // --- Glass appearance + accent color (device-local) ---
+  const chromeAppearance = document.getElementById('chromeAppearanceSetting');
+  if (chromeAppearance && supports('chromeAppearance')) {
+    const picker = document.getElementById('chromeAppearance');
+    const accentInput = document.getElementById('accentColor');
+    const accentReset = document.getElementById('accentColorReset');
+    picker.value = settings.chromeAppearance ?? 'frosted';
+    picker.addEventListener('change', () =>
+      window.bowserPages.settings.set({ chromeAppearance: picker.value }));
+    // The native color input needs a full hex even while the accent is unset;
+    // it previews the theme default until the user picks a color.
+    accentInput.value = settings.accentColor || accentInput.value;
+    accentInput.addEventListener('input', () =>
+      window.bowserPages.settings.set({ accentColor: accentInput.value }));
+    accentReset.addEventListener('click', () => {
+      window.bowserPages.settings.set({ accentColor: '' });
+      accentInput.value = '#111111';
+    });
+  } else {
+    document.getElementById('chromeAppearanceSetting')?.remove();
+    document.getElementById('accentColorSetting')?.remove();
+  }
+
+  // --- Customize: glass sliders + accent presets (device-local) ---
+  // Each slider previews live: `input` writes through the normal settings path,
+  // whose save is debounced in main, so dragging never churns settings.json and
+  // releasing commits the final value. `settings` is the page's own mirror and
+  // is updated in place so later reads see the change without a refetch.
+  const customizeCard = document.getElementById('customizeCard');
+  if (customizeCard && supports('chromeAppearance')) {
+    const sliders = [
+      ['glassStrength', 100],
+      ['chromeOpacity', 100],
+      ['chromeGlow', 100],
+      ['chromeRadius', 17],
+      ['chromeDensity', 100],
+    ];
+    for (const [id, fallback] of sliders) {
+      const input = document.getElementById(id);
+      const out = document.getElementById(`${id}Value`);
+      if (!input) continue;
+      const initial = Number.isFinite(settings[id]) ? settings[id] : fallback;
+      input.value = String(initial);
+      if (out) out.textContent = String(initial);
+      input.addEventListener('input', () => {
+        const value = Number(input.value);
+        if (out) out.textContent = String(value);
+        settings[id] = value;
+        window.bowserPages.settings.set({ [id]: value });
+      });
+    }
+
+  // Mouse cursor picker — System (OS) or one of the shipped Gupta sets.
+  const cursorStyleSetting = document.getElementById('cursorStyleSetting');
+  if (cursorStyleSetting && supports('chromeAppearance')) {
+    const cursorPicker = document.getElementById('cursorStyle');
+    cursorPicker.value = settings.cursorStyle ?? 'system';
+    cursorPicker.addEventListener('change', () => {
+      settings.cursorStyle = cursorPicker.value;
+      window.bowserPages.settings.set({ cursorStyle: cursorPicker.value });
+    });
+  } else {
+    document.getElementById('cursorStyleSetting')?.remove();
+  }
+
+    const presetRow = document.getElementById('accentPresets');
+    const picker = document.getElementById('accentColor');
+    const colorPicker = document.getElementById('accentPresetsColor');
+    const presetColors = ['#111111', '#d4ad66', '#4c8bf5', '#e0575b', '#3fb27f', '#8b5cf6', '#f59e0b', '#0ea5e9'];
+    const paintPresets = (current) => {
+      const value = (current || '').toLowerCase();
+      for (const swatch of presetRow.querySelectorAll('.accent-swatch')) {
+        swatch.classList.toggle('on', swatch.dataset.color === value);
+      }
+      if (colorPicker) colorPicker.value = current || '#111111';
+    };
+    if (colorPicker) {
+      colorPicker.addEventListener('input', () => {
+        settings.accentColor = colorPicker.value;
+        window.bowserPages.settings.set({ accentColor: colorPicker.value });
+        paintPresets(colorPicker.value);
+      });
+    }
+    for (const color of presetColors) {
+      const swatch = document.createElement('button');
+      swatch.type = 'button';
+      swatch.className = 'accent-swatch';
+      swatch.dataset.color = color;
+      swatch.style.background = color;
+      // A color string, not interface copy — safe to name the swatch with it.
+      swatch.setAttribute('aria-label', color);
+      swatch.setAttribute('data-i18n-ignore', 'aria-label');
+      swatch.addEventListener('click', () => {
+        settings.accentColor = color;
+        window.bowserPages.settings.set({ accentColor: color });
+        if (picker) picker.value = color;
+        if (colorPicker) colorPicker.value = color;
+        paintPresets(color);
+      });
+      presetRow.append(swatch);
+    }
+    paintPresets(settings.accentColor || '');
+  } else {
+    document.getElementById('group-customize')?.remove();
+  }
 
   // --- Search engine, with the Custom address (Encrypted DNS pattern) ---
   const searchCustomRow = document.getElementById('searchEngineCustomRow');
@@ -289,9 +569,22 @@
   }
 
   // --- Tab presentation (desktop-only, device-local) ---
+  // Every layout is selectable. Vertical tabs is the stable one; the others
+  // carry the Beta badge in their option labels, matching the Island picker.
+  const BETA_TAB_LAYOUTS = new Set(['island', 'flyout', 'drawer', 'cards']);
+  const markBetaTabLayoutOptions = (select) => {
+    const badge = t('settings.general.betaBadge');
+    for (const option of select.options) {
+      if (!BETA_TAB_LAYOUTS.has(option.value)) continue;
+      const base = option.dataset.layoutLabel ?? option.textContent;
+      option.dataset.layoutLabel = base;
+      option.textContent = `${base} (${badge})`;
+    }
+  };
   if (supports('tabLayout')) {
     const tabLayout = document.getElementById('tabLayout');
     tabLayout.value = settings.tabLayout ?? 'island';
+    markBetaTabLayoutOptions(tabLayout);
     tabLayout.addEventListener('change', () =>
       window.bowserPages.settings.set({ tabLayout: tabLayout.value }));
   } else {
@@ -361,6 +654,89 @@
   } else {
     document.getElementById('darkWebsitesSetting')?.remove();
     document.getElementById('darkWebsitesExceptionsBlock')?.remove();
+  }
+
+  // --- Mindful Pause (device-local) ---
+  if (supports('mindfulPause')) {
+    const mindfulPauseToggle = document.getElementById('mindfulPause');
+    const mindfulOptionsBlock = document.getElementById('mindfulPauseOptionsBlock');
+    const mindfulExceptionInput = document.getElementById('mindfulExceptionInput');
+    const mindfulExceptionAdd = document.getElementById('mindfulExceptionAdd');
+    const mindfulExceptionList = document.getElementById('mindfulExceptionList');
+    const mindfulRedirectInput = document.getElementById('mindfulRedirectInput');
+    const mindfulRedirectSave = document.getElementById('mindfulRedirectSave');
+
+    function renderMindfulPause(current) {
+      mindfulPauseToggle.checked = current.mindfulPauseEnabled === true;
+      mindfulOptionsBlock.hidden = !mindfulPauseToggle.checked;
+      mindfulExceptionList.replaceChildren();
+      const hostnames = current.mindfulPauseSites ?? [];
+      if (hostnames.length === 0) {
+        const empty = document.createElement('div');
+        empty.className = 'site-list-empty';
+        empty.textContent = t('settings.general.mindfulExceptionList.empty');
+        mindfulExceptionList.append(empty);
+      } else {
+        [...hostnames].sort().forEach((hostname) => {
+          const row = document.createElement('div');
+          row.className = 'site-row';
+          const name = document.createElement('span');
+          name.className = 'site-row-name';
+          name.textContent = hostname;
+          name.dataset.i18nIgnore = '';
+          const remove = document.createElement('button');
+          remove.type = 'button';
+          remove.className = 'site-row-remove';
+          remove.textContent = '×';
+          remove.setAttribute('aria-label', t('settings.siteList.remove', { site: hostname }));
+          remove.addEventListener('click', async () => {
+            const { settings: saved } = await window.bowserPages.settings.get();
+            renderMindfulPause(await window.bowserPages.settings.set({
+              mindfulPauseSites: (saved.mindfulPauseSites ?? []).filter((h) => h !== hostname),
+            }));
+          });
+          row.append(name, remove);
+          mindfulExceptionList.append(row);
+        });
+      }
+      // The saved address is the truth: an invalid entry main dropped reads
+      // back as empty, so the field never lies about what is stored.
+      mindfulRedirectInput.value = current.mindfulPauseRedirectUrl ?? '';
+    }
+
+    async function addMindfulException() {
+      const value = mindfulExceptionInput.value.trim();
+      if (!value) return;
+      const { settings: current } = await window.bowserPages.settings.get();
+      // Main normalizes and drops anything that is not a hostname.
+      const next = await window.bowserPages.settings.set({
+        mindfulPauseSites: [...(current.mindfulPauseSites ?? []), value],
+      });
+      mindfulExceptionInput.value = '';
+      renderMindfulPause(next);
+    }
+
+    mindfulPauseToggle.addEventListener('change', async () => {
+      renderMindfulPause(await window.bowserPages.settings.set({
+        mindfulPauseEnabled: mindfulPauseToggle.checked,
+      }));
+    });
+    mindfulExceptionAdd.addEventListener('click', addMindfulException);
+    mindfulExceptionInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') addMindfulException();
+    });
+    mindfulRedirectSave.addEventListener('click', async () => {
+      renderMindfulPause(await window.bowserPages.settings.set({
+        mindfulPauseRedirectUrl: mindfulRedirectInput.value,
+      }));
+    });
+    mindfulRedirectInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') mindfulRedirectSave.click();
+    });
+    renderMindfulPause(settings);
+  } else {
+    document.getElementById('mindfulPauseSetting')?.remove();
+    document.getElementById('mindfulPauseOptionsBlock')?.remove();
   }
 
   if (supports('uiLanguage')) {
@@ -830,9 +1206,6 @@
   // The bindings stay in IIFE scope unconditionally because only the executable
   // tail (render vs. remove) is gated by the platform capability below.
   const appIconSetting = document.getElementById('appIconSetting');
-  // `patronActive` is the durable projection field; `supporterActive` is only a
-  // temporary alias to the same boolean (see pages.js's clientSettings()).
-  let patronActive = settings.patronActive ?? false;
   const appIconGrid = document.getElementById('appIconGrid');
   // Tracked directly rather than re-derived from the DOM on every render —
   // ids/labels come from main (settings.js APP_ICON_LABELS)
@@ -879,71 +1252,6 @@
     document.getElementById('appIconHint').textContent =
       t('settings.general.appIconSetting.macHint');
     renderAppIconGrid();
-  }
-
-  // --- Patron activation ---
-  // Capability key stays 'supporter' — guarded by
-  // test/unit/app-icon.test.js's literal-string match; Phase 4 renames it.
-  // Checkout + license activation are cross-platform (workspaces and founding
-  // keys are not Dock-bound); only the icon colorway grid is macOS-gated above.
-  if (supports('supporter')) {
-    const patronCheckoutRow = document.getElementById('patronCheckoutRow');
-    const patronActivateHint = document.getElementById('patronActivateHint');
-    const patronActivateRow = document.getElementById('patronActivateRow');
-    const patronKey = document.getElementById('patronKey');
-    const patronActivateBtn = document.getElementById('patronActivate');
-    const patronStatus = document.getElementById('patronStatus');
-
-    function renderPatronState() {
-      if (!patronActive) return;
-      patronCheckoutRow.hidden = true;
-      patronActivateHint.hidden = true;
-      patronActivateRow.hidden = true;
-      // Never gate on this date's presence — it's null for active subscribers
-      // (only founding/lifetime carry a mirror date). Show it when present,
-      // but the row above is already driven by the `patronActive` boolean.
-      const when = settings.supporterActivatedAt
-        ? new Date(settings.supporterActivatedAt).toLocaleDateString(blancI18n.formatLocale())
-        : null;
-      patronStatus.textContent = when
-        ? t('settings.patron.thanksSince', { date: when })
-        : t('settings.patron.thanks');
-    }
-    renderPatronState();
-
-    async function activatePatron() {
-      // Also guards the Enter-keydown listener below — without this, OS
-      // key-repeat while holding Enter fires concurrent activation requests.
-      if (patronActivateBtn.disabled) return;
-      patronActivateBtn.disabled = true;
-      patronStatus.textContent = t('settings.patron.activating');
-      let result;
-      try {
-        result = await window.bowserPages.settings.activateSupporter(patronKey.value);
-      } catch {
-        // A rejected IPC (an unexpected main-process throw) must still
-        // re-enable the button — never leave it stuck on "Activating…".
-        patronActivateBtn.disabled = false;
-        patronStatus.textContent = t('settings.patron.failed');
-        return;
-      }
-      patronActivateBtn.disabled = false;
-      if (result.ok) {
-        // The response is only `{ ok, kind }` — no activatedAt to mirror
-        // here; `settings.supporterActivatedAt` (if any) stays whatever it
-        // was at page load, and renderPatronState() shows it only when set.
-        patronActive = true;
-        renderPatronState();
-      } else {
-        patronStatus.textContent = result.message;
-      }
-    }
-    patronActivateBtn.addEventListener('click', activatePatron);
-    patronKey.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter') activatePatron();
-    });
-  } else {
-    document.getElementById('group-patron')?.remove();
   }
 
   // --- Local profiles ---
@@ -1532,8 +1840,8 @@
 
     // A sidebar click pins its target through the smooth-scroll animation.
     // Otherwise clicking a short trailing section (Help) — whose scrollIntoView
-    // clamps at the page bottom, leaving it tied with Patron — would let the
-    // scorer settle the highlight on Patron instead.
+    // clamps at the page bottom, leaving it tied with the section above — would
+    // let the scorer settle the highlight on the wrong one instead.
     let pinnedUntil = 0;
     let ticking = false;
     const scheduleUpdate = () => {

@@ -31,9 +31,9 @@ let app;
 try {
   app = await _electron.launch({ args: [root, `--user-data-dir=${profile}`], env: { ...env, BLANC_TEST: '0' } });
   await app.firstWindow();
-  const chrome = await waitForValue(async () => app.windows().find(page => page.url() === 'blanc-chrome://index/'), Boolean, 'chrome');
+  const chrome = await waitForValue(async () => app.windows().find(page => page.url() === 'gupta-chrome://index/'), Boolean, 'chrome');
   await waitForValue(() => chrome.evaluate(() => window.browserAPI.getAllTabs()),
-    state => state.tabs.length === 1 && state.tabs[0].url === 'blanc://newtab/' && !state.tabs[0].isLoading,
+    state => state.tabs.length === 1 && state.tabs[0].url === 'gupta://newtab/' && !state.tabs[0].isLoading,
     'initial tab restoration');
   const icon = fs.readFileSync('src/renderer/pages/sunrise-favicon-mark.png').toString('base64');
   await app.context().route('https://blanc.day/**', route => route.fulfill({

@@ -39,7 +39,7 @@ async function withApp(profile, preferred, run) {
   }
 }
 const locale = (app) => app.evaluate(() => globalThis.__blanc.i18nState().locale);
-const chromeLang = async (app) => (await findPage(app, 'blanc-chrome://index/', 'chrome')).evaluate(() => document.documentElement.lang);
+const chromeLang = async (app) => (await findPage(app, 'gupta-chrome://index/', 'chrome')).evaluate(() => document.documentElement.lang);
 
 const seen = [];
 const server = http.createServer((req, res) => {
@@ -74,9 +74,9 @@ try {
   const p3 = profileWith('f44-3', { uiLanguage: 'system' });
   await withApp(p3, 'en-US', async (app) => {
     assert.equal(await locale(app), 'en');
-    const chrome = await findPage(app, 'blanc-chrome://index/', 'chrome');
-    await chrome.evaluate(() => window.browserAPI.createTab('blanc://settings/'));
-    const sheet = await findPage(app, 'blanc://settings', 'settings');
+    const chrome = await findPage(app, 'gupta-chrome://index/', 'chrome');
+    await chrome.evaluate(() => window.browserAPI.createTab('gupta://settings/'));
+    const sheet = await findPage(app, 'gupta://settings', 'settings');
     await sheet.waitForSelector('#uiLanguage');
     await sheet.selectOption('#uiLanguage', 'de');
     await sheet.waitForSelector('#uiLanguageRelaunch:not([hidden])');
@@ -96,7 +96,7 @@ try {
   // F44-5
   for (const uiLanguage of ['en', 'de']) {
     await withApp(profileWith(`f44-5-${uiLanguage}`, { uiLanguage }), 'de-DE', async (app) => {
-      const chrome = await findPage(app, 'blanc-chrome://index/', 'chrome');
+      const chrome = await findPage(app, 'gupta-chrome://index/', 'chrome');
       await chrome.evaluate((url) => window.browserAPI.createTab(url), pageUrl);
       await waitForValue(async () => seen.length >= (uiLanguage === 'en' ? 1 : 2), Boolean, 'page request');
     });

@@ -8,7 +8,7 @@ const { waitForValue } = require('../support/poll');
 async function waitForSettings(world) {
   return waitForValue(
     () => world.call('utilitySurface'),
-    (surface) => surface?.visible && surface.ready && surface.url === 'blanc://settings/',
+    (surface) => surface?.visible && surface.ready && surface.url === 'gupta://settings/',
     'Personal profile settings sheet'
   );
 }
@@ -76,7 +76,7 @@ When('I open normal and private tabs in Work', async function () {
     'openTabInWindow', this.namedRuntime.id, this.fixtureUrl('work-normal'), {}
   );
   this.workPrivateTab = await this.call(
-    'openTabInWindow', this.namedRuntime.id, 'blanc://newtab/?private=1', { private: true }
+    'openTabInWindow', this.namedRuntime.id, 'gupta://newtab/?private=1', { private: true }
   );
 });
 

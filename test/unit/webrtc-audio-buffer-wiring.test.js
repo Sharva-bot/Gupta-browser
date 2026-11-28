@@ -60,7 +60,7 @@ test('session preload installs explicit buffering before page use and serializes
 
 test('Automatic and non-web documents leave page WebRTC globals untouched at startup', () => {
   assert.equal(runPreload('automatic').executions.length, 0);
-  assert.equal(runPreload('resilient', 'blanc:').executions.length, 0);
+  assert.equal(runPreload('resilient', 'gupta:').executions.length, 0);
 });
 
 test('production wiring uses the session preload and no longer waits for tab dom-ready', () => {

@@ -22,7 +22,7 @@ const PRELOAD = path.join(ROOT, 'src', 'main', 'preload.js');
 export const VECTORS_FILE = 'vectors.json';
 export const VECTORS_FORMAT = 1;
 const PLATFORMS = ['darwin', 'win32', 'linux'];
-const UNTRUSTED = ['blanc-chrome://fill-status/', 'blanc://newtab/', 'https://example.com/', 'blanc-chrome://index/?x'];
+const UNTRUSTED = ['gupta-chrome://fill-status/', 'gupta://newtab/', 'https://example.com/', 'gupta-chrome://index/?x'];
 const MAX_VARIANTS = 6;
 
 // ---- JSON encoding ----

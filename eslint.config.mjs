@@ -29,9 +29,17 @@ export default [
   },
   {
     // These modules serialize browser-side functions for isolated execution.
-    files: ['src/main/icon-raster.js', 'src/main/onepassword-policy.js'],
+    files: ['src/main/icon-raster.js', 'src/main/onepassword-policy.js', 'src/main/page-inspector.js'],
     languageOptions: {
-      globals: { Image: 'readonly', document: 'readonly', window: 'readonly', getComputedStyle: 'readonly' },
+      globals: {
+        Image: 'readonly',
+        document: 'readonly',
+        window: 'readonly',
+        getComputedStyle: 'readonly',
+        matchMedia: 'readonly',
+        innerWidth: 'readonly',
+        innerHeight: 'readonly',
+      },
     },
   },
   {
@@ -64,6 +72,22 @@ export default [
     // index.html loads space-identity.js first; it publishes window.SpaceIdentity.
     files: ['src/renderer/renderer.js'],
     languageOptions: { globals: { SpaceIdentity: 'readonly' } },
+  },
+  {
+    // These pages ship as ES modules; their documents load them with
+    // type="module".
+    files: ['src/renderer/pages/pdf.js', 'src/renderer/pages/calculator.js'],
+    languageOptions: { sourceType: 'module' },
+  },
+  {
+    // Shared by the calculator page (as an ES module) and Node unit tests.
+    files: ['src/renderer/pages/calculator-engine.mjs'],
+    ...js.configs.recommended,
+    languageOptions: { ecmaVersion: 'latest', sourceType: 'module' },
+    rules: {
+      ...js.configs.recommended.rules,
+      'no-unused-vars': 'off',
+    },
   },
   {
     files: ['cloudflare/**/src/**/*.js'],

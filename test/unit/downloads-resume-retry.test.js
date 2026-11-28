@@ -121,3 +121,14 @@ test('resume and retry ignore unknown ids and non-interrupted rows', () => {
   assert.deepEqual(ses.requested, []);
   item.emit('done', {}, 'completed');
 });
+
+test('a locally produced file is registered as a completed download', () => {
+  const saved = path.join(userData, 'Gupta-Screenshot-2026-11-13-120000.png');
+  const record = downloads.recordLocalFile({ filename: 'Gupta-Screenshot-2026-11-13-120000.png', savedPath: saved, size: 1024 });
+  assert.ok(record);
+  assert.equal(record.state, 'completed');
+  assert.equal(record.local, true);
+  const rows = downloads.listDownloads().filter((d) => d.filename === 'Gupta-Screenshot-2026-11-13-120000.png');
+  assert.equal(rows.length, 1);
+  assert.equal(rows[0].savePath, saved);
+});

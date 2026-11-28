@@ -51,13 +51,13 @@ try {
     launchViaOpen: true,
   });
   const startPage = await poll(
-    async () => app.pages().find((page) => page.url().startsWith('blanc://newtab/')),
+    async () => app.pages().find((page) => page.url().startsWith('gupta://newtab/')),
     Boolean,
     'installed Start Page did not appear',
   );
   await startPage.locator('#mahjongLink').click();
   const mahjong = await poll(
-    async () => app.pages().find((page) => page.url().startsWith('blanc://mahjong/')),
+    async () => app.pages().find((page) => page.url().startsWith('gupta://mahjong/')),
     Boolean,
     'standalone Mahjong did not open',
   );

@@ -428,7 +428,7 @@ function notices(runtime, policy, application) {
     'MPL SOURCE AVAILABILITY',
     '',
     'Blanc uses unmodified npm releases from the Ghostery adblocker project under MPL-2.0.',
-    'The corresponding source is linked above and Blanc source is available at https://github.com/bnfy/blanc.',
+    'The corresponding source is linked above and Blanc source is available at https://github.com/sharvagavalkar/gupta.',
     '',
     'Full license texts shipped by runtime npm packages are copied into ThirdPartyLicenses/.',
     ''

@@ -5,11 +5,11 @@ const {
 } = require('../../src/main/session-recovery');
 
 test('a lone new tab is disposable but meaningful content and multiple windows recover', () => {
-  assert.equal(summarizeRecoveryWindows([{ id: 'primary', urls: ['blanc://newtab/'] }]).hasRecoverableContent, false);
+  assert.equal(summarizeRecoveryWindows([{ id: 'primary', urls: ['gupta://newtab/'] }]).hasRecoverableContent, false);
   assert.equal(summarizeRecoveryWindows([{ id: 'primary', urls: ['https://recover.example/'] }]).hasRecoverableContent, true);
   const multiple = summarizeRecoveryWindows([
-    { id: 'primary', urls: ['blanc://newtab/'] },
-    { id: 'secondary', urls: ['blanc://newtab/'] },
+    { id: 'primary', urls: ['gupta://newtab/'] },
+    { id: 'secondary', urls: ['gupta://newtab/'] },
   ]);
   assert.deepEqual(multiple, { tabCount: 2, windowCount: 2, hasRecoverableContent: true });
 });

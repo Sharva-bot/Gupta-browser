@@ -44,8 +44,8 @@ const press = async (command, key, modifiers, surface = 'active') => {
   // dispatched there crashes the main process.
   await app.evaluate(({ Menu, webContents, BrowserWindow }, { command, key, modifiers, surface }) => new Promise(resolve => setImmediate(resolve)).then(() => {
     const windows = BrowserWindow.getAllWindows();
-    const window = surface === 'otherChrome' ? windows.filter(candidate => candidate.webContents.getURL() === 'blanc-chrome://index/').sort((a, b) => a.id - b.id).at(-1)
-      : windows.find(candidate => candidate.webContents.getURL() === 'blanc-chrome://index/');
+    const window = surface === 'otherChrome' ? windows.filter(candidate => candidate.webContents.getURL() === 'gupta-chrome://index/').sort((a, b) => a.id - b.id).at(-1)
+      : windows.find(candidate => candidate.webContents.getURL() === 'gupta-chrome://index/');
     if (process.platform === 'darwin') {
       const item = Menu.getApplicationMenu().getMenuItemById(`browser-${command}`);
       if (!item) throw new Error(`Missing menu command ${command}`);
@@ -54,8 +54,8 @@ const press = async (command, key, modifiers, surface = 'active') => {
     }
     const id = surface === 'chrome' || surface === 'otherChrome' ? window.webContents.id
       : surface === 'sheet' ? globalThis.__blanc.utilitySheetContentsId()
-      : surface === 'overlay' ? webContents.getAllWebContents().find(wc => wc.getURL() === 'blanc-chrome://overlay/')?.id
-      : surface === 'permission' ? webContents.getAllWebContents().find(wc => wc.getURL() === 'blanc-chrome://permission/')?.id
+      : surface === 'overlay' ? webContents.getAllWebContents().find(wc => wc.getURL() === 'gupta-chrome://overlay/')?.id
+      : surface === 'permission' ? webContents.getAllWebContents().find(wc => wc.getURL() === 'gupta-chrome://permission/')?.id
       : globalThis.__blanc.activeWebContentsId();
     const wc = webContents.fromId(id);
     if (!wc) throw new Error(`Missing input surface ${surface}`);
@@ -71,7 +71,7 @@ const press = async (command, key, modifiers, surface = 'active') => {
   steps++;
 };
 const state = () => call(app, 'state');
-const sheetReady = () => wait(() => call(app, 'utilitySurface'), value => value?.ready && value.url.startsWith('blanc://settings/'), 'Settings ready');
+const sheetReady = () => wait(() => call(app, 'utilitySurface'), value => value?.ready && value.url.startsWith('gupta://settings/'), 'Settings ready');
 try {
   app = await _electron.launch({ args: [path.resolve('.'), `--user-data-dir=${userData}`], env: { ...env, BLANC_TEST: '1', BLANC_TEST_UNCAUGHT_LOG: uncaught }, chromiumSandbox: true });
   appProcess = app.process();
@@ -96,7 +96,7 @@ try {
     await call(app, 'navigateTab', [created.activeTabId, `${origin}/iteration-${iteration}`]);
     await press('settings', ',', ['control']);
     await sheetReady();
-    const settingsPage = await wait(async () => (await app.windows()).find(page => page.url().startsWith('blanc://settings/')), Boolean, 'Settings page');
+    const settingsPage = await wait(async () => (await app.windows()).find(page => page.url().startsWith('gupta://settings/')), Boolean, 'Settings page');
     await settingsPage.locator('a[data-group="help"]').click();
     assert.equal(await settingsPage.locator('#browserCompatibilityCard').isVisible(), true);
     await press('next-tab', iteration % 2 ? 'PageDown' : 'Tab', ['control'], 'sheet');
@@ -108,12 +108,12 @@ try {
   }
   // A late blank-tab focus replay cannot select and overwrite a typed prefix.
   await press('new-tab', 'T', ['control']);
-  const overlayPage = await wait(async () => (await app.windows()).find(page => page.url() === 'blanc-chrome://overlay/'), Boolean, 'address overlay');
+  const overlayPage = await wait(async () => (await app.windows()).find(page => page.url() === 'gupta-chrome://overlay/'), Boolean, 'address overlay');
   const addressInput = overlayPage.locator('#addressInput');
   await addressInput.waitFor({ state: 'visible' });
   await addressInput.fill('https://exa');
   await app.evaluate(({ webContents }) => {
-    const wc = webContents.getAllWebContents().find(wc => wc.getURL() === 'blanc-chrome://overlay/');
+    const wc = webContents.getAllWebContents().find(wc => wc.getURL() === 'gupta-chrome://overlay/');
     wc.send('overlay:show', { mode: 'panel' });
   });
   // Wait for the replay to be processed, then continue as a person typing.
@@ -128,9 +128,9 @@ try {
   await press('settings', ',', ['control'], 'sheet');
   await wait(() => call(app, 'utilitySurface'), value => !value.visible, 'loaded sheet toggles closed');
   await press('history', 'H', ['control'], 'chrome');
-  await wait(() => call(app, 'utilitySurface'), value => value.ready && value.url.startsWith('blanc://history/'), 'History');
+  await wait(() => call(app, 'utilitySurface'), value => value.ready && value.url.startsWith('gupta://history/'), 'History');
   await press('downloads', 'J', ['control'], 'sheet');
-  await wait(() => call(app, 'utilitySurface'), value => value.ready && value.url.startsWith('blanc://downloads/'), 'Downloads');
+  await wait(() => call(app, 'utilitySurface'), value => value.ready && value.url.startsWith('gupta://downloads/'), 'Downloads');
   await press('address', 'D', ['alt'], 'sheet');
   await wait(() => call(app, 'overlayMode'), value => value === 'palette', 'address entry');
   await press('settings', ',', ['control'], 'overlay');
@@ -139,9 +139,9 @@ try {
   await press('settings', ',', ['control'], 'chrome');
   await sheetReady();
   await press('history', 'Y', ['control'], 'sheet');
-  await wait(() => call(app, 'utilitySurface'), value => value.ready && value.url.startsWith('blanc://history/'), 'History alias');
+  await wait(() => call(app, 'utilitySurface'), value => value.ready && value.url.startsWith('gupta://history/'), 'History alias');
   await press('downloads', 'J', ['control', 'shift'], 'sheet');
-  await wait(() => call(app, 'utilitySurface'), value => value.ready && value.url.startsWith('blanc://downloads/'), 'Downloads alias');
+  await wait(() => call(app, 'utilitySurface'), value => value.ready && value.url.startsWith('gupta://downloads/'), 'Downloads alias');
   await call(app, 'closeUtilitySurface');
   await press('reload', 'F5', []);
   await press('hard-reload', 'R', ['control', 'shift']);
@@ -167,7 +167,7 @@ try {
   // A new-tab focus callback queued in this same turn cannot cover Settings
   // or leave the underlying new-tab view hidden after Settings is dismissed.
   await app.evaluate(({ Menu, BrowserWindow }) => {
-    const window = BrowserWindow.getAllWindows().find(win => win.webContents.getURL() === 'blanc-chrome://index/');
+    const window = BrowserWindow.getAllWindows().find(win => win.webContents.getURL() === 'gupta-chrome://index/');
     for (const id of ['new-tab', 'settings']) {
       const item = Menu.getApplicationMenu().getMenuItemById(`browser-${id}`);
       item.click(item, window);
@@ -182,7 +182,7 @@ try {
   const permissionTab = await call(app, 'openTab', [`${origin}/permission`]);
   const permissionFixture = await wait(async () => (await app.windows()).find(page => page.url() === `${origin}/permission`), Boolean, 'permission fixture');
   await permissionFixture.evaluate(() => { navigator.geolocation.getCurrentPosition(() => {}, () => {}); });
-  const prompt = await wait(async () => (await app.windows()).find(page => page.url() === 'blanc-chrome://permission/'), Boolean, 'permission surface');
+  const prompt = await wait(async () => (await app.windows()).find(page => page.url() === 'gupta-chrome://permission/'), Boolean, 'permission surface');
   await prompt.locator('#permBlockBtn').waitFor({ state: 'visible' });
   await press('settings', ',', ['control'], 'permission');
   await sheetReady();
@@ -215,7 +215,7 @@ try {
   const primaryBefore = (await call(app, 'windowRuntimes'))[0];
   const otherId = await call(app, 'openNewWindow');
   await wait(() => call(app, 'windowRuntimes'), windows => windows.some(window => window.id === otherId && window.tabs.length === 1), 'second window');
-  await wait(() => app.evaluate(({ BrowserWindow }) => BrowserWindow.getAllWindows().filter(window => window.webContents.getURL() === 'blanc-chrome://index/').length), value => value === 2, 'second chrome document');
+  await wait(() => app.evaluate(({ BrowserWindow }) => BrowserWindow.getAllWindows().filter(window => window.webContents.getURL() === 'gupta-chrome://index/').length), value => value === 2, 'second chrome document');
   await press('new-tab', 'T', ['control'], 'otherChrome');
   const windows = await wait(() => call(app, 'windowRuntimes'), windows => windows.find(window => window.id === otherId)?.tabs.length === 2, 'second window command');
   assert.equal(windows.find(window => window.id === primaryBefore.id).tabs.length, primaryBefore.tabs.length);

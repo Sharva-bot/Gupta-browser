@@ -46,7 +46,7 @@ const TAB_WEB_PREFERENCES = {
   // Chromium's built-in PDF viewer is a plugin; without this flag
   // PDFs download instead of rendering inline.
   plugins: true,
-  // Exposes a data API to our own blanc:// pages ONLY — see the guards in
+  // Exposes a data API to our own gupta:// pages ONLY — see the guards in
   // tab-preload.js and pages.js. Ordinary web content gets only the
   // unprivileged, session-wide Chrome compatibility surface.
   preload: path.join(__dirname, 'tab-preload.js'),
@@ -395,7 +395,7 @@ function wireTabView(tab, view, { owner, adopted }) {
     if (tab.sleeping || tab.view?.webContents !== wc) return;
     if (isMainFrame) {
       tab.navEpoch++;
-      if (!String(url).startsWith('blanc://error')) tab.certificateError = null;
+      if (!String(url).startsWith('gupta://error')) tab.certificateError = null;
     }
     // Main-frame navigation of the active tab dismisses a visible fill
     // message immediately — a decision must not stay actionable, nor an
@@ -429,7 +429,7 @@ function wireTabView(tab, view, { owner, adopted }) {
     if (shouldReclaimAddressBarFocus(id)) reclaimAddressBarFocus(id, { consume: true });
   }));
 
-  // Content may not navigate into privileged blanc:// pages. Main-initiated
+  // Content may not navigate into privileged gupta:// pages. Main-initiated
   // navigation uses loadURL and therefore bypasses this page-initiated guard.
   wc.on('will-navigate', boundToTab((event, targetUrl) => {
     if (tab.sleeping || tab.view?.webContents !== wc) return;
@@ -441,10 +441,17 @@ function wireTabView(tab, view, { owner, adopted }) {
     }
     if (isUtilityUrl(targetUrl)) {
       event.preventDefault();
-      if (wc.getURL().startsWith('blanc://')) openInternalPage(targetUrl);
+      if (wc.getURL().startsWith('gupta://')) openInternalPage(targetUrl);
       return;
     }
-    if (/^blanc:/i.test(targetUrl) && !wc.getURL().startsWith('blanc://')) event.preventDefault();
+    // Mindful Pause: a listed site's page-initiated open (a link click)
+    // pauses exactly like a typed navigation. Main answers before anything
+    // loads; a gated open is prevented here and continued by the surface.
+    if (/^https?:/i.test(targetUrl) && deps.onMindfulGateRequest?.(tab, targetUrl)) {
+      event.preventDefault();
+      return;
+    }
+    if (/^blanc:/i.test(targetUrl) && !wc.getURL().startsWith('gupta://')) event.preventDefault();
   }));
   // ERR_ABORTED is an ordinary cancelled load. The startup gate deliberately
   // queues HTTP(S) navigation until the blocker is ready, so do not replace
@@ -474,7 +481,7 @@ function wireTabView(tab, view, { owner, adopted }) {
     if (outage) q.set('outage', outage);
     queueTabNavigation(wc, {
       isCurrent: () => !tab.sleeping && liveContents(tab) === wc && windowRuntimes.runtimeForTab(id) === getOwner(),
-      run: contents => contents.loadURL(`blanc://error/?${q}`),
+      run: contents => contents.loadURL(`gupta://error/?${q}`),
     });
   }));
   // Chromium remains authoritative. A local failure the user chose to
@@ -514,7 +521,7 @@ function wireTabView(tab, view, { owner, adopted }) {
     const q = new URLSearchParams({ url: tab.url, code: details.reason, desc: deps.t('error.crashed') });
     queueTabNavigation(wc, {
       isCurrent: () => !tab.sleeping && liveContents(tab) === wc && windowRuntimes.runtimeForTab(id) === getOwner(),
-      run: contents => contents.loadURL(`blanc://error/?${q}`),
+      run: contents => contents.loadURL(`gupta://error/?${q}`),
     });
   }));
   // Electron's polarity is deliberately inverted: preventing this event lets
@@ -551,10 +558,10 @@ function wireTabView(tab, view, { owner, adopted }) {
       if (getOwner().resident) return { action: 'deny' };
       if (isForbiddenTopLevelUrl(targetUrl)) return { action: 'deny' };
       if (isUtilityUrl(targetUrl)) {
-        if (targetWc.getURL().startsWith('blanc://')) openInternalPage(targetUrl);
+        if (targetWc.getURL().startsWith('gupta://')) openInternalPage(targetUrl);
         return { action: 'deny' };
       }
-      if (/^blanc:/i.test(targetUrl) && !targetWc.getURL().startsWith('blanc://')) return { action: 'deny' };
+      if (/^blanc:/i.test(targetUrl) && !targetWc.getURL().startsWith('gupta://')) return { action: 'deny' };
       const source = targetWc.getURL();
       const managedExtension = /^chrome-extension:/i.test(targetUrl) && deps.allowManagedExtensionNavigation?.(tab, targetWc, targetUrl, source, { isMainFrame: true }) === true;
       if (!managedExtension && handOffToOs(targetUrl, { source })) return { action: 'deny' };
@@ -617,6 +624,7 @@ function wireTabView(tab, view, { owner, adopted }) {
   attachContextMenu(wc, {
     t: deps.t,
     extensionItems: (params) => deps.extensionContextItems?.(tab, params) ?? [],
+    showContextMenu: (payload) => deps.showContextMenu?.(tab, payload),
     openBackgroundTab: boundToTab((targetUrl) => {
       if (handOffToOs(targetUrl)) return;
       if (isForbiddenTopLevelUrl(targetUrl)) return;

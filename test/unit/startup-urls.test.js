@@ -9,7 +9,7 @@ const {
 
 test('startup handoff accepts only explicit HTTP(S) URLs', () => {
   assert.deepEqual(webUrlsFromArgv([
-    '/Applications/Blanc.app',
+    '/Applications/Gupta.app',
     'https://example.com/a',
     'HTTP://EXAMPLE.COM/b',
     'http://localhost:8080/',
@@ -18,7 +18,7 @@ test('startup handoff accepts only explicit HTTP(S) URLs', () => {
     'file:///etc/passwd',
     'data:text/html,hello',
     'javascript:alert(1)',
-    'blanc://settings/',
+    'gupta://settings/',
   ]), [
     'https://example.com/a',
     'HTTP://EXAMPLE.COM/b',

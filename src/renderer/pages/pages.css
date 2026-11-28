@@ -35,6 +35,48 @@
   font-weight: 400;
   font-display: swap;
 }
+@font-face {
+  font-family: "Lavishly Yours";
+  src: url("lavishly-yours-latin.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Cormorant Garamond";
+  src: url("cormorant-garamond-latin.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Tangerine";
+  src: url("tangerine-latin.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Libre Caslon Text";
+  src: url("libre-caslon-text-latin.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Manrope";
+  src: url("manrope-latin.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Instrument Serif";
+  src: url("instrument-serif-latin.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
 
 :root {
   --bg: #ffffff;
@@ -45,10 +87,9 @@
   --text-dim: #6b6b6b;
   --accent: #111111;
   --accent-dim: rgba(17, 17, 17, 0.08);
+  --on-accent: #ffffff;
   --danger: #ff3b30;
   --on-danger: #ffffff;
-  /* Patron's own gold. Blanc's warm surfaces use the --sunrise-* palette. */
-  --patron-gold: #d4ad66;
   --sunrise-bg: #f7f0e5;
   --sunrise-surface: #efe6d8;
   --sunrise-surface-raised: #fffcf7;
@@ -79,6 +120,58 @@
   /* File, not data: URI — the pages' CSP has no img-src data: allowance,
      and CSS can't recolor a background image, hence one SVG per theme. */
   --select-caret: url("select-caret.svg");
+  /* Selectable mouse cursor (Settings → Customize), driven by [data-cursor]
+     which main serves through the virtual cursor.js. Hotspots match
+     src/main/cursor-style.js and scripts/build-cursors.mjs. */
+  --cursor-default: default;
+  --cursor-pointer: pointer;
+  --cursor-text: text;
+  --cursor-crosshair: crosshair;
+  --cursor-grab: grab;
+  --cursor-grabbing: grabbing;
+  --cursor-col-resize: col-resize;
+  --cursor-row-resize: row-resize;
+  --cursor-wait: wait;
+  --cursor-not-allowed: not-allowed;
+}
+
+:root[data-cursor="ink"] {
+  --cursor-default: url("cursor-ink-default.png") 4 2, default;
+  --cursor-pointer: url("cursor-ink-pointer.png") 12 3, pointer;
+  --cursor-text: url("cursor-ink-text.png") 16 16, text;
+  --cursor-crosshair: url("cursor-ink-crosshair.png") 16 16, crosshair;
+  --cursor-grab: url("cursor-ink-grab.png") 16 10, grab;
+  --cursor-grabbing: url("cursor-ink-grabbing.png") 16 12, grabbing;
+  --cursor-col-resize: url("cursor-ink-col-resize.png") 16 16, col-resize;
+  --cursor-row-resize: url("cursor-ink-row-resize.png") 16 16, row-resize;
+  --cursor-wait: url("cursor-ink-wait.png") 16 16, wait;
+  --cursor-not-allowed: url("cursor-ink-not-allowed.png") 16 16, not-allowed;
+}
+
+:root[data-cursor="snow"] {
+  --cursor-default: url("cursor-snow-default.png") 4 2, default;
+  --cursor-pointer: url("cursor-snow-pointer.png") 12 3, pointer;
+  --cursor-text: url("cursor-snow-text.png") 16 16, text;
+  --cursor-crosshair: url("cursor-snow-crosshair.png") 16 16, crosshair;
+  --cursor-grab: url("cursor-snow-grab.png") 16 10, grab;
+  --cursor-grabbing: url("cursor-snow-grabbing.png") 16 12, grabbing;
+  --cursor-col-resize: url("cursor-snow-col-resize.png") 16 16, col-resize;
+  --cursor-row-resize: url("cursor-snow-row-resize.png") 16 16, row-resize;
+  --cursor-wait: url("cursor-snow-wait.png") 16 16, wait;
+  --cursor-not-allowed: url("cursor-snow-not-allowed.png") 16 16, not-allowed;
+}
+
+:root[data-cursor="sunrise"] {
+  --cursor-default: url("cursor-sunrise-default.png") 4 2, default;
+  --cursor-pointer: url("cursor-sunrise-pointer.png") 12 3, pointer;
+  --cursor-text: url("cursor-sunrise-text.png") 16 16, text;
+  --cursor-crosshair: url("cursor-sunrise-crosshair.png") 16 16, crosshair;
+  --cursor-grab: url("cursor-sunrise-grab.png") 16 10, grab;
+  --cursor-grabbing: url("cursor-sunrise-grabbing.png") 16 12, grabbing;
+  --cursor-col-resize: url("cursor-sunrise-col-resize.png") 16 16, col-resize;
+  --cursor-row-resize: url("cursor-sunrise-row-resize.png") 16 16, row-resize;
+  --cursor-wait: url("cursor-sunrise-wait.png") 16 16, wait;
+  --cursor-not-allowed: url("cursor-sunrise-not-allowed.png") 16 16, not-allowed;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -91,6 +184,7 @@
     --text-dim: #9c9c9c;
     --accent: #f5f5f5;
     --accent-dim: rgba(245, 245, 245, 0.12);
+    --on-accent: #121212;
     --danger: #ff453a;
     --on-danger: #0e0e0e;
     --sunrise-bg: #17130f;
@@ -103,6 +197,7 @@
     --sunrise-accent-dim: rgba(212, 173, 102, 0.2);
     --select-caret: url("select-caret-dark.svg");
   }
+}
 }
 
 /* Private mode — same neutral ink, deeper than dark mode; told apart by
@@ -117,6 +212,7 @@
   --text-dim: #9c9c9c;
   --accent: #f5f5f5;
   --accent-dim: rgba(245, 245, 245, 0.12);
+    --on-accent: #121212;
   --danger: #ff453a;
   --on-danger: #0a0a0a;
   --sunrise-bg: #100d0b;
@@ -130,6 +226,33 @@
   --select-caret: url("select-caret-dark.svg");
 }
 
+/* ---------- Custom frosted scrollbar (Gupta) ----------
+   A slim rounded translucent thumb: it reads as a piece of frosted glass —
+   translucent with a faint light edge — over the page, instead of the default
+   opaque platform scrollbar. Hover and active states thicken the glass.
+   Track stays transparent so the page shows through. Values are plain
+   declarations, not :root tokens: the tokens substrate owns :root entries. */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-corner { background: transparent; }
+::-webkit-scrollbar-thumb {
+  background-color: rgba(0, 0, 0, 0.18);
+  border: 2px solid rgba(255, 255, 255, 0.06);
+  border-radius: 999px;
+  background-clip: padding-box;
+}
+::-webkit-scrollbar-thumb:hover { background-color: rgba(0, 0, 0, 0.3); }
+::-webkit-scrollbar-thumb:active { background-color: rgba(0, 0, 0, 0.4); }
+/* Dark and private themes: white glass. The dark block above only carries
+   :root tokens, so these overrides live here with the scrollbar rules. */
+@media (prefers-color-scheme: dark) {
+  ::-webkit-scrollbar-thumb { background-color: rgba(255, 255, 255, 0.24); }
+  ::-webkit-scrollbar-thumb:hover { background-color: rgba(255, 255, 255, 0.38); }
+  ::-webkit-scrollbar-thumb:active { background-color: rgba(255, 255, 255, 0.48); }
+}
+:root[data-theme="private"] ::-webkit-scrollbar-thumb { background-color: rgba(255, 255, 255, 0.22); }
+:root[data-theme="private"] ::-webkit-scrollbar-thumb:hover { background-color: rgba(255, 255, 255, 0.36); }
+:root[data-theme="private"] ::-webkit-scrollbar-thumb:active { background-color: rgba(255, 255, 255, 0.46); }
 * { box-sizing: border-box; }
 /* A plain class selector with display:flex/grid outranks the UA [hidden]
    rule, so any hidden flex/grid child would otherwise still render as a
@@ -144,6 +267,16 @@ html, body {
   color: var(--text);
   font-family: var(--font-ui);
   font-size: 13px;
+  /* Default cursor follows the selected style (see styles.css); the variable
+     resolves to the OS keyword when no custom style is chosen. */
+  cursor: var(--cursor-default);
+}
+
+/* Text-entry surfaces follow the selected cursor style too. */
+input:not([type]), input[type="text"], input[type="search"], input[type="url"],
+input[type="email"], input[type="password"], input[type="number"], input[type="tel"],
+textarea, [contenteditable="true"] {
+  cursor: var(--cursor-text);
 }
 
 /* One shared width across every internal page (Favorites/History/Downloads/
@@ -275,31 +408,14 @@ button {
   border: 1px solid var(--border);
   border-radius: var(--radius);
   padding: 5px 12px;
-  cursor: pointer;
+  cursor: var(--cursor-pointer);
 }
 button:hover { color: var(--text); border-color: var(--text-dim); }
 button.danger:hover { color: var(--on-danger); background: var(--danger); border-color: var(--danger); }
 
-/* Same-frame checkout CTA — must remain an <a>, never target=_blank (utility
-   sheet denies window.open). Visually matches a primary settings button. */
-a.patron-checkout {
-  display: inline-block;
-  font-family: var(--font-ui);
-  font-size: 12px;
-  color: var(--bg);
-  background: var(--text);
-  border: 1px solid var(--text);
-  border-radius: var(--radius);
-  padding: 5px 12px;
-  text-decoration: none;
-  cursor: pointer;
-}
-a.patron-checkout:hover { filter: brightness(1.05); }
-
-/* An <a> that reads as a NEUTRAL button (matches Activate / Turn on sync, not
-   the accent patron CTA above). Stays an anchor for the same reason: the
-   utility sheet's will-navigate handler turns an http(s) target into a real
-   tab, and window.open is denied there. */
+/* An <a> that reads as a NEUTRAL button (matches Activate / Turn on sync). Stays
+   an anchor because the utility sheet's will-navigate handler turns an http(s)
+   target into a real tab, and window.open is denied there. */
 .link-button {
   font-family: var(--font-ui);
   font-size: 12px;
@@ -308,7 +424,7 @@ a.patron-checkout:hover { filter: brightness(1.05); }
   border: 1px solid var(--border);
   border-radius: var(--radius);
   padding: 5px 12px;
-  cursor: pointer;
+  cursor: var(--cursor-pointer);
   text-decoration: none;
   display: inline-block;
 }
@@ -347,7 +463,6 @@ body.sheet .hint-toggle:hover {
   color: var(--accent);
   font-size: 12px;
 }
-body.sheet a.patron-checkout,
 body.sheet .tab-import-primary {
   min-height: 32px;
   padding: 7px 16px;
@@ -362,6 +477,41 @@ body.sheet input[type="password"] {
   border-radius: var(--radius-md);
   font-size: var(--type-body-size);
 }
+
+/* Reminders page: note + due time + add button on one row. */
+.reminder-form {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+.reminder-form > input[type="text"] { flex: 1 1 220px; min-width: 0; }
+.reminder-when {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12.5px;
+  color: var(--text-dim);
+  white-space: nowrap;
+}
+input[type="datetime-local"] {
+  background: var(--surface-raised);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  color: var(--text);
+  font-family: var(--font-ui);
+  font-size: 12.5px;
+  padding: 6px 10px;
+}
+body.sheet input[type="datetime-local"] {
+  min-height: 36px;
+  padding: 0 12px;
+  border-radius: var(--radius-md);
+  font-size: var(--type-body-size);
+}
+.row[data-done="true"] .title { text-decoration: line-through; opacity: 0.6; }
+.row .meta[data-done="true"] { color: var(--text-dim); }
 body.sheet .settings-select-trigger {
   min-height: 32px;
   padding: 0 34px 0 12px;
@@ -576,6 +726,22 @@ body.sheet .page > .row-list > .empty {
 .setting .label .hint { color: var(--text-dim); font-size: 12px; }
 /* Outranks the dim hint colour above; the generic .hint.field-error can't. */
 .setting .label .hint.field-error { color: var(--danger); }
+/* Opt-in experimental feature marker. Deliberately scoped (not a :root
+   token) — tokens substrate owns :root custom properties. */
+.setting .beta-badge {
+  display: inline-block;
+  margin-left: 5px;
+  padding: 1px 6px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  vertical-align: 1px;
+  font-family: var(--font-ui);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
 .setting .label .hint.folded {
   display: -webkit-box;
   -webkit-box-orient: vertical;
@@ -589,7 +755,7 @@ body.sheet .page > .row-list > .empty {
   background: none;
   color: var(--accent);
   font-size: 12px;
-  cursor: pointer;
+  cursor: var(--cursor-pointer);
 }
 .setting > select,
 .setting > .settings-select {
@@ -601,6 +767,40 @@ body.sheet .page > .row-list > .empty {
   max-width: min(360px, 100%);
 }
 .setting input[type="url"] { width: 280px; max-width: 100%; min-width: 0; }
+/* Settings → Customize: live-preview sliders and accent swatches. */
+.range-row {
+  flex: 0 1 300px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 200px;
+}
+.range-row input[type="range"] {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 20px;
+  accent-color: var(--accent);
+}
+.range-row output {
+  flex: 0 0 auto;
+  min-width: 34px;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  font-size: 12px;
+  color: var(--text-dim);
+}
+.accent-presets { display: flex; flex-wrap: wrap; gap: 8px; flex: 0 1 auto; }
+.accent-swatch {
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  cursor: var(--cursor-pointer);
+  box-shadow: inset 0 0 0 2px var(--surface);
+}
+.accent-swatch:hover { transform: scale(1.08); }
+.accent-swatch.on { outline: 2px solid var(--accent); outline-offset: 2px; }
 .gesture-editor { padding: 12px 0 16px; border-bottom: 1px solid var(--border); }
 .gesture-editor-heading { margin-bottom: 8px; font-size: 12px; font-weight: 600; }
 .gesture-rows { display: grid; gap: 4px; max-width: 370px; }
@@ -614,11 +814,11 @@ body.sheet .page > .row-list > .empty {
 .gesture-reset { border: 0; background: none; }
 .gesture-composer { margin-top: 12px; padding: 12px; border: 1px solid var(--border); border-radius: var(--radius); }
 .gesture-composer p { margin: 0; color: var(--text-dim); font-size: 12px; }
-.gesture-pad { display: grid; place-items: center; height: 120px; margin-top: 10px; border: 1px dashed var(--accent); border-radius: var(--radius); cursor: crosshair; user-select: none; touch-action: none; }
+.gesture-pad { display: grid; place-items: center; height: 120px; margin-top: 10px; border: 1px dashed var(--accent); border-radius: var(--radius); cursor: var(--cursor-crosshair); user-select: none; touch-action: none; }
 .gesture-composer-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
 .gesture-composer-actions label { font-size: 12px; }
 .gesture-composer-actions select { flex: 1 1 150px; min-width: 0; max-width: 250px; }
-.gesture-composer-actions button:disabled { opacity: .5; cursor: default; }
+.gesture-composer-actions button:disabled { opacity: .5; cursor: var(--cursor-default); }
 .gesture-message { min-height: 1.3em; margin: 8px 0 0; color: var(--text-dim); font-size: 12px; }
 .gesture-message:empty { display: none; }
 .gesture-editor[hidden], .gesture-composer[hidden], .gesture-add[hidden] { display: none; }
@@ -739,7 +939,7 @@ body.sheet .page > .row-list > .empty {
   inset: 0;
   opacity: 0;
   margin: 0;
-  cursor: pointer;
+  cursor: var(--cursor-pointer);
 }
 .toggle .track {
   position: absolute;
@@ -840,10 +1040,6 @@ body.sheet .settings-nav a.current { color: var(--text); background: var(--accen
 .settings-content select {
   font-family: var(--font-ui);
 }
-.settings-content #patronKey {
-  font-family: var(--font-ui);
-  font-variant-numeric: tabular-nums slashed-zero;
-}
 
 /* Opaque in-page Settings pickers. Native <select> popups pick up macOS Liquid
    Glass and ghost the closed face through the menu; these menus stay solid
@@ -872,7 +1068,7 @@ body.sheet .settings-nav a.current { color: var(--text); background: var(--accen
   border: 1px solid var(--border);
   border-radius: var(--radius);
   padding: 6px 28px 6px 10px;
-  cursor: pointer;
+  cursor: var(--cursor-pointer);
   text-align: left;
 }
 .settings-select-trigger:hover { border-color: var(--text-dim); }
@@ -934,7 +1130,7 @@ body.sheet .settings-nav a.current { color: var(--text); background: var(--accen
   color: var(--text);
   padding: 7px 12px 7px 28px;
   border-radius: calc(var(--radius) - 2px);
-  cursor: pointer;
+  cursor: var(--cursor-pointer);
   outline: none;
   white-space: normal;
 }
@@ -963,7 +1159,7 @@ body.sheet .settings-nav a.current { color: var(--text); background: var(--accen
 
 .settings-group + .settings-group { margin-top: 40px; }
 /* Anchor targets (e.g. the shield popover's "blocking settings →" deep-link,
-   blanc://settings/#group-privacy) must clear the sheet's 79px sticky band —
+   gupta://settings/#group-privacy) must clear the sheet's 79px sticky band —
    same 16px breathing room as .settings-nav's sticky offset above. The
    1Password card is one too (its setup prompt's Open Settings). */
 .settings-group,
@@ -1047,14 +1243,6 @@ body.sheet #group-diagnostics #diagnosticsSummary {
   border-top: 1px solid var(--border);
 }
 body.sheet #group-diagnostics .toolbar-row { margin-bottom: 0; }
-body.sheet #patronCheckoutRow { margin: 20px 0 24px; }
-body.sheet #patronActivateHint {
-  max-width: none;
-  margin-bottom: 14px;
-  padding-top: 20px;
-  border-top: 1px solid var(--border);
-}
-body.sheet #patronActivateRow { margin-bottom: 0; }
 body.sheet .settings-card--mixed > .setting {
   padding-top: 12px;
   padding-bottom: 18px;
@@ -1167,7 +1355,7 @@ body.sheet .card-title {
   gap: 10px;
   align-items: start;
   margin-top: 16px;
-  cursor: pointer;
+  cursor: var(--cursor-pointer);
 }
 .launch-choice input {
   margin: 2px 0 0;
@@ -1248,7 +1436,7 @@ a.ledger-label:hover { color: var(--accent); }
   gap: 12px;
   text-decoration: none;
   color: var(--text);
-  cursor: pointer;
+  cursor: var(--cursor-pointer);
   width: fit-content;
   max-width: 100%;
 }
@@ -1296,44 +1484,6 @@ a.ledger-label:hover { color: var(--accent); }
 .cluster { display: inline-flex; gap: 4px; align-items: center; }
 .cluster i { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); opacity: 0.85; }
 
-
-/* Quiet Patron pill on the footer's left, hidden for Patrons, in private
-   tabs, and for 90 days after it is closed. Outlined in Sunrise gold with no
-   fill, so it never outweighs the page; its × matches the checklist pill's. */
-.js-patron-callout {
-  display: inline-flex;
-  align-items: center;
-  min-height: 28px;
-  border: 1px solid color-mix(in srgb, var(--patron-gold) 60%, transparent);
-  border-radius: 999px;
-  background: transparent;
-  font-family: var(--font-ui);
-  transition: border-color 120ms ease;
-}
-.js-patron-callout[hidden] { display: none; }
-.js-patron-callout:hover { border-color: var(--patron-gold); }
-.js-patron-callout a {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  min-height: 26px;
-  padding: 3px 4px 3px 7px;
-  border-radius: 999px;
-  color: var(--text);
-  font-weight: 600;
-  text-decoration: none;
-}
-.js-patron-callout a:hover { color: var(--text); background: transparent; }
-.js-patron-callout a:focus-visible {
-  outline: 1px solid var(--text-dim);
-  outline-offset: 0;
-}
-.patron-cta-mark {
-  width: 16px;
-  height: 16px;
-  flex: 0 0 auto;
-  object-fit: contain;
-}
 
 /* A single moving-in checklist replaces the separate Sync and tab-import
    promos. It is a pill in the footer's left group whose popover holds the
@@ -1390,7 +1540,7 @@ a.ledger-label:hover { color: var(--accent); }
   background: transparent;
   text-align: left;
   text-decoration: none;
-  cursor: pointer;
+  cursor: var(--cursor-pointer);
 }
 .migration-task:hover { background: transparent; border-color: transparent; color: var(--text); }
 .migration-task:focus-visible {
@@ -1436,7 +1586,6 @@ a.ledger-label:hover { color: var(--accent); }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .js-patron-callout { transition: none; }
   .migration-checklist-shell.is-completing,
   .migration-checklist-shell.is-completing .migration-checklist { animation: none; }
 }
@@ -1538,7 +1687,7 @@ a.ledger-label:hover { color: var(--accent); }
   background: transparent;
   color: var(--text-dim);
   font: inherit;
-  cursor: pointer;
+  cursor: var(--cursor-pointer);
 }
 .newtab-links .advanced-toggle:hover { color: var(--text); }
 .advanced-panel {
@@ -1555,13 +1704,13 @@ a.ledger-label:hover { color: var(--accent); }
   color: var(--danger);
   font: inherit;
   text-decoration: underline;
-  cursor: pointer;
+  cursor: var(--cursor-pointer);
 }
-.continue-unsafe:disabled { opacity: 0.5; cursor: default; }
+.continue-unsafe:disabled { opacity: 0.5; cursor: var(--cursor-default); }
 .advanced-toggle:focus-visible,
 .continue-unsafe:focus-visible { outline: 1px solid var(--accent); outline-offset: 2px; }
 
-/* ---------- Keyboard shortcuts (blanc://shortcuts) ---------- */
+/* ---------- Keyboard shortcuts (gupta://shortcuts) ---------- */
 
 .shortcut-section { margin-top: 30px; }
 
@@ -1815,7 +1964,7 @@ body.sheet .page h1:focus { outline: none; }
   background: var(--surface);
   color: var(--text-dim);
   font-size: 12px;
-  cursor: pointer;
+  cursor: var(--cursor-pointer);
   padding: 0;
 }
 .page-nav .sheet-close:hover { color: var(--text); background: var(--surface); }
@@ -1898,7 +2047,7 @@ body.sheet .page-nav .sheet-close:hover { background: var(--border); }
   body.sheet { background: rgba(18, 16, 11, 0.35); }
 }
 
-/* ---------- tab-import wizard shell (blanc://tab-import/) ---------- */
+/* ---------- tab-import wizard shell (gupta://tab-import/) ---------- */
 /* One scrollport: the card scrolls, and each step's actions stick to its
    bottom edge. Sticky children stop at the scrollport's padding edge, so the
    bottom gutter lives inside the actions bar (as the top one lives inside the
@@ -2027,7 +2176,7 @@ body.sheet .tab-import-panel h2:focus { outline: none; }
   padding: 13px 15px;
   background: var(--surface-raised);
   color: var(--text);
-  cursor: pointer;
+  cursor: var(--cursor-pointer);
 }
 .tab-import-source-btn:hover { border-color: var(--text-dim); background: var(--surface); }
 .tab-import-source-btn.waiting,
@@ -2035,7 +2184,7 @@ body.sheet .tab-import-panel h2:focus { outline: none; }
   border-color: var(--border);
   background: var(--surface);
   color: var(--text-dim);
-  cursor: default;
+  cursor: var(--cursor-default);
   opacity: 0.68;
 }
 .tab-import-source-copy { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
@@ -2116,9 +2265,9 @@ body.sheet .tab-import-panel h2:focus { outline: none; }
   padding: 12px 15px;
   background: var(--surface-raised);
   color: var(--text);
-  cursor: pointer;
+  cursor: var(--cursor-pointer);
 }
-.arc-import-space:has(input:disabled) { cursor: default; color: var(--text-dim); }
+.arc-import-space:has(input:disabled) { cursor: var(--cursor-default); color: var(--text-dim); }
 .arc-import-space input { margin-top: 2px; }
 .arc-import-space-copy { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
 .arc-import-space-name { font-size: 13px; overflow-wrap: anywhere; }
@@ -2166,7 +2315,7 @@ body.sheet .tab-import-panel h2:focus { outline: none; }
   padding: 6px 8px;
   background: none;
   color: var(--text);
-  cursor: pointer;
+  cursor: var(--cursor-pointer);
 }
 .tab-import-folder-row:hover { background: var(--surface); }
 .tab-import-folder-row.selected {
@@ -2210,7 +2359,7 @@ body.sheet .tab-import-panel h2:focus { outline: none; }
 }
 .tab-import-primary:disabled,
 .tab-import-secondary:disabled {
-  cursor: default;
+  cursor: var(--cursor-default);
   opacity: 0.42;
 }
 .tab-import-secondary { background: transparent; }
@@ -2408,7 +2557,7 @@ body.sheet .tab-import-review-group .tab-import-review-row { padding: 10px 14px;
   /* A <select> is as wide as its longest option; keep the shown group name
      against its caret rather than floating mid-control. */
   text-align-last: right;
-  cursor: pointer;
+  cursor: var(--cursor-pointer);
 }
 .tab-import-move-select:hover,
 .tab-import-move-select:focus-visible {
@@ -2421,7 +2570,7 @@ body.sheet .tab-import-review-group .tab-import-review-row { padding: 10px 14px;
   font-size: 12px;
   text-align: left;
   white-space: nowrap;
-  cursor: pointer;
+  cursor: var(--cursor-pointer);
 }
 .tab-import-lane-heading { justify-content: space-between; }
 .tab-import-lane-heading .section-title {
@@ -2555,7 +2704,7 @@ body:not([data-layout="ledger"]) .ledger-footer {
   padding: 6px 14px;
   background: none;
   color: var(--text);
-  cursor: pointer;
+  cursor: var(--cursor-pointer);
 }
 .group-chip:hover { border-color: var(--text-dim); }
 .group-chip .chip-dots { display: inline-flex; gap: 3px; }
@@ -2578,13 +2727,20 @@ body:not([data-layout="ledger"]) .ledger-footer {
 }
 .bb-clock-row { display: flex; margin-top: 18px; }
 .bb-clock {
-  font-family: var(--font-ui);
+  font-family: var(--font-clock, var(--font-ui));
   font-size: 148px;
   font-weight: 700;
   letter-spacing: -0.04em;
   line-height: 1;
   font-variant-numeric: tabular-nums;
 }
+/* Optional billboard clock typefaces; the value is a validated settings enum. */
+body[data-clock-font="lavishly-yours"] { --font-clock: "Lavishly Yours"; }
+body[data-clock-font="cormorant-garamond"] { --font-clock: "Cormorant Garamond"; }
+body[data-clock-font="tangerine"] { --font-clock: "Tangerine"; }
+body[data-clock-font="libre-caslon-text"] { --font-clock: "Libre Caslon Text"; }
+body[data-clock-font="manrope"] { --font-clock: "Manrope"; }
+body[data-clock-font="instrument-serif"] { --font-clock: "Instrument Serif"; }
 .bb-blocked {
   font-family: var(--font-ui);
   font-size: 12.5px;
@@ -2602,7 +2758,7 @@ body:not([data-layout="ledger"]) .ledger-footer {
   align-items: center;
   gap: 10px;
   width: 100%;
-  cursor: pointer;
+  cursor: var(--cursor-pointer);
   text-decoration: none;
   color: var(--text);
 }
@@ -2679,7 +2835,7 @@ body:not([data-layout="ledger"]) .ledger-footer {
   border: 1px solid var(--border);
   border-radius: 6px;
   padding: 18px 16px 14px;
-  cursor: pointer;
+  cursor: var(--cursor-pointer);
   display: flex;
   flex-direction: column;
   gap: 14px;
@@ -3036,7 +3192,7 @@ body:not([data-layout="ledger"]) .ledger-footer {
 .wallpaper-toggle[aria-pressed="true"] { color: var(--text); }
 .wallpaper-toggle:hover { border-color: var(--border); }
 .wallpaper-toggle:focus-visible { outline-offset: 3px; }
-.wallpaper-toggle:disabled { cursor: default; opacity: 0.6; }
+.wallpaper-toggle:disabled { cursor: var(--cursor-default); opacity: 0.6; }
 .wallpaper-toggle-track {
   position: relative;
   width: 22px;
@@ -3090,7 +3246,7 @@ body:not([data-layout="ledger"]) .ledger-footer {
 }
 
 /* Ledger also carries the weekly blocked count on the footer's left, which
-   with the version, Finish setup and Patron pills outgrows its third of a
+   with the version and Finish setup pill outgrows its third of a
    one-row footer below ~1220px (F35-10 sweeps 1000-1320px). Stack it the
    same way, with Customize on its own centred row, before that happens. */
 @media (max-width: 1240px) {
@@ -3232,7 +3388,7 @@ body[data-layout="tally"] #layoutTally { display: grid; }
   background: transparent;
   color: var(--text-dim);
   font: inherit;
-  cursor: pointer;
+  cursor: var(--cursor-pointer);
 }
 .migration-checklist-compact:hover,
 .migration-checklist-compact[aria-expanded="true"] { color: var(--text); background: transparent; }
@@ -3248,7 +3404,7 @@ body[data-layout="tally"] #layoutTally { display: grid; }
   border-radius: 50%;
   background: transparent;
   color: var(--text-dim);
-  cursor: pointer;
+  cursor: var(--cursor-pointer);
 }
 .start-pill-close:hover {
   border-color: transparent;
@@ -3300,7 +3456,7 @@ body[data-layout="tally"] #layoutTally { display: grid; }
   background: transparent;
   color: var(--text-dim);
   font: inherit;
-  cursor: pointer;
+  cursor: var(--cursor-pointer);
   anchor-name: --start-customize;
 }
 .start-customize:hover,
@@ -3345,7 +3501,7 @@ body[data-layout="tally"] #layoutTally { display: grid; }
   color: var(--text-dim);
   font: 500 11px/1.3 var(--font-ui);
   letter-spacing: 0.005em;
-  cursor: pointer;
+  cursor: var(--cursor-pointer);
 }
 .layout-preview:hover { background: color-mix(in srgb, var(--text) 6%, transparent); color: var(--text); border: 0; }
 .layout-preview:focus-visible { outline: 1px solid var(--text-dim); outline-offset: 2px; }
@@ -3511,8 +3667,7 @@ body.has-underflow .ledger-footer::before { opacity: 1; }
   .start-customize-popover,
   .migration-checklist-shell,
   .migration-checklist,
-  .layout-thumb,
-  .js-patron-callout { border-color: var(--text-dim); }
+  .layout-thumb { border-color: var(--text-dim); }
 }
 
 /* Motion: settle without overshoot, grow from the source, leave the frame
@@ -3553,10 +3708,8 @@ body.layout-ready .start-content > main { transition: opacity 160ms var(--start-
 .shelf-tile,
 .group-chip,
 .layout-preview,
-.start-customize,
-.js-patron-callout { transition: transform 120ms var(--start-ease), border-color 120ms ease; }
+.start-customize { transition: transform 120ms var(--start-ease), border-color 120ms ease; }
 .shelf-tile:hover { transform: translateY(-1px); }
-.js-patron-callout:has(> a:active),
 .migration-checklist-shell:has(> .migration-checklist-compact:active),
 .fav:active,
 .bb-fav:active,
@@ -3581,8 +3734,7 @@ body.layout-ready .start-content > main { transition: opacity 160ms var(--start-
   .group-chip:active,
   .layout-preview:active,
   .start-customize:active,
-  .migration-checklist-shell:has(> .migration-checklist-compact:active),
-  .js-patron-callout:has(> a:active) { transform: none; }
+  .migration-checklist-shell:has(> .migration-checklist-compact:active) { transform: none; }
   .ledger-footer::before { transition: none; }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -3634,7 +3786,7 @@ body[data-layout="ledger"] .ledger:not(:has(.ledger-col-secondary > section:not(
   .bb-site:nth-child(n + 5) { display: none; }
 }
 
-/* Shelf: one grid holds the favorite tiles, both cards and the Patron chip.
+/* Shelf: one grid holds the favorite tiles and both cards.
    Its column count follows the favorites (data-columns, set by newtab.js) so
    every row is full: the groups card takes all but one column and the
    blocked card the last. */
@@ -3705,7 +3857,7 @@ body[data-layout="shelf"] #layoutShelf { display: grid; }
   background: none;
   border: none;
   padding: 0;
-  cursor: pointer;
+  cursor: var(--cursor-pointer);
 }
 .ob-skip:hover { color: var(--text); }
 .ob-content { padding: 2px 24px 0; min-height: 264px; box-sizing: border-box; }
@@ -3770,7 +3922,7 @@ body[data-layout="shelf"] #layoutShelf { display: grid; }
   font-size: 12px;
   padding: 7px 14px;
   border-radius: 6px;
-  cursor: pointer;
+  cursor: var(--cursor-pointer);
 }
 .ob-btn-primary { border: 1px solid var(--accent); background: var(--accent); color: var(--surface-raised); }
 .ob-btn-secondary { border: 1px solid var(--border); background: var(--surface-raised); color: var(--text); }
@@ -3790,7 +3942,7 @@ body[data-layout="shelf"] #layoutShelf { display: grid; }
   color: var(--ob-default-text, var(--surface-raised));
   border-color: var(--ob-default-border, var(--accent));
 }
-.ob-btn-default:disabled { cursor: default; }
+.ob-btn-default:disabled { cursor: var(--cursor-default); }
 .ob-srclist {
   display: flex;
   flex-direction: column;
@@ -3805,7 +3957,7 @@ body[data-layout="shelf"] #layoutShelf { display: grid; }
   align-items: center;
   gap: 10px;
   padding: 9px 12px;
-  cursor: pointer;
+  cursor: var(--cursor-pointer);
   font-size: 13px;
   background: none;
   border: none;
@@ -3877,7 +4029,7 @@ body[data-layout="shelf"] #layoutShelf { display: grid; }
   padding: 0;
   background: var(--border);
   position: relative;
-  cursor: pointer;
+  cursor: var(--cursor-pointer);
   transition: background 140ms ease;
   flex: 0 0 auto;
 }
@@ -3900,7 +4052,7 @@ body[data-layout="shelf"] #layoutShelf { display: grid; }
 .ob-theme-row { margin-top: 20px; display: flex; gap: 10px; }
 .ob-theme-card {
   flex: 1;
-  cursor: pointer;
+  cursor: var(--cursor-pointer);
   border: 1px solid var(--border);
   border-radius: 6px;
   overflow: hidden;
@@ -4213,6 +4365,117 @@ body[data-layout="shelf"] #layoutShelf { display: grid; }
   --start-wallpaper-overlay: var(--start-wallpaper-evening-overlay);
 }
 
+/* Static wallpaper choice: same artwork set, no clock phases. */
+.start-wallpaper-still {
+  --still-phase: night;
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image: var(--start-wallpaper-overlay), url("bg/archimedes-dawn.png");
+  background-position: center, center bottom;
+  background-repeat: no-repeat;
+  background-size: cover, cover;
+  opacity: 0;
+}
+.start-wallpaper-still.is-visible { opacity: 1; }
+.start-wallpaper-still[data-wallpaper-still="night"] { --still-image: url("bg/archimedes-night.png"); }
+.start-wallpaper-still[data-wallpaper-still="dawn"] { --still-image: url("bg/archimedes-dawn.png"); }
+.start-wallpaper-still[data-wallpaper-still="day"] { --still-image: url("bg/archimedes-day.png"); }
+.start-wallpaper-still[data-wallpaper-still="dusk"] { --still-image: url("bg/archimedes-dusk.png"); }
+.start-wallpaper-still[data-wallpaper-still="photo01"] { --still-image: url("bg/photo01.jpg"); }
+.start-wallpaper-still[data-wallpaper-still="photo02"] { --still-image: url("bg/photo02.jpg"); }
+.start-wallpaper-still[data-wallpaper-still="photo03"] { --still-image: url("bg/photo03.jpg"); }
+.start-wallpaper-still[data-wallpaper-still="photo04"] { --still-image: url("bg/photo04.jpg"); }
+.start-wallpaper-still[data-wallpaper-still="photo05"] { --still-image: url("bg/photo05.jpg"); }
+.start-wallpaper-still[data-wallpaper-still="photo06"] { --still-image: url("bg/photo06.jpg"); }
+.start-wallpaper-still[data-wallpaper-still="photo07"] { --still-image: url("bg/photo07.jpg"); }
+.start-wallpaper-still[data-wallpaper-still="photo08"] { --still-image: url("bg/photo08.jpg"); }
+.start-wallpaper-still[data-wallpaper-still="photo09"] { --still-image: url("bg/photo09.jpg"); }
+.start-wallpaper-still[data-wallpaper-still="photo10"] { --still-image: url("bg/photo10.jpg"); }
+.start-wallpaper-still[data-wallpaper-still="photo11"] { --still-image: url("bg/photo11.jpg"); }
+.start-wallpaper-still[data-wallpaper-still="photo12"] { --still-image: url("bg/photo12.jpg"); }
+.start-wallpaper-still[data-wallpaper-still="photo13"] { --still-image: url("bg/photo13.jpg"); }
+.start-wallpaper-still[data-wallpaper-still="photo14"] { --still-image: url("bg/photo14.jpg"); }
+.start-wallpaper-still[data-wallpaper-still="photo15"] { --still-image: url("bg/photo15.jpg"); }
+.start-wallpaper-still[data-wallpaper-still="photo16"] { --still-image: url("bg/photo16.jpg"); }
+.start-wallpaper-still[data-wallpaper-still="photo17"] { --still-image: url("bg/photo17.jpg"); }
+.start-wallpaper-still[data-wallpaper-still="photo18"] { --still-image: url("bg/photo18.jpg"); }
+.start-wallpaper-still[data-wallpaper-still="photo19"] { --still-image: url("bg/photo19.webp"); }
+.start-wallpaper-still[data-wallpaper-still="photo20"] { --still-image: url("bg/photo20.webp"); }
+.start-wallpaper-still[data-wallpaper-still="art01"] { --still-image: url("bg/art01.png"); }
+.start-wallpaper-still[data-wallpaper-still="art02"] { --still-image: url("bg/art02.png"); }
+.start-wallpaper-still[data-wallpaper-still="art03"] { --still-image: url("bg/art03.png"); }
+.start-wallpaper-still[data-wallpaper-still="art04"] { --still-image: url("bg/art04.png"); }
+.start-wallpaper-still[data-wallpaper-still="art05"] { --still-image: url("bg/art05.png"); }
+.start-wallpaper-still[data-wallpaper-still="art06"] { --still-image: url("bg/art06.png"); }
+.start-wallpaper-still[data-wallpaper-still="art07"] { --still-image: url("bg/art07.png"); }
+.start-wallpaper-still[data-wallpaper-still="art08"] { --still-image: url("bg/art08.png"); }
+.start-wallpaper-still[data-wallpaper-still="art09"] { --still-image: url("bg/art09.webp"); }
+.start-wallpaper-still[data-wallpaper-still="art10"] { --still-image: url("bg/art10.webp"); }
+.start-wallpaper-still[data-wallpaper-still] {
+  background-image: var(--start-wallpaper-overlay), var(--still-image, url("bg/archimedes-night.png"));
+}
+.start-wallpaper-still[data-wallpaper-still="dusk"],
+.start-wallpaper-still[data-wallpaper-still="night"],
+.start-wallpaper-still[data-wallpaper-still="art01"],
+.start-wallpaper-still[data-wallpaper-still="art04"],
+.start-wallpaper-still[data-wallpaper-still="art05"] {
+  --start-wallpaper-overlay: var(--start-wallpaper-evening-overlay);
+}
+
+/* Static wallpaper picker: a radiogroup of image thumbnails. Photo tiles carry
+   their Unsplash photographer credit, atelier tiles their artwork name, and the
+   four archimedes phases stay labelled. */
+.wallpaper-gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(116px, 1fr));
+  gap: 10px;
+  margin-top: 6px;
+}
+.wallpaper-tile {
+  position: relative;
+  display: block;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: none;
+  color: #fff;
+  cursor: var(--cursor-pointer);
+  overflow: hidden;
+  aspect-ratio: 16 / 10;
+}
+.wallpaper-tile img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.wallpaper-tile-label {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 14px 8px 6px;
+  font-size: 11px;
+  line-height: 1.25;
+  text-align: left;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.74) 100%);
+}
+.wallpaper-tile[aria-checked="true"] {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 1px var(--accent);
+}
+.wallpaper-tile:focus-visible {
+  outline: 1px solid var(--text-dim);
+  outline-offset: 2px;
+}
+.wallpaper-gallery-hint {
+  margin: 8px 0 0;
+  font-size: 11px;
+  color: var(--text-dim);
+}
+
 .about-build-details { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 24px; margin: 0 0 20px; }
 .about-build-details dt { color: var(--text-dim); font-size: 12px; margin-bottom: 5px; }
 .about-build-details dd { margin: 0; font-size: 14px; overflow-wrap: anywhere; }
@@ -4230,3 +4493,22 @@ body[data-layout="shelf"] #layoutShelf { display: grid; }
 .ob-quiet-island { display: block; width: 100%; height: auto; }
 .ob-content .ob-island-hint { margin: 14px 0 24px; text-align: center; font-size: 12px; }
 .ob-island-hint .ob-kbd { color: var(--text); }
+
+/* QR sheet: a quiet card holding the code with the address beneath. The white
+   canvas is deliberate - scanners need a light quiet zone even in dark themes. */
+.qr-subtitle { margin: 0 0 22px; color: var(--text-dim); font-size: 13px; }
+.qr-layout { display: flex; flex-wrap: wrap; align-items: center; gap: 28px 36px; }
+.qr-canvas {
+  width: 260px;
+  height: 260px;
+  padding: 18px;
+  background: #fff;
+  border-radius: 18px;
+  box-shadow: 0 18px 50px -24px rgba(14, 14, 14, 0.45);
+  box-sizing: border-box;
+}
+.qr-canvas svg { display: block; width: 100%; height: 100%; }
+.qr-meta { display: flex; flex-direction: column; gap: 8px; min-width: 0; max-width: 380px; }
+.qr-host { margin: 0; font-size: 15px; font-weight: 600; overflow-wrap: anywhere; }
+.qr-url { margin: 0; font-size: 12px; color: var(--text-dim); overflow-wrap: anywhere; }
+.qr-meta button { align-self: flex-start; margin-top: 6px; }

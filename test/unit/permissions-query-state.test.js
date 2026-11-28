@@ -63,7 +63,7 @@ test('mediaQueryState refuses everything outside its narrow contract', () => {
 
   // Origins that can never be prompted are truthfully denied, not 'prompt'.
   assert.equal(mediaQueryState(session, 'file:///tmp/page.html', 'audio'), 'denied');
-  assert.equal(mediaQueryState(session, 'blanc://newtab/', 'audio'), 'denied');
+  assert.equal(mediaQueryState(session, 'gupta://newtab/', 'audio'), 'denied');
   assert.equal(mediaQueryState(session, 'not a url', 'audio'), 'denied');
 
   // Unknown media types and unregistered sessions answer null — the caller

@@ -123,7 +123,7 @@ try {
       if (response.ok) {
         const candidate = await response.json();
         const urls = candidate.map((target) => target.url);
-        if (urls.includes('blanc-chrome://index/') && urls.some((url) => url.startsWith('blanc://newtab/'))) {
+        if (urls.includes('gupta-chrome://index/') && urls.some((url) => url.startsWith('gupta://newtab/'))) {
           targets = candidate;
           break;
         }
@@ -135,7 +135,7 @@ try {
   }
 
   if (!targets) throw new Error('AppImage did not expose Blanc chrome and new-tab targets within 60s');
-  const newTab = targets.find((target) => target.url.startsWith('blanc://newtab/'));
+  const newTab = targets.find((target) => target.url.startsWith('gupta://newtab/'));
   const versionMarker = await readVersionMarker(newTab.webSocketDebuggerUrl);
   if (versionMarker !== `v${expectedVersion}`) {
     throw new Error(`new-tab version marker was ${JSON.stringify(versionMarker)}, expected v${expectedVersion}`);

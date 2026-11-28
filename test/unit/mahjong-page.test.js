@@ -177,7 +177,7 @@ test('winds and dragons unite all motif and compass-seal designs at their intend
   assert.match(controller, /const motif = variant === 'seal' \? t\('mahjong\.tile\.motif\.compass'\) : WIND_MOTIFS\[id\];/);
   assert.equal(english('mahjong.tile.windEast'), 'east wind, {motif}');
   assert.match(controller, /const DRAGON_MOTIFS = \{\s*c: t\('mahjong\.tile\.motif\.flame'\), f: t\('mahjong\.tile\.motif\.flourish'\), p: t\('mahjong\.tile\.motif\.blancMark'\),/);
-  assert.equal(english('mahjong.tile.motif.blancMark'), 'Blanc mark');
+  assert.equal(english('mahjong.tile.motif.blancMark'), 'Gupta mark');
   assert.match(controller, /const motif = variant === 'seal' \? t\('mahjong\.tile\.motif\.seal'\) : DRAGON_MOTIFS\[id\];/);
 
   const expected = new Map([
@@ -472,8 +472,8 @@ test('layout-card hover and focus preserve readable lacquer text colors', () => 
 });
 
 test('Mahjong launches from a separate footer link and owns its game URL', () => {
-  assert.match(newtabHtml, /id="mahjongLink" href="blanc:\/\/mahjong\/" target="_blank"/);
-  assert.match(newtab, /'blanc:\/\/mahjong\/\?private=1'/);
+  assert.match(newtabHtml, /id="mahjongLink" href="gupta:\/\/mahjong\/" target="_blank"/);
+  assert.match(newtab, /'gupta:\/\/mahjong\/\?private=1'/);
   assert.match(controller, /S\.forkGameId\(\{ href: location\.href, history/);
   assert.doesNotMatch(newtabHtml, /mahjongFrame|mahjongFooterToggle|<iframe/);
   assert.doesNotMatch(controller, /postMessage|embedActive/);

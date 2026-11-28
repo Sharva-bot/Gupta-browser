@@ -398,8 +398,8 @@ test('binding transitions never mutate their input', () => {
 // all skip them, so "bound ⇒ safe" is false whenever a private page is open.
 // ---------------------------------------------------------------------------
 
-const blank = 'blanc://newtab/';
-const privateBlank = 'blanc://newtab/?private=1';
+const blank = 'gupta://newtab/';
+const privateBlank = 'gupta://newtab/?private=1';
 
 test('scratchSwitchNeedsGuard: a BOUND window is unguarded only when every tab is persistable', () => {
   assert.equal(

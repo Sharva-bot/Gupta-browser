@@ -27,7 +27,7 @@ async function download({ url, apiKey }) {
     calls.push({ href, init });
     if (href.startsWith('https://api.github.com/')) {
       return Response.json({
-        assets: [{ name: 'Blanc-Setup-1.9.1.exe', browser_download_url: 'https://downloads.test/blanc.exe' }],
+        assets: [{ name: 'Gupta-Setup-1.9.1.exe', browser_download_url: 'https://downloads.test/Gupta.exe' }],
       });
     }
     return new Response(null, { status: 202 });
@@ -54,7 +54,7 @@ test('a consent-forwarded oppref queues one privacy-bounded OpenAI conversion', 
   });
 
   assert.equal(response.status, 302);
-  assert.equal(response.headers.get('Location'), 'https://downloads.test/blanc.exe');
+  assert.equal(response.headers.get('Location'), 'https://downloads.test/Gupta.exe');
 
   const call = calls.find(({ href }) => href.startsWith('https://bzr.openai.com/v1/events?pid='));
   assert.ok(call, 'the Conversions API request is queued');

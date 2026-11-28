@@ -3,7 +3,7 @@ const { execFile } = require('node:child_process');
 const { extractCommonName, runAuthenticodeSignature } = require('./updater-signature');
 
 const MAC_TEAM_ID = 'XYGUCY4498';
-const MAC_BUNDLE_ID = 'me.bnfy.bowser';
+const MAC_BUNDLE_ID = 'com.sharva.gupta';
 const MAC_PUBLISHER = 'Developer ID Application: Anthony Loria (XYGUCY4498)';
 const WINDOWS_PUBLISHER = 'Bananify Creative';
 

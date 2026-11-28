@@ -25,10 +25,10 @@ test('site state covers secure, certificate failure, insecure, local, internal, 
   assert.equal(buildSiteInfo('https://example.com/').state, 'secure');
   assert.equal(buildSiteInfo('http://example.com/').state, 'insecure');
   assert.equal(buildSiteInfo('http://localhost:8080/').state, 'local');
-  assert.equal(buildSiteInfo('blanc://newtab/').state, 'internal');
+  assert.equal(buildSiteInfo('gupta://newtab/').state, 'internal');
   assert.equal(buildSiteInfo('file:///tmp/test').state, 'neutral');
   assert.equal(buildSiteInfo('not a url').state, 'neutral');
-  const failed = buildSiteInfo('blanc://error/', {
+  const failed = buildSiteInfo('gupta://error/', {
     certificateError: { url: 'https://bad.test/', error: 'net::ERR_CERT_AUTHORITY_INVALID' },
   });
   assert.equal(failed.state, 'certificate-error');
@@ -83,7 +83,7 @@ test('site info reports a document loaded past a certificate warning', () => {
   assert.equal(info.state, 'certificate-exception');
   assert.equal(info.title, 'Not secure');
   assert.equal(info.summary,
-    'You chose to continue even though this site’s certificate isn’t trusted. Blanc will warn you again after it restarts.');
+    'You chose to continue even though this site’s certificate isn’t trusted. Gupta will warn you again after it restarts.');
   assert.deepEqual(info.certificate, certificate);
   const errored = buildSiteInfo('https://nas.home.arpa:8006/', {
     certificateError: { url: 'https://nas.home.arpa:8006/', error: 'net::ERR_CERT_AUTHORITY_INVALID', certificate },

@@ -1,6 +1,6 @@
 'use strict';
 
-// D1 (owner, 2026-09-26): keyboard focus on blanc:// pages is one 1px ring in
+// D1 (owner, 2026-09-26): keyboard focus on gupta:// pages is one 1px ring in
 // --text-dim. Mahjong keeps its own rings in mahjong.css, which this test
 // deliberately does not read. Selection rings (a chosen app icon, an open
 // menu) are state, not focus, and live in selectors without :focus.
@@ -22,7 +22,7 @@ const widthPx = (body) => {
   return Number(declared.match(/(\d+(?:\.\d+)?)px/)?.[1] ?? NaN);
 };
 
-test('every focus outline on blanc:// pages is a hairline', () => {
+test('every focus outline on gupta:// pages is a hairline', () => {
   const focus = rules.filter((rule) => /:focus/.test(rule.selector) && widthPx(rule.body) !== null);
   assert.ok(focus.length >= 5, 'expected the page focus rules — update this test');
   const thick = focus.filter((rule) => !(widthPx(rule.body) <= 1))

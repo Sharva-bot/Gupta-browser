@@ -26,7 +26,7 @@ try {
   });
   if (process.argv.includes('--reopened-window')) {
     assert.equal(process.platform, 'darwin', 'Dock reopen regression runs on macOS');
-    await waitForValue(async () => (await app.windows()).some((p) => p.url() === 'blanc://newtab/'), Boolean, 'initial recovery window');
+    await waitForValue(async () => (await app.windows()).some((p) => p.url() === 'gupta://newtab/'), Boolean, 'initial recovery window');
     const closedId = await app.evaluate(({ BrowserWindow }) => {
       const window = BrowserWindow.getAllWindows()[0];
       const id = window.id;
@@ -37,7 +37,7 @@ try {
     await app.evaluate(({ app }) => app.emit('activate'));
     await waitForValue(() => callTestHook(app, 'windowRuntimes'), (rows) => rows.some((rt) => rt.id === 'primary' && rt.tabs.length > 0), 'primary window reopened before recovery choice');
   }
-  const page = await waitForValue(async () => (await app.windows()).find((p) => p.url() === 'blanc://newtab/'), Boolean, 'recovery page');
+  const page = await waitForValue(async () => (await app.windows()).find((p) => p.url() === 'gupta://newtab/'), Boolean, 'recovery page');
   await page.waitForFunction(() => window.bowserPages?.start);
   await waitForValue(() => page.evaluate(async () => (await window.bowserPages.start.data()).recovery?.required), Boolean, 'recovery pending');
   const url = 'https://example.test/from-email';
@@ -62,7 +62,7 @@ try {
   const recovery = await page.evaluate(async () => (await window.bowserPages.start.data()).recovery);
   for (const phase of ['initializing', 'failed']) {
     await app.evaluate(({ webContents }, phase) => {
-      webContents.getAllWebContents().find((wc) => wc.getURL() === 'blanc://newtab/')
+      webContents.getAllWebContents().find((wc) => wc.getURL() === 'gupta://newtab/')
         .send('pages:start:status', { startup: { phase, attempt: 1, error: 'test failure' }, recovery: { required: false } });
     }, phase);
     await page.waitForFunction((phase) => document.getElementById('startupTitle').textContent ===
@@ -74,7 +74,7 @@ try {
     }
   }
   await app.evaluate(({ webContents }, recovery) => {
-    webContents.getAllWebContents().find((wc) => wc.getURL() === 'blanc://newtab/')
+    webContents.getAllWebContents().find((wc) => wc.getURL() === 'gupta://newtab/')
       .send('pages:start:status', { recovery });
   }, recovery);
   if (process.env.BLANC_STARTUP_LAYOUT_SCREENSHOT) {
@@ -86,7 +86,7 @@ try {
   assert.equal(restored.tabs.some((tab) => tab.url === 'https://example.test/saved'), true);
   // Distinguish this page from the temporary startup tab retained briefly by
   // Reopen Closed Tab, which can still appear in Electron's page inventory.
-  const readyUrl = 'blanc://newtab/?startup-layout-check=1';
+  const readyUrl = 'gupta://newtab/?startup-layout-check=1';
   await callTestHook(app, 'openTabInWindow', ['primary', readyUrl]);
   const readyPage = await waitForValue(async () => (await app.windows()).find((p) => p.url() === readyUrl), Boolean, 'ready new tab');
   await readyPage.waitForFunction(() => document.getElementById('startDate')?.textContent);

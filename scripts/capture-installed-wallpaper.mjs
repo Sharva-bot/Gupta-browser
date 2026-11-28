@@ -69,7 +69,7 @@ function seedProfile(profile, theme) {
     entries: favorites.map(([, url, title], index) => ({ url, title, visitedAt: now - (index + 1) * 600_000 })),
     siteIcons: [],
   });
-  const urls = ['blanc://newtab/'];
+  const urls = ['gupta://newtab/'];
   const entry = { id: 'primary', profileId: 'default', workspaceId: null, urls, activeIndex: 0, groups: [], groupIds: [null], pinned: [false], meta: [{ title: 'Start Page', favicon: null }] };
   writeJson('session', { version: 2, activeWindowId: entry.id, windows: [entry], urls, activeIndex: 0, groups: [], groupIds: [null], pinned: [false] });
 }
@@ -90,9 +90,9 @@ async function captureTheme(theme) {
       for (const page of app.pages()) if (!page.isClosed() && await predicate(page).catch(() => false)) return page;
       return null;
     }, Boolean, label);
-    const chrome = await findPage(async (page) => page.url().startsWith('blanc-chrome://')
+    const chrome = await findPage(async (page) => page.url().startsWith('gupta-chrome://')
       && await page.evaluate(() => typeof window.browserAPI?.openPage === 'function'), 'Blanc chrome document did not appear');
-    const start = await findPage(async (page) => page.url().startsWith('blanc://newtab/'), 'Start Page did not restore');
+    const start = await findPage(async (page) => page.url().startsWith('gupta://newtab/'), 'Start Page did not restore');
 
     // Capture-only clock fixture: today's date at the top of the sample hour
     // stored in this origin's localStorage, set before each reload.

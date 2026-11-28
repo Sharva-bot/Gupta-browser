@@ -11,12 +11,12 @@ import { promisify } from 'node:util';
 
 export const run = promisify(execFile);
 
-/** The installed Blanc.app, asserted to be the expected public version. */
+/** The installed Gupta.app, asserted to be the expected public version. */
 export async function installedBlanc(expectedVersion) {
   if (process.platform !== 'darwin') throw new Error('The installed-public capture helpers currently require macOS.');
-  const executablePath = path.resolve(process.env.BLANC_PACKAGED_EXECUTABLE || '/Applications/Blanc.app/Contents/MacOS/Blanc');
+  const executablePath = path.resolve(process.env.BLANC_PACKAGED_EXECUTABLE || '/Applications/Gupta.app/Contents/MacOS/Blanc');
   const appPath = executablePath.slice(0, executablePath.lastIndexOf('.app/') + 4);
-  assert.ok(fs.existsSync(executablePath) && appPath.endsWith('.app'), 'An installed Blanc.app executable is required.');
+  assert.ok(fs.existsSync(executablePath) && appPath.endsWith('.app'), 'An installed Gupta.app executable is required.');
   const plist = path.join(appPath, 'Contents/Info.plist');
   const read = async (key) => (await run('/usr/libexec/PlistBuddy', ['-c', `Print :${key}`, plist])).stdout.trim();
   const version = await read('CFBundleShortVersionString');

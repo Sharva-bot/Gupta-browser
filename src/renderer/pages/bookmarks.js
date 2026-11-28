@@ -10,10 +10,10 @@
   const browserFindBtn = document.getElementById('browserFindBtn');
 
   // This stays inside the existing utility sheet. Main's will-navigate guard
-  // permits only allowlisted blanc:// utility pages and updates the sheet's
+  // permits only allowlisted gupta:// utility pages and updates the sheet's
   // owned URL before this document is replaced.
   bringTabsBtn.addEventListener('click', () => {
-    window.location.href = 'blanc://tab-import/';
+    window.location.href = 'gupta://tab-import/';
   });
 
   // Two counts, so up to two sentences: a message holds at most one plural.

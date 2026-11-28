@@ -16,15 +16,15 @@ test('persistableEntries: private and url-less tabs drop; error urls unwrap; loc
     tab(),
     tab({ id: 't2', private: true }),
     tab({ id: 't3', url: '' }),
-    tab({ id: 't4', url: 'blanc://error/?url=' + encodeURIComponent('https://fail.example/') }),
+    tab({ id: 't4', url: 'gupta://error/?url=' + encodeURIComponent('https://fail.example/') }),
     tab({ id: 't5', url: 'file:///Users/me/doc.html' }),
-    tab({ id: 't6', url: 'blanc://settings/' }),
+    tab({ id: 't6', url: 'gupta://settings/' }),
   ]);
   assert.deepEqual(entries.map((e) => e.id), ['t1', 't4', 't5', 't6']);
   assert.equal(entries[1].url, 'https://fail.example/');
-  // session.json keeps file:// and blanc:// — portability is the sync filter's job
+  // session.json keeps file:// and gupta:// — portability is the sync filter's job
   assert.equal(entries[2].url, 'file:///Users/me/doc.html');
-  assert.equal(entries[3].url, 'blanc://settings/');
+  assert.equal(entries[3].url, 'gupta://settings/');
 });
 
 test('persistableEntries keeps id/groupId/pinned aligned per entry', () => {
@@ -43,12 +43,12 @@ test('syncSnapshot: http(s)-only, url-length skip, title truncation, private exc
   const snap = syncSnapshot([
     tab({ title: 'x'.repeat(500), favicon: 'https://a.example/icon.svg' }),
     tab({ id: 'b', url: 'file:///etc/hosts' }),
-    tab({ id: 'c', url: 'blanc://settings/' }),
+    tab({ id: 'c', url: 'gupta://settings/' }),
     tab({ id: 'd', private: true }),
     tab({ id: 'e', url: 'https://long.example/' + 'p'.repeat(2100) }),
     tab({
       id: 'f',
-      url: 'blanc://error/?url=' + encodeURIComponent('https://fail.example/'),
+      url: 'gupta://error/?url=' + encodeURIComponent('https://fail.example/'),
       favicon: 'javascript:alert(1)',
     }),
   ], []);
@@ -88,7 +88,7 @@ test('sessionTabMeta carries a title and an allow-listed favicon, both bounded',
 
 test('sessionTabMeta persists an EMPTY title for a tab sitting on our error page', () => {
   const meta = sessionTabMeta(tab({
-    url: 'blanc://error/?url=' + encodeURIComponent('https://fail.example/'),
+    url: 'gupta://error/?url=' + encodeURIComponent('https://fail.example/'),
     title: 'This page did not load',
   }));
   assert.deepEqual(meta, { title: '', favicon: null },

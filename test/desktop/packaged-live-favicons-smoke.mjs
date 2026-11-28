@@ -9,7 +9,7 @@ import process from 'node:process';
 import { launchPackagedOverCdp } from './support/packaged-cdp.mjs';
 
 const defaultExecutable = process.platform === 'darwin'
-  ? path.resolve('dist/mac-arm64/Blanc.app/Contents/MacOS/Blanc')
+  ? path.resolve('dist/mac-arm64/Gupta.app/Contents/MacOS/Blanc')
   : null;
 const executablePath = process.env.BLANC_PACKAGED_EXECUTABLE || defaultExecutable;
 if (!executablePath || !fs.existsSync(executablePath)) {
@@ -162,7 +162,7 @@ const runBatch = async (batch, batchIndex) => {
     });
 
     const readTabs = async () => {
-      const chrome = app.pages().find((page) => page.url() === 'blanc-chrome://index/');
+      const chrome = app.pages().find((page) => page.url() === 'gupta-chrome://index/');
       return chrome ? chrome.evaluate(() => window.browserAPI.getAllTabs()) : null;
     };
     const deadline = Date.now() + 90_000;
@@ -256,7 +256,7 @@ const runBrandQualityCanary = async () => {
     let matched = false;
     while (Date.now() < deadline && !matched) {
       const page = app.pages().find((candidate) => matchesHost(candidate.url(), 'blanc.day'));
-      const chrome = app.pages().find((candidate) => candidate.url() === 'blanc-chrome://index/');
+      const chrome = app.pages().find((candidate) => candidate.url() === 'gupta-chrome://index/');
       if (page && !expected) {
         expected = await page.evaluate(() => new Promise((resolve) => {
           const img = new Image();

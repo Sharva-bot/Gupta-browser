@@ -9,7 +9,7 @@
 // - http(s) only, no URL credentials, at most MAX_STYLESHEET_URL_LENGTH;
 // - no loopback, private, link-local or other non-public address, checked
 //   on the IP literal or on every address the host resolves to;
-// - the page's blocker (Blanc Blocker or uBO) must allow the stylesheet, so
+// - the page's blocker (Gupta Blocker or uBO) must allow the stylesheet, so
 //   a request it blocked for the page is never fetched here instead;
 // - an isolated in-memory session: no cookies, cache or credentials;
 // - no redirects, a timeout, `text/css` only, and a byte cap;

@@ -370,15 +370,15 @@ test('document-ready retries declared links after an in-flight page event fails'
   assert.deepEqual(calls, ['https://example.com/retry.ico']);
 });
 
-test('clears when leaving or entering an internal blanc:// page', () => {
-  assert.equal(shouldClearFaviconOnNavigate('blanc://newtab/', 'https://www.apple.com/'), true);
-  assert.equal(shouldClearFaviconOnNavigate('https://www.apple.com/', 'blanc://newtab/'), true);
+test('clears when leaving or entering an internal gupta:// page', () => {
+  assert.equal(shouldClearFaviconOnNavigate('gupta://newtab/', 'https://www.apple.com/'), true);
+  assert.equal(shouldClearFaviconOnNavigate('https://www.apple.com/', 'gupta://newtab/'), true);
 });
 
 test('clears between two internal pages (opaque origins are not "same origin")', () => {
-  // blanc:// (and data:/about:) serialize to the opaque origin "null"; two
+  // gupta:// (and data:/about:) serialize to the opaque origin "null"; two
   // different internal pages must not be mistaken for a same-origin nav.
-  assert.equal(shouldClearFaviconOnNavigate('blanc://newtab/', 'blanc://history/'), true);
+  assert.equal(shouldClearFaviconOnNavigate('gupta://newtab/', 'gupta://history/'), true);
   assert.equal(shouldClearFaviconOnNavigate('about:blank', 'data:text/html,x'), true);
 });
 

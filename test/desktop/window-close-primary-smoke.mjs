@@ -115,7 +115,7 @@ try {
 
   // Native ids are allocated in creation order: the primary first.
   const [primaryWindowId] = await app.evaluate(({ BrowserWindow }) => BrowserWindow.getAllWindows()
-    .filter((w) => w.isVisible() && w.webContents.getURL() === 'blanc-chrome://index/')
+    .filter((w) => w.isVisible() && w.webContents.getURL() === 'gupta-chrome://index/')
     .map((w) => w.id).sort((a, b) => a - b));
   await app.evaluate(({ BrowserWindow }, id) => BrowserWindow.fromId(id).close(), primaryWindowId);
   await waitForValue(() => runtimes(app), (rows) => !rows.find((row) => row.id === 'primary')?.attached,

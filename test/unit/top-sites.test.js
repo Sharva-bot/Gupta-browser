@@ -38,7 +38,7 @@ test('top sites collapse visits by hostname and rank count before recency', () =
 
 test('top sites reject non-web and malformed records and use recency for ties', () => {
   const sites = rankTopSites([
-    { url: 'blanc://settings/', title: 'Settings', visitedAt: 100 },
+    { url: 'gupta://settings/', title: 'Settings', visitedAt: 100 },
     { url: 'not a url', title: 'Broken', visitedAt: 100 },
     { url: 'https://newer.example/', title: '', visitedAt: 90 },
     { url: 'https://older.example/', title: 'Older', visitedAt: 80 },

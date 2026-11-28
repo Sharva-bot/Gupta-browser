@@ -88,6 +88,10 @@
     close: '<svg viewBox="0 0 16 16"><path d="M4.75 4.75l6.5 6.5M11.25 4.75l-6.5 6.5"/></svg>',
     minimize: '<svg viewBox="0 0 16 16"><path d="M3.5 8h9"/></svg>',
     maximize: '<svg viewBox="0 0 16 16"><rect x="3.5" y="3.5" width="9" height="9" rx="1"/></svg>',
+    // Top-right favorites shortcut: opens the favorites page.
+    heart: '<svg viewBox="0 0 16 16"><path d="M8 13.25C4.6 11 2.75 8.9 2.75 6.6a2.85 2.85 0 0 1 5.25-1.54A2.85 2.85 0 0 1 13.25 6.6c0 2.3-1.85 4.4-5.25 6.65z"/></svg>',
+    // Quick-ask bot: a robot head with eyes and an antenna.
+    bot: '<svg viewBox="0 0 16 16"><rect x="3" y="5.75" width="10" height="7" rx="2"/><path d="M8 3.2v2.55"/><circle cx="8" cy="2.5" r="1.1"/><circle class="bot-eye" cx="6.1" cy="9.25" r="0.9"/><circle class="bot-eye" cx="9.9" cy="9.25" r="0.9"/></svg>',
   };
 
   // Shared by the downloads button's own glyph and its submerged copy in the
@@ -112,6 +116,29 @@
     // Same cut as the panel row's close (overlay.js ICONS.close) — both mean
     // "close tab". The only ✕ in the pill; see `stop` above.
     close: '<svg viewBox="0 0 16 16"><path d="M4.75 4.75l6.5 6.5M11.25 4.75l-6.5 6.5"/></svg>',
+    // Tab-layout picker: a framed pane with a divider — the shape reads as
+    // "how tabs are arranged" without committing to one of the five layouts.
+    layout: '<svg viewBox="0 0 16 16"><rect x="2.5" y="3" width="11" height="10" rx="1.5"/><path d="M6.75 3v10"/></svg>',
+    // Eyedropper: sampling a pixel from the page below it.
+    eyedropper: '<svg viewBox="0 0 16 16"><path d="M9.6 3.9l2.5 2.5M4.4 11.6l-1 2 2-1 6.1-6.1a1.8 1.8 0 0 0-2.5-2.5L4.4 11.6z"/></svg>',
+    // Letter A: the type-inspection glyph, matching the panel's text controls.
+    font: '<svg viewBox="0 0 16 16"><path d="M4.5 12.5 8 3.5l3.5 9M5.9 9.5h4.2"/></svg>',
+    // Three finder squares and a short module run: the QR sheet's own mark.
+    qr: '<svg viewBox="0 0 16 16"><rect x="2.5" y="2.5" width="3.6" height="3.6" rx="0.6"/><rect x="9.9" y="2.5" width="3.6" height="3.6" rx="0.6"/><rect x="2.5" y="9.9" width="3.6" height="3.6" rx="0.6"/><path d="M9.9 9.9h1.6v1.6H9.9zM12.4 12.4h1.1M9.9 13.5h1.6M13.5 9.9v1.6"/></svg>',
+    // A small calculator: display strip over a two-by-two keypad.
+    calculator: '<svg viewBox="0 0 16 16"><rect x="3.2" y="1.9" width="9.6" height="12.2" rx="1.6"/><path d="M5.2 4.7h5.6M5.4 8h1.2M9.4 8h1.2M5.4 11.2h1.2M9.4 11.2h1.2"/></svg>',
+    // A play triangle in a ring: the now-playing card's own mark.
+    media: '<svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="5.6"/><path d="M6.8 5.5 11 8l-4.2 2.5z"/></svg>',
+    // A checklist page: the todo list's own mark.
+    todos: '<svg viewBox="0 0 16 16"><rect x="3" y="2.5" width="10" height="11" rx="1.6"/><path d="m5.4 6.2 1 1 1.8-1.9M9.7 6.2h1.8M5.5 10.4h5.8"/></svg>',
+    // A framed picture with a sun and hills: the local image editor's mark.
+    image: '<svg viewBox="0 0 16 16"><rect x="2.4" y="3" width="11.2" height="10" rx="1.6"/><circle cx="6" cy="6.4" r="1.1"/><path d="m3.2 11.6 3-3 2.2 2.2 2.1-2.1 2.4 2.4"/></svg>',
+    // A clock face: the alarm mark.
+    alarm: '<svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="5.6"/><path d="M8 4.6V8l2.1 1.4"/></svg>',
+    // A globe: the world clock's mark.
+    globe: '<svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="5.6"/><path d="M2.5 8h11M8 2.4c1.8 2 1.8 9.2 0 11.2M8 2.4c-1.8 2-1.8 9.2 0 11.2"/></svg>',
+    // Sun behind a cloud: the weather mark.
+    weather: '<svg viewBox="0 0 16 16"><circle cx="5.8" cy="5.8" r="2.4"/><path d="M3.2 12.2h8a2 2 0 0 0 .2-4 3 3 0 0 0-5.6-1"/></svg>',
   };
 
   /** A quiet icon button for the pill. stopPropagation keeps a click on the
@@ -155,7 +182,38 @@
     if (state.activeTabId) window.browserAPI.closeTab(state.activeTabId);
   });
   closeBtn.classList.add('pill-close');
-  pillActions.append(reloadBtn, favoriteBtn, closeBtn);
+  // The layout picker belongs in the pill so the five tab layouts are reachable
+  // from the chrome itself, not just Settings or the Window menu. It opens a
+  // native radio menu (main owns the list); the title tracks the active layout.
+  const layoutBtn = pillButton('layout', blancI18n.t('menu.tabLayout'), async () => {
+    const rect = layoutBtn.getBoundingClientRect();
+    await window.browserAPI.openLayoutMenu({ x: rect.left, y: rect.bottom });
+  });
+  layoutBtn.id = 'pillLayout';
+  // Page inspectors: the eyedropper copies a sampled color, the A copies the
+  // font family. Both act on the active site and no-op on app surfaces, so
+  // their disabled state rides the tab render pass below.
+  const pickColorBtn = pillButton('eyedropper', blancI18n.t('pill.pickColor'), () => window.browserAPI.pickPageColor());
+  pickColorBtn.id = 'pillPickColor';
+  const identifyFontBtn = pillButton('font', blancI18n.t('pill.identifyFont'), () => window.browserAPI.identifyPageFont());
+  identifyFontBtn.id = 'pillIdentifyFont';
+  const qrBtn = pillButton('qr', blancI18n.t('pill.qr'), () => window.browserAPI.showPageQr());
+  qrBtn.id = 'pillQr';
+  const calculatorBtn = pillButton('calculator', blancI18n.t('pill.calculator'), () => window.browserAPI.openPage('calculator'));
+  calculatorBtn.id = 'pillCalculator';
+  const mediaBtn = pillButton('media', blancI18n.t('media.title'), () => window.browserAPI.openMediaPopup());
+  mediaBtn.id = 'pillMedia';
+  const todosBtn = pillButton('todos', blancI18n.t('pill.todos'), () => window.browserAPI.openPage('todos'));
+  todosBtn.id = 'pillTodos';
+  const imageBtn = pillButton('image', blancI18n.t('menu.openImage'), () => window.browserAPI.openImage());
+  imageBtn.id = 'pillImage';
+  const alarmBtn = pillButton('alarm', blancI18n.t('pill.alarms'), () => window.browserAPI.openPage('alarms'));
+  alarmBtn.id = 'pillAlarms';
+  const worldBtn = pillButton('globe', blancI18n.t('pill.worldClock'), () => window.browserAPI.openPage('worldclock'));
+  worldBtn.id = 'pillWorldClock';
+  const weatherBtn = pillButton('weather', blancI18n.t('pill.weather'), () => window.browserAPI.openPage('weather'));
+  weatherBtn.id = 'pillWeather';
+  pillActions.append(pickColorBtn, identifyFontBtn, qrBtn, calculatorBtn, mediaBtn, todosBtn, imageBtn, alarmBtn, worldBtn, weatherBtn, layoutBtn, reloadBtn, favoriteBtn, closeBtn);
 
   let downloadState = { active: 0, hasRecent: false, receivedBytes: 0, totalBytes: 0 };
   const downloadsBtn = pillButton('download', blancI18n.t('pill.downloads'), () => {
@@ -296,6 +354,8 @@
       return b;
     };
     windowControls.append(
+      mk(ICONS.heart, blancI18n.t('menu.showFavorites'), () => window.browserAPI.openPage('bookmarks')),
+      mk(ICONS.bot, blancI18n.t('assistant.open'), () => window.browserAPI.openAssistantPopup()),
       mk(ICONS.minimize, blancI18n.t('window.minimize'), () => window.browserAPI.minimizeWindow()),
       mk(ICONS.maximize, blancI18n.t('window.maximize'), () => window.browserAPI.maximizeWindow()),
       mk(ICONS.close, blancI18n.t('window.close'), () => window.browserAPI.closeWindow(), 'close-btn')
@@ -324,10 +384,10 @@
   /** Short label for a tab's location: host for web pages, page name for
    * internal ones, empty for a blank new tab. */
   function tabDomain(tab) {
-    if (!tab?.url || tab.url.startsWith('blanc://newtab')) return '';
+    if (!tab?.url || tab.url.startsWith('gupta://newtab')) return '';
     try {
       const u = new URL(viewSourceTarget(tab.url) ?? tab.url);
-      return u.protocol === 'blanc:' ? `blanc://${u.host}` : u.host;
+      return u.protocol === 'gupta:' ? `gupta://${u.host}` : u.host;
     } catch {
       return tab.url;
     }
@@ -374,7 +434,7 @@
     el.style.backgroundImage = '';
     el.textContent = '';
     if (!tab || tab.isLoading) return;
-    if (tab.url.startsWith('blanc://')) {
+    if (tab.url.startsWith('gupta://')) {
       // CSS supplies the reviewed internal-page artwork consistently across
       // the resting pill, glance picker, overlay rows, and dot peeks.
       el.classList.add('internal');
@@ -604,12 +664,15 @@
         loading: t.isLoading,
         private: t.private,
         title: t.title || 'untitled',
+        // Group color changes (a context-menu recolor) must rebuild the row
+        // too — the dot wears the group's color hairline.
+        color: state.groups.find((g) => g.id === t.groupId)?.color ?? null,
         // While loading, setFavicon deliberately ignores both URL and favicon;
         // omit them here too so an irrelevant favicon event cannot churn the
         // row before the loading state changes.
         favicon: t.isLoading
           ? 'loading'
-          : t.url?.startsWith('blanc://')
+          : t.url?.startsWith('gupta://')
             ? 'internal'
             : t.favicon || 'fallback',
       })),
@@ -623,11 +686,16 @@
     // Stable identity lets trusted chrome tests and future focus restoration
     // address a dot without relying on page titles, which are not unique.
     dot.dataset.tabId = t.id;
+    // Group identity on the resting pill: a colored hairline under the dot,
+    // colored by the group's palette id (null = plain). Rendered as a class
+    // so styles.css owns every color value.
+    const groupColor = t.groupId ? state.groups.find((g) => g.id === t.groupId)?.color ?? null : null;
     dot.className =
       'island-dot' +
       (t.id === state.activeTabId ? ' active' : '') +
       (t.isLoading ? ' loading' : '') +
-      (t.private ? ' private' : '');
+      (t.private ? ' private' : '') +
+      (groupColor ? ` group-${groupColor}` : '');
     const dotTitle = t.title || blancI18n.t('tab.untitled');
     dot.title = dotTitle;
     // A tab title is page data, not interface copy (pseudo-locale sweep).
@@ -646,8 +714,39 @@
       e.stopPropagation(); // switch without expanding
       window.browserAPI.switchTab(t.id);
     });
+    // Drag one pill dot onto another → native group menu (New group,
+    // every named group, removal). Plain HTML5 drag channels only the
+    // source's id; the drop target carries its own.
+    dot.draggable = true;
+    dot.addEventListener('dragstart', () => {
+      dotDraggingId = t.id;
+      dot.classList.add('dragging');
+    });
+    dot.addEventListener('dragend', () => { dotDraggingId = null; });
     return dot;
   }
+
+  let dotDraggingId = null;
+  // One listener set on the dot row itself (not per dot): it survives the
+  // re-renders replaceChildren performs and resolves the drop target from
+  // below the cursor, so the dragged dot can simply ask for its sibling.
+  pillDots.addEventListener('dragover', (e) => {
+    if (dotDraggingId == null) return;
+    if (e.target.closest?.('.island-dot')) {
+      e.preventDefault();
+      e.dataTransfer.dropEffect = 'move';
+    }
+  });
+  pillDots.addEventListener('drop', (e) => {
+    if (dotDraggingId == null) return;
+    e.preventDefault();
+    const target = e.target.closest?.('.island-dot');
+    const id = dotDraggingId;
+    dotDraggingId = null;
+    if (!target || String(target.dataset.tabId) === String(id)) return;
+    window.browserAPI.showDropGroupMenu({ sourceId: Number(id), targetId: Number(target.dataset.tabId), point: { x: e.clientX, y: e.clientY } });
+  });
+  pillDots.addEventListener('dragend', () => { dotDraggingId = null; });
 
   // ---- Blanc Spaces mark (F41) ----
   // The strip reads the same projection as the Spaces menu and only draws the
@@ -757,12 +856,30 @@
     window.browserAPI.openSpacesMenu({ ...spacesAnchor(), closing });
   });
 
+  const LAYOUT_LABEL_KEYS = {
+    island: 'menu.layoutIsland',
+    vertical: 'menu.layoutVertical',
+    flyout: 'menu.layoutFlyout',
+    drawer: 'menu.layoutDrawer',
+    cards: 'menu.layoutCards',
+  };
+
+  function renderLayoutButton() {
+    const layout = LAYOUT_LABEL_KEYS[state.tabLayout] ? state.tabLayout : 'island';
+    layoutBtn.dataset.layout = layout;
+    const beta = layout === 'vertical' ? '' : ` (${blancI18n.t('settings.general.betaBadge')})`;
+    const title = `${blancI18n.t('menu.tabLayout')} · ${blancI18n.t(LAYOUT_LABEL_KEYS[layout])}${beta}`;
+    layoutBtn.title = title;
+    layoutBtn.setAttribute('aria-label', title);
+  }
+
   function render() {
     requestAnimationFrame(() => reportIslandRect());
     // The rail is a presentation of this same trusted payload, not another
     // tab store. Its module also applies the layout attribute/width used to
     // center the resting Island over the remaining website pane.
     window.blancVerticalTabs?.render(state);
+    renderLayoutButton();
 
     const tab = activeTab();
 
@@ -779,10 +896,15 @@
     // no downloads would never re-evaluate it.
     closeBtn.hidden = !state.tabs.length;
 
-    // Favorites only apply to real web pages (blanc:// and private tabs are
+    // Favorites only apply to real web pages (gupta:// and private tabs are
     // no-ops in main), so mirror the overlay and disable the heart otherwise.
     const favoritable = /^https?:\/\//.test(tab?.url || '');
     favoriteBtn.disabled = !favoritable;
+    // Same gate as main's isInspectablePage: http(s) and file pages only.
+    const inspectable = /^(https?|file):\/\//.test(tab?.url || '');
+    pickColorBtn.disabled = !inspectable;
+    identifyFontBtn.disabled = !inspectable;
+    qrBtn.disabled = !/^https?:\/\//.test(tab?.url || '');
     favoriteBtn.classList.toggle('on', favoritable && !!tab?.bookmarked);
     favoriteBtn.title = tab?.bookmarked ? blancI18n.t('pill.unfavorite') : blancI18n.t('pill.favorite');
 
@@ -1031,6 +1153,7 @@
   // --- State sync ---
   window.browserAPI.onTabsUpdated((payload) => {
     state = payload;
+    window.blancChromeAppearance?.apply(payload);
     render();
   });
   window.browserAPI.onPageTint(({ id, color }) => {

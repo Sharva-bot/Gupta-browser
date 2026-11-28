@@ -300,7 +300,6 @@ From the desktop `DEFAULTS`:
 | `onePasswordEnabled` | `false` | desktop-only boolean; device-local, never synced (F38/D26) |
 | `onePasswordAccount` | `""` | desktop-only account name/id, trimmed and capped at 200 characters; device-local, never synced (F38/D26) |
 | `migrationChecklistDismissed` | `false` | desktop-only boolean set when the moving-in checklist is hidden; device-local, never synced |
-| `patronCalloutDismissedAt` | `0` | desktop-only time (ms) the start page's Patron pill was last closed; it stays hidden for 90 days; device-local, never synced |
 | `syncMigrationCompleted` | `false` | desktop-only boolean set once Sync credentials persist, including for already-enabled profiles; device-local, never synced |
 | `tabImportCompleted` | `false` | desktop-only boolean set after a Bring Your Tabs apply succeeds; device-local, never synced |
 | `usagePing` | `true` | boolean (F21) |
@@ -349,19 +348,14 @@ From the desktop `DEFAULTS`:
   activating a favorite from the surface opens exactly one real tab; utility
   pages wear the Sunrise palette.
 
-## F17 — Patron & app icons
+## F17 — App icons
 
-- macOS Settings offers four Dock colorways: `sunrise` (default),
-  `sunrise-dark`, `paper`, and `ink`. Older ids are retired; any stale or
-  hand-set retired id falls back to `sunrise`.
-- Patron is optional support and unlocks nothing: Blanc Spaces (F41) is free
-  for everyone, and icon variants were never a Patron benefit. Renderers only
-  ever see a derived `patronActive` boolean; the entitlement record stays in
-  main.
-- **Diverges:** purchase rails (D5 — Apple IAP / Play Billing, not Polar, on mobile)
-  and icon-switching mechanism (D6 — clean on iOS, limited on Android).
-- **Acceptance:** A current colorway can be selected; a retired id is rejected
-  even when Patron is active.
+- macOS Settings offers two Dock colorways: `sunrise` (default) and
+  `sunrise-dark`. Older ids are retired; any stale or hand-set retired id falls
+  back to `sunrise`.
+- **Diverges:** icon-switching mechanism (D6 — clean on iOS, limited on Android).
+- **Acceptance:** A current colorway can be selected; a retired id falls back to
+  `sunrise`.
 
 ## F18 — Session persistence & restore
 
@@ -820,13 +814,10 @@ From the desktop `DEFAULTS`:
   Empty feeds remove their section — row, label, and card — except
   Favorites: ledger, shelf, and tally show "Favorite a page with ♥ to pin it
   here" when there are none. Billboard, which shows recent sites, shows no
-  hint. Private start pages show no Patron pill and no blocked counts.
+  hint. Private start pages show no blocked counts.
 - Billboard centres whatever it shows (clock, blocked line, groups, recent
   sites) vertically between the window top and the footer; on a short window
   it stops just below the brand row rather than sliding under it.
-- Non-Patron, non-private start pages show one "Become a Blanc Patron" pill
-  at the end of the footer's left group, on every layout. The × at its end
-  hides it on that device for 90 days, after which it returns.
 - After first run, Personal non-private start pages show one moving-in
   checklist on ledger, billboard, shelf, and tally: a "Finish setup" pill in
   the footer's left group, after the version, whose popover opens upward with

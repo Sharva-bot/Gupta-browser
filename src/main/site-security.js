@@ -193,7 +193,7 @@ function buildSiteInfo(url, {
   if (parsed.protocol === 'http:') {
     return { ...base, state: 'insecure', title: t('siteSecurity.insecure.title'), summary: t('siteSecurity.insecure.summary') };
   }
-  if (parsed.protocol === 'blanc:') {
+  if (parsed.protocol === 'gupta:') {
     return { ...base, state: 'internal', title: t('siteSecurity.internal.title'), summary: t('siteSecurity.internal.summary') };
   }
   return { ...base, state: 'neutral', title: t('siteSecurity.neutral.title'), summary: t('siteSecurity.neutral.summary') };

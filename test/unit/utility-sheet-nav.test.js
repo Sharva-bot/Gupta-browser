@@ -9,12 +9,12 @@ const path = require('node:path');
 const test = require('node:test');
 
 const PAGES = path.join(__dirname, '../../src/renderer/pages');
-const ORDER = ['blanc://settings/', 'blanc://bookmarks/', 'blanc://history/', 'blanc://downloads/'];
+const ORDER = ['gupta://settings/', 'gupta://bookmarks/', 'gupta://history/', 'gupta://downloads/'];
 const CURRENT = {
-  settings: 'blanc://settings/',
-  bookmarks: 'blanc://bookmarks/',
-  history: 'blanc://history/',
-  downloads: 'blanc://downloads/',
+  settings: 'gupta://settings/',
+  bookmarks: 'gupta://bookmarks/',
+  history: 'gupta://history/',
+  downloads: 'gupta://downloads/',
   shortcuts: null,
   'tab-import': null,
 };

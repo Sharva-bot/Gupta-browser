@@ -17,7 +17,7 @@ const { callTestHook } = testHookCall;
 const includePending = process.argv.includes('--include-pending');
 const scope = JSON.parse(fs.readFileSync('copy/i18n-scope.json', 'utf8')).files;
 // Fixed terms, plus file format names, which are the same in every language.
-const allow = ['Blanc', 'Blanc Blocker', 'Blanc Patron', 'Patron', 'uBlock Origin', '1Password', 'JSON', 'Electron', 'Chromium'];
+const allow = ['Blanc', 'Gupta Blocker', 'Blanc Patron', 'Gupta', 'Gupta Blocker', 'Gupta Patron', 'Gupta Spaces', 'Patron', 'uBlock Origin', '1Password', 'JSON', 'Electron', 'Chromium'];
 // Fixed terms by pattern: slash command names are never translated.
 const allowPatterns = [/^\/[a-z0-9][a-z0-9-]*$/];
 
@@ -40,13 +40,13 @@ const permissionPageUrl = `http://127.0.0.1:${server.address().port}/permission`
 const fillSurface = (kind) => async ({ app }) => {
   // The hook returns null where the fill capsule surface is unavailable.
   if (!(await callTestHook(app, 'showFillStatus', [kind]))) return null;
-  const page = await findPage(app, 'blanc-chrome://fill-status/', 'fill capsule');
+  const page = await findPage(app, 'gupta-chrome://fill-status/', 'fill capsule');
   await page.waitForFunction(() => [...document.querySelectorAll('.fill-capsule')].some((el) => !el.hidden));
   return page;
 };
 
 const OVERLAY_FILES = ['src/renderer/overlay.html', 'src/renderer/overlay.js'];
-const overlayPage = (app) => findPage(app, 'blanc-chrome://overlay/', 'overlay');
+const overlayPage = (app) => findPage(app, 'gupta-chrome://overlay/', 'overlay');
 const openPanel = async ({ app, chrome }) => {
   await chrome.locator('#islandPill').click();
   const overlay = await overlayPage(app);
@@ -109,7 +109,7 @@ const NATIVE_MENU_SURFACES = [
       const { activeTabId, tabs } = await callTestHook(app, 'state');
       const other = tabs.find((t) => t.id !== activeTabId && t.groupId) ?? tabs.find((t) => t.id !== activeTabId);
       await chrome.evaluate((id) => { window.__blancCtxRowTabId = id; }, other.id);
-      return rightClick(app, 'blanc-chrome://index/', {});
+      return rightClick(app, 'gupta-chrome://index/', {});
     },
   },
   {
@@ -126,7 +126,7 @@ const NATIVE_MENU_SURFACES = [
         return document.elementFromPoint(point.x, point.y) === el && point;
       })).jsonValue();
       const editFlags = { canUndo: true, canRedo: true, canCut: true, canCopy: true, canPaste: true, canDelete: true, canSelectAll: true };
-      const labels = await rightClick(ctx.app, 'blanc-chrome://overlay/', { isEditable: true, editFlags, ...at });
+      const labels = await rightClick(ctx.app, 'gupta-chrome://overlay/', { isEditable: true, editFlags, ...at });
       await overlay.evaluate(() => window.browserAPI.closeOverlay());
       return labels;
     },
@@ -187,7 +187,7 @@ const NATIVE_DIALOG_SURFACES = [
     await chrome.evaluate((tabId) => window.browserAPI.navigate(tabId, 'zzzblancsweep://test'), id);
   }),
   dialogSurface('import favorites dialog', ['src/main/pages.js'], async ({ app }) => {
-    const page = await findPage(app, 'blanc://newtab/', 'new tab');
+    const page = await findPage(app, 'gupta://newtab/', 'new tab');
     await page.evaluate(() => { window.bowserPages.bookmarks.import(); });
   }),
   // Unnamed passkeys, so every button is interface text. macOS only.
@@ -195,14 +195,14 @@ const NATIVE_DIALOG_SURFACES = [
     session.defaultSession.emit('select-webauthn-account', { preventDefault() {} },
       { relyingPartyId: 'example.com', accounts: [{ credentialId: 'a' }, { credentialId: 'b' }] }, () => {}) || null)),
   dialogSurface('diagnostics export dialog', ['src/main/diagnostics.js'], async ({ app, chrome }) => {
-    await chrome.evaluate(() => window.browserAPI.createTab('blanc://settings/'));
-    const page = await findPage(app, 'blanc://settings', 'settings sheet');
+    await chrome.evaluate(() => window.browserAPI.createTab('gupta://settings/'));
+    const page = await findPage(app, 'gupta://settings', 'settings sheet');
     await page.waitForFunction(() => window.bowserPages?.diagnostics);
     await page.evaluate(() => { window.bowserPages.diagnostics.export(); });
   }),
   // A development build cannot update, so a check says so in a dialog.
   dialogSurface('update check dialog', ['src/main/updater.js'], async ({ app }) => {
-    const page = await findPage(app, 'blanc://settings', 'settings sheet');
+    const page = await findPage(app, 'gupta://settings', 'settings sheet');
     await page.evaluate(() => { window.bowserPages.settings.checkForUpdates(); });
   }),
 ];
@@ -286,7 +286,7 @@ WORKSPACE_SURFACES.push({
     const { items } = await callTestHook(ctx.app, 'workspaceAction', ['list']);
     const overlay = await openIslandPanel(ctx);
     await overlay.evaluate((id) => { window.__blancCtxWorkspaceId = id; }, items[0].id);
-    const labels = await rightClick(ctx.app, 'blanc-chrome://overlay/', {});
+    const labels = await rightClick(ctx.app, 'gupta-chrome://overlay/', {});
     await overlay.evaluate(() => window.browserAPI.closeOverlay());
     return labels;
   },
@@ -295,7 +295,7 @@ WORKSPACE_SURFACES.push({
 // The start page in each layout (with the Customize popover open last), a
 // private start page, and each step of the welcome tour.
 const START_FILES = ['src/renderer/pages/newtab.html', 'src/renderer/pages/newtab.js', 'src/renderer/pages/onboarding.js'];
-const startPage = async (app, url = 'blanc://newtab/') => {
+const startPage = async (app, url = 'gupta://newtab/') => {
   const page = await waitForValue(async () => (await app.windows()).find((p) => p.url() === url), Boolean, url);
   // A page can be found by URL before its body exists.
   await page.waitForFunction(() => document.body?.classList.contains('layout-ready'));
@@ -309,10 +309,10 @@ const startLayout = (layout, { customize = false } = {}) => async ({ app }) => {
   return page;
 };
 const tourStep = (step) => async ({ app, chrome }) => {
-  let page = (await app.windows()).find((p) => p.url().startsWith('blanc://newtab/?tour'));
+  let page = (await app.windows()).find((p) => p.url().startsWith('gupta://newtab/?tour'));
   if (!page) {
-    await chrome.evaluate(() => window.browserAPI.createTab('blanc://newtab/?tour=1'));
-    page = await findPage(app, 'blanc://newtab/?tour', 'welcome tour');
+    await chrome.evaluate(() => window.browserAPI.createTab('gupta://newtab/?tour=1'));
+    page = await findPage(app, 'gupta://newtab/?tour', 'welcome tour');
   }
   await page.locator('#onboardDialog').waitFor({ state: 'visible' });
   // Continue advances without importing or saving; the last step is never finished.
@@ -331,8 +331,8 @@ const START_SURFACES = [
   {
     name: 'start page (private)',
     open: async ({ app }) => {
-      await callTestHook(app, 'openTab', ['blanc://newtab/?private=1', { private: true }]);
-      return startPage(app, 'blanc://newtab/?private=1');
+      await callTestHook(app, 'openTab', ['gupta://newtab/?private=1', { private: true }]);
+      return startPage(app, 'gupta://newtab/?private=1');
     },
   },
   ...[0, 1, 2, 3, 4, 5].map((step) => ({ name: `welcome tour (step ${step + 1})`, open: tourStep(step) })),
@@ -346,7 +346,7 @@ const ERROR_SURFACES = [
     name: 'error page',
     open: async ({ app, chrome }) => {
       await chrome.evaluate(() => window.browserAPI.createTab('https://blanc-sweep.invalid/'));
-      return findPage(app, 'blanc://error/', 'error page');
+      return findPage(app, 'gupta://error/', 'error page');
     },
   },
   {
@@ -355,8 +355,8 @@ const ERROR_SURFACES = [
       const query = new URLSearchParams({ kind: 'certificate', url: 'https://blanc-sweep.invalid/', continue: '1',
         subject: 'blanc-sweep.invalid', issuer: 'Sweep Fixture CA', validTo: String(Date.UTC(2030, 0, 1)) });
       await app.evaluate(({ webContents }, url) => webContents.getAllWebContents()
-        .find((wc) => wc.getURL().startsWith('blanc://error/')).loadURL(url), `blanc://error/?${query}`);
-      const page = await findPage(app, 'blanc://error/?kind=certificate', 'certificate page');
+        .find((wc) => wc.getURL().startsWith('gupta://error/')).loadURL(url), `gupta://error/?${query}`);
+      const page = await findPage(app, 'gupta://error/?kind=certificate', 'certificate page');
       await page.locator('.advanced-toggle').click();
       await page.locator('#continueUnsafe').waitFor({ state: 'visible' });
       return page;
@@ -370,8 +370,8 @@ const SETTINGS_FILES = ['src/renderer/pages/settings.html', 'src/renderer/pages/
   'src/renderer/pages/settings-language-model.js', 'src/renderer/pages/settings-sync-setup-model.js',
   'src/renderer/pages/settings-verify-model.js'];
 const openSettings = async ({ app, chrome }) => {
-  await chrome.evaluate(() => window.browserAPI.createTab('blanc://settings/'));
-  const page = await findPage(app, 'blanc://settings', 'settings sheet');
+  await chrome.evaluate(() => window.browserAPI.createTab('gupta://settings/'));
+  const page = await findPage(app, 'gupta://settings', 'settings sheet');
   await page.waitForFunction(() => {
     const ready = (id) => { const el = document.getElementById(id); return !el || el.children.length > 0; };
     return document.getElementById('trustReceiptList')?.hidden !== true && ready('profilesList') && ready('permissionList');
@@ -406,8 +406,8 @@ const SETTINGS_SURFACES = [
 // empty state, then a favorite filed in a folder with the folder picker open.
 const UTILITY_FILES = ['src/renderer/pages/sheet.js', 'src/renderer/pages/row-icon.js'];
 const openSheet = async ({ app, chrome }, name, ready) => {
-  await chrome.evaluate((url) => window.browserAPI.createTab(url), `blanc://${name}/`);
-  const page = await findPage(app, `blanc://${name}/`, `${name} sheet`);
+  await chrome.evaluate((url) => window.browserAPI.createTab(url), `gupta://${name}/`);
+  const page = await findPage(app, `gupta://${name}/`, `${name} sheet`);
   await page.waitForFunction(ready);
   return page;
 };
@@ -474,12 +474,12 @@ const importStep = (name, ...clicks) => ({
   name,
   files: TAB_IMPORT_FILES,
   open: async (ctx) => {
-    let page = (await ctx.app.windows()).find((p) => p.url().startsWith('blanc://tab-import/'));
+    let page = (await ctx.app.windows()).find((p) => p.url().startsWith('gupta://tab-import/'));
     if (!page) {
       // The page's own route (as /bring-tabs opens it), so main treats it as
       // the window's current sheet when a profile is read.
       await callTestHook(ctx.app, 'openTabImport');
-      page = await findPage(ctx.app, 'blanc://tab-import/', 'Bring Your Tabs');
+      page = await findPage(ctx.app, 'gupta://tab-import/', 'Bring Your Tabs');
       await page.waitForFunction(() => document.querySelector('.tab-import-source-btn'));
     }
     for (const [click, panel] of clicks) {
@@ -506,10 +506,10 @@ const TAB_IMPORT_SURFACES = [
 const MAHJONG_FILES = ['src/renderer/pages/mahjong.html', 'src/renderer/pages/mahjong.js',
   'src/renderer/pages/mahjong-state.js', 'src/renderer/pages/mahjong-engine.js', 'src/renderer/pages/mahjong-sound.js'];
 const mahjongPage = async ({ app, chrome }) => {
-  let page = (await app.windows()).find((p) => p.url().startsWith('blanc://mahjong/'));
+  let page = (await app.windows()).find((p) => p.url().startsWith('gupta://mahjong/'));
   if (!page) {
-    await chrome.evaluate(() => window.browserAPI.createTab('blanc://mahjong/'));
-    page = await findPage(app, 'blanc://mahjong/', 'mahjong');
+    await chrome.evaluate(() => window.browserAPI.createTab('gupta://mahjong/'));
+    page = await findPage(app, 'gupta://mahjong/', 'mahjong');
   }
   await page.waitForFunction(() => document.querySelectorAll('#mjBoard .mj-tile').length > 0);
   return page;
@@ -563,7 +563,7 @@ const SURFACES = [
     name: 'glance picker',
     files: OVERLAY_FILES,
     open: async ({ app, chrome }) => {
-      await chrome.evaluate(() => window.browserAPI.createTab('blanc://newtab/'));
+      await chrome.evaluate(() => window.browserAPI.createTab('gupta://newtab/'));
       await chrome.evaluate(() => window.browserAPI.openGlancePicker());
       const overlay = await overlayPage(app);
       await overlay.locator('#glancePicker').waitFor({ state: 'visible' });
@@ -578,7 +578,7 @@ const SURFACES = [
       const page = await findPage(app, permissionPageUrl, 'permission fixture');
       await page.waitForLoadState('domcontentloaded');
       await page.evaluate(() => { navigator.geolocation.getCurrentPosition(() => {}, () => {}); });
-      const prompt = await findPage(app, 'blanc-chrome://permission/', 'permission prompt');
+      const prompt = await findPage(app, 'gupta-chrome://permission/', 'permission prompt');
       await prompt.locator('#permissionBar').waitFor({ state: 'visible' });
       return prompt;
     },
@@ -660,7 +660,7 @@ const failures = [];
 try {
   app = await _electron.launch({ chromiumSandbox: true, args: [path.resolve('.'), `--user-data-dir=${profile}`],
     env: { ...env, BLANC_TEST: '1', BLANC_TEST_LOCALE_STATUS: 'en-XA=selectable', BLANC_TEST_BROWSER_HOME: browserHome, BLANC_TEST_UNCAUGHT_LOG: path.join(root, 'uncaught.log') } });
-  const chrome = await findPage(app, 'blanc-chrome://index/', 'chrome strip');
+  const chrome = await findPage(app, 'gupta-chrome://index/', 'chrome strip');
   // Startup opens the first tab, which would close a sheet opened before it.
   await waitForValue(() => app.evaluate(() => globalThis.__blanc?.startupReady?.() === true), Boolean, 'startup');
   const state = await app.evaluate(() => globalThis.__blanc.i18nState());
@@ -688,7 +688,7 @@ try {
     await page.waitForLoadState('domcontentloaded');
     const offending = classifyTextEntries(await page.evaluate(`(() => {${COLLECT}})()`), { allow, allowPatterns });
     await surface.close?.(page);
-    if (page.url() === 'blanc-chrome://overlay/') await page.evaluate(() => window.browserAPI.closeOverlay()).catch(() => {});
+    if (page.url() === 'gupta-chrome://overlay/') await page.evaluate(() => window.browserAPI.closeOverlay()).catch(() => {});
     if (offending.length) failures.push(`${surface.name}:\n    ${offending.join('\n    ')}`);
     else console.log(`ok   ${surface.name}`);
   }

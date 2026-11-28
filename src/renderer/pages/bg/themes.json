@@ -1,0 +1,152 @@
+[
+  {
+    "id": "photo01",
+    "file": "bg/photo01.jpg",
+    "photographer": "Chamfjord"
+  },
+  {
+    "id": "photo02",
+    "file": "bg/photo02.jpg",
+    "photographer": "Christian Boragine"
+  },
+  {
+    "id": "photo03",
+    "file": "bg/photo03.jpg",
+    "photographer": "Default Cameraman"
+  },
+  {
+    "id": "photo04",
+    "file": "bg/photo04.jpg",
+    "photographer": "Dynamic Wang"
+  },
+  {
+    "id": "photo05",
+    "file": "bg/photo05.jpg",
+    "photographer": "Esma Melike Sezer"
+  },
+  {
+    "id": "photo06",
+    "file": "bg/photo06.jpg",
+    "photographer": "Esma Melike Sezer"
+  },
+  {
+    "id": "photo07",
+    "file": "bg/photo07.jpg",
+    "photographer": "Kristaps Ungurs"
+  },
+  {
+    "id": "photo08",
+    "file": "bg/photo08.jpg",
+    "photographer": "Marek Piwnicki"
+  },
+  {
+    "id": "photo09",
+    "file": "bg/photo09.jpg",
+    "photographer": "Milad Fakurian"
+  },
+  {
+    "id": "photo10",
+    "file": "bg/photo10.jpg",
+    "photographer": "Mohammed Kara"
+  },
+  {
+    "id": "photo11",
+    "file": "bg/photo11.jpg",
+    "photographer": "Nemo"
+  },
+  {
+    "id": "photo12",
+    "file": "bg/photo12.jpg",
+    "photographer": "Pawel Czerwinski"
+  },
+  {
+    "id": "photo13",
+    "file": "bg/photo13.jpg",
+    "photographer": "Ryan Le"
+  },
+  {
+    "id": "photo14",
+    "file": "bg/photo14.jpg",
+    "photographer": "Veli Batuhan Aytac"
+  },
+  {
+    "id": "photo15",
+    "file": "bg/photo15.jpg",
+    "photographer": "Veli Batuhan Aytac"
+  },
+  {
+    "id": "photo16",
+    "file": "bg/photo16.jpg",
+    "photographer": "Unsplash"
+  },
+  {
+    "id": "photo17",
+    "file": "bg/photo17.jpg",
+    "photographer": "Unsplash"
+  },
+  {
+    "id": "photo18",
+    "file": "bg/photo18.jpg",
+    "photographer": "Unsplash"
+  },
+  {
+    "id": "photo19",
+    "file": "bg/photo19.webp",
+    "photographer": "Unsplash"
+  },
+  {
+    "id": "photo20",
+    "file": "bg/photo20.webp",
+    "photographer": "Unsplash"
+  },
+  {
+    "id": "art01",
+    "file": "bg/art01.png",
+    "label": "Ember Pine"
+  },
+  {
+    "id": "art02",
+    "file": "bg/art02.png",
+    "label": "Pale Pine"
+  },
+  {
+    "id": "art03",
+    "file": "bg/art03.png",
+    "label": "Ridges at Dawn"
+  },
+  {
+    "id": "art04",
+    "file": "bg/art04.png",
+    "label": "Starry Ridge"
+  },
+  {
+    "id": "art05",
+    "file": "bg/art05.png",
+    "label": "Dusk Layers"
+  },
+  {
+    "id": "art06",
+    "file": "bg/art06.png",
+    "label": "Bare Twigs"
+  },
+  {
+    "id": "art07",
+    "file": "bg/art07.png",
+    "label": "Winter Branches"
+  },
+  {
+    "id": "art08",
+    "file": "bg/art08.png",
+    "label": "Hill Pine"
+  },
+  {
+    "id": "art09",
+    "file": "bg/art09.webp",
+    "label": "Fuji Dawn"
+  },
+  {
+    "id": "art10",
+    "file": "bg/art10.webp",
+    "label": "Golden Terraces"
+  }
+]

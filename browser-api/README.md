@@ -45,7 +45,7 @@ it confirms:
   no fewer, and platform-limited members (`fillLoginFromOnePassword`) appear only
   on their platforms.
 - **Trusted documents:** `browserAPI` is exposed to each listed surface and
-  withheld from other documents (`blanc-chrome://fill-status/`, `blanc://` pages,
+  withheld from other documents (`gupta-chrome://fill-status/`, `gupta://` pages,
   web pages, a trusted URL with a query string).
 - **IPC shape:** each call uses the contract's kind (`invoke` or `send`) and
   channel, and sends the contract's arguments, including object payloads such as
@@ -166,7 +166,7 @@ checks prove it:
   `open` and `create` run against a stub adapter on 54 fixtures covering every
   branch (swap, noop, focus elsewhere, not found, read errors, protected pages,
   unsaved scratch and its confirmed decision, checkpoint and commit failures,
-  a thrown stage, not patron, invalid names, create failures and reentrant
+  a thrown stage, invalid names, create failures and reentrant
   `busy`). Each result is validated strictly.
 - **Code literals:** every `error:`, `action:` and protection `reason:` literal
   in the workspace modules, the workspace functions in `main.js` and the
@@ -301,17 +301,17 @@ Types say `unknown` rather than guess. Overlay `purpose` stays `unknown` inside
 
 Two smaller bridges sit beside `browserAPI` and are checked in the same run:
 
-- **`window.bowserPages`** (`src/main/tab-preload.js`): what each `blanc://`
+- **`window.bowserPages`** (`src/main/tab-preload.js`): what each `gupta://`
   page gets. The internal pages are slated to become WebUI with their own
   handlers, so they need the same Blanc-owned contract as the Island. Each of the
   88 members lists the hosts it is exposed on.
 - **`window.blancFillStatus`** (`src/main/fill-status-preload.js`): the
-  1Password fill-status capsule at `blanc-chrome://fill-status/`.
+  1Password fill-status capsule at `gupta-chrome://fill-status/`.
 
 What the check verifies:
 
 - **Exposure per host.** The preload is executed as the main frame of every
-  `blanc://` host, `blanc://error/` and plain web pages. Each host must get
+  `gupta://` host, `gupta://error/` and plain web pages. Each host must get
   exactly its contract members, and web pages and `error` must get no bridge.
   Each member's IPC kind, channel and arguments are probed as for `browserAPI`
   (`surface.armEscape` and `start.openMahjong` coerce to boolean, and
@@ -322,7 +322,7 @@ What the check verifies:
   nothing, so none of them can pass back `ipcRenderer.on`'s return value.
 - **Load-time IPC.** The only IPC a document may make at load is a declared
   signal, with no arguments: `page-tint:changed`, from web pages and
-  `blanc://newtab/` only.
+  `gupta://newtab/` only.
 - **Host authority in main.** Every `handle()`/`handleEvent()` registration in
   `pages.js` is read with its host list (`'host'`, `['a', 'b']` or
   `[...UTILITY_PAGES]`). For each channel, the hosts it allows must equal the

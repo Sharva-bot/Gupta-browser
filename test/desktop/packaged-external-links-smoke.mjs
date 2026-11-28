@@ -14,14 +14,14 @@ const nativeScript = fileURLToPath(new URL('./support/macos-activation-state.jxa
 const native = async (action, pid = '') => JSON.parse((await run('/usr/bin/osascript',
   ['-l', 'JavaScript', nativeScript, action, String(pid)])).stdout);
 const executablePath = path.resolve(process.env.BLANC_PACKAGED_EXECUTABLE
-  || 'dist/mac-arm64/Blanc.app/Contents/MacOS/Blanc');
+  || 'dist/mac-arm64/Gupta.app/Contents/MacOS/Blanc');
 // This variant checks Blanc's own activation: LaunchServices delivers the URL
 // without independently foregrounding the app on the test's behalf.
 const backgroundDelivery = process.argv.includes('--background-delivery');
 const bundlePath = executablePath.slice(0, executablePath.lastIndexOf('.app/') + 4);
 assert.ok(fs.existsSync(executablePath) && bundlePath.endsWith('.app'), 'Packaged Blanc executable required');
 const inventory = await native('inventory');
-assert.ok(!inventory.some((app) => app.bundleId === 'me.bnfy.bowser'),
+assert.ok(!inventory.some((app) => app.bundleId === 'com.sharva.gupta'),
   'Quit other Blanc instances first: LaunchServices must deliver only to this isolated test process.');
 const finderPid = inventory.find((app) => app.bundleId === 'com.apple.finder')?.pid;
 assert.ok(finderPid, 'A logged-in macOS desktop with Finder is required');
@@ -72,7 +72,7 @@ try {
   const instance = await poll(() => native('inventory'), (apps) =>
     apps.some((app) => app.path === bundlePath), 'Launched bundle must appear in native process inventory');
   targetPid = instance.find((app) => app.path === bundlePath).pid;
-  const chrome = () => browser.pages().find((page) => page.url() === 'blanc-chrome://index/');
+  const chrome = () => browser.pages().find((page) => page.url() === 'gupta-chrome://index/');
   const tabs = () => chrome()?.evaluate(() => window.browserAPI.getAllTabs()) ?? null;
   await poll(tabs, (state) => state?.tabs?.length > 0, 'Initial window ready');
   const checkFront = async () => {

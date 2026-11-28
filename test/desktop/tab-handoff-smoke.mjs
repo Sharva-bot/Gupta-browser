@@ -288,7 +288,7 @@ try {
   assert.equal((await callTestHook(app, 'getTabImportSessionProjection')).error, 'session-unavailable');
   await callTestHook(app, 'openTabImport');
   assert.equal((await callTestHook(app, 'tabHandoffState')).pending.state, 'empty');
-  await waitForValue(() => callTestHook(app, 'utilitySurface'), (surface) => surface.ready && surface.url === 'blanc://tab-import/', 'local review replaces handoff');
+  await waitForValue(() => callTestHook(app, 'utilitySurface'), (surface) => surface.ready && surface.url === 'gupta://tab-import/', 'local review replaces handoff');
   const localApplied = await callTestHook(app, 'applyTabImportFixture', ['merge-existing', { directApply: true }]);
   assert.equal(localApplied.applied, true);
   assert.equal(localApplied.broadcastCount, 1);
@@ -328,7 +328,7 @@ try {
   assert.equal(namedReady.pending.profileName, 'Handoff test');
   const reviewContentsId = await waitForValue(() => app.evaluate(({ BrowserWindow }) => {
     const window = BrowserWindow.getAllWindows().find((win) => win.getTitle().includes('Handoff test'));
-    return window?.contentView.children.find((view) => view.webContents?.getURL() === 'blanc://tab-handoff/')?.webContents.id;
+    return window?.contentView.children.find((view) => view.webContents?.getURL() === 'gupta://tab-handoff/')?.webContents.id;
   }), Boolean, 'named profile review document');
   const reviewDom = (script) => app.evaluate(({ webContents }, { id, script }) =>
     webContents.fromId(id).executeJavaScript(script), { id: reviewContentsId, script });

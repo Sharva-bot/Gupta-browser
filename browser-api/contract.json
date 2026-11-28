@@ -2,9 +2,10 @@
   "$comment": "Source of truth for window.browserAPI. Edit HERE, then run npm run browser-api:build. See browser-api/README.md.",
   "version": 1,
   "surfaces": [
-    "blanc-chrome://index/",
-    "blanc-chrome://overlay/",
-    "blanc-chrome://permission/"
+    "gupta-chrome://index/",
+    "gupta-chrome://overlay/",
+    "gupta-chrome://permission/",
+    "gupta-chrome://mindful/"
   ],
   "types": {
     "Platform": {
@@ -48,8 +49,20 @@
       "doc": "Connection claim for a committed URL. null in a payload means no claim (loading, or not HTTP)."
     },
     "TabLayout": {
-      "ts": "'island' | 'vertical'",
+      "ts": "'island' | 'vertical' | 'flyout' | 'drawer' | 'cards'",
       "doc": "Tab presentation; main ignores other values."
+    },
+    "ChromeAppearance": {
+      "ts": "'frosted'",
+      "doc": "Tab-chrome glass material; only frosted (translucent blur) remains."
+    },
+    "CursorStyle": {
+      "ts": "'system' | 'ink' | 'snow' | 'sunrise'",
+      "doc": "Selectable mouse cursor; system keeps the OS cursor, the others ship the Gupta cursor set."
+    },
+    "ChromeCustomization": {
+      "ts": "{ glassStrength: number; chromeRadius: number; chromeOpacity: number; chromeGlow: number; chromeDensity: number }",
+      "doc": "Settings → Customize sliders projected to the chrome renderers; each is an integer in its own range, 100 is the neutral default."
     },
     "ThemePreference": {
       "ts": "'system' | 'light' | 'dark'",
@@ -139,6 +152,19 @@
         "mediaTypes": {
           "type": "string[]",
           "doc": "Requested media types, per the prompter JSDoc in permissions.js."
+        }
+      }
+    },
+    "MindfulPromptPayload": {
+      "doc": "A pending mindful-pause open, pushed by main.js over the page pane.",
+      "fields": {
+        "host": {
+          "type": "string",
+          "doc": "The lowercased listed host the user is about to open."
+        },
+        "hasRedirect": {
+          "type": "boolean",
+          "doc": "Whether a Settings redirect target is configured; shows the second button."
         }
       }
     },
@@ -307,7 +333,7 @@
       }
     },
     "TabGroup": {
-      "doc": "A tab group. Groups have names, not colors.",
+      "doc": "A tab group. Groups have names and an optional palette color.",
       "fields": {
         "id": {
           "type": "GroupId"
@@ -317,6 +343,28 @@
         },
         "collapsed": {
           "type": "boolean"
+        },
+        "color": {
+          "type": "GroupColor | null",
+          "doc": "Display-only palette color id; null reads as uncolored."
+        }
+      }
+    },
+    "GroupColor": {
+      "doc": "Stable identifier for one tab-group palette slot (values mirror src/main/group-colors.js).",
+      "ts": "'grey' | 'blue' | 'teal' | 'green' | 'yellow' | 'orange' | 'red' | 'pink' | 'purple'"
+    },
+    "DropGroupRequest": {
+      "doc": "The dot-drop handoff: the dragged tab, the dot it landed on, and the window-relative drop point.",
+      "fields": {
+        "sourceId": {
+          "type": "TabId"
+        },
+        "targetId": {
+          "type": "TabId"
+        },
+        "point": {
+          "type": "Point"
         }
       }
     },
@@ -501,6 +549,23 @@
         "tabLayout": {
           "type": "TabLayout"
         },
+        "tabLayoutsEnabled": {
+          "type": "boolean",
+          "doc": "Beta gate mirror: switchable tab layouts are opt-in; chrome hides its switch affordances while false."
+        },
+        "chromeAppearance": {
+          "type": "ChromeAppearance"
+        },
+        "chromeCustomization": {
+          "type": "ChromeCustomization"
+        },
+        "cursorStyle": {
+          "type": "CursorStyle"
+        },
+        "accentColor": {
+          "type": "string | null",
+          "doc": "Hex accent color a renderer paints chrome highlights with; null = theme default."
+        },
         "verticalTabsWidth": {
           "type": "number"
         },
@@ -514,6 +579,12 @@
           "type": "number"
         },
         "verticalTabsDefaultWidth": {
+          "type": "number"
+        },
+        "verticalTabsCollapsed": {
+          "type": "boolean"
+        },
+        "verticalTabsCollapsedWidth": {
           "type": "number"
         }
       }
@@ -538,6 +609,22 @@
         },
         "tabLayout": {
           "type": "TabLayout"
+        },
+        "tabLayoutsEnabled": {
+          "type": "boolean",
+          "doc": "Beta gate mirror: switchable tab layouts are opt-in; chrome hides its switch affordances while false."
+        },
+        "chromeAppearance": {
+          "type": "ChromeAppearance"
+        },
+        "chromeCustomization": {
+          "type": "ChromeCustomization"
+        },
+        "cursorStyle": {
+          "type": "CursorStyle"
+        },
+        "accentColor": {
+          "type": "string | null"
         },
         "adblockEnabled": {
           "type": "boolean"
@@ -568,6 +655,20 @@
         },
         "verticalTabsDefaultWidth": {
           "type": "number"
+        },
+        "verticalTabsCollapsed": {
+          "type": "boolean"
+        },
+        "verticalTabsCollapsedWidth": {
+          "type": "number"
+        },
+        "railAutoHide": {
+          "type": "boolean",
+          "doc": "Whether the vertical rail sleeps as a thin reveal strip when not hovered or focused."
+        },
+        "railCollapsed": {
+          "type": "boolean",
+          "doc": "Whether the rail is currently asleep. False when auto-hide is off or the layout is not vertical."
         }
       }
     },
@@ -600,6 +701,12 @@
           "type": "number"
         },
         "verticalTabsDefaultWidth": {
+          "type": "number"
+        },
+        "verticalTabsCollapsed": {
+          "type": "boolean"
+        },
+        "verticalTabsCollapsedWidth": {
           "type": "number"
         }
       }
@@ -813,7 +920,7 @@
       }
     },
     "OverlayMode": {
-      "ts": "'panel' | 'palette' | 'find' | 'shield' | 'capture' | 'glance' | 'display-share' | 'spaces'",
+      "ts": "'panel' | 'palette' | 'find' | 'shield' | 'capture' | 'glance' | 'display-share' | 'spaces' | 'switcher' | 'assistant' | 'media'",
       "doc": "Overlay modes; every showOverlay() call in main.js passes one of these literals."
     },
     "ShieldTrigger": {
@@ -986,6 +1093,31 @@
         "favicon": {
           "type": "string | null",
           "doc": "A sanitized PNG data URL, or null."
+        }
+      }
+    },
+    "AssistantSummary": {
+      "doc": "A Wikipedia quick-summary result. Either {title, extract, url} or exactly one error reason; the renderer shows its own localized text for the reasons.",
+      "fields": {
+        "title": {
+          "type": "string",
+          "optional": true,
+          "doc": "The Wikipedia page title."
+        },
+        "extract": {
+          "type": "string",
+          "optional": true,
+          "doc": "The plain-text summary extract."
+        },
+        "url": {
+          "type": "string",
+          "optional": true,
+          "doc": "The canonical article URL."
+        },
+        "error": {
+          "type": "string",
+          "optional": true,
+          "doc": "'again' (no such page or bad term) or 'error' (service or network failure)."
         }
       }
     },
@@ -1286,6 +1418,39 @@
           "type": "boolean",
           "optional": true,
           "doc": "true cancels the request. The overlay cancels through closeOverlay instead."
+        }
+      }
+    },
+    "MediaState": {
+      "doc": "State of the active tab's first HTML5 media element.",
+      "fields": {
+        "present": {
+          "type": "boolean",
+          "doc": "Whether a media element was found."
+        },
+        "title": {
+          "type": "string",
+          "doc": "Track title from the element or media session metadata."
+        },
+        "artist": {
+          "type": "string",
+          "doc": "Artist from media session metadata."
+        },
+        "src": {
+          "type": "string",
+          "doc": "Current media source URL."
+        },
+        "duration": {
+          "type": "number",
+          "doc": "Duration in seconds, or 0 when unknown."
+        },
+        "currentTime": {
+          "type": "number",
+          "doc": "Playback position in seconds."
+        },
+        "paused": {
+          "type": "boolean",
+          "doc": "True while playback is paused."
         }
       }
     }
@@ -1620,6 +1785,20 @@
       "doc": "Find or create a named group and move the tab into it."
     },
     {
+      "name": "showDropGroupMenu",
+      "group": "groups",
+      "kind": "invoke",
+      "channel": "tabs:drop-group-menu",
+      "params": [
+        {
+          "name": "request",
+          "type": "DropGroupRequest"
+        }
+      ],
+      "returns": "void",
+      "doc": "Open the group-drop popup: dropping one tab's pill dot onto another offers the target's group, every named group, a New group, and removal."
+    },
+    {
       "name": "toggleGroupCollapsed",
       "group": "groups",
       "kind": "invoke",
@@ -1747,6 +1926,15 @@
       "doc": "Open an internal page (utility pages open in the sheet)."
     },
     {
+      "name": "showPageQr",
+      "group": "pages",
+      "kind": "invoke",
+      "channel": "chrome:show-qr",
+      "params": [],
+      "returns": "boolean",
+      "doc": "Open the QR sheet for the active web page. Resolves false for app surfaces or non-http(s) pages."
+    },
+    {
       "name": "getAllTabs",
       "group": "tabs",
       "kind": "invoke",
@@ -1825,6 +2013,32 @@
       "doc": "A permission prompt is pending."
     },
     {
+      "name": "mindfulRespond",
+      "group": "mindful",
+      "kind": "send",
+      "channel": "mindful:respond",
+      "params": [
+        {
+          "name": "action",
+          "type": "'continue' | 'redirect'"
+        }
+      ],
+      "doc": "Answer the mindful-pause surface: 'continue' opens the pending site, 'redirect' opens the configured redirect target instead.",
+      "ipcArgs": [
+        {
+          "action": "$0"
+        }
+      ]
+    },
+    {
+      "name": "onMindfulPrompt",
+      "group": "mindful",
+      "kind": "event",
+      "channel": "mindful:prompt",
+      "payload": "MindfulPromptPayload",
+      "doc": "A listed site is paused, waiting for the breathing surface's decision."
+    },
+    {
       "name": "reportChromeLayout",
       "group": "layout",
       "kind": "send",
@@ -1886,6 +2100,20 @@
       "doc": "Switch between island and vertical tabs; returns the layout now in effect."
     },
     {
+      "name": "openLayoutMenu",
+      "group": "layout",
+      "kind": "invoke",
+      "channel": "chrome:open-layout-menu",
+      "params": [
+        {
+          "name": "point",
+          "type": "Point"
+        }
+      ],
+      "returns": "boolean",
+      "doc": "Open the tab-layout picker at a point (strip only). Resolves once the menu closes."
+    },
+    {
       "name": "previewVerticalTabsWidth",
       "group": "layout",
       "kind": "send",
@@ -1911,6 +2139,33 @@
       ],
       "returns": "number",
       "doc": "Commit a vertical tab rail width. Resolves to the width actually committed."
+    },
+    {
+      "name": "setRailRevealed",
+      "group": "layout",
+      "kind": "send",
+      "channel": "chrome:set-rail-revealed",
+      "params": [
+        {
+          "name": "revealed",
+          "type": "boolean"
+        }
+      ],
+      "doc": "Wake or sleep the auto-hide vertical rail. Main relays the website pane and broadcasts the new collapsed state."
+    },
+    {
+      "name": "setRailAutoHide",
+      "group": "layout",
+      "kind": "invoke",
+      "channel": "chrome:set-rail-auto-hide",
+      "params": [
+        {
+          "name": "enabled",
+          "type": "boolean"
+        }
+      ],
+      "returns": "boolean",
+      "doc": "Turn the vertical rail's Auto hide chip on or off. Resolves to the value now in effect."
     },
     {
       "name": "onVerticalTabsWidth",
@@ -1995,6 +2250,101 @@
       "channel": "chrome:open-find",
       "params": [],
       "doc": "Open the find capsule."
+    },
+    {
+      "name": "pickPageColor",
+      "group": "island",
+      "kind": "send",
+      "channel": "chrome:pick-page-color",
+      "params": [],
+      "doc": "Start the eyedropper on the active page; the picked color is copied to the clipboard."
+    },
+    {
+      "name": "identifyPageFont",
+      "group": "island",
+      "kind": "send",
+      "channel": "chrome:identify-page-font",
+      "params": [],
+      "doc": "Start the font identifier on the active page; the font family is copied to the clipboard."
+    },
+    {
+      "name": "openAssistantPopup",
+      "group": "island",
+      "kind": "send",
+      "channel": "chrome:open-assistant",
+      "params": [],
+      "doc": "Open (or close) the top-right quick-ask popup."
+    },
+    {
+      "name": "assistantAsk",
+      "group": "island",
+      "kind": "invoke",
+      "channel": "assistant:ask",
+      "params": [
+        {
+          "name": "question",
+          "type": "string"
+        }
+      ],
+      "returns": "AssistantSummary",
+      "doc": "Look up a quick Wikipedia summary for the typed term; returns the summary or exactly one error reason."
+    },
+    {
+      "name": "openMediaPopup",
+      "group": "island",
+      "kind": "send",
+      "channel": "chrome:open-media",
+      "params": [],
+      "doc": "Open (or close) the now-playing media card."
+    },
+    {
+      "name": "openImage",
+      "group": "island",
+      "kind": "send",
+      "channel": "chrome:open-image",
+      "params": [],
+      "doc": "Open the native image picker and show the selected file in the built-in editor."
+    },
+    {
+      "name": "mediaState",
+      "group": "island",
+      "kind": "invoke",
+      "channel": "media:state",
+      "params": [],
+      "returns": "MediaState",
+      "doc": "Read playback state from the active tab."
+    },
+    {
+      "name": "mediaControl",
+      "group": "island",
+      "kind": "invoke",
+      "channel": "media:control",
+      "params": [
+        {
+          "name": "action",
+          "type": "string"
+        },
+        {
+          "name": "seconds",
+          "type": "number",
+          "optional": true
+        }
+      ],
+      "returns": "boolean",
+      "doc": "Toggle playback or seek to a position in the active tab."
+    },
+    {
+      "name": "openExternal",
+      "group": "island",
+      "kind": "send",
+      "channel": "chrome:open-external",
+      "params": [
+        {
+          "name": "url",
+          "type": "string"
+        }
+      ],
+      "doc": "Open an http(s) URL in the default browser."
     },
     {
       "name": "openShieldPopover",
@@ -2148,6 +2498,19 @@
         }
       ],
       "doc": "Dismiss the overlay."
+    },
+    {
+      "name": "invokeContextMenu",
+      "group": "overlay",
+      "kind": "send",
+      "channel": "overlay:context-action",
+      "params": [
+        {
+          "name": "id",
+          "type": "string"
+        }
+      ],
+      "doc": "Invoke an action chosen in the HTML context menu."
     },
     {
       "name": "reportPanelDrawn",

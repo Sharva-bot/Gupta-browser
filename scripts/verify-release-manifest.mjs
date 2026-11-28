@@ -51,8 +51,8 @@ if (macArches.has('x64')) {
   expected.add(`Blanc-${version}.dmg.blockmap`);
 }
 if (platforms.has('windows')) {
-  expected.add(`Blanc-Setup-${version}.exe`);
-  expected.add(`Blanc-Setup-${version}.exe.blockmap`);
+  expected.add(`Gupta-Setup-${version}.exe`);
+  expected.add(`Gupta-Setup-${version}.exe.blockmap`);
   expected.add('windows-signature.json');
   expected.add('latest.yml');
 }
@@ -91,7 +91,7 @@ if (platforms.has('windows')) {
   const attestation = JSON.parse(
     fs.readFileSync(path.join(directory, 'windows-signature.json'), 'utf8')
   );
-  const installerName = `Blanc-Setup-${version}.exe`;
+  const installerName = `Gupta-Setup-${version}.exe`;
   const installerDigest = crypto.createHash('sha256')
     .update(fs.readFileSync(path.join(directory, installerName)))
     .digest('hex');

@@ -368,3 +368,22 @@ test('each restored window carries its own independent workspaceId (or none)', (
   assert.equal(byId.get('window_work').workspaceId, 'workspace_work');
   assert.equal(byId.get('window_scratch').workspaceId, null);
 });
+
+test('a persisted `recovery` window id is not a runtime id: it loads back as the fallback id', () => {
+  // The crash-recovery host reserves the runtime id 'recovery'. An affected
+  // build could persist a window whose id is that reserved value; restoring
+  // it unchanged would let startup destroy it as the disposable host and quit
+  // the app. The loader must remap it to the position's fallback id.
+  const shape = buildSaveShape([{ ...ENTRY, id: 'recovery' }], {});
+  const { windows, activeWindowId } = loadWorkspace(shape);
+  assert.equal(windows.length, 1);
+  assert.equal(windows[0].id, PRIMARY_WINDOW_ID,
+    'the reserved id must never reach restore as-is');
+  assert.equal(activeWindowId, PRIMARY_WINDOW_ID);
+});
+
+test('buildSaveShape never emits the reserved `recovery` runtime id', () => {
+  const shape = buildSaveShape([{ ...ENTRY, id: 'recovery' }], {});
+  assert.ok(shape.windows.every((entry) => entry.id !== 'recovery'),
+    'a runtime with the reserved id must be normalized away at write time');
+});

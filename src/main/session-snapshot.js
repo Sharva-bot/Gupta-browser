@@ -12,7 +12,7 @@ const MAX_SYNC_TITLE = 200;
  * a tab with no committed url yet. */
 function persistableUrl(url) {
   if (!url) return null;
-  if (url.startsWith('blanc://error')) {
+  if (url.startsWith('gupta://error')) {
     try {
       return new URL(url).searchParams.get('url') || url;
     } catch {
@@ -36,7 +36,7 @@ function persistableFavicon(favicon) { return validFavicon(favicon); }
  * persistableUrl() unwraps that url back to the real destination, and the
  * title showing there is Blanc's error copy, not the site's. */
 function sessionTabMeta(tab) {
-  const onErrorPage = typeof tab?.url === 'string' && tab.url.startsWith('blanc://error');
+  const onErrorPage = typeof tab?.url === 'string' && tab.url.startsWith('gupta://error');
   const title = !onErrorPage && typeof tab?.title === 'string'
     ? tab.title.slice(0, MAX_META_TITLE)
     : '';
@@ -56,7 +56,7 @@ function persistableEntries(tabList) {
 }
 
 /** The synced copy of the session: additionally http(s)-only (file:// paths
- * don't exist on other machines; blanc:// pages aren't worth a row) and
+ * don't exist on other machines; gupta:// pages aren't worth a row) and
  * bounded. Groups reduced to those the surviving tabs reference, in display
  * order, without device-local presentation state (collapsed). */
 function syncSnapshot(tabList, groups) {

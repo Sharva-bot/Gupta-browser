@@ -12,9 +12,10 @@ function harness() {
   let runtime;
   const checks = [];
   const settings = {
-    SEARCH_ENGINES: { duckduckgo: { label: 'DuckDuckGo' } }, APP_ICON_LABELS: {},
-    getSettings: () => ({ supporter: { key: 'secret' }, patron: { key: 'secret' }, searchSuggestions: true }),
-    isPatronActive: () => false,
+    SEARCH_ENGINES: { duckduckgo: { label: 'DuckDuckGo' } },
+    SEARCH_PLACES: { reddit: { label: 'Reddit' } },
+    APP_ICON_LABELS: {},
+    getSettings: () => ({ searchSuggestions: true }),
   };
   const module = { exports: {} };
   const requireStub = (name) => {
@@ -41,7 +42,7 @@ function harness() {
     runInPageRuntime: (event, work) => { runtime = event.sender.runtime; return work(); },
     checkForUpdates: () => { checks.push(runtime); return 'existing-updater'; },
   });
-  const event = (url = 'blanc://settings/', owned = true, window = 'background') => {
+  const event = (url = 'gupta://settings/', owned = true, window = 'background') => {
     const senderFrame = { url };
     return { senderFrame, sender: { mainFrame: senderFrame, session, owned, runtime: window, getURL: () => url } };
   };
@@ -52,23 +53,21 @@ test('Settings receives only running non-secret build metadata', () => {
   const h = harness();
   const result = h.handlers.get('pages:settings:get')(h.event());
   assert.deepEqual(JSON.parse(JSON.stringify(result.appInfo)), {
-    blancVersion: '9.8.7-running', electronVersion: '44.5.1-running', chromiumVersion: '152-running', platform: 'linux', architecture: 'arm64',
+    guptaVersion: '9.8.7-running', electronVersion: '44.5.1-running', chromiumVersion: '152-running', platform: 'linux', architecture: 'arm64',
   });
-  assert.equal(result.settings.supporter, undefined);
-  assert.equal(result.settings.patron, undefined);
 });
 
 test('Settings update checks invoke the existing hook in the requesting runtime', () => {
   const h = harness(); const check = h.handlers.get('pages:settings:check-for-updates');
   assert.equal(check(h.event()), 'existing-updater');
-  assert.equal(check(h.event('blanc://settings/', true, 'foreground')), 'existing-updater');
+  assert.equal(check(h.event('gupta://settings/', true, 'foreground')), 'existing-updater');
   assert.deepEqual(h.checks, ['background', 'foreground']);
 });
 
 test('websites, other internal hosts, unowned surfaces and subframes cannot check updates', () => {
   const h = harness(); const check = h.handlers.get('pages:settings:check-for-updates');
-  const child = h.event(); child.senderFrame = { url: 'blanc://settings/' };
-  for (const event of [h.event('https://example.com/'), h.event('blanc://newtab/'), h.event('blanc://settings/', false), child]) {
+  const child = h.event(); child.senderFrame = { url: 'gupta://settings/' };
+  for (const event of [h.event('https://example.com/'), h.event('gupta://newtab/'), h.event('gupta://settings/', false), child]) {
     assert.throws(() => check(event), /denied/);
   }
   assert.deepEqual(h.checks, []);

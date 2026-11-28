@@ -21,7 +21,7 @@ const macFiles = [
   'latest-mac.yml',
 ];
 const linuxFiles = [`Blanc-${version}.AppImage`, 'latest-linux.yml'];
-const windowsInstaller = `Blanc-Setup-${version}.exe`;
+const windowsInstaller = `Gupta-Setup-${version}.exe`;
 const windowsFiles = [
   windowsInstaller,
   `${windowsInstaller}.blockmap`,
@@ -43,7 +43,7 @@ function fixture(files) {
       sha256: digest,
       signed: true,
       status: 'Valid',
-      publisher: 'CN=Blanc Browser',
+      publisher: 'CN=Gupta Browser',
       signerThumbprint: '00',
       timestampAuthority: 'CN=Timestamp Authority',
     }));

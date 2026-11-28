@@ -105,11 +105,11 @@ try {
   assert(!hits.some(url => url.startsWith('/adsbygoogle.js')), 'fallback cancels real ad requests before they reach the fixture');
   await visit('/shield');
   await focus.focusFixtureWindow(electron);
-  const chrome = (await electron.windows()).find(page => page.url() === 'blanc-chrome://index/');
+  const chrome = (await electron.windows()).find(page => page.url() === 'gupta-chrome://index/');
   await clickWhenSettled(chrome.locator('#pillShield'), 'Island shield');
-  const overlay = await waitForValue(async () => (await electron.windows()).find(page => page.url() === 'blanc-chrome://overlay/'), Boolean, 'shield overlay');
+  const overlay = await waitForValue(async () => (await electron.windows()).find(page => page.url() === 'gupta-chrome://overlay/'), Boolean, 'shield overlay');
   await overlay.locator('#shieldPop').waitFor({ state: 'visible' });
-  assert.equal(await overlay.locator('#shieldPopCurrentProvider').innerText(), 'Blanc Blocker');
+  assert.equal(await overlay.locator('#shieldPopCurrentProvider').innerText(), 'Gupta Blocker');
   assert((await overlay.locator('#shieldPop').innerText()).includes('Your uBO settings are saved.'));
   if (unavailable) assert((await overlay.locator('#shieldPop').innerText()).includes('uBlock Origin isn’t available in this build.'));
   await clickWhenSettled(overlay.locator('#shieldPopChangeProvider'), 'Change blocker');

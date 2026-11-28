@@ -271,7 +271,7 @@ test('awaited managed install repairs interruption and rejects traversal and sym
 });
 test('awaited install returns to the event loop between file operations', async t => {
   // A synchronous install held the main process for 18+ s on a slow Windows
-  // disk, so main-process pages such as blanc://newtab could not load.
+  // disk, so main-process pages such as gupta://newtab could not load.
   const { installVerifiedPackageAsync, readHostSourcesAsync } = require('../../src/main/ublock-package');
   const temporary = fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(), 'ubo-async-turns-')));
   t.after(() => fs.rmSync(temporary, { recursive: true, force: true }));

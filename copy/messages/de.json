@@ -1,9 +1,28 @@
 {
-  "$meta": {
-    "locale": "de",
-    "endonym": "Deutsch",
-    "dir": "ltr",
-    "status": "selectable"
+  "media.title": {
+    "message": "Wiedergabe läuft",
+    "note": "Now-playing card: heading.",
+    "source": "sha256:d18534c7e7c906aade158f9851f9938da68936e6949e9a8a061e9cd0ea81ff11"
+  },
+  "media.empty": {
+    "message": "In diesem Tab wird nichts abgespielt",
+    "note": "Now-playing card: shown when the active tab has no media element.",
+    "source": "sha256:bd7a7ce21a1a9f4d2261b8e3ff82d5ea79cf53460c9cc74eada56d09dfda5ab6"
+  },
+  "media.play": {
+    "message": "Abspielen",
+    "note": "Now-playing card: play button tooltip and accessible label.",
+    "source": "sha256:61004a62896c6a40ef78dbdb54c8082c6d70a1a0ae238f416bd337ac6ba18c0c"
+  },
+  "media.pause": {
+    "message": "Pause",
+    "note": "Now-playing card: pause button tooltip and accessible label.",
+    "source": "sha256:9f3dbfdeb060eb46b7c32020c4fd113511016adf770f50faf5b2ca7613b5e329"
+  },
+  "media.seek": {
+    "message": "Suchen",
+    "note": "Now-playing card: seek slider accessible label.",
+    "source": "sha256:74b4a233437c812d375f3f3c60f3f84fd4b8864445ef407fbfadf3ec3b8bf1ba"
   },
   "slash.favorites.hint": {
     "message": "Favoriten öffnen",
@@ -19,7 +38,7 @@
   },
   "slash.save.doc": {
     "message": "Diese Seite zu den Favoriten hinzufügen, in einen Ordner, wenn du einen nennst",
-    "source": "sha256:9238f1f272ff3660d8448539ce9531df770c04358a2832bb9fd98c57b4443b79"
+    "source": "sha256:0ba9a72dada685c493893423380025437557228c78f1c8c616829d96b48d7b69"
   },
   "slash.history.hint": {
     "message": "Verlauf öffnen",
@@ -75,7 +94,7 @@
   },
   "slash.group.doc": {
     "message": "Diesen Tab in eine Gruppe verschieben (wird beim ersten Mal angelegt)",
-    "source": "sha256:44da7f98797e83d2468a09a2a84e2ba9a6730b847c91aaa08a25955191d3c0b7"
+    "source": "sha256:cffe9ed1c9d2aabfd89ad7d52ded754b81eb6afdb9ab20eaacf7d13bdc66b2da"
   },
   "slash.ungroup.hint": {
     "message": "Diesen Tab aus seiner Gruppe nehmen",
@@ -111,11 +130,7 @@
   },
   "slash.theme.doc": {
     "message": "Darstellung wechseln oder direkt zu system, light oder dark wechseln",
-    "source": "sha256:b59d82b2e71a81b8bf6bcd4135cfbcaac342e889b2f662cb9ed72bb5af3af77a"
-  },
-  "slash.patron.hint": {
-    "message": "Blanc mit einem Patron-Abo unterstützen",
-    "source": "sha256:7f9b7b6c077870e1426a398ba65b49edc90473beed799ed6fce9a3dc14abf650"
+    "source": "sha256:9181d1f09470b9250d16c3b059ffff3b17825f9229621df80b860a884caf7a45"
   },
   "slash.space.hint": {
     "message": "Zu einem Space wechseln oder einen neuen Namen eingeben, um dieses Fenster zu speichern",
@@ -135,7 +150,7 @@
   },
   "settings.language.relaunch": {
     "message": "Zum Übernehmen neu starten",
-    "source": "sha256:08c3210416025f2a7b33e50fa60fa9ff9528a86d14a948c002ecb3c34c67d746"
+    "source": "sha256:9b3bfcb3df1cfa8b2fd0571ff8bb18bdee0a4cfb6bf0648a3d76ead2173d8629"
   },
   "key.ctrl": {
     "message": "Strg",
@@ -146,8 +161,8 @@
     "source": "sha256:f0fafde8484f628acb04d7e55a6042b68665da567279268444d577fc92a3d12a"
   },
   "app.title": {
-    "message": "Blanc",
-    "source": "sha256:bc91344e663160b4f12b8af2a84cb46a480e13a33a4b9a539c712b07f2c9effc"
+    "message": "Gupta",
+    "source": "sha256:cb933608b718a18097a2e041d91aa285e013e4bddb785681d771b2b8005f075e"
   },
   "menu.main.title": {
     "message": "Hauptmenü (Alt+F)",
@@ -216,6 +231,14 @@
   "pill.forward": {
     "message": "Vorwärts",
     "source": "sha256:4a1c50dacd19e3d10693e46860351b79491274abbb66947613a6170477d53185"
+  },
+  "pill.pickColor": {
+    "message": "Farbe auf der Seite aufnehmen",
+    "source": "sha256:5cd43ecffa8f0f2b859c481cc2cec35f444484b64953aa5e38e10af4a7d492f8"
+  },
+  "pill.identifyFont": {
+    "message": "Schriftart auf der Seite bestimmen",
+    "source": "sha256:6685fedef7b72f9cb74a362f956637ddc7f57b31cb147af7c9ba29ca885dbafe"
   },
   "pill.newTab.title": {
     "message": "Neuer Tab ({shortcut})",
@@ -384,6 +407,14 @@
   "rail.widthReset": {
     "message": "Breite der vertikalen Tabs auf {width} Pixel zurückgesetzt",
     "source": "sha256:47e7810e5655853f84f7a3e65a5a42a7820361a30678a6777061c803ae2850ea"
+  },
+  "rail.autoHide": {
+    "message": "Automatisch ausblenden",
+    "source": "sha256:94d79ffa8c795fb4c9fe35f2de1811c5c8ab69051f916915bf1542ff8c42ec4e"
+  },
+  "rail.autoHideHint": {
+    "message": "Vertikale Tab-Leiste ausblenden und beim Zeigen auf den linken Rand wieder einblenden",
+    "source": "sha256:409155776a2e81e78ea7ad142605e620122865c0d165b4c83a93df696f142f10"
   },
   "rail.tab.current": {
     "message": "Aktueller Tab {title}",
@@ -574,8 +605,8 @@
     "source": "sha256:75c6f5733bc9fa69bbad65b8b961247889275d3c9fca22f13e12c17ba6ce9df7"
   },
   "fill.setupEnable.body": {
-    "message": "Aktiviere „Logins aus 1Password ausfüllen“ in den Einstellungen. Blanc liest Logins nur auf Anfrage.",
-    "source": "sha256:edb6a5b9a3f0a37de62a678ac069b14e4a4faa70aa5da5acea58ef9387b4e31d"
+    "message": "Aktiviere „Logins aus 1Password ausfüllen“ in den Einstellungen. Gupta liest nur auf Anfrage.",
+    "source": "sha256:0bdca2c3c528cc3beb4fb6a1c1a78f23a74c612e068d6e85207f4b31692c6756"
   },
   "fill.setupEnable.primaryLabel": {
     "message": "Einstellungen",
@@ -606,8 +637,8 @@
     "source": "sha256:cba48ae7be8b3358ac148b09cbe01a16c2aaff38f3a56a556b518d19d1420a00"
   },
   "fill.confirmHeuristic.body": {
-    "message": "Das Passwortfeld ist nicht eindeutig markiert. Blanc prüft die Felder vor dem Ausfüllen erneut.",
-    "source": "sha256:ffb672ed5e3428aaca2d8e6902bd066ae692fffa8a8eae17f450caa7f0adbe65"
+    "message": "Das Passwortfeld ist nicht eindeutig markiert. Gupta prüft die Felder vor dem Ausfüllen erneut.",
+    "source": "sha256:23244a3f4962fc63ff6918f2127078f708733a5b4b38af647c3bf0e9583f19ec"
   },
   "fill.confirmHeuristic.primaryLabel": {
     "message": "Login ausfüllen",
@@ -646,8 +677,8 @@
     "source": "sha256:36c2b6b541a8067eab41df88562ef255ada9ceaa137d3b8fd07f32f462086995"
   },
   "fill.noForm.body": {
-    "message": "Blanc hat hier kein sicheres Benutzernamen- oder Passwortfeld gefunden.",
-    "source": "sha256:46f1411dce6aafd83482dcd1a6c980439319aaa65ac6f5bc076e23e146f996e7"
+    "message": "Gupta hat hier kein sicheres Benutzernamen- oder Passwortfeld gefunden.",
+    "source": "sha256:e71141662a47d3050d281f830dfd97d5a2826bafa55848001878cf685ed6231f"
   },
   "fill.noMatch.title": {
     "message": "Kein passendes Login",
@@ -670,8 +701,8 @@
     "source": "sha256:ad5d7f3f28c43e39c81ed8f95ca59eda3e6f52ade8db87950cb66407b62cf72d"
   },
   "fill.nothingFilled.body": {
-    "message": "Das ausgewählte Login hatte keine Werte für die Felder, die Blanc gefunden hat.",
-    "source": "sha256:badb0c5c415143943fa6e2c030b2ec0c095d7224445c9abb8284daa86ed7b4c3"
+    "message": "Das ausgewählte Login hatte keine Werte für die Felder, die Gupta gefunden hat.",
+    "source": "sha256:152b3901f0f3aed6e597bc3442d06e64c5b0fd328dcc5ef1c171d2af90df47cd"
   },
   "fill.unexpected.title": {
     "message": "Ausfüllen mit 1Password abgebrochen",
@@ -691,27 +722,27 @@
   },
   "fill.unsupportedDevice.title": {
     "message": "Ausfüllen mit 1Password ist auf diesem PC nicht verfügbar",
-    "source": "sha256:a46b8ff643e8b2832a5faff3fed713aeb48a7ecd38af1e952f04c76f040f4034"
+    "source": "sha256:66b73d6666eec05ac05b0c283adae706c2b11974c04e90e0dbd7860de7dff3e6"
   },
   "fill.unsupportedDevice.body": {
-    "message": "Unter Windows on Arm läuft Blanc als x64-App, und die Arm-Version von 1Password kann sich nicht damit verbinden.",
-    "source": "sha256:4b2d5d81ae0c1778cc4bfddeb8def13fa71e2ba63971fd07c514e8e29fbfa226"
+    "message": "Unter Windows on Arm läuft Gupta als x64-App, und die Arm-Version von 1Password kann sich nicht damit verbinden.",
+    "source": "sha256:1497f00f13d17aa1e2930b633fb179b182685303159b031a4cffdf288029889a"
   },
   "fill.accountNotFound.title": {
     "message": "Konto nicht gefunden",
     "source": "sha256:fda4b18672edc6195f0682ed4b6613428bedb1c867a1eb73613e504016ef1d58"
   },
   "fill.accountNotFound.body": {
-    "message": "Prüfe deine 1Password-E-Mail-Adresse in den Blanc-Einstellungen und versuche es dann erneut.",
-    "source": "sha256:1d1af3f313222446e35f386ca99f8425ed5eadb1222c112dc14ab064a4868325"
+    "message": "Prüfe deine 1Password-E-Mail-Adresse in den Gupta-Einstellungen und versuche es dann erneut.",
+    "source": "sha256:b3e3eddd63d4aaf6ce07539077907b4f6c9501abc3c3637888428a46b5a9a009"
   },
   "fill.notAuthorized.title": {
-    "message": "1Password hat Blanc nicht autorisiert",
-    "source": "sha256:4e2153255e18533409c8bc301abc47448cc1cc5e68926fe5c9e4fc8cd0066eca"
+    "message": "1Password hat Gupta nicht autorisiert",
+    "source": "sha256:86063d87c5605d7278e376e394d1c8685e4108043cc467938691eed25c55f30d"
   },
   "fill.notAuthorized.body": {
-    "message": "Entsperre 1Password, erlaube Blanc und versuche es dann erneut.",
-    "source": "sha256:e79a706a9cb681dae0e496b8f367988640f496f863ff793c5bda1f560b5feebb"
+    "message": "Entsperre 1Password, erlaube Gupta und versuche es dann erneut.",
+    "source": "sha256:d22bb4a6b42ee2aa4d14855264e7ff5049dfd543d40f47e8447a42c9536e7ead"
   },
   "fill.sessionExpired.title": {
     "message": "Autorisierung abgelaufen",
@@ -758,8 +789,8 @@
     "source": "sha256:2b7329ca89d78a1d05bda0b4e614593c54a812db58d730f034be32f27a232da7"
   },
   "overlay.surfaceTitle": {
-    "message": "Blanc-Overlay",
-    "source": "sha256:1425de7e16ab5892a69629d6ac98da63f964666ce8e0e444c8cd00a5f7db2ba2"
+    "message": "Gupta-Overlay",
+    "source": "sha256:4455da6fce7a3d80e886ead4fc698a5c00050f5ccb171c0b0e792b39b488b658"
   },
   "common.cancel": {
     "message": "Abbrechen",
@@ -835,7 +866,7 @@
   },
   "footer.workspaces": {
     "message": "Spaces",
-    "source": "sha256:e4898d308b13b13ea6322910b5fa874d756e1cd25c9f4adc26c2983dc1871232"
+    "source": "sha256:578e1b2cf930325c00894728abd7defa426a4fa31408c1988c295c498b3b1554"
   },
   "footer.favorites": {
     "message": "Favoriten",
@@ -870,20 +901,20 @@
     "source": "sha256:5ad8d54c5adff9f4394eff6d7c2c987d9881dc58cf42d6288f9c11bd305c0d78"
   },
   "ws.error.readFailed": {
-    "message": "Deine Spaces-Datei konnte nicht gelesen werden. Prüfe, ob die Datei zugänglich ist, und starte Blanc dann neu.",
-    "source": "sha256:a93452c83cbcdeaf82885cf6a19d9f287276f84df9a6bd722347aa4eeaeaeb15"
+    "message": "Deine Spaces-Datei konnte nicht gelesen werden. Prüfe, ob die Datei zugänglich ist, und starte Gupta dann neu.",
+    "source": "sha256:0fef5b38d1f146fd6aae79d53f87fffaecd4385a18d3a7cd672bd88489f73dc3"
   },
   "ws.error.storageFailed": {
     "message": "Änderungen konnten nicht gespeichert werden. Prüfe den freien Speicherplatz und versuche es erneut.",
     "source": "sha256:e7a67dc5f89a1c81b1f33ae4e5a25130f5f002cf96036fced6136dfd4115ef61"
   },
   "ws.error.futureFormat": {
-    "message": "Diese Spaces brauchen eine neuere Version von Blanc. Deine gespeicherte Datei wurde nicht verändert.",
-    "source": "sha256:9a4a35e6fea69c3616fcd31a3b99528aa70925814b8d869cd2507fbc990bf583"
+    "message": "Diese Spaces brauchen eine neuere Version von Gupta. Deine gespeicherte Datei wurde nicht verändert.",
+    "source": "sha256:f678139b15fb90797e20bc41960934f73b4b82dc767b3458fc8ca030fe5fa88f"
   },
   "ws.error.repairFailed": {
     "message": "Es konnte keine Wiederherstellungskopie angelegt werden. Deine Spaces-Datei wurde nicht verändert.",
-    "source": "sha256:3b9a89fa5cb68f5d283c4dda4ec745cdad37725a1de35f86fee54de6db6d2afd"
+    "source": "sha256:97f458ddbaf18994e02d3028cc4cb96b0db4c0a2b202c934ff58114c5d9abec2"
   },
   "ws.error.busy": {
     "message": "Eine andere Aktion für Spaces läuft noch. Versuche es erneut.",
@@ -894,8 +925,8 @@
     "source": "sha256:00f8a3dc2e3c188b7d8e6a587dc685fea892ea59c5a17a7b880821cd7154fb72"
   },
   "ws.error.savedNotOpened": {
-    "message": "Der Space wurde gespeichert, aber Blanc konnte ihn nicht öffnen. Er bleibt in deiner Liste der Spaces.",
-    "source": "sha256:ae8d786c4f052a59efac2278c77b0b89ff0b4e4826d31d3173ed7d4116705c8e"
+    "message": "Der Space wurde gespeichert, aber Gupta konnte ihn nicht öffnen. Er bleibt in deiner Liste der Spaces.",
+    "source": "sha256:c6685d896cf88b8d61aaad8abb0012a7695d0c47d0e5e0c5822eaf4b7d84f36e"
   },
   "ws.error.recoveryDuplicate": {
     "message": "Ein vorhandener Space verwendet diesen Namen. Benenne ihn um, bevor du diesen Space wiederherstellst.",
@@ -1134,8 +1165,8 @@
     "source": "sha256:dbdd71ffc11e1ecc51a89c3fe77bd019230027ec3ac4ca4dfc098c48c37b153b"
   },
   "shield.darkNote": {
-    "message": "Gilt, solange Blanc dunkel ist.",
-    "source": "sha256:29cbc4c053936adc34d23fe294929603a8459491e410dafd089bdbca5a3f72ad"
+    "message": "Gilt, solange Gupta dunkel ist.",
+    "source": "sha256:bd1e241133863099e277939376fdea6ae3ac53abb17ef14196a73b529225068a"
   },
   "shield.connection": {
     "message": "Verbindung",
@@ -1158,24 +1189,24 @@
     "source": "sha256:ebc3cbc44684123a05e1c7e20514b53608288747b1a4a1be6abeef476f6a2a74"
   },
   "shield.restartNote": {
-    "message": "Änderungen werden nach einem Neustart von Blanc wirksam.",
-    "source": "sha256:e9d98c2ae41be1b0c9064ce77af9e7963bd4f765515ca126fb7bd0e81f0f9008"
+    "message": "Änderungen werden nach einem Neustart von Gupta wirksam.",
+    "source": "sha256:fb95e812608c55e66330935e5e7f65e96ad8eba4346732d23fc1187aa3ca8f9e"
   },
   "shield.restartNeeded": {
-    "message": "Starte Blanc neu, um den gewählten Blocker zu verwenden.",
-    "source": "sha256:fa057ed8eb52f4c21e45eb40053d6ad1dddcf4e701b097a8d231d824f4956bf2"
+    "message": "Starte Gupta neu, um den gewählten Blocker zu verwenden.",
+    "source": "sha256:6d910b3b064982d8b1e3a745bfad963e96205f21c6976e1af5332df3e4089a47"
   },
   "shield.privateNote": {
-    "message": "Private Tabs nutzen Blanc Blocker; uBO wird in temporären privaten Sitzungen nicht unterstützt.",
-    "source": "sha256:8d5ed309cfbac5c2d8466d852256440ea14d5894ecdaa2c02c28bbfbc9b3f489"
+    "message": "Private Tabs nutzen Gupta Blocker; uBO wird in temporären privaten Sitzungen nicht unterstützt.",
+    "source": "sha256:995730efef06de1ba4db267e0a3612dc57b94c643ed3ee9cb9fc23ec19bc4320"
   },
   "shield.done": {
     "message": "Fertig",
     "source": "sha256:523b1b2364b3ec6f3104f0f5cb238d456fdb3a98e4dd407073adf687bf618288"
   },
   "shield.restart": {
-    "message": "Blanc neu starten",
-    "source": "sha256:c45d9185ae75d56971228e619d428e9154f08fc0cedac57f6b7966a9c9660e38"
+    "message": "Neustart Gupta",
+    "source": "sha256:7ca1087f6f71efc0d4ef93c922d351f8efed7c91ccc396a9b66fe2afedef73b4"
   },
   "shield.restarting": {
     "message": "Wird neu gestartet…",
@@ -1410,8 +1441,8 @@
     "source": "sha256:4565d039ec0e9f4857c1675cea2ddc19d547a37a1d4cbd9f174fafb3c0c36ffa"
   },
   "siteInfo.blocked": {
-    "message": "{count, plural, one {Blanc hat # Anfrage blockiert} other {Blanc hat # Anfragen blockiert}}",
-    "source": "sha256:3bc535cebd56e0ad139b1e4ac880c042576892c3a26047174836ab2fa97f2d64"
+    "message": "{count, plural, one {Gupta hat # Anfrage blockiert} other {Gupta hat # Anfragen blockiert}}",
+    "source": "sha256:a2985973d764c828776a1f287e08f01244a10e99a965dcb94636917b2aa55804"
   },
   "siteInfo.noneBlocked": {
     "message": "Keine blockierten Anfragen auf dieser Seite",
@@ -1488,6 +1519,14 @@
   "menu.reopenClosedTab": {
     "message": "Geschlossenen Tab wieder öffnen",
     "source": "sha256:eb5df9e8a92575d2efd727419b5927feefd384672d3990ca304d7d8563ed0125"
+  },
+  "menu.screenshot": {
+    "message": "Screenshot aufnehmen",
+    "source": "sha256:e1a6c69b4673ffb2ad306144c97eb373f2a4345fd3fa870dac70a69d5469eb2b"
+  },
+  "menu.screenshotFullPage": {
+    "message": "Screenshot der ganzen Seite aufnehmen",
+    "source": "sha256:9675bb089fb1a873e9ede8e148d8d8e154533e305f17c8cc506ab0aff2a5cadb"
   },
   "menu.searchCommands": {
     "message": "Suche & Befehle",
@@ -1589,6 +1628,11 @@
     "message": "Zum Wörterbuch hinzufügen",
     "source": "sha256:40055473e35ee261eeb398da672766a55091a82fd9ffa98557c16be0dfe933cb"
   },
+  "contextMenu.verifyWithGupta": {
+    "message": "Mit Gupta-KI prüfen",
+    "note": "Page context menu command for selected text: one-click fact check in the quick-ask popup.",
+    "source": "sha256:126df349027c457e2151bbc73b6d34163920a0ea3d4625973700009bba7a6abf"
+  },
   "contextMenu.searchFor": {
     "message": "Nach „{query}“ suchen",
     "source": "sha256:70a0c120776408b27690d02494a26f918bf3273a87b1eea51d35e0ccf4dc3d5a"
@@ -1686,8 +1730,8 @@
     "source": "sha256:a198d2f99607779bee2955511d6bac818d5b819dda241ebbcbbccf8b4dee50fa"
   },
   "siteSecurity.unavailable.summary": {
-    "message": "Blanc konnte die Herkunft dieser Seite nicht erkennen.",
-    "source": "sha256:f772ef7b199e1e0189b6cd4a31ce9058f8ef8cdd82aada59073527775fecf55a"
+    "message": "Gupta konnte die Herkunft dieser Seite nicht erkennen.",
+    "source": "sha256:64a316078484f9eb5f92bbb3b66be0ec322d6b221b4529537ad594bf64f0e6f9"
   },
   "siteSecurity.certError.title": {
     "message": "Zertifikatsproblem",
@@ -1698,8 +1742,8 @@
     "source": "sha256:178c056e60df1919c5963b9715d0cc26389a0f8ce0953350b4b86cf0004b2ff4"
   },
   "siteSecurity.certException.summary": {
-    "message": "Du hast trotz eines nicht vertrauenswürdigen Zertifikats fortgefahren. Blanc warnt dich nach einem Neustart erneut.",
-    "source": "sha256:95634480cad720522bca0b7edabc8828ef97519c7a8f640ea80e6e4414ed937d"
+    "message": "Du hast trotz eines nicht vertrauenswürdigen Zertifikats fortgefahren. Gupta warnt dich nach einem Neustart erneut.",
+    "source": "sha256:81785b58580887019df196b964e67463d2adc13479a6f56f41a05f83761fc2da"
   },
   "siteSecurity.secure.title": {
     "message": "Verbindung ist sicher",
@@ -1730,12 +1774,12 @@
     "source": "sha256:df6c304424025f1b8ee399e465d6b87db5d2bd1138fdb720853145a1a6235a9a"
   },
   "siteSecurity.internal.title": {
-    "message": "Blanc-Seite",
-    "source": "sha256:771b8b40ed356d0f235ba86ff64207c80b323b1ca31ed7a95ed5e792a7499ee4"
+    "message": "Gupta-Seite",
+    "source": "sha256:1e6aecdfa664099eb886b5a807dacfcafb348f4748e2a27ba7a7807e50bc72a7"
   },
   "siteSecurity.internal.summary": {
-    "message": "Diese Seite gehört zu Blanc.",
-    "source": "sha256:4d6c8e9779491e568b78c92e52d3b1296b399c9a643a7dd97ceb6c1e5258d836"
+    "message": "Diese Seite gehört zu Gupta.",
+    "source": "sha256:b808ea754b824426465950f8d4b6fcb649a17760d211abfc811c16fb735a5713"
   },
   "siteSecurity.neutral.title": {
     "message": "Verbindungsinformationen",
@@ -1790,20 +1834,20 @@
     "source": "sha256:b063ec84b81651d1e1358c55336fb5ecf675e1bbbe6f8bb98f4774e1eafc1f05"
   },
   "shield.chip.siteOff": {
-    "message": "Blanc Blocker für diese Website aus – klicken für Website-Einstellungen",
-    "source": "sha256:dd066831dda30729763cbd7cccc1744b2cd7cf9805a654844a862dc4eb598a07"
+    "message": "Gupta Blocker für diese Website aus – klicken für Website-Einstellungen",
+    "source": "sha256:c6360bce58238dda0e715f109de06d3a641a88f57063c005cc4e04212e5db5a3"
   },
   "shield.chip.globalOff": {
-    "message": "Blanc Blocker ist überall aus – klicken für Details",
-    "source": "sha256:a13b3f9edfe5e37f0846b2ffa1e22e13edc8d8bad45eca2e1356f0626def8881"
+    "message": "Gupta Blocker ist überall aus – klicken für Details",
+    "source": "sha256:14bbbb0eb4be100a8202bd1a15d5e2f9090678248ccf2b01cda8e33fc4f86340"
   },
   "shield.chip.count": {
-    "message": "{count, plural, one {Blanc Blocker – # Anzeige oder Tracker hier blockiert – klicken für Website-Einstellungen} other {Blanc Blocker – # Anzeigen und Tracker hier blockiert – klicken für Website-Einstellungen}}",
-    "source": "sha256:367419a17870d20e7d8981a3ab075139035a2d3e49396a128653104d0a485400"
+    "message": "{count, plural, one {Gupta Blocker – # Anzeige oder Tracker hier blockiert – klicken für Website-Einstellungen} other {Gupta Blocker – # Anzeigen und Tracker hier blockiert – klicken für Website-Einstellungen}}",
+    "source": "sha256:d851a175e18b8e26522ad46546ff5967546a6a8a40368f3d60090f67f02fa4cb"
   },
   "shield.chip.quiet": {
-    "message": "Blanc Blocker – geschützt, noch nichts blockiert – klicken für Website-Einstellungen",
-    "source": "sha256:dcb6f33ba5610672d1e55b5add4d94d720139418fcb164f0959bd87758301521"
+    "message": "Gupta Blocker – geschützt, noch nichts blockiert – klicken für Website-Einstellungen",
+    "source": "sha256:a44989932b52a6e5ce87b58b002eb33a53bd07fa94f3eb855a4ec9b4e69e5410"
   },
   "shield.count.globalOff": {
     "message": "Werbe- und Tracker-Blockierung ist überall aus",
@@ -1846,20 +1890,20 @@
     "source": "sha256:2a52ea5e61a0c8ad838768a8c29ae7fbf170fb0271b51672bffcd768996a3d28"
   },
   "shield.provider.privateProtects": {
-    "message": "Blanc Blocker schützt diesen privaten Tab.",
-    "source": "sha256:3ad7213cf4bad996e587734772f55a6bea860a5cf826f961fc22797e781369a5"
+    "message": "Gupta Blocker schützt diesen privaten Tab.",
+    "source": "sha256:1060d8a37298bf83a79615c060921c7a505c7299fada489c8446bab63d464b82"
   },
   "shield.provider.privateNoUbo": {
-    "message": "Blancs Browser-Engine kann uBO in temporären privaten Sitzungen nicht laden. Blanc Blocker schützt diesen Tab.",
-    "source": "sha256:86099929bd67603bc5f36204c7712450b3e68672ca1127d0c924f5de3422feec"
+    "message": "Gupta� Browser-Engine kann uBO in temporären privaten Sitzungen nicht laden. Gupta Blocker schützt diesen Tab.",
+    "source": "sha256:c9952ae2fcc4c83a7dfe79874eace3df96b6acb5c5043d8d2bf38473494a0efe"
   },
   "shield.provider.unavailable": {
     "message": "{provider} ist nicht verfügbar. Öffne die Blocker-Einstellungen zur Wiederherstellung.",
-    "source": "sha256:ebac626b4afb00f6885f04dcf48dbe0f44506928d281de79f48596e0d9ece8a4"
+    "source": "sha256:c2387e5331859823f523c6bf4028c86b46e89fede6bbec80beac7fd4ff5c200c"
   },
   "shield.provider.unavailableOff": {
     "message": "{provider} ist nicht verfügbar. Der Blocker ist aus. Öffne die Blocker-Einstellungen zur Wiederherstellung.",
-    "source": "sha256:d0f040d400f11c391ae9d28d66aaac5fae08183465b4250eee4402f044b99943"
+    "source": "sha256:067786ad1824b9165eebdc03a35862bb11eb33a1f608fbac914d9d96b6a97574"
   },
   "shield.provider.off": {
     "message": "Der Blocker ist aus.",
@@ -1867,31 +1911,31 @@
   },
   "shield.provider.starting": {
     "message": "{provider} startet…",
-    "source": "sha256:ab3de231ff142f6eec452edddf26e8fc49d3ab7ce506d21fb62271fff0c9a767"
+    "source": "sha256:9e6fcb905fe4acdd53aba5e78f6cbb620d00918829f057c1d6a3e48fbe42de18"
   },
   "shield.provider.protecting": {
-    "message": "Blanc Blocker schützt diesen Tab.",
-    "source": "sha256:7eadf0ed7eb28463e7c6f776924fc45ca4bae47fc99e11efd82094dae87b6400"
+    "message": "Gupta Blocker schützt diesen Tab.",
+    "source": "sha256:7524032a578880d2ad06ddffa954bf7e75cd8793c5dd053ec9a00570cdf05fce"
   },
   "shield.provider.engineNoUbo": {
     "message": "Diese Browser-Engine kann uBlock Origin nicht ausführen.",
-    "source": "sha256:2f172080d573ea5dc513ec6de687d9e2b1b7c1c7ebdf4a2d40bfa4e0de2b1928"
+    "source": "sha256:86160a38a0fad0b8899db0f777475e6dfe14374f2853de697e5c4c0a7c1bdf35"
   },
   "shield.provider.buildNoUbo": {
     "message": "uBlock Origin ist in diesem Build nicht enthalten.",
-    "source": "sha256:f497cc15e652210dc7d7ac67f8443e0c0390cca45e8ed6826c5e5efa0f7bc3e8"
+    "source": "sha256:1ae980f9f87260daf995b868468dd8ab369850be0c80dc312658ad38f223bde0"
   },
   "shield.provider.fallback": {
     "message": "{reason} {current} Deine uBO-Einstellungen bleiben gespeichert.",
-    "source": "sha256:c33d6fdef7703731c1044e931012a4d4925da1499931d21a4b90a4cfffd74a70"
+    "source": "sha256:2a115ade10e9bd752f62d4e6c67c82e7061601a443222d9c54e4bc2475b8530c"
   },
   "shield.provider.stillActive": {
     "message": "{provider} ist weiterhin aktiv.",
-    "source": "sha256:e49763f1d5d30af7f20e3534557df74ecaf66b2b1d482bfedd663e808c3d56f2"
+    "source": "sha256:150b4f840365779a02dc5495e6574948a3db5c5b885ce6b8ff078cdbe236cc51"
   },
   "shield.provider.restartPending": {
-    "message": "{selected} ausgewählt. Starte Blanc neu, um es anzuwenden; {current}",
-    "source": "sha256:05600c618f33b6313b05bcdc90338eebf7775b0e02c5044b04f813e60cd212ad"
+    "message": "{selected} ausgewählt. Starte Gupta neu, um es anzuwenden; {current}",
+    "source": "sha256:9c913d432bb53342a110f772fbc797927341032330fef0df5447f783e502dad4"
   },
   "shield.provider.availability": {
     "message": "uBlock Origin ist in diesem Build nicht verfügbar.",
@@ -1978,8 +2022,8 @@
     "source": "sha256:7d67a5f03e84b8a4670d317858ce4ea6f39986e71ec504a6293bb4dc1d969252"
   },
   "passkey.detail": {
-    "message": "Für diese Website sind in Blanc auf diesem Mac mehrere Passkeys verfügbar.",
-    "source": "sha256:c46af6f4d1be9cb42981e4fd47e97a8ecf5691b3f284f5ea2844fbc6ff4290f4"
+    "message": "Für diese Website sind in Gupta auf diesem Mac mehrere Passkeys verfügbar.",
+    "source": "sha256:7b48bb2a68c545e84eb8b3c0349d1a8cc1279493065e1f81557370aa23e77083"
   },
   "passkey.fallbackLabel": {
     "message": "Passkey {number}",
@@ -1994,8 +2038,8 @@
     "source": "sha256:7b8b2b99c9e909df79c622510518cb448f536f45d512837bf9782c2acaf0676e"
   },
   "diagnostics.export.title": {
-    "message": "Blanc-Diagnose exportieren",
-    "source": "sha256:74c4a8c29cf350ee5ea5a33a236460bbec754f8fb4b5b28704c678bb83878bb7"
+    "message": "Gupta-Diagnose exportieren",
+    "source": "sha256:a91a51d4a47d227f9e584de775c40e1dbd6a59060df5b7e075a2a6a450936863"
   },
   "settings.trust.release": {
     "message": "Passendes Release",
@@ -2003,7 +2047,7 @@
   },
   "settings.trust.verification": {
     "message": "Prüfanleitung",
-    "source": "sha256:a7cf552dbb0438351ddab2d4583dbc7629dda270cd0113cf21193ddaf65fa5fa"
+    "source": "sha256:337da22f283156d42b2c3fe4cba7be4e3c522f0ff83535b9bafc42ee2c915414"
   },
   "settings.trust.sbom": {
     "message": "Release-SBOM",
@@ -2014,28 +2058,28 @@
     "source": "sha256:f9a96449638150ddaf87055058d18ab18ab922936fb3a7ec6028e615ab20ab20"
   },
   "linuxSandbox.refusal": {
-    "message": "Blanc wurde nicht gestartet, weil die Chromium-Sandbox deaktiviert war. Nutze eine Linux-Umgebung, die die Chromium-Sandbox erlaubt, und starte Blanc ohne Optionen, die die Sandbox deaktivieren.",
-    "source": "sha256:895e95bdb870f6c01cfc11d0dca11647c0326a0207a60e0848dd3ce16b744e4e"
+    "message": "Gupta wurde nicht gestartet, weil die Chromium-Sandbox deaktiviert war. Nutze eine Linux-Umgebung, die die Chromium-Sandbox erlaubt, und starte Gupta ohne Optionen, die die Sandbox deaktivieren.",
+    "source": "sha256:206240d5eb4a19394189f9fbd97c46985df6eeef89762a1862197ca2963352df"
   },
   "linuxSandbox.guidance": {
     "message": "{refusal} Einrichtungsanleitung: {url}",
-    "source": "sha256:7100d533db1a49af8759f41fff77867edc136ce931271df801b2d4455ac62cde"
+    "source": "sha256:14e402854b64ce0c77f3bfc817ed1dca6987fa835cba5125b26d95ecc7623e30"
   },
   "linuxSandbox.message": {
-    "message": "Blanc benötigt die Chromium-Sandbox",
-    "source": "sha256:b712ba598980c6cbeb95e75946a6743c583e9c0bbcaf2d9702dc8fd727d2a395"
+    "message": "Gupta benötigt die Chromium-Sandbox",
+    "source": "sha256:ef8587bae95fbb9e43dca491f8180cf4c674b6a4d31bfb1dfd1ea0844fffa906"
   },
   "linuxSandbox.detail": {
     "message": "{refusal}\n\nEinrichtungsanleitung: {url}",
     "source": "sha256:2559f15e3ef61d7b21f78772bbf092fae340171be25982fb4db5ea62ce834f85"
   },
   "linuxSandbox.detailCopy": {
-    "message": "{refusal}\n\nBlanc kann die Einrichtungsanleitung nicht selbst öffnen, solange es nicht starten kann. Kopiere den Link und öffne ihn in einem anderen Browser.\n\n{url}",
-    "source": "sha256:f2e1169acb69deb870daccfc6b04bc13a5c729d669b436d4a95f60e37afd6571"
+    "message": "{refusal}\n\nGupta kann die Einrichtungsanleitung nicht selbst öffnen, solange es nicht starten kann. Kopiere den Link und öffne ihn in einem anderen Browser.\n\n{url}",
+    "source": "sha256:003ce0f46d6b84743b8b4ffdef7b79aa04880b92a75c7327545051e8e984ca38"
   },
   "linuxSandbox.detailOpenElsewhere": {
-    "message": "{refusal}\n\nBlanc kann die Einrichtungsanleitung nicht selbst öffnen, solange es nicht starten kann. Öffne diese Adresse in einem anderen Browser.\n\n{url}",
-    "source": "sha256:4601b7c0d4b56fe05433da6b5d3c8e0c2d9d676eeda22bf292dcdedc2c1a3b1c"
+    "message": "{refusal}\n\nGupta kann die Einrichtungsanleitung nicht selbst öffnen, solange es nicht starten kann. Öffne diese Adresse in einem anderen Browser.\n\n{url}",
+    "source": "sha256:5ddf4ba590ef9878d7054ca9c302a7c54dc4d9154c9e7676571807f120e66679"
   },
   "linuxSandbox.openGuide": {
     "message": "Einrichtungsanleitung öffnen",
@@ -2059,27 +2103,27 @@
   },
   "menu.checkForUpdates": {
     "message": "Nach Updates suchen…",
-    "source": "sha256:496c6580318e78038859f7be054113a4c02d67c3e8a6ba8fe0e0596e6ca2d96b"
+    "source": "sha256:0ccf732683b162bdf7dace5ef629be3dae17bc1269b2bd7443b89cbe4e7b3aa1"
   },
   "update.stalled.message": {
     "message": "Download des Updates hängt",
     "source": "sha256:fccab6c32a2e34636967513e8c3690a83d5eece75d630d69740d183d3f2fade5"
   },
   "update.stalled.detail": {
-    "message": "Der Download des Updates kommt nicht mehr voran. Versuche es erneut mit „{command}“ oder installiere Blanc neu von blanc.day.",
-    "source": "sha256:774804801eaf404dcc7a1bd4974af374aa0e7cdc8a8ba2a0b0a217e38f9bb25a"
+    "message": "Der Download des Updates kommt nicht mehr voran. Versuche es erneut mit „{command}“ oder installiere Gupta neu von gupta.day.",
+    "source": "sha256:c7cea606cdbdf3ca1fe0a82b7e1263f3d605b7e21d55d1238254f01a8079645f"
   },
   "update.ready.message": {
     "message": "Update {version} heruntergeladen",
-    "source": "sha256:ab21e1274c9379cd1fa2b2f252ace459d320fe3c1803ffef31ecde1b14609990"
+    "source": "sha256:03fa1328f6b5cb36b6ed2f6bceb5c4f0545357cca034d5b5fadcde95b5b68e59"
   },
   "update.ready.detail": {
-    "message": "Starte neu, um es anzuwenden. Blanc öffnet sich wieder, sobald die Installation abgeschlossen ist.",
-    "source": "sha256:35a54283ab5d231f0a54c9d3ff4f97332c983f264db66382231e1e0b5eabf717"
+    "message": "Starte neu, um es anzuwenden. Gupta öffnet sich wieder, sobald die Installation abgeschlossen ist.",
+    "source": "sha256:d69477d391eced9e7dd60ac5ababd0db28b6ebb3700a3eae1ddce324f1672715"
   },
   "update.ready.restart": {
     "message": "Jetzt neu starten",
-    "source": "sha256:f4984f02e9d34a67c2836e9b2b180f42fc45f4eaa07957a1eb0dd765949063a3"
+    "source": "sha256:8fa0ebd848db9514ea187932ce30ae3fdc781a976daabc8eec2654ddd472edd5"
   },
   "update.ready.later": {
     "message": "Später",
@@ -2090,20 +2134,20 @@
     "source": "sha256:3c4cc96d0fc1d79ede6a4abdc316746ac203eefffe62dd35ab6385b2753f76a1"
   },
   "update.failed.detail": {
-    "message": "{error}\n\nVersuche es erneut mit „{command}“ oder installiere Blanc neu von blanc.day.",
-    "source": "sha256:ecf56ee1fed0a4c4854bd105da80ad9afabd89791103d47736a4ce99063a2a52"
+    "message": "{error}\n\nVersuche es erneut mit „{command}“ oder installiere Gupta neu von gupta.day.",
+    "source": "sha256:93c66cfbb8e089b5f8c78ec1d295ec667b92c36cbcd42775bb7375cea7350d78"
   },
   "update.devOnly": {
     "message": "Updates gibt es nur in installierbaren Builds.",
     "source": "sha256:42caff29e265491ff98a63ac79b2c83627ae0fc38f879d5abe899dd464b46b45"
   },
   "update.flatpak.message": {
-    "message": "Flatpak hält Blanc aktuell",
-    "source": "sha256:d4e25307ed45049e96fb4c7f85ef95f16a7b145ed13e72c4a3a8ae943736568c"
+    "message": "Flatpak hält Gupta aktuell",
+    "source": "sha256:46d8518bbfe67a6ec69d543ae37834ca4e5450e3f64347b853d254ead3fca440"
   },
   "update.flatpak.detail": {
-    "message": "Aktualisiere Blanc in deinem Software-Center oder führe \"flatpak update\" in einem Terminal aus.",
-    "source": "sha256:ef8e206d469da1c128098ed14fd1794bad223d4b318257c01740e4804759f5b9"
+    "message": "Aktualisiere Gupta in deinem Software-Center oder führe \"flatpak update\" in einem Terminal aus.",
+    "source": "sha256:ea12ca474bdb9081fd02a74d742a4cdcb234a9a4d4d53945edccdace9ec486f3"
   },
   "update.disabled.message": {
     "message": "Updates sind für diesen Start deaktiviert",
@@ -2114,68 +2158,32 @@
     "source": "sha256:9b89646951dd7dc06c271babd2c28a7ddaf6160500e796ac62a42f220350b67f"
   },
   "update.verifying.detail": {
-    "message": "Blanc meldet sich, sobald das Update für einen Neustart bereit ist.",
-    "source": "sha256:fb5350499260b39ceaca539e4b1ed3f05e83c606e2e955c834f5e422d9c1c8ac"
+    "message": "Gupta meldet sich, sobald das Update für einen Neustart bereit ist.",
+    "source": "sha256:cfd0eaeab827fc12fc10966c4dec3819d76f1b11096fb9eee9978f870b81ac99"
   },
   "update.current.message": {
     "message": "Du bist auf dem neuesten Stand",
     "source": "sha256:2174186aa6a92624ccd4babc168fde5f8a332fb625b5e70848916d9d2ffbf146"
   },
   "update.current.detail": {
-    "message": "Blanc {version} ist die neueste Version.",
-    "source": "sha256:ce041ad01dfd6a10a801fdb6b698ba23c8fb67d629136a557e1dca92602020d9"
+    "message": "Gupta {version} ist die neueste Version.",
+    "source": "sha256:5c9a358341ea4096db6be8b7de6fdbae77fdd1cf9ee63f1e6e21f7e4db7e0cd8"
   },
   "update.downloading.message": {
-    "message": "Blanc {version} wird heruntergeladen",
-    "source": "sha256:686accd96e874c40cf447d389da602b7e8e402c918620207cf23d0a885a3f50f"
+    "message": "Gupta {version} wird heruntergeladen",
+    "source": "sha256:452a1e42f83588b6d7dc1926b83ee4c9e7908dc3b31db01d0320323982cd2c17"
   },
   "update.downloading.detail": {
-    "message": "Das Update wird im Hintergrund heruntergeladen. Blanc meldet sich, sobald es für einen Neustart bereit ist.",
-    "source": "sha256:a30c63e5e9a46a170921c577564306d5c9e87c8800e4104ac20a3a7b97390f3b"
+    "message": "Das Update wird im Hintergrund heruntergeladen. Gupta meldet sich, sobald es für einen Neustart bereit ist.",
+    "source": "sha256:a58eaf0416c82d5c61d5b143fa70a78a8699e2bc286b16bdaaf2222ae7dadd77"
   },
   "update.checkFailed.message": {
     "message": "Suche nach Updates fehlgeschlagen",
     "source": "sha256:8011d99da7f12059ceabc86e667edd4b42a09ffb55a060c15e36209976cc03a1"
   },
-  "patron.error.empty": {
-    "message": "Gib einen Lizenzschlüssel ein.",
-    "source": "sha256:8726a0e8cbf8b5296d5ca147c5ba5f89db16a2f41e7a976accc5c1c429d57af5"
-  },
-  "patron.error.tooLong": {
-    "message": "Dieser Schlüssel ist zu lang.",
-    "source": "sha256:956f51ea78829806d781c4b9cc45d0eedf4429d1ebf9e0e64e3971e3890eeb3f"
-  },
-  "patron.error.offline": {
-    "message": "Polar ist nicht erreichbar. Prüfe deine Verbindung und versuche es erneut.",
-    "source": "sha256:ed36527b205d1c05df9cbc2d2957aa9065783e34e93f93586ad59327dc3be2f9"
-  },
-  "patron.error.unavailable": {
-    "message": "Polar antwortet gerade nicht. Versuche es in ein paar Minuten erneut.",
-    "source": "sha256:85bc2968d0fa8cb53b4f3504c2d8b0d5ce6c860be27b256020a8428050911955"
-  },
-  "patron.error.notActivated": {
-    "message": "Dieser Lizenzschlüssel konnte nicht aktiviert werden.",
-    "source": "sha256:f763087c62b3ed2a88351f17caec2d7f0541425f884a1e1a807358620cc28e94"
-  },
-  "patron.error.notRecognized": {
-    "message": "Dieser Lizenzschlüssel wird nicht erkannt.",
-    "source": "sha256:1bc3cc68a258afb6cc1a0b6e100030978991cb3c587084d85b6b62c70260703c"
-  },
-  "patron.error.inactive": {
-    "message": "Dieses Abo ist derzeit nicht aktiv.",
-    "source": "sha256:a754c82f894fa80ba27f4d7f1f32bd39c5156403b328c8c9b13f4c6c26b2cb58"
-  },
-  "patron.error.invalidExpiry": {
-    "message": "Dieses Abo hat ein ungültiges Ablaufdatum.",
-    "source": "sha256:28868718a1f3f8595383f722bb5a723b32c6a2981fa61b98d6b1c483ad36f7c8"
-  },
-  "patron.error.expired": {
-    "message": "Dieses Abo ist abgelaufen.",
-    "source": "sha256:6842ba77eceb4c8fbce2157b63f386f7e221cd28aabb92c26eb3e9f8ef59ab80"
-  },
   "sync.error.serviceUnavailable": {
-    "message": "Synchronisierung gibt es nur in offiziellen Blanc-Builds.",
-    "source": "sha256:631c03f8cc6578972ce5d515d4126a7d4d2e61c7826d524252093c4467317d9f"
+    "message": "Synchronisierung gibt es nur in offiziellen Gupta-Builds.",
+    "source": "sha256:3aaa851f1feeab12aeebc7b1c4a4f64e981c7107db3768dc22fcf199343d41ce"
   },
   "sync.error.nameTooShort": {
     "message": "Wähle einen Synchronisierungsnamen (mindestens 2 Zeichen).",
@@ -2291,7 +2299,7 @@
   },
   "menu.app.about": {
     "message": "Über {app}",
-    "source": "sha256:f87846ea0cffb5bb7d666f124f3a1c6955be0284b9069308dc77f0867e43cb86"
+    "source": "sha256:7004ebeba15c09bb90986a07f401a0a6ffd4cf6f51ff941279704f14cf6ab8ac"
   },
   "menu.app.services": {
     "message": "Dienste",
@@ -2299,7 +2307,7 @@
   },
   "menu.app.hide": {
     "message": "{app} ausblenden",
-    "source": "sha256:303495cb07f4406b085ae8b6de10b7283fbb1c110789883fcd3fa39296284850"
+    "source": "sha256:1013629a8efe9029317d6465375b5ce866d8ff133ce1e3f8b7362de773f28dd6"
   },
   "menu.app.hideOthers": {
     "message": "Andere ausblenden",
@@ -2311,15 +2319,15 @@
   },
   "menu.app.quit": {
     "message": "{app} beenden",
-    "source": "sha256:338a19a39f3102b7541d5d02f4e449ab975e2e8f035d88a6771c96f9764f71ac"
+    "source": "sha256:0f940bcf788b3e71e7777484eb504e67a87589fe012dfd5dfe2c3b58edc7a0c2"
   },
   "menu.exit": {
     "message": "Beenden",
-    "source": "sha256:74fab968e1466a74059b6316030886a02bf443f7c3ea22c59177dfd51f94bcdb"
+    "source": "sha256:971d0926b4327ed311a9cfa388923ecf54784896d59ec22dd6af0e73167d9ecd"
   },
   "menu.quit": {
     "message": "Beenden",
-    "source": "sha256:95305710b0c970ada50ec95852542519f6b9e602f9f60580029514e1d9f8df55"
+    "source": "sha256:bbf44098028dfdccf33f91faac4869142ded484e2b082055bbe838be405abb9d"
   },
   "menu.closeWindow": {
     "message": "Fenster schließen",
@@ -2400,6 +2408,21 @@
   "menu.print": {
     "message": "Drucken…",
     "source": "sha256:a195706cd017e014ecc9af99c8233bfdae70fa41d0aadd3a77ee8ae2dea974f2"
+  },
+  "menu.openPdf": {
+    "message": "PDF öffnen…",
+    "note": "File menu item that opens a local PDF in the built-in annotator.",
+    "source": "sha256:6059188ef094081ef052970b4a27bac76ac3032c8599f85f8d7cbd4840d878c6"
+  },
+  "menu.openImage": {
+    "message": "Bild öffnen…",
+    "note": "File menu item that opens a local image in the built-in editor.",
+    "source": "sha256:3e17c9ad016d9c4e74b8f017b9038d69dc3a03f60708013d2aea6dc7e9e8be4b"
+  },
+  "menu.calculator": {
+    "message": "Rechner…",
+    "note": "File menu item that opens the built-in calculator and unit converter.",
+    "source": "sha256:b5a996fd03d80e5eef8965b8f9d111719ccadf930c078c939b6a22076e83016e"
   },
   "menu.manageProfiles": {
     "message": "Profile verwalten…",
@@ -2574,8 +2597,8 @@
     "source": "sha256:c4acbd9253164128067624b708baf67f50d5f3d485b0841884e03fa204bf9538"
   },
   "arcImport.entry.permission": {
-    "message": "Blanc kann den Ordner von Arc nicht öffnen. Wähle stattdessen die Datei StorableSidebar.json aus.",
-    "source": "sha256:c61aab8f4105aca9e78fb4bc0cf97da955471b5cb455999580c9cb93bcc157f0"
+    "message": "Gupta kann den Ordner von Arc nicht öffnen. Wähle stattdessen die Datei StorableSidebar.json aus.",
+    "source": "sha256:17297b0017a8e98ed7e281e9443492c03d1adce0e7ee1fc2f68b53d9d01da7c1"
   },
   "arcImport.entry.read": {
     "message": "Spaces aus Arc übernehmen",
@@ -2599,7 +2622,7 @@
   },
   "arcImport.reading": {
     "message": "Spaces aus Arc werden gelesen…",
-    "source": "sha256:50dcc43ab8aff453786f57c4515b3517060bff61f3e40f1f68257d519f88767f"
+    "source": "sha256:b2a9b59bcc8885c00b6ca015527812ee0bc8a74582df532b6cebf2ce243afa2a"
   },
   "arcImport.progress": {
     "message": "Spaces aus Arc",
@@ -2610,12 +2633,12 @@
     "source": "sha256:029ce11ee5a187bb59f706a8eafd5741e6c7e1d6e37b2d018944da31929749ca"
   },
   "arcImport.mode.spaces": {
-    "message": "Jeder Space aus Arc wird zu einem Space in Blanc Spaces. Ordner werden zu Gruppen, und Tabs laden erst, wenn du sie öffnest.",
-    "source": "sha256:ffc8ee07b53d7e014d978398264b66bace171a287ee40fc0a9cf647cd3a99fc1"
+    "message": "Jeder Space aus Arc wird zu einem Space in Gupta Spaces. Ordner werden zu Gruppen, und Tabs laden erst, wenn du sie öffnest.",
+    "source": "sha256:12213b6bcd19d65a9638bef42ea2829c859ca18bd7176f6b1c95f3fe4d821c41"
   },
   "arcImport.room": {
     "message": "{count, plural, one {Du kannst noch # Space hinzufügen.} other {Du kannst noch # Spaces hinzufügen.}}",
-    "source": "sha256:2b9b97973928bf5df66a3cc6b8bfb87b88f224928bd3770c3ffb55da9901c0db"
+    "source": "sha256:c3d4094d5b91ed2cee7099bc46258986fde949faac85370b8d1e0450551ab95d"
   },
   "arcImport.space.separateProfile": {
     "message": "Hat ein eigenes Arc-Profil verwendet, daher musst du dich eventuell erneut anmelden.",
@@ -2630,8 +2653,8 @@
     "source": "sha256:6c1f95c6a18fe18058d56fba1870d1d37d11ffdcc815a471471f140435305f0e"
   },
   "arcImport.stays": {
-    "message": "Anmeldungen, Passwörter, Verlauf und archivierte Tabs bleiben in Arc. Blanc liest nur die Datei von Arc und ändert dort nichts.",
-    "source": "sha256:1f7688ec5ae8c79916025bed88ef560874c3a822664fcd2528d1ac2b742239ef"
+    "message": "Anmeldungen, Passwörter, Verlauf und archivierte Tabs bleiben in Arc. Gupta liest nur die Datei von Arc und ändert dort nichts.",
+    "source": "sha256:181f5ef7cb93e3776f98764faa9986b3013adad777c0511dddaedd0b229e53d1"
   },
   "arcImport.back": {
     "message": "Zurück",
@@ -2674,8 +2697,8 @@
     "source": "sha256:181c4375bce2523086101893347a57d57224952e77a0fac34f44a066d6bd854f"
   },
   "arcImport.error.permission": {
-    "message": "Blanc konnte diese Datei nicht öffnen. Prüfe die Berechtigungen und versuche es erneut.",
-    "source": "sha256:6b8a066d8b6dfbceca4aaacf758b01b5d5cc210e150624e869f61ed560fc472d"
+    "message": "Gupta konnte diese Datei nicht öffnen. Prüfe die Berechtigungen und versuche es erneut.",
+    "source": "sha256:8e923208cabf331e20565fb6f2410c8f919b75ac4a0e0987149268a8b61b5287"
   },
   "arcImport.error.notArc": {
     "message": "Diese Datei ist keine Arc-Seitenleiste. Suche nach StorableSidebar.json.",
@@ -2766,8 +2789,8 @@
     "source": "sha256:599d69f19909ec6b921877a33db0b2d8049adb091dd1abafd619d777e38ea4d0"
   },
   "profile.error.newerWorkspace": {
-    "message": "Dieser Blanc-Build kann einen neueren gespeicherten Arbeitsbereich nicht sicher entfernen.",
-    "source": "sha256:879024dd0262e48226f1955eefe2faa275b6f54606fc2703f087010c02b8446d"
+    "message": "Dieser Gupta-Build kann einen neueren gespeicherten Arbeitsbereich nicht sicher entfernen.",
+    "source": "sha256:47ab25f2849089719179509eb8257a91351c05337f2456713cde41d0ed59a020"
   },
   "profile.error.deleteStartFailed": {
     "message": "Das Löschen des Profils konnte nicht sicher gestartet werden.",
@@ -2778,12 +2801,12 @@
     "source": "sha256:847a62c68f39920c3c293c901ff37cc4dc82937b611a0af9fd568c3d502a250b"
   },
   "profile.error.registryNewer": {
-    "message": "Dieser Blanc-Build kann eine neuere lokale Profilliste nicht ändern",
-    "source": "sha256:10471f961b6d4d6886555fcbb3ff2502394b15f31f7bf3980e3043ae5bc98549"
+    "message": "Dieser Gupta-Build kann eine neuere lokale Profilliste nicht ändern",
+    "source": "sha256:abe6dc962b38662a1ace3c2deacc29bfda7087232f30d80a712f9ef5ec605302"
   },
   "profile.error.limit": {
-    "message": "Blanc unterstützt bis zu {limit} lokale Profile",
-    "source": "sha256:358ec277718e8ce84480e278d79ba5aae5b633f1785eac297ae7a119b6c02b2a"
+    "message": "Gupta unterstützt bis zu {limit} lokale Profile",
+    "source": "sha256:1ff3d46e6f88d858aa6d7a6ad3f58e67604bdcff77a56a420d36643da70c5fcf"
   },
   "profile.error.nameRequired": {
     "message": "Ein Profilname ist erforderlich",
@@ -2838,8 +2861,8 @@
     "source": "sha256:9f118b2d0d1f32edbd9f5e1fba23bae22ad9d0018a894ba457cc51aa7b1a8a2d"
   },
   "window.closeFailed.detail": {
-    "message": "Blanc konnte den letzten Stand des Arbeitsbereichs nicht speichern. Prüfe den freien Speicherplatz und versuche es erneut.",
-    "source": "sha256:978f6b5c250a0623c70f422c2f122b66ca033a24366c79a6cc132d1538619b91"
+    "message": "Gupta konnte den letzten Stand des Arbeitsbereichs nicht speichern. Prüfe den freien Speicherplatz und versuche es erneut.",
+    "source": "sha256:ebdc1679e09e74a967bc0f71c92aa3609d603acfdd2c9d2beae4f13c42a4d3fd"
   },
   "session.error.replaceFailed": {
     "message": "Die gespeicherte Sitzung konnte nicht ersetzt werden. Prüfe den Zugriff auf den Datenträger und versuche es erneut.",
@@ -2866,28 +2889,28 @@
     "source": "sha256:7ae7b573d896e8dc2fa3c269b0ff4e17be70666e12d758340a9d791905cad52d"
   },
   "handoff.error.unverified": {
-    "message": "Blanc konnte diese Übergabe nicht überprüfen. Sie wurde möglicherweise verändert oder über den falschen Link geöffnet.",
-    "source": "sha256:209f41ddd64ed0232787071500f4c6700ab69988765695e1d49cbd7dfa02c804"
+    "message": "Gupta konnte diese Übergabe nicht überprüfen. Sie wurde möglicherweise verändert oder über den falschen Link geöffnet.",
+    "source": "sha256:b882b746a37c078daf762a8b81812cd614ead359f27e3b1d993fd7c16fe0b009"
   },
   "handoff.error.unavailable": {
     "message": "Diese Übergabe ist abgelaufen, wurde bereits verwendet oder ist nicht verfügbar.",
     "source": "sha256:cee7cd5a589767bd4c7c701564990128ab5db33a34a4d4b4e2484c713e60d5f1"
   },
   "handoff.error.offline": {
-    "message": "Blanc konnte den Dienst für die Tab-Übergabe nicht erreichen. Prüfe deine Verbindung und versuche es erneut.",
-    "source": "sha256:ce8e98c7292110cecb22a1541f60b160ce3838ae97d9f1d83741f42da2a262a8"
+    "message": "Gupta konnte den Dienst für die Tab-Übergabe nicht erreichen. Prüfe deine Verbindung und versuche es erneut.",
+    "source": "sha256:97b18767f67de14dd3f2a7731f1c1547684682c703b66b0028841e494a98b1a8"
   },
   "handoff.error.serviceUnavailable": {
-    "message": "Die Tab-Übergabe gibt es nur in offiziellen Blanc-Builds.",
-    "source": "sha256:91641041a3cd8254a6ea1f14fd04c2e7394c84acb68fea5249718e2d26e1fa7b"
+    "message": "Die Tab-Übergabe gibt es nur in offiziellen Gupta-Builds.",
+    "source": "sha256:1997a4caf60559019628533467653da3747d80c039c96bb2f1ba5955c0942891"
   },
   "handoff.error.generic": {
-    "message": "Blanc konnte diese Tabs nicht importieren.",
-    "source": "sha256:d4fb659f7025ebde370aed6e0fdf9e2965cb88e73c41a7b5ff351970a6ddef07"
+    "message": "Gupta konnte diese Tabs nicht importieren.",
+    "source": "sha256:203069f380984ec39da57ca3cf61e4c156d46066cec9c3fc0fc62e7c2af68f79"
   },
   "import.permissionGuidance": {
-    "message": "macOS hat den Zugriff auf den Profilordner dieses Browsers blockiert. Gib Blanc in den Systemeinstellungen unter Datenschutz & Sicherheit den Festplattenvollzugriff und versuche es dann erneut.",
-    "source": "sha256:589dda1ecd7c378c75a5149365c9e6b44cd50f11e9782027ea4c6bf809a8d957"
+    "message": "macOS hat den Zugriff auf den Profilordner dieses Browsers blockiert. Gib Gupta in den Systemeinstellungen unter Datenschutz & Sicherheit den Festplattenvollzugriff und versuche es dann erneut.",
+    "source": "sha256:66618817f4cea4610a392c5d918439ba0eb50463672929f996b5f07918da9cae"
   },
   "import.folder.bookmarksBar": {
     "message": "Lesezeichenleiste",
@@ -2902,8 +2925,8 @@
     "source": "sha256:6cf50e27d54a296ea9937e4fc7588eddd2ab710fb8a7da239fc3ff3a3eed18db"
   },
   "about.credits": {
-    "message": "Unabhängiger Browser von Bananify.",
-    "source": "sha256:eb9ba521f2c478e41ca65b7fdbb352973124439ffa8287c57abf5102a5931698"
+    "message": "Unabh�ngiger Browser von Sharva Gavalkar.",
+    "source": "sha256:5bc7877e8eaf69f36fd6781fb631f622c608e50d2db4ac05a4cbeb9d690d9722"
   },
   "settings.page.title": {
     "message": "Einstellungen",
@@ -2911,19 +2934,19 @@
   },
   "pagesNav.settings": {
     "message": "Einstellungen",
-    "source": "sha256:bd84bc151f48b2a2a8d8935d43af6e9f9a6a9b044d1b849295f6a6af1c378e1b"
+    "source": "sha256:76093179f6404ed03fd56a0b4840ddf760de231078b4a88897d9f7e15acc3c86"
   },
   "pagesNav.bookmarks": {
     "message": "Favoriten",
-    "source": "sha256:f0c71005536d946fb6ecc394c5f601998eeac9a440c2c54e95bea61c993dd8e9"
+    "source": "sha256:52bff4e1f394d77ff91785c983dfe9c57b57310e4e6da6d5f9a391f86d0b8058"
   },
   "pagesNav.history": {
     "message": "Verlauf",
-    "source": "sha256:95acde6ccf4bf13eb1c52a6fb69bf57d4c5ffcb8f0c6b4d2d032c7704ae36c12"
+    "source": "sha256:e9ca3c65b903acb0b268a15fac0c413c00c6caa92136d7c2b5d93360b43e036b"
   },
   "pagesNav.downloads": {
     "message": "Downloads",
-    "source": "sha256:b15350d4e4e46af17d5d5eaf24b5a7bee61842b58a57d33106d8d976297b79bd"
+    "source": "sha256:75246533d29c07b72de90f59ae772d3a758df5c13317c8d69ab45663cd9c8973"
   },
   "settings.page.heading": {
     "message": "Einstellungen",
@@ -2952,10 +2975,6 @@
   "settings.nav.diagnostics": {
     "message": "Diagnose",
     "source": "sha256:bb865af145bcc7a6999739d31d49e3a1538f3c4958517ae2153841387e4026be"
-  },
-  "settings.nav.patron": {
-    "message": "Patron",
-    "source": "sha256:9e75f2a58eea912cc5e76f51f1e42a1773d1b256c19c7334af5c29f42d436846"
   },
   "settings.nav.help": {
     "message": "Hilfe",
@@ -2998,8 +3017,8 @@
     "source": "sha256:5ba3e96a469e569d1c139dcb0fdd7044a0a933c3f99cb9e87b59724cdd0c7763"
   },
   "settings.general.darkWebsites.hint": {
-    "message": "Solange Blanc dunkel ist, werden Websites ohne eigenen Dunkelmodus abgedunkelt. Nutzt die Open-Source-Engine Dark Reader.",
-    "source": "sha256:cf0db9383b000830030f23ccf05e198e838bcbc746460b229e98a83162f6e192"
+    "message": "Solange Gupta dunkel ist, werden Websites ohne eigenen Dunkelmodus abgedunkelt. Nutzt die Open-Source-Engine Dark Reader.",
+    "source": "sha256:6f8753b1be0edf00bd50f0087197ad7278860849a44bd0ea064058acda6235ec"
   },
   "settings.general.sitesListedHereKeep": {
     "message": "Hier aufgeführte Websites behalten ihre eigenen Farben. Gib auf einer Website /dark-site ein, um sie hinzuzufügen oder zu entfernen.",
@@ -3045,13 +3064,29 @@
     "message": "Der Hintergrund folgt der Ortszeit dieses Geräts.",
     "source": "sha256:20ef44cd8d6d8f1fa026aa4a8f1f35e96dd0491c388fc5b72a8502acd1df076f"
   },
+  "settings.general.betaBadge": {
+    "message": "Beta",
+    "note": "Settings → General: badge marking an opt-in experimental feature.",
+    "source": "sha256:ed47b5662c10780863eae858cdf389787a4515c21c5453f9bdaa37c29efc2edc"
+  },
+  "settings.general.betaTabLayouts.label": {
+    "message": "Umschaltbare Tab-Layouts",
+    "note": "Settings → General: opt-in beta gate for the tab layouts beyond the Island.",
+    "source": "sha256:adb9864eb6e40f4a81c53d7150f9501c0991b75b57bca7863a638ea8f6161565"
+  },
+  "settings.general.betaTabLayouts.hint": {
+    "message": "Die Tab-Layouts neben der Insel sind experimentell und standardmäßig ausgeschaltet. Schalte sie ein, um unten oder über der Island eines zu wählen.",
+    "note": "Settings → General: explanation under the beta gate checkbox.",
+    "source": "sha256:0f646f5731090a944477f8f03294534413917d062017c618d2fda032dd57a3b0"
+  },
   "settings.general.tabLayout.label": {
     "message": "Tab-Layout",
     "source": "sha256:02ebe82f380afb4c6e8de87a29ed911b7df6dc56a1ba7d679ffa691d4358e166"
   },
   "settings.general.tabLayout.hint": {
-    "message": "Tabs in der Island behalten oder in einer linken Leiste zeigen; Suche und Befehle bleiben immer in der Island",
-    "source": "sha256:5c6221297d6c305d28ec300cb967c444c7df5cd5c5cf8aab775ed47354039237"
+    "message": "W�hle, wo Tabs leben: in der Island-Pille, in einer linken Leiste oder in einem der drei schwebenden Pop-ups; Suche und Befehle bleiben immer in der Island",
+    "note": "Settings - General: choice in a dropdown or explanation.",
+    "source": "sha256:55247fe6fb021358ac7115bb6ee74fd4a7b27b0045f7ff614a37bc7921036b69"
   },
   "settings.general.tabLayout.island": {
     "message": "Island",
@@ -3066,8 +3101,8 @@
     "source": "sha256:c4c533fb4d07b605bbb54923c22a89a3d2de1d8478a2448b815c3b5cde6f2b44"
   },
   "settings.general.tabSleep.hint": {
-    "message": "Blanc gibt den Speicher von Tabs frei, die du länger nicht geöffnet hast, und lädt sie neu, wenn du zu ihnen zurückkehrst. Solche Tabs werden zu ruhenden Tabs.",
-    "source": "sha256:dc45612bc58a42aa3e38f8038b936edcc4b9bf409c3a447ca8fcbba3e10f03fd"
+    "message": "Gupta gibt den Speicher von Tabs frei, die du länger nicht geöffnet hast, und lädt sie neu, wenn du zu ihnen zurückkehrst. Solche Tabs werden zu ruhenden Tabs.",
+    "source": "sha256:ad5863f756467dd6a7d0ad00667d18feaa061b5128c66922667f486f54a332c9"
   },
   "settings.general.tabSleep.off": {
     "message": "Aus",
@@ -3138,24 +3173,24 @@
     "source": "sha256:1730f27fb2fb4c6c5a9e4fc3303f5be6345282fd4976f85457bbe1bd71fc7fbc"
   },
   "settings.general.appIconSetting.hint": {
-    "message": "Wähle das Blanc-Symbol, das dein System anzeigt",
-    "source": "sha256:46864ca68096bbd3a4d4369d583c24cda1c153d66d76b77fd75e14214ddd57e3"
+    "message": "Wähle das Gupta-Symbol, das dein System anzeigt",
+    "source": "sha256:c09d9efeae53906208053ffc4c47549b0273dfb03ecf4a84c655c6fdb4d42879"
   },
   "settings.general.defaultBrowserBtn.label": {
     "message": "Standardbrowser",
     "source": "sha256:7099d6c951ac8d0a1cdab76a1b3e041d85dc127951779aa0db7d479fbe26ad54"
   },
   "settings.general.defaultBrowserBtn.hint": {
-    "message": "Weblinks aus anderen Apps in Blanc öffnen",
-    "source": "sha256:dacb9952d0c600bf224354b3642484cb9bd2aec0c9d1eb63b98e72c90eaf0fe1"
+    "message": "Weblinks aus anderen Apps in Gupta öffnen",
+    "source": "sha256:636f453f2e9628e130cefb6b906448abe2d6001848f91d71012b2b0c540384a1"
   },
   "settings.general.defaultBrowserBtn": {
     "message": "Als Standard…",
     "source": "sha256:ada3cf233004f3af9d86930597893d1dcd122af26de37838d24e3759133d5842"
   },
   "settings.general.defaultBrowserState": {
-    "message": "Blanc ist dein Standardbrowser",
-    "source": "sha256:c9df5ad24c072332e3ad4064294dbcb5fd399bb8bc71ecc6a94cbbc8c76c883f"
+    "message": "Gupta ist dein Standardbrowser",
+    "source": "sha256:c477d308fee0f17cfe1c6afe3f56d6b762a3db767e142ddc8a7b4ffa603e5f8d"
   },
   "settings.general.showWelcomeTour.label": {
     "message": "Willkommenstour",
@@ -3193,6 +3228,18 @@
     "message": "Diese Adresse ist ungültig – deine bisherige Suchmaschine wird weiter verwendet.",
     "source": "sha256:4756bfe08b31915156fd3309a82bd26f41194ca659b63d470e59631461aa2692"
   },
+  "settings.general.searchPlace.label": {
+    "message": "Suchort",
+    "source": "sha256:288f44475a521dad6d39db710dcc25c9c336ccfd3589b22f1bec641910b98610"
+  },
+  "settings.general.searchPlace.hint": {
+    "message": "Wohin Suchanfragen gehen: deine Standardsuchmaschine oder die eigene Suche auf Reddit, Quora, YouTube oder Wikipedia",
+    "source": "sha256:0d90b5c26289cf92859f7291279c43528ea66ca9e1525454564ba02e302c15c6"
+  },
+  "settings.general.searchPlace.default": {
+    "message": "Standard-Suchmaschine",
+    "source": "sha256:e799d3a78286351774cb92e95877ec63bce4b558464558211299a75162a2eb5c"
+  },
   "settings.general.searchSuggestions.label": {
     "message": "Suchvorschläge",
     "source": "sha256:9f5c888b7338bc8852c581dd81c305db21efb959882f6900f4b020db8374ba65"
@@ -3218,8 +3265,8 @@
     "source": "sha256:67f95923387928a3c9f5eecc13dcf0ee651624107f1f9f00e4abb0c8513bc7f8"
   },
   "settings.sync.syncSetupIntro": {
-    "message": "Synchronisiere deine Favoriten und Einstellungen und auf Wunsch auch offene Tabs zwischen deinen Geräten. Alles ist Ende-zu-Ende-verschlüsselt – Blanc kann es weder lesen noch wiederherstellen, wenn du deine Passphrase vergisst.",
-    "source": "sha256:5029f3a12c9b9570cf8c9d1d21b7d9e6a2533837f4e81c7e050fa9565fb21c77"
+    "message": "Synchronisiere deine Favoriten und Einstellungen und auf Wunsch auch offene Tabs zwischen deinen Geräten. Alles ist Ende-zu-Ende-verschlüsselt – Gupta kann es weder lesen noch wiederherstellen, wenn du deine Passphrase vergisst.",
+    "source": "sha256:6b073faf7659035d3714575780fccd2d5f4e6aebc49fdf3a919f70be8f10e0b8"
   },
   "settings.sync.syncPaths.ariaLabel": {
     "message": "Wähle, wie du die Synchronisierung einrichtest",
@@ -3250,8 +3297,8 @@
     "source": "sha256:c074f64ecf4305ca3814d4acb48d1b997013bfa0698a00ae6afa0c9776553058"
   },
   "settings.sync.iYourPassphraseStays": {
-    "message": "<0>i</0> Deine Passphrase bleibt auf deinen Geräten. Sie wird nie an Blanc gesendet.",
-    "source": "sha256:1d14f9bff18c1cd19b13268a0f1dd5254fba48edf67390b7da912e39c21687f9"
+    "message": "<0>i</0> Deine Passphrase bleibt auf deinen Geräten. Sie wird nie an Gupta gesendet.",
+    "source": "sha256:fd057ed42e8f88a95616369d7b9c20c36ce421a9960320794159f47c301cfd45"
   },
   "settings.sync.syncFinishTitle": {
     "message": "Synchronisierung einschalten",
@@ -3310,8 +3357,8 @@
     "source": "sha256:961e809a506c660e4d8aebc1ff521a9fac91f10d413be6500dc718a3259a1b36"
   },
   "settings.profiles.namedProfilesKeepSeparate": {
-    "message": "Benannte Profile haben getrennte Cookies, Websitedaten, Favoriten, Verlauf, Downloads und gespeicherte Berechtigungen. Geräteeinstellungen und der Patron-Status bleiben gemeinsam; die Synchronisierung gehört nur zu Personal.",
-    "source": "sha256:a21e4fda77f64ed0ab980dc586fd4051af8cc37ab471e142e3dbd6427fd65f27"
+    "message": "Benannte Profile haben getrennte Cookies, Websitedaten, Favoriten, Verlauf, Downloads und gespeicherte Berechtigungen. Geräteeinstellungen bleiben gemeinsam; die Synchronisierung gehört nur zu Personal.",
+    "source": "sha256:dd4fc93b34be4798fc325f0d89250ed9500776b86cebb561c12280878d3f92e9"
   },
   "settings.profiles.newProfileName.placeholder": {
     "message": "Name des neuen Profils",
@@ -3334,8 +3381,8 @@
     "source": "sha256:21e2799b10debdf51af865f2e3e572c1a1edcf3fa240aeabfb537fa8f056bc13"
   },
   "settings.privacy.adblockProvider.hint": {
-    "message": "Änderungen werden nach einem Neustart von Blanc wirksam. uBlock Origin schützt normale Tabs. Blancs Browser-Engine kann uBO nur in gespeicherten Sitzungen laden, deshalb bleiben private Sitzungen im Speicher und nutzen Blanc Blocker. Jeder Blocker hat eigene Website-Einstellungen.",
-    "source": "sha256:4b29eb2a090cede40140ff986187cace39ee121a73f28a42c216c960216df533"
+    "message": "Änderungen werden nach einem Neustart von Gupta wirksam. uBlock Origin schützt normale Tabs. Gupta� Browser-Engine kann uBO nur in gespeicherten Sitzungen laden, deshalb bleiben private Sitzungen im Speicher und nutzen Gupta Blocker. Jeder Blocker hat eigene Website-Einstellungen.",
+    "source": "sha256:309764c7416c9f139500b1891efdd2a3ba73c73956473b643f8b05f38b630f82"
   },
   "settings.privacy.ublockDashboard": {
     "message": "Einstellungen von uBlock Origin",
@@ -3350,16 +3397,16 @@
     "source": "sha256:bc881f32a58a66dd168a3944b90eb81d100750574165a109a22f1f38e031ec7b"
   },
   "settings.privacy.ublockUseBlanc": {
-    "message": "Nach Neustart Blanc Blocker",
-    "source": "sha256:12410c4d62cf6df7123fb9680cd10b6c9487a886e3ddcd7de57dd7b96e06c9fc"
+    "message": "Nach Neustart Gupta Blocker",
+    "source": "sha256:2ac482dfde31cfbfb1487c1694deaae8410f1ea8e6786c70c18e1f7ab98ef743"
   },
   "settings.privacy.ublockContinue": {
     "message": "Ohne Blocker weiter",
     "source": "sha256:4d4510b7e86c6185990312fea708b0d97ef011a6b5d12abfee51141b33dca655"
   },
   "settings.privacy.ublockLimits": {
-    "message": "Filterlisten werden automatisch aktualisiert. Ausführbare Ressourcen werden mit Blanc-Releases aktualisiert; eigene Ressourcen-URLs und Cloud-Speicher sind nicht verfügbar. Das Ausschalten des Blockers entfernt kosmetisches CSS; lade eine Seite neu, um bereits von Scriptlets vorgenommene Änderungen rückgängig zu machen.",
-    "source": "sha256:00ea33757f80bc10f3163ed60ec4eb0036f373e44b59c398045469fc0ea6b208"
+    "message": "Filterlisten werden automatisch aktualisiert. Ausführbare Ressourcen werden mit Gupta-Releases aktualisiert; eigene Ressourcen-URLs und Cloud-Speicher sind nicht verfügbar. Das Ausschalten des Blockers entfernt kosmetisches CSS; lade eine Seite neu, um bereits von Scriptlets vorgenommene Änderungen rückgängig zu machen.",
+    "source": "sha256:683a7d39ab9777f440ecfa4832ccd246b07f885438bf2ae2a0b3160bc880214b"
   },
   "settings.privacy.adblockEnabled.label": {
     "message": "Werbung & Tracker blockieren",
@@ -3454,8 +3501,8 @@
     "source": "sha256:00fab0b1a3322e13f67d6b8104f6db0c717cf9087bd077870374b52439a493b0"
   },
   "settings.privacy.fillAMatchingLogin": {
-    "message": "Füllt auf deinen Wunsch ein passendes Login-Objekt aus deiner installierten 1Password-App aus. Solange dies an ist, prüft Blanc Seiten auf ein Anmeldeformular, damit die Island Ausfüllen anbieten kann – es liest nie, was du tippst, und kontaktiert 1Password erst, wenn du es verlangst.",
-    "source": "sha256:bc6326437ea5c076c519532868264cc289d52612e65afe28fbfcb4a3088f4585"
+    "message": "Füllt auf deinen Wunsch ein passendes Login-Objekt aus deiner installierten 1Password-App aus. Solange dies an ist, prüft Gupta Seiten auf ein Anmeldeformular, damit die Island Ausfüllen anbieten kann – es liest nie, was du tippst, und kontaktiert 1Password erst, wenn du es verlangst.",
+    "source": "sha256:eb3af3b8eb7def0265e5411661a23091542f495b7ec377346f4abc3aa9d5dd9c"
   },
   "settings.privacy.onePasswordOpenApp.label": {
     "message": "1Password-App",
@@ -3502,12 +3549,12 @@
     "source": "sha256:d5533680740e2b702ca79c48cdefc6613fa4ac3817409d6ab0e31d9ac4f40734"
   },
   "settings.privacy.usagePing.label": {
-    "message": "Blanc verbessern helfen",
-    "source": "sha256:81b40a86cffdea4174788cdd176bd45aa65eb3ced82131c4e67c0c5ee29fc3a7"
+    "message": "Gupta verbessern helfen",
+    "source": "sha256:9b3368610326f76a74f2061dc0f013273be0709a1c1095ef36fc971830f9cb85"
   },
   "settings.privacy.usagePing.hint": {
-    "message": "Zählt aktive Nutzer und welche Startseiten-Layouts und lokalen Funktionen genutzt werden. Sendet eine zufällige Installations- und Sitzungs-ID, App-Version, Plattform, Architektur, grobe Hauptversion des Betriebssystems und feste Funktionsnamen; nie URLs, Suchen, Seiteninhalte oder Aktivitäten in privaten Tabs. Das ist eine pseudonyme Messung an einen Cloudflare-Sammler von Blanc. Er speichert einen verschlüsselten Hash der Installations-ID; ein optionaler Google-Analytics-Spiegel erhält diesen Hash und dieselben eingeschränkten Felder. Schalte dies aus, um künftige Ereignisse zu stoppen.",
-    "source": "sha256:99cae5a260e24119483383f40239f227c0ef2f5b82300d450f628627f83a42c4"
+    "message": "Zählt aktive Nutzer und welche Startseiten-Layouts und lokalen Funktionen genutzt werden. Sendet eine zufällige Installations- und Sitzungs-ID, App-Version, Plattform, Architektur, grobe Hauptversion des Betriebssystems und feste Funktionsnamen; nie URLs, Suchen, Seiteninhalte oder Aktivitäten in privaten Tabs. Das ist eine pseudonyme Messung an einen Cloudflare-Sammler von Gupta. Er speichert einen verschlüsselten Hash der Installations-ID; ein optionaler Google-Analytics-Spiegel erhält diesen Hash und dieselben eingeschränkten Felder. Schalte dies aus, um künftige Ereignisse zu stoppen.",
+    "source": "sha256:6486c5ed05d6abfcf8f9eb38f090bcc49cc88f82fddf0e531c6cc6561b8e1cbf"
   },
   "settings.privacy.resetInstallId": {
     "message": "Installations-ID zurücksetzen",
@@ -3538,8 +3585,8 @@
     "source": "sha256:68cfcd0a0c29d43908053a2649c0e147e54825d72ce43f9b9edb267d600c6649"
   },
   "settings.diagnostics.blancKeepsALocal": {
-    "message": "Blanc führt ein lokales Absturzprotokoll mit 50 Einträgen samt Zeitstempel, Prozesstyp und Fehlergrund. Es enthält nie URLs, Seitentitel, Verlauf, Profilnamen, Kontodaten, Kennungen, den Zustand ruhender Tabs oder geschlossener Tabs, und nichts wird automatisch gesendet.",
-    "source": "sha256:4ff098cac932f4e85d10ba3e177b126a3d45fcaa278f4a628e92414b2ebe5d0c"
+    "message": "Gupta führt ein lokales Absturzprotokoll mit 50 Einträgen samt Zeitstempel, Prozesstyp und Fehlergrund. Es enthält nie URLs, Seitentitel, Verlauf, Profilnamen, Kontodaten, Kennungen, den Zustand ruhender Tabs oder geschlossener Tabs, und nichts wird automatisch gesendet.",
+    "source": "sha256:267cb369c57c909169c62fbc1a1de7ee86f5645245d2a2b0f08bb5c0badf87d6"
   },
   "settings.diagnostics.diagnosticsSummary": {
     "message": "Lokaler Absturzverlauf wird geprüft…",
@@ -3553,101 +3600,77 @@
     "message": "Absturzverlauf löschen",
     "source": "sha256:ee60ef9d4f8bebb0cc5611d9e1ed4697cab9c977a560aefb426b238c104f300e"
   },
-  "settings.patron.title": {
-    "message": "Blanc Patron",
-    "source": "sha256:19e097972083774279bdee2b2d1cba4e33c832605fb19c4fed78fe0e1ac7ac4e"
-  },
-  "settings.patron.supportsBlanc": {
-    "message": "Mit Blanc Patron unterstützt du die Entwicklung von Blanc. Jede Funktion, auch Blanc Spaces, ist für alle kostenlos. Eine einmalige Gründerlizenz wird einmal aktiviert, ohne weiteren Kontakt. Ein Monats- oder Jahresabo meldet sich etwa einmal am Tag bei Polar – nur mit Lizenzschlüssel und Aktivierungs-ID, nie mit Browserdaten –, um zu bestätigen, dass es noch aktiv ist.",
-    "source": "sha256:5ba433cc54e4f9efb468eee1f109da827b79ad170cc6b3c100c5d84ea4392e8d"
-  },
-  "settings.patron.patronCheckout": {
-    "message": "Patron werden – $4/Monat oder $30/Jahr",
-    "source": "sha256:1c931bcc391535d63e5c025100ee1149a39d8832f87a6e6239057d26538cc342"
-  },
-  "settings.patron.patronActivateHint": {
-    "message": "Schon Patron? Gib den Lizenzschlüssel ein, den du bei Polar unter Käufe findest, um dieses Gerät zu aktivieren.",
-    "source": "sha256:814891374a9c6a214e3f803e3d75550a3e054f18eac912cd3c5e25a108626691"
-  },
-  "settings.patron.patronKey.placeholder": {
-    "message": "Lizenzschlüssel",
-    "source": "sha256:fe3a538a7ba93183bc6e483dfe2585eb3b66f7c943b11c760a7c6aa545019c0e"
-  },
-  "settings.patron.patronActivate": {
-    "message": "Aktivieren",
-    "source": "sha256:df054ea539e0482a32e54f5fcc9968f1025a9673aa0b8ef4ebaac42d448b6468"
-  },
   "settings.help.title": {
     "message": "Hilfe",
     "source": "sha256:de09c1700c7ed8017e95215a9bb7865292f6342cc85bae9b8ad7f7588a536cdc"
   },
   "settings.help.aboutBlanc.title": {
-    "message": "Über Blanc",
-    "source": "sha256:3d608b9907f8811328d7cbe01373ac685bbe10ce86472759876bc076117ec7b4"
+    "message": "Über Gupta",
+    "source": "sha256:98b7d9d027fe86172b25a20c03328d2fa5af1df33ea1f675c71b0c4980e6d1e0"
   },
   "settings.help.platform": {
     "message": "Plattform",
-    "source": "sha256:02dbca79b6900129c2591bf56c2c470503f9a7afd4ef4e61e37d411c7c22eb2e"
+    "source": "sha256:55afdb440b84f10e1c84df5263100860ea6d07f22f07b53642a6af216fbba9da"
   },
   "settings.help.architecture": {
     "message": "Architektur",
-    "source": "sha256:8f08f36c7d8232d7198b9bea6f46a83b515991275a953038c184a3174d69db8d"
+    "source": "sha256:77d378181383baab5a91ab49840f3e99edb8d83e07e3e5fb16da5feff6df5245"
   },
   "settings.help.blancUsesChromiumThrough": {
-    "message": "Blanc nutzt Chromium über Electron, um Websites darzustellen. Updates von Electron und Chromium kommen mit neuen Blanc-Releases und ersetzen die ganze App. Zum Anwenden eines Updates muss Blanc neu gestartet werden.",
-    "source": "sha256:092ff7d0fef4539db6734caee5ba131836fcf5ffc45974378cf2710268cfbef4"
+    "message": "Gupta nutzt Chromium über Electron, um Websites darzustellen. Updates von Electron und Chromium kommen mit neuen Gupta-Releases und ersetzen die ganze App. Zum Anwenden eines Updates muss Gupta neu gestartet werden.",
+    "source": "sha256:4f23615440a84212f8da3cb5c4da0ccf2252a946a55130d1372a5da647615f41"
   },
   "settings.help.checkForUpdates": {
     "message": "Nach Updates suchen…",
-    "source": "sha256:4d3d07a5998d1aefaa769b79ffbdbc4dd5ab7ffb6d179bbe8336921bfae834f8"
+    "source": "sha256:03d0300c82c8dd4b535d48a9f4cf6665cb2d56b1b609a6229eaa480c78a406c9"
   },
   "settings.help.howBlancWorks": {
-    "message": "So funktioniert Blanc ↗",
-    "source": "sha256:5247bb81c0dc53bd273812df814f176361eed81f43505ce2d80aa991ee55afb4"
+    "message": "Gupta verstehen ↗",
+    "source": "sha256:7741516fe533b49ad79cace98c93dcdb1c108d89c8a99d337f873bb25b3a8fed"
   },
   "settings.help.sourceCode": {
     "message": "Quellcode ↗",
-    "source": "sha256:d5f5ff4ddd3d678897ac6038000a52d41c6471e6646c34c8477350143e8d8e31"
+    "source": "sha256:93cb1aeb0e47fcc2fa3b730c35b5ab84a403f856814c556b76fcb97a7c380a73"
   },
   "settings.help.privacyPolicy": {
     "message": "Datenschutz ↗",
-    "source": "sha256:957690a78794fa604fa678b6941887aad35be15f4626d5b0c9724e3ac339dad7"
+    "source": "sha256:a4e599c25429a02a502683e724cf6b778e90e4151c76962e052bfa711e988620"
   },
   "settings.help.releaseNotes": {
     "message": "Versionshinweise ↗",
-    "source": "sha256:54d23b653cd92bf90cd30d11863993279c5b4728ce0054c85333c7363c1d816d"
+    "source": "sha256:92cf0e8ab87bf1d5ae4d751ead35da923cdc89e7ccf6f12c7dfcaab3a4070f72"
   },
   "settings.help.extensionsAndPasswordManagers.title": {
     "message": "Erweiterungen und Passwortmanager",
     "source": "sha256:9b5fee1cfeb9bbce2b80e251f83adea73414b68e4e1b7f4aebec208cb4f945b6"
   },
   "settings.help.youCanBrowseChrome": {
-    "message": "Du kannst Seiten des Chrome Web Store ansehen, aber Blanc kann keine Chrome-Erweiterungen installieren.",
-    "source": "sha256:bfa57f07153a29e78d6f66001d1d4d248c0c7572199183082d0c79b629e6e18d"
+    "message": "Du kannst Seiten des Chrome Web Store ansehen, aber Gupta kann keine Chrome-Erweiterungen installieren.",
+    "source": "sha256:da0f7cda0dfcbfaeecabd69041a423f4e30ca104b59efa5ef9091f8ee046aa6a"
   },
   "settings.help.onMacOSWindowsAnd": {
-    "message": "Unter macOS, Windows und Linux bietet Blanc ausdrückliches Ausfüllen von Logins aus der installierten 1Password-App. Diese Integration speichert keine Passwörter und füllt nichts automatisch aus.",
-    "source": "sha256:1e2045c31ac2f611bb4219db34760a9df80480a906133202687fa7fb9385915b"
+    "message": "Unter macOS, Windows und Linux bietet Gupta ausdrückliches Ausfüllen von Logins aus der installierten 1Password-App. Diese Integration speichert keine Passwörter und füllt nichts automatisch aus.",
+    "source": "sha256:844076ddb1f2c892e817c94b586f2830c5cd6a1a733b1e770bc49e4311049b81"
   },
   "settings.help.connectionsBlancCanMake.title": {
-    "message": "Verbindungen, die Blanc herstellen kann",
-    "source": "sha256:59e3737387e9f89af587322f024968bef731f8f98e10ac86a87c8227fe1d862e"
+    "message": "Verbindungen, die Gupta herstellen kann",
+    "source": "sha256:50e245ba84df42f16b7e677002fa10dc6755b10a44322785b818179bd60c6df8"
   },
   "settings.help.blancConnectsToWebsites": {
-    "message": "Blanc verbindet sich mit Websites, die du öffnest, und mit GitHub für App-Updates. Suchen und aktivierte Vorschläge gehen an deinen gewählten Suchanbieter; DNS-Abfragen nutzen dein System oder den gewählten DNS-Anbieter. Wenn du Google wählst, gehen Suchen und geeignete Vorschlagsanfänge an Google.",
-    "source": "sha256:95664b26717f6704fbcdaafbe2c9e17f89639b8a5f25a89d53bf92ba3731447e"
+    "message": "Gupta verbindet sich mit Websites, die du öffnest, und mit GitHub für App-Updates. Suchen und aktivierte Vorschläge gehen an deinen gewählten Suchanbieter; DNS-Abfragen nutzen dein System oder den gewählten DNS-Anbieter. Wenn du Google wählst, gehen Suchen und geeignete Vorschlagsanfänge an Google.",
+    "source": "sha256:640e7c3a9e6de920b9e58fef3794192a66e3eacff284aa3ee64787d15cb6c339"
   },
   "settings.help.enabledUsageMeasurementGoes": {
-    "message": "Die aktivierte Nutzungsmessung geht an einen Cloudflare-Sammler von Blanc und, falls eingerichtet, an dessen Google-Analytics-Spiegel. Synchronisierung, Patron, 1Password und Tab-Übergabe stellen eigene Verbindungen her, wenn sie eingerichtet oder angefordert sind. Dies beschreibt das Verhalten; es ist keine Live-Netzwerküberwachung.",
-    "source": "sha256:e7f10e93c7d0a8002caf8da737f3df8df8177090292ac4b6e7971cebc84c1e27"
+    "message": "Die aktivierte Nutzungsmessung geht an einen Cloudflare-Sammler von Gupta und, falls eingerichtet, an dessen Google-Analytics-Spiegel. Synchronisierung, 1Password und Tab-Übergabe stellen eigene Verbindungen her, wenn sie eingerichtet oder angefordert sind. Dies beschreibt das Verhalten; es ist keine Live-Netzwerküberwachung.",
+    "source": "sha256:be2a481ac009de0ae03de46b98e2d5bcfcd9c06042e93c7ff19a4c4d56d5d48d"
   },
   "settings.help.dataRecipientsAndControls": {
     "message": "Daten, Empfänger und Kontrolle ↗",
-    "source": "sha256:89f8abf35c4604e18460c5d13a170430920f805bca62a05d0ade5f8feeb554c2"
+    "source": "sha256:491191eaf4b2a43fb7a5cdc49e2929d450474c3331692b4921381f4d2455593d"
   },
   "settings.help.somethingBrokenOrWorking": {
-    "message": "Funktioniert etwas nicht oder anders, als es sollte? Meldungen gehen an Blancs öffentlichen Issue-Tracker auf GitHub. Wenn du angibst, welche Version und welches Betriebssystem du nutzt und welche Seite du angesehen hast, lässt sich eine Meldung viel schneller bearbeiten.",
-    "source": "sha256:8f0d482c2265b6ce00a6d1a27083487e14774c4505a5cc819b241c8ec2d44c6e"
+    "message": "Funktioniert etwas nicht oder anders, als es sollte? Meldungen gehen an Gupta� öffentlichen Issue-Tracker auf GitHub. Wenn du angibst, welche Version und welches Betriebssystem du nutzt und welche Seite du angesehen hast, lässt sich eine Meldung viel schneller bearbeiten.",
+    "source": "sha256:5af4c4b68fc7d120a82adb2e99c45e970c5a672dc6ef5abfeb46a99aac1ceabc"
   },
   "settings.help.reportAnIssue": {
     "message": "Problem melden <0>↗</0>",
@@ -3787,7 +3810,7 @@
   },
   "settings.help.unavailable": {
     "message": "Nicht verfügbar",
-    "source": "sha256:3c6a38d770b6987c111058cb0e0d1cad924a7cd3cad3890debcdc751e2ae4628"
+    "source": "sha256:f37af77b7278b7845da9cfb6c7b49e697b0a35e6a31fda13c06b6f96c86c4379"
   },
   "settings.help.updateCheckFailed": {
     "message": "Die Suche nach Updates konnte nicht gestartet werden. Versuch es noch einmal über das App-Menü.",
@@ -3799,39 +3822,39 @@
   },
   "settings.blockingStatus.ready": {
     "message": "{provider} ist bereit.",
-    "source": "sha256:d760b2bd4b6f47b0a0fa2d8b02e806671332d715fe73b4a9038eb02a22df76d3"
+    "source": "sha256:048ce66b0ba5f161f416116e15d88644c9de2fb3aa28e82c35a500b0d0cfd307"
   },
   "settings.blockingStatus.initializing": {
     "message": "{provider} wird gestartet.",
-    "source": "sha256:453b59fa6eab318695bf9e72c41e54015865a477df4ac59d07f89b87c4bff626"
+    "source": "sha256:3d7a030f36772383a6380096dab16b5a5bdca04cb29a6f157f828fdad648a1b4"
   },
   "settings.blockingStatus.disabled": {
     "message": "{provider} ist deaktiviert.",
-    "source": "sha256:b658c000953b54982b6750e9d10db4c629e01f41ec2668c210bf4b85d995f967"
+    "source": "sha256:bf5bba34fee43511876b02f95b6182805567627c96dac97153955e9975a76061"
   },
   "settings.blockingStatus.phase": {
     "message": "{provider}: {phase}.",
-    "source": "sha256:9605381a0b3292b041f16b15d34d88534987f968e92b18835d9cb39583282c4c"
+    "source": "sha256:7362d3534c748a3afc0f6831dba07e43e1827908b3b4ca48cac3ffeea7334284"
   },
   "settings.blockingStatus.restartPending": {
-    "message": "{selected} ausgewählt. Starte Blanc neu, um die Änderung anzuwenden; {active} ist aktiv.",
-    "source": "sha256:c979fede7c4f6d1ceac5b3d379b8257e2e3f8030319914c4f48b533d01c91fe8"
+    "message": "{selected} ausgewählt. Starte Gupta neu, um die Änderung anzuwenden; {active} ist aktiv.",
+    "source": "sha256:02b466f4fc239cb985e0bac505d739244c4a7704473c0ac54ec85106545b51fc"
   },
   "settings.blockingStatus.recovering": {
     "message": "{provider} wird neu gestartet. Neue Anfragen werden angehalten.",
-    "source": "sha256:7a452bd06d16585cdb82264bdd69753b89727d2605771be7c6137d5f0a06fb16"
+    "source": "sha256:6eab14b2e189e4dbf0b060b5bf67ec66c370d25961b2194ddad24857b147022a"
   },
   "settings.blockingStatus.failed": {
     "message": "{provider} konnte nicht weiterarbeiten ({error}). Betroffene Anfragen bleiben blockiert.",
-    "source": "sha256:fecac96d3a2c63716e4be7966815aac03c22a02eb1b0e59466219e1237bc6638"
+    "source": "sha256:a1beda2f5361ba43b1499832c68988ba7731cf2914fc8d553a3c8887be295710"
   },
   "settings.blockingStatus.failedOff": {
     "message": "{provider} konnte nicht weiterarbeiten ({error}). Das Blockieren ist deaktiviert.",
-    "source": "sha256:a727949ad9c56b98901f9b7e8a0e0672f30bd6ada7a461114fb4c89722cb233a"
+    "source": "sha256:2d0229547cc88232717e9766bf881659839b5001d94640e3b5b90776a620e225"
   },
   "settings.blockingStatus.fallbackActive": {
-    "message": "Blanc Blocker ist aktiv.",
-    "source": "sha256:daa6916ace262e9843c933229382bb39276f04b1361b38aebea97d4191c73c4f"
+    "message": "Gupta Blocker ist aktiv.",
+    "source": "sha256:2e9982c8a2d530aed3c14efd9b9ff84ee77e1b87aec843eb75910cf0d04db6df"
   },
   "settings.blockingStatus.off": {
     "message": "Das Blockieren ist aus.",
@@ -3851,15 +3874,15 @@
   },
   "settings.blockingStatus.retry": {
     "message": "{provider} neu starten",
-    "source": "sha256:907e9a88759ccc5feebf4627ed6b7684fdc7cb59aaca048a2e5cd92284ecfba7"
+    "source": "sha256:1c04de50723b2ac8da8286b739e5660dfcef661321dff02b22f62a5ac6e03f05"
   },
   "settings.onePassword.error.accountNotFound": {
     "message": "Konto nicht gefunden – prüfe deine 1Password-E-Mail-Adresse und versuch es noch einmal.",
     "source": "sha256:aace494f7a80c1be0c4532e954c435f37c98c56f5fc1b6727f1b235513d60e49"
   },
   "settings.onePassword.error.notAuthorized": {
-    "message": "1Password hat Blanc nicht autorisiert. Entsperre 1Password, erlaube Blanc und versuch es noch einmal.",
-    "source": "sha256:98c23af907540a5b36e1a6fc7899366e82dcab983c22299a04a4d557412708ce"
+    "message": "1Password hat Gupta nicht autorisiert. Entsperre 1Password, erlaube Gupta und versuch es noch einmal.",
+    "source": "sha256:386f878e8227918e549d9f827a34ad8eecf7c8f6b5d32b9d14ac0c44c7da6471"
   },
   "settings.onePassword.error.sessionExpired": {
     "message": "Die Autorisierung ist abgelaufen – versuch es noch einmal.",
@@ -3870,8 +3893,8 @@
     "source": "sha256:9419635e4161d467c25cf0ba2a118285aea835effc02a7fe416524211c9421e7"
   },
   "settings.onePassword.error.unsupportedDevice": {
-    "message": "Ausfüllen mit 1Password ist auf diesem PC nicht verfügbar. Unter Windows on Arm läuft Blanc als x64-App, und die Arm-Version von 1Password kann sich nicht damit verbinden.",
-    "source": "sha256:cb899c2519e813dd48a579553382963563d4dc486e4f193f783cdbccb553808d"
+    "message": "Ausfüllen mit 1Password ist auf diesem PC nicht verfügbar. Unter Windows on Arm läuft Gupta als x64-App, und die Arm-Version von 1Password kann sich nicht damit verbinden.",
+    "source": "sha256:2483655572b18cf8893ddac66b8ef8b61043952724dc94b4dea8073765930c36"
   },
   "settings.onePassword.error.timedOut": {
     "message": "1Password hat nicht rechtzeitig geantwortet – versuch es noch einmal, wenn die App bereit ist.",
@@ -3879,7 +3902,7 @@
   },
   "settings.onePassword.error.brokerStopped": {
     "message": "Der Hilfsprozess für 1Password wurde beendet – versuch es noch einmal.",
-    "source": "sha256:bfb4764fc640cd9407219f635e7470e8b1878c54ddf56cd4ce813f5b2dca8476"
+    "source": "sha256:17213cb32d61f37ed0490dc0ff2413f82d5df23e05c8b84efbd4b6a18aba6072"
   },
   "settings.onePassword.error.sdkError": {
     "message": "1Password konnte die Prüfung nicht abschließen – versuch es noch einmal.",
@@ -3902,12 +3925,12 @@
     "source": "sha256:1ec7214dd14b767edae912e5904d56c65efaf673f901da1889c9e14ef8b1b62f"
   },
   "settings.onePassword.notFoundMac": {
-    "message": "Blanc hat die 1Password-App nicht im Ordner „Programme“ gefunden – wenn sie woanders installiert ist, funktioniert „Prüfen“ unten trotzdem.",
-    "source": "sha256:b185548bb28e7666c11cceb0d69372f8970db5ffc6cc5c07e379ce3e99f13580"
+    "message": "Gupta hat die 1Password-App nicht im Ordner „Programme“ gefunden – wenn sie woanders installiert ist, funktioniert „Prüfen“ unten trotzdem.",
+    "source": "sha256:b3c7af2768009e919d3b8ec4dccccac7241d1d763fa2459e5701f7a366ee2c04"
   },
   "settings.onePassword.notFound": {
-    "message": "Blanc hat die 1Password-App nicht am üblichen Installationsort gefunden – wenn sie woanders installiert ist, funktioniert „Prüfen“ unten trotzdem.",
-    "source": "sha256:b36748cc38f64fb1a80ed0e91b29493079625f0d810a601c66325344ef051e60"
+    "message": "Gupta hat die 1Password-App nicht am üblichen Installationsort gefunden – wenn sie woanders installiert ist, funktioniert „Prüfen“ unten trotzdem.",
+    "source": "sha256:fb9ebee21bf8c0141508700b533400dc986760299c50103eafb892538b185df0"
   },
   "settings.privacy.resetInstallId.done": {
     "message": "Zurückgesetzt – diese Installation zählt jetzt als ganz neu.",
@@ -3961,25 +3984,9 @@
     "message": "{permission} – blockiert",
     "source": "sha256:91134d65c9b754c66a7f5a6dacf52c72a847a66b1019cbffbbe2e7d98a7ddef2"
   },
-  "settings.patron.thanks": {
-    "message": "Du bist Patron – vielen Dank.",
-    "source": "sha256:a3516677c7a1564bdcae819085ca83544fbd385fbb3e22a243dd0975c7418d0b"
-  },
-  "settings.patron.thanksSince": {
-    "message": "Du bist Patron – vielen Dank. Aktiviert am {date}.",
-    "source": "sha256:551e86106a8ba4d95a63c4a8f1ae3a5bf72794242cb4bb9b309e624bc06b8504"
-  },
-  "settings.patron.activating": {
-    "message": "Wird aktiviert…",
-    "source": "sha256:bbcfb06f78b79003b332b83c1abd6f00cb7387390b4d2557a1f8b96ae084d4db"
-  },
-  "settings.patron.failed": {
-    "message": "Etwas ist schiefgelaufen. Bitte versuch es noch einmal.",
-    "source": "sha256:c8f97346b8596aadb1e69037ffdb1fa41706576a96c2152453c56ca29d28e1fd"
-  },
   "settings.profiles.personalMeta": {
-    "message": "Deine ursprünglichen Blanc-Daten · dauerhaft",
-    "source": "sha256:de83c4cdd8df0fe3f51d38620e1d0a3e810adc92e9fb7a2ab69279953bdacdc0"
+    "message": "Deine ursprünglichen Gupta-Daten · dauerhaft",
+    "source": "sha256:462f2d2f603376eed6b8e5622f297b009835ace835f4cd4f883abd1960b9118a"
   },
   "settings.profiles.currentWindow": {
     "message": "Aktuelles Fenster",
@@ -4087,7 +4094,7 @@
   },
   "settings.sync.checking": {
     "message": "Wird geprüft…",
-    "source": "sha256:f7ecf69502dc639302db5bebbada913241a58a91fd251c28a894dd2c3761ec09"
+    "source": "sha256:2c6dc628ef02c9b75474e4faa0d994aaf3f24ee2553a8d55f619726a07f5ca4c"
   },
   "settings.sync.checkFailed": {
     "message": "Die Synchronisierung konnte nicht geprüft werden. Versuch es noch einmal.",
@@ -4114,8 +4121,8 @@
     "source": "sha256:782060865f951ede9f2708d8fde0f3d66a444c06a9f7d1c14590a45c2533a9aa"
   },
   "settings.sync.setup.joinIntro": {
-    "message": "Verwende denselben Synchronisierungsnamen und dieselbe Passphrase wie auf deinem anderen Gerät. Blanc prüft sie, bevor hier etwas gespeichert wird.",
-    "source": "sha256:ffe71bb697f7fe85b84b841af2e62e6e7b7d3b0149a938452940494f444427c4"
+    "message": "Verwende denselben Synchronisierungsnamen und dieselbe Passphrase wie auf deinem anderen Gerät. Gupta prüft sie, bevor hier etwas gespeichert wird.",
+    "source": "sha256:29d509811b25ef1633b42065c09eb8736199d4b42aaab36685ca967064ef0f84"
   },
   "settings.sync.setup.handleHint": {
     "message": "Eine Bezeichnung für deine Synchronisierung, ähnlich einem Benutzernamen. Du gibst sie auf deinen anderen Geräten erneut ein.",
@@ -4126,8 +4133,8 @@
     "source": "sha256:e6c6e6ee01b90bf363cad5831cfad1c36cb68b7c8ab1a29b28faa38c56c84053"
   },
   "settings.sync.setup.passphraseHint": {
-    "message": "Mindestens 16 Zeichen oder mindestens 10 mit Buchstaben, Zahlen und Symbolen gemischt. Blanc kann sie nicht wiederherstellen, wenn du sie vergisst.",
-    "source": "sha256:fa06188ac474287ba9ba66784a713bc2c7136ee62fed61138d6fddc8a0112308"
+    "message": "Mindestens 16 Zeichen oder mindestens 10 mit Buchstaben, Zahlen und Symbolen gemischt. Gupta kann sie nicht wiederherstellen, wenn du sie vergisst.",
+    "source": "sha256:3e2148e3c298f2c1f9e0b16c53225903000758753e5b495c469f8ff77b33adcb"
   },
   "settings.sync.setup.joinPassphraseHint": {
     "message": "Gib die Passphrase genau ein. Groß- und Kleinschreibung zählt.",
@@ -4138,8 +4145,8 @@
     "source": "sha256:7b7b76cba33b71b4402ecbbf40a2f9f81cdb897245b5a0426f520468eeb60454"
   },
   "settings.sync.setup.joinFinishHint": {
-    "message": "Blanc sucht nach deiner verschlüsselten Synchronisierung, bevor diese Zugangsdaten auf diesem Gerät gespeichert werden.",
-    "source": "sha256:a376dff77100fbd4195b9876d50eb0aa576939101c2d06dbf39abf88f615c7e4"
+    "message": "Gupta sucht nach deiner verschlüsselten Synchronisierung, bevor diese Zugangsdaten auf diesem Gerät gespeichert werden.",
+    "source": "sha256:f61e7a2ad5cd578e3203dff7f0ba9e292c72c5404505ebfb62024164eafccb2b"
   },
   "settings.sync.ago.justNow": {
     "message": "gerade eben",
@@ -4306,8 +4313,8 @@
     "source": "sha256:de1619b9d6b3633c51f594f648b82033f1cc24323147c89ac46edbd5005af883"
   },
   "settings.diagnostics.clearConfirm": {
-    "message": "Den lokalen Absturzverlauf von Blanc löschen?",
-    "source": "sha256:08094ea0d03962d08f153350430437653e5dfcff4ef6a715d636317afa742491"
+    "message": "Den lokalen Absturzverlauf von Gupta löschen?",
+    "source": "sha256:ac001eabe14f5746725b7686f2043ee2004afc97daca5fb08c6be20d0ebd22ca"
   },
   "settings.diagnostics.cleared": {
     "message": "Absturzverlauf gelöscht.",
@@ -4338,8 +4345,8 @@
     "source": "sha256:2503c39754234ccfe73a3b1659e6dc5164f31c7964a0026de2b3be7d27f636fe"
   },
   "newtab.startup.preparingMessage": {
-    "message": "Blanc bereitet seine lokalen Werbe- und Trackerfilter vor, bevor Webseiten geöffnet werden.",
-    "source": "sha256:22c4302efce3946c657207b9eed51944fba04c8feab537902c423b17fdeeb0e4"
+    "message": "Gupta bereitet seine lokalen Werbe- und Trackerfilter vor, bevor Webseiten geöffnet werden.",
+    "source": "sha256:ade337864197aa80f487a84da3b518850ac12c25afac0ec6ac559d6a5d23c4ea"
   },
   "newtab.startup.retrying": {
     "message": "Blockieren wird erneut versucht…",
@@ -4350,8 +4357,8 @@
     "source": "sha256:01e764a25d41ae51067f5cb395df3f631d6a56af7b10b7253a009d8497411ad4"
   },
   "newtab.startup.failedMessage": {
-    "message": "Blanc hat wartende Webseiten nicht geöffnet, weil seine Werbe- und Trackerfilter nicht verfügbar sind. Versuch es erneut oder fahre ausdrücklich ohne Blockieren fort. Diagnose: {error}",
-    "source": "sha256:70afd7716420e407b0df4f8e78d3ba8c647cb193a243b983ce6ce13c0ca74b17"
+    "message": "Gupta hat wartende Webseiten nicht geöffnet, weil seine Werbe- und Trackerfilter nicht verfügbar sind. Versuch es erneut oder fahre ausdrücklich ohne Blockieren fort. Diagnose: {error}",
+    "source": "sha256:c86206bf85b6aecc993c65be913c725f640a5b2ecbcd816eb3c79ada238274a3"
   },
   "newtab.startup.unknownError": {
     "message": "unbekannter Fehler beim Starten des Blockers",
@@ -4367,31 +4374,31 @@
   },
   "newtab.recovery.title": {
     "message": "Weitermachen, wo du aufgehört hast?",
-    "source": "sha256:6adb937d3345fa301db281add8d718f06cbcb51571badba419de077e13172570"
+    "source": "sha256:c69367d01c3fe39af9d4883895c2e7ca22bf42bf025309a13b09fa38b36bf0c1"
   },
   "newtab.recovery.message": {
-    "message": "Blanc wurde nicht normal beendet. Stelle {tabs} {windows} wieder her oder beginne mit einem leeren Personal-Fenster. Bis du wählst, wird keine gespeicherte Website geöffnet.",
-    "source": "sha256:6c40260447056036d883511c2daa7349a118e17a54f3bfa516a2a7ead9c141f6"
+    "message": "Gupta wurde nicht normal beendet. Stelle {tabs} {windows} wieder her oder beginne mit einem leeren Personal-Fenster. Bis du wählst, wird keine gespeicherte Website geöffnet.",
+    "source": "sha256:bcf9867cc2496e036e6528d1d6921fe9d535cc7d21c334e4a2a7ed7899c91b4c"
   },
   "newtab.recovery.tabs": {
     "message": "{count, plural, one {# Tab} other {# Tabs}}",
-    "source": "sha256:2bd01621fa7f873cae54a12005adda237b561f631c3bb5b84c9897c834cd426d"
+    "source": "sha256:ac893ba6c1cdca5bb5f645387c1846950278e78e6d1a1c7212afa683309dac72"
   },
   "newtab.recovery.windows": {
     "message": "{count, plural, one {aus # Fenster} other {aus # Fenstern}}",
-    "source": "sha256:46f51a7a706ea8644c9513e7248bf22c1b1628b30407543aca26e8929bc97caf"
+    "source": "sha256:699e90ebc4541867b570f72692a2e0e8e037aa6d50a67ff1740aacf353291e43"
   },
   "newtab.recovery.restore": {
     "message": "Tabs wiederherstellen",
-    "source": "sha256:c805335ae1c96bc315ab960704fe1a6820e71f2339c2139be93a57697af57a6b"
+    "source": "sha256:9f9e8f036a3374cdf4da227458488cc8aead2a6cad1064029d3c2a875cc26373"
   },
   "newtab.recovery.fresh": {
     "message": "Neu beginnen",
-    "source": "sha256:b0c6f7bac6baf3fbf1dd18d090c7d0a6791d5d0cad44be860337071b41dea99e"
+    "source": "sha256:4b4de3c56ffc01b4bc5625913a73f4a954c13adc880cc2003fa85f867dd47381"
   },
   "newtab.header": {
-    "message": "Blanc-Startseite",
-    "source": "sha256:5951d0aeeb0ec0ddc699f18483d46d2978e50dda70221328f03f7234f8abf7c2"
+    "message": "Gupta-Startseite",
+    "source": "sha256:12eb1b4f1557184567e5206b24e307c5ddfb6ea00489c64a56925edf7f76b234"
   },
   "newtab.ledger.heading": {
     "message": "Startseite Ledger",
@@ -4521,14 +4528,6 @@
     "message": "{task} – nicht erledigt",
     "source": "sha256:e9f1117f8475af5675067bbec38be830bbdd2a845105142729c1954d8a6b26ad"
   },
-  "newtab.patron.become": {
-    "message": "Blanc Patron werden",
-    "source": "sha256:03b6fef220b6f9832c4c4a5dbc6805f421a736174b19f5a88ee1d7836484fa44"
-  },
-  "newtab.patron.hide": {
-    "message": "Einladung zu Blanc Patron für 90 Tage ausblenden",
-    "source": "sha256:04a0a1e02ff9336de15171f566dca19334d81e04c7d45d681cd0f761354eadd4"
-  },
   "newtab.customize.button": {
     "message": "Anpassen",
     "source": "sha256:93e2ccadcc22cca7535c80684f0ca1391bf0ea7a1d06c91b7dbb193ad6ae71f9"
@@ -4575,11 +4574,11 @@
   },
   "newtab.private.footer": {
     "message": "kein Verlauf · getrennt von normalen Tabs · endet beim Beenden, auch hier erstellte Passkeys",
-    "source": "sha256:4c8bc55f5c83107fb3c00cab0bd0407208e42e21a589e218fc1243186c7fbc8c"
+    "source": "sha256:eda68aed87f3370539215ae66d7448468e55df63c1f3f7d3f4ee95d04556b621"
   },
   "newtab.version": {
-    "message": "v{version}",
-    "source": "sha256:1719a64c96fe45b5e025ce50baf5bbff572c8c3296ca104e0a7ef9a4d7b725da"
+    "message": "v{version} � Gupta by Sharva Gavalkar",
+    "source": "sha256:a24ac1eea6c5f0a8067f7c2f448472ed160d894895c3aab35765a28671d43f13"
   },
   "newtab.favorites.empty": {
     "message": "Markiere eine Seite mit ♥ als Favorit, um sie hier anzuheften",
@@ -4618,8 +4617,8 @@
     "source": "sha256:daa960766d97dc095fd5752fb630cf5b37f9c0d3aa4333b7f3ccb87308ec0ee7"
   },
   "onboarding.default.title": {
-    "message": "Mach Blanc zu deinem Standardbrowser",
-    "source": "sha256:fd744a4545dbdeb1a77b950acb7dc5ab364384c48d1f93fadb72c97f5607b51d"
+    "message": "Mach Gupta zu deinem Standardbrowser",
+    "source": "sha256:7ff4afc69057ffc735663ce34ebd18611c894844bbd771350fe9ef9e544136aa"
   },
   "onboarding.default.body": {
     "message": "Links aus anderen Apps öffnen sich hier. Du kannst das jederzeit in den Einstellungen ändern.",
@@ -4630,12 +4629,12 @@
     "source": "sha256:41d9248a26c8b7f5666ff6f0dfe31a33bce5525b234b1d816769782c529bcd09"
   },
   "onboarding.default.done": {
-    "message": "Blanc ist dein Standard",
-    "source": "sha256:6d94665967ef4e198d880ce42c8b61ccad05a0099a50e56db912865aabcfb3c6"
+    "message": "Gupta ist dein Standard",
+    "source": "sha256:e33c8ae1f3b8c86ff074b23d0d1a8f1747d27c6ee888a73061a478969b1de699"
   },
   "onboarding.import.title": {
     "message": "Bring deine Lesezeichen mit",
-    "source": "sha256:9268b244092c768e26691cf7f2ccfe4f580c03e07575b85af60eac8412bb3052"
+    "source": "sha256:43b8bec779601e33b1b82d464f513a62da63243343a4b6903e86ddee0f5eb05c"
   },
   "onboarding.import.body": {
     "message": "Importe geschehen auf diesem Gerät – nichts wird hochgeladen.",
@@ -4742,12 +4741,12 @@
     "source": "sha256:2166396d9dc4a076566a812f61ce88a1ba816b7a96efd2f5631b00736ba28496"
   },
   "onboarding.privacy.title": {
-    "message": "Wähle, was Blanc senden darf",
-    "source": "sha256:d17bfc907c5ede0c083e7558b6791eb6f3a15b2a6dd7748abc8e1a21942c6f56"
+    "message": "Wähle, was Gupta senden darf",
+    "source": "sha256:2a1e4a6bbdc1687ce25494f6faa46d6fcf2b3c2db0ddd51b9b59e15c3ea3b34d"
   },
   "onboarding.privacy.body": {
-    "message": "Blanc sucht nach App-Updates und liefert seine Blockierlisten mit jedem Release aus. Diese optionalen Daten werden erst gesendet, nachdem du sie durch Fortfahren speicherst. Du kannst beide jetzt oder später in den Einstellungen ausschalten:",
-    "source": "sha256:29827288183ceac91226fef38d16764096db9b762cd502b6746cfab8b417b930"
+    "message": "Gupta sucht nach App-Updates und liefert seine Blockierlisten mit jedem Release aus. Diese optionalen Daten werden erst gesendet, nachdem du sie durch Fortfahren speicherst. Du kannst beide jetzt oder später in den Einstellungen ausschalten:",
+    "source": "sha256:743e5c5c619bbd1b8fb5b35c97910d65b55943255221ae88b21be6f077593897"
   },
   "onboarding.privacy.suggestions": {
     "message": "Suchvorschläge<0>Geeignete eingetippte Anfänge gehen an deinen gewählten Suchanbieter, auch an Google, falls ausgewählt. Private Tabs und erkennbar sensibel wirkender Text sind ausgenommen.</0>",
@@ -4758,12 +4757,12 @@
     "source": "sha256:6af9df174f3afc1f298b664ed1555b1940d36379bbd3d0e0abd2fe5606a84f11"
   },
   "onboarding.privacy.ping": {
-    "message": "Blanc verbessern helfen<0>Pseudonyme Start- und Funktionszählungen gehen an den Cloudflare-Sammler von Blanc und seinen optionalen Google-Analytics-Spiegel: zufällige Installations- und Sitzungs-IDs (die Installations-ID wird vom Sammler gehasht), Version, Plattform, Architektur, grobes Betriebssystem und feste Funktionsnamen. Keine Browserdaten; Funktionsaktivität in privaten Tabs ist ausgenommen.</0>",
-    "source": "sha256:0f26713ec6204113c41c56660a94ebc76dc22ed4c9fbfdbb39c22c6344d01a34"
+    "message": "Gupta verbessern helfen<0>Pseudonyme Start- und Funktionszählungen gehen an den Cloudflare-Sammler von Gupta und seinen optionalen Google-Analytics-Spiegel: zufällige Installations- und Sitzungs-IDs (die Installations-ID wird vom Sammler gehasht), Version, Plattform, Architektur, grobes Betriebssystem und feste Funktionsnamen. Keine Browserdaten; Funktionsaktivität in privaten Tabs ist ausgenommen.</0>",
+    "source": "sha256:4e4ce13e7fb538a7fc3cfd0411fdb03b78ca288375b9c55466341dcb61cc7914"
   },
   "onboarding.privacy.pingLabel": {
-    "message": "Blanc verbessern helfen",
-    "source": "sha256:050c073aa061dc4ab419f826d0bda0a4e2c7a0fa8d1b0aeb22bfa9107bc5eada"
+    "message": "Gupta verbessern helfen",
+    "source": "sha256:95ea2c16e9466a3ac1dff2df0a47fc39e461301abcf22ffb2744b8f15760f4e2"
   },
   "onboarding.privacy.details": {
     "message": "Verbindungen und Datenschutzeinstellungen ↗",
@@ -4858,8 +4857,8 @@
     "source": "sha256:7a0525a381d35ebd3ffb7545f649c9af0a7e5268a8a296a8ac1fe0ce9f280d8a"
   },
   "error.certificate.warning": {
-    "message": "Das Zertifikat dieser Website ist nicht vertrauenswürdig, daher kann Blanc nicht bestätigen, mit wem du kommunizierst. Jemand in deinem Netzwerk könnte sich als sie ausgeben. Fahre nur fort, wenn du dieses Gerät kennst – zum Beispiel einen Router, ein NAS oder einen Server in deinem eigenen Netzwerk.",
-    "source": "sha256:bd2f71db588bd14f9029590d78de5931a3f52eaa2e47e9956bd1c0af6a801fb3"
+    "message": "Das Zertifikat dieser Website ist nicht vertrauenswürdig, daher kann Gupta nicht bestätigen, mit wem du kommunizierst. Jemand in deinem Netzwerk könnte sich als sie ausgeben. Fahre nur fort, wenn du dieses Gerät kennst – zum Beispiel einen Router, ein NAS oder einen Server in deinem eigenen Netzwerk.",
+    "source": "sha256:982a2cbd08a45322c669e89bf411731df1b23c2b10df84a6a6aef9fdbd37e572"
   },
   "error.certificate.continue": {
     "message": "Weiter zu {host} (unsicher)",
@@ -4903,7 +4902,7 @@
   },
   "favorites.import.permissionNeeded": {
     "message": "{source} – Berechtigung erforderlich",
-    "source": "sha256:bd8ff9f58b85e951260ddcfa80cdc7482e6d91665c73f9c849b22fc7fcd38f58"
+    "source": "sha256:86b375519f57d4493d9422a6e3e638227e349c4dfe396893129d096ae3e23bca"
   },
   "favorites.import.looking": {
     "message": "Andere Browser werden gesucht…",
@@ -5159,11 +5158,11 @@
   },
   "tabImport.source.needsAccess": {
     "message": "{browser} braucht Zugriff",
-    "source": "sha256:4b2cb456e3c9a7b33d1e16959cd78753a435559b753a03030f7f1beb3ab56923"
+    "source": "sha256:285e62a369707e68b5c916f9a1dc85d2b00ea53d8a7b40b11afdb72a88dd358e"
   },
   "tabImport.source.permissionNeeded": {
     "message": "Berechtigung erforderlich",
-    "source": "sha256:ec2fefc3a925012b6b49d563d74000fef60393488aa998711645d274f2a18ea0"
+    "source": "sha256:7d42e5f9964bf2d9af84e913e5bc6d15995fa4bc2eec0789f2c6ccf0e7a0ca59"
   },
   "tabImport.source.profiles": {
     "message": "{count, plural, one {# Profil} other {# Profile}}",
@@ -5175,7 +5174,7 @@
   },
   "tabImport.source.waiting": {
     "message": "Warten…",
-    "source": "sha256:9e6ef034a4883c2bccd3f354a7334a7e8edfb51d6ab192a6eb28a51684b72bc0"
+    "source": "sha256:bc2c8c6749cc74bf80dad08c3242a84fd1d3885c48ddf41968a4c2ce9a674a9a"
   },
   "tabImport.source.loading": {
     "message": "Browserprofile werden geladen…",
@@ -5186,20 +5185,20 @@
     "source": "sha256:1a3432cb6d70a2efaf86c6705921d50e6f634d2ef753372d7372e5cb7edcbc6e"
   },
   "tabImport.source.none": {
-    "message": "Blanc kann offene Tabs aus {browsers} mitbringen, aber keiner davon hat ein Profil auf diesem Gerät. Um Lesezeichen aus einem anderen Browser mitzubringen, exportiere sie in eine HTML-Datei und nutze dann „HTML importieren…“ in den Favoriten.",
-    "source": "sha256:aea52c5d47ea7d0fdc555d611ac991f9566171941b2cea3de4ad212c46749095"
+    "message": "Gupta kann offene Tabs aus {browsers} mitbringen, aber keiner davon hat ein Profil auf diesem Gerät. Um Lesezeichen aus einem anderen Browser mitzubringen, exportiere sie in eine HTML-Datei und nutze dann „HTML importieren…“ in den Favoriten.",
+    "source": "sha256:ef1271615b55ee9b080749976088b70dd23b4a61b2c762459a52d3196ddd2499"
   },
   "tabImport.quit.title": {
     "message": "Speichern der Tabs in {browser} abschließen",
     "source": "sha256:365f8bd3acdd124a3efaa4c6efa10fd7be2bca17798e561891827bdd4f4290e6"
   },
   "tabImport.quit.body": {
-    "message": "{count, plural, one {Blanc hat eine gespeicherte, wiederherstellbare Sitzung mit # Tab gefunden. Beende {browser} normal, damit die neueste Sitzung fertig gespeichert wird. Blanc liest sie nur und entfernt nie Tabs aus {browser}.} other {Blanc hat eine gespeicherte, wiederherstellbare Sitzung mit # Tabs gefunden. Beende {browser} normal, damit die neueste Sitzung fertig gespeichert wird. Blanc liest sie nur und entfernt nie Tabs aus {browser}.}}",
-    "source": "sha256:7c42ede7b0619ea00095d508eea952bd1246a6d8402e89950556eb978ef9ccd2"
+    "message": "{count, plural, one {Gupta hat eine gespeicherte, wiederherstellbare Sitzung mit # Tab gefunden. Beende {browser} normal, damit die neueste Sitzung fertig gespeichert wird. Gupta liest sie nur und entfernt nie Tabs aus {browser}.} other {Gupta hat eine gespeicherte, wiederherstellbare Sitzung mit # Tabs gefunden. Beende {browser} normal, damit die neueste Sitzung fertig gespeichert wird. Gupta liest sie nur und entfernt nie Tabs aus {browser}.}}",
+    "source": "sha256:a52421735277fc959f2f5a7ceaca1f066cba9d24249192b5cc2352d76a17c951"
   },
   "tabImport.quit.bodyNoCount": {
-    "message": "Blanc hat eine gespeicherte, wiederherstellbare Sitzung gefunden. Beende {browser} normal, damit die neueste Sitzung fertig gespeichert wird. Blanc liest sie nur und entfernt nie Tabs aus {browser}.",
-    "source": "sha256:1dfa95a66b34926bfcb80a0ab356aef7f12c8b0a869db8a830ce6c143e4b7bd5"
+    "message": "Gupta hat eine gespeicherte, wiederherstellbare Sitzung gefunden. Beende {browser} normal, damit die neueste Sitzung fertig gespeichert wird. Gupta liest sie nur und entfernt nie Tabs aus {browser}.",
+    "source": "sha256:6ed2af52a897cf887b31d5a24a7e695c6c52d5b0a063b799b18a0919350e5455"
   },
   "tabImport.quit.note": {
     "message": "Ob diese Tabs in {browser} automatisch wieder geöffnet werden, hängt von dessen Starteinstellung ab.",
@@ -5218,16 +5217,16 @@
     "source": "sha256:46b68daf1b8f0839fc4231ef27ee7ac8f3b34bd57a70a629dafa7d7d5a0e29f6"
   },
   "tabImport.error.notReadable": {
-    "message": "Die neueste Sitzung von {source} lässt sich nicht sicher lesen. Öffne {browser} erneut; Blanc verwendet keinen älteren Stand.",
-    "source": "sha256:92eb8ac57b0e31ac602f3dfd00473c1a17740295b521eab55f4539bf5c9b0d29"
+    "message": "Die neueste Sitzung von {source} lässt sich nicht sicher lesen. Öffne {browser} erneut; Gupta verwendet keinen älteren Stand.",
+    "source": "sha256:779a4a21927d5396ef452c7a5973056f74f3750a93bef66730466f313b13d6b0"
   },
   "tabImport.error.sourceGone": {
     "message": "Dieses Browserprofil ist nicht mehr verfügbar.",
     "source": "sha256:a0a631ecbe15ba50c467faf2ceecf7daa4a5c2df0a94a17baa0d325b3c533c16"
   },
   "tabImport.error.permission": {
-    "message": "macOS hat dieses Profil blockiert. Gib Blanc den Festplattenvollzugriff und versuch es dann noch einmal.",
-    "source": "sha256:37b01499d0be2647dd15d52f0aad30ab639b318815a84f5d5ecf455199c74618"
+    "message": "macOS hat dieses Profil blockiert. Gib Gupta den Festplattenvollzugriff und versuch es dann noch einmal.",
+    "source": "sha256:edcee2a9fe3625a8a68496978566d68efaf605e19879d057c5cb1361a80e47d4"
   },
   "tabImport.error.sessionTooLarge": {
     "message": "Diese gespeicherte Sitzung ist zu groß, um sie sicher zu importieren.",
@@ -5238,20 +5237,20 @@
     "source": "sha256:34896403896a697a6ded65cd965a713863fb601d0f500a3bfe82572530ad0f0d"
   },
   "tabImport.error.encrypted": {
-    "message": "{source} verwendet ein verschlüsseltes Sitzungsformat, auf das Blanc nicht zugreift.",
-    "source": "sha256:0b3f0ebb1ea121052216714ae5a9e93123ce0878e437970d3eba0863365c82ab"
+    "message": "{source} verwendet ein verschlüsseltes Sitzungsformat, auf das Gupta nicht zugreift.",
+    "source": "sha256:232190978433e1d122258f3674cab6b479f92128d31e9bbaf5af525a230a69fc"
   },
   "tabImport.error.empty": {
     "message": "In {source} wurden keine wiederherstellbaren offenen Tabs gefunden.",
     "source": "sha256:1cd5bb091765e65428f30afc7ba857fdc53fd1cba129214a9c4e4565a057c6a8"
   },
   "tabImport.error.unreadable": {
-    "message": "Blanc konnte die gespeicherte Sitzung von {source} nicht lesen.",
-    "source": "sha256:b61192175a85245a0cbb0bab4a757d6cb72b43a25f469f99a67faea705929227"
+    "message": "Gupta konnte die gespeicherte Sitzung von {source} nicht lesen.",
+    "source": "sha256:dbeae5870447ceb55adf2bcda4d6cafab185bfb77ab1836d8513b8c1445dc1c0"
   },
   "tabImport.error.readFailed": {
-    "message": "Blanc konnte die offenen Tabs aus {source} nicht lesen.",
-    "source": "sha256:ea2b060204d055f148661decb2934d5c82819f2e362853eb4b6012faf7374b83"
+    "message": "Gupta konnte die offenen Tabs aus {source} nicht lesen.",
+    "source": "sha256:6700cf9a9140edbdd414ee3f9eda01b9ba1c72bae5a43bb1d0f4eaec050d7311"
   },
   "tabImport.status.expired": {
     "message": "Dieser Import ist abgelaufen. Wähle die Quelle erneut.",
@@ -5470,12 +5469,12 @@
     "source": "sha256:02cf21af17bb7ea352189a4c7c26ec643950abe21558293c413835aededdfd8b"
   },
   "tabImport.review.apply": {
-    "message": "Tabs in Blanc öffnen",
-    "source": "sha256:9d3b8b0dfc07610b16a83e0be0346ac33328bd976718f5bce372118e33f06ba9"
+    "message": "Tabs in Gupta öffnen",
+    "source": "sha256:3402495a7d74aef75ba5b65b7c3128cd5a61efb77a0b8b63047e2087a3f5de66"
   },
   "tabImport.review.applyCount": {
-    "message": "{count, plural, one {# Tab in Blanc öffnen} other {# Tabs in Blanc öffnen}}",
-    "source": "sha256:701b437072363892be2d7d38229fdc86427f61c2657b32a48a4a8d62333f6fe1"
+    "message": "{count, plural, one {# Tab in Gupta öffnen} other {# Tabs in Gupta öffnen}}",
+    "source": "sha256:376980ca126777f7a39f10bbc10d6f99c6055d1bce10103447669ddf24edea96"
   },
   "tabImport.review.quietTabs": {
     "message": "{count, plural, one {ruhender Tab} other {ruhende Tabs}}",
@@ -5495,123 +5494,123 @@
   },
   "tabImport.review.focusFirst": {
     "message": "Ersten importierten Tab anzeigen",
-    "source": "sha256:786ef7559a8e00f2834f46697fb6ee649b03eb56152a13e107ac5b1deeea58d2"
+    "source": "sha256:38456003c88f94389d02dced153f71df5812e177b907d4764c1695a83dbdfb0c"
   },
   "tabImport.status.opening": {
     "message": "Deine Tabs werden geöffnet…",
     "source": "sha256:f1f0c5bd7591abfae5f3bffb118f639391650e8b52809c31b36d0e50f5657b0a"
   },
   "tabImport.status.focusFailed": {
-    "message": "Deine Tabs sind bereit, aber Blanc konnte nicht zum ersten wechseln.",
-    "source": "sha256:9eb834243383382ac99e05e91e8a7e67cdfc51bcdaface320adf6feb3dac9d0e"
+    "message": "Deine Tabs sind bereit, aber Gupta konnte nicht zum ersten wechseln.",
+    "source": "sha256:e4b89124ede21ef616a277f922325a743c65abf61c799d35abe411158d08479c"
   },
   "tabImport.status.openFailed": {
-    "message": "Blanc konnte diese Tabs nicht öffnen. Es wurde nichts teilweise importiert.",
-    "source": "sha256:f5d245c16a02fa8f1869c845346ec11834f72be3d0398dc715a0336ac6f1f677"
+    "message": "Gupta konnte diese Tabs nicht öffnen. Es wurde nichts teilweise importiert.",
+    "source": "sha256:e7a9045e4f3c9da8c334b4fe7f31cc4625d98b208fa4b8cbabedd1a83fd5328a"
   },
   "tabHandoff.title": {
     "message": "Tabs importieren",
-    "source": "sha256:e6d48a34dc5e8f4c60f8ee1009c2bdd4b6833881ca655cfbb47c2112c13a8021"
+    "source": "sha256:63b49c46470c1e0fea639abd0484223b27d51c4573fe87cdcc073b7921d42e8a"
   },
   "tabHandoff.nav": {
     "message": "Tab-Übergabe",
-    "source": "sha256:66ad1ccde1d9ab93cc308185d87dd2033d7d2e53dacd6429dd64ca1aaac59da3"
+    "source": "sha256:02c282ea1289e7ffcbb4e964b93a88906fd1c78d8878ad710259513331e0de65"
   },
   "tabHandoff.kicker": {
     "message": "einmalige Übergabe",
-    "source": "sha256:a2bb3bed0f4621187b8260d4e39601f7c8fb271cc9c0c0f89e96af6def9c017e"
+    "source": "sha256:24125a8811fdb4c44dd1f7613fdbc56748c71d34e4ab45cfd73d03b1393873ce"
   },
   "tabHandoff.heading": {
-    "message": "Diese Tabs zu Blanc mitbringen?",
-    "source": "sha256:03e4755cb99a970b95715c35a105737e766671e8130b6753887afa772a8919de"
+    "message": "Diese Tabs zu Gupta mitbringen?",
+    "source": "sha256:5dd3c2d4eb47fce37fc7e850df58e47f638c6dea7f12272fa84926a6c6a03865"
   },
   "tabHandoff.checking": {
     "message": "Übergabe wird geprüft…",
-    "source": "sha256:7b656b352a4a4aef7b238c0bdc17359ff3ce8d3c0cd61cc33a48568be8526465"
+    "source": "sha256:414b4e333c06b1618bd63ec16e5bf563db6f302154a2eab46b0765a64d3efd35"
   },
   "tabHandoff.loading": {
     "message": "Die einmalige Übergabe wird abgerufen und überprüft…",
-    "source": "sha256:89e962b0a7cdec544f269e46b2adad3d4178368a4b75bf830c47c49770994673"
+    "source": "sha256:e52e33df6a9ba5497e150ba78ba4add5d2ec1b6aa98f6bd75bbd74ef73d05ed8"
   },
   "tabHandoff.waiting": {
     "message": "Warten, bis der abgebrochene Abruf beendet ist, bevor diese Übergabe geöffnet wird…",
-    "source": "sha256:cdfade3b5f2044b19ed1e6467e4129793c3405c00194ff10139b39c54bce0a1b"
+    "source": "sha256:49f6e83d166ce64a7b94d06be3e6641ac7e5d18dac6a65be86223116faeb03c9"
   },
   "tabHandoff.list": {
     "message": "Zu importierende Tabs",
-    "source": "sha256:cbde2b7d6720435ec722ac4f060211375f3abdb031a941109300db5a1328495b"
+    "source": "sha256:37a9109284a0f149e6714d4395debb4f62ab5d4dfcf9d09ae3748736e7ee1ac7"
   },
   "tabHandoff.newWindow": {
     "message": "In einem neuen Fenster öffnen",
-    "source": "sha256:356973121284c044abe1c4b0f7ad7cec45ddaf2270cb14c926880ed4c27cb35a"
+    "source": "sha256:a096467551ce225677bba5a779c1b8969c6792fe256914575b4d161264236edd"
   },
   "tabHandoff.openHere": {
     "message": "In diesem Fenster öffnen",
-    "source": "sha256:6413dd2d97a6b7bca5faf32d54a727446b77870c8c1a9d7caa37ea3ae4ba1942"
+    "source": "sha256:145dcb80f1737403c509d7d0df4308d84db2a18941d4632282da48cfea91c0e7"
   },
   "tabHandoff.openNew": {
     "message": "In neuem Fenster öffnen",
-    "source": "sha256:c6a18385e568095d69b414353f3c07dbb847c3e48f36b317beb31b21c32ba409"
+    "source": "sha256:c57c61cb986ae4c0a474adea529527f4b61a053e0ab4e7229242c2609a81ef40"
   },
   "tabHandoff.opening": {
     "message": "Wird geöffnet…",
-    "source": "sha256:612148eec6bf61826bcdec7887a248d979b36bd98255a4412c58f810a0e3c0d7"
+    "source": "sha256:547c97e038e7c98adec7470265212d9815db3935a3da2d817be8c52eef47889e"
   },
   "tabHandoff.summaryHere": {
     "message": "{count, plural, one {# Tab aus {source} wird in diesem {profile}-Fenster geöffnet. Nur der ausgewählte importierte Tab wird jetzt geladen; der Rest startet ruhend.} other {# Tabs aus {source} werden in diesem {profile}-Fenster geöffnet. Nur der ausgewählte importierte Tab wird jetzt geladen; der Rest startet ruhend.}}",
-    "source": "sha256:21abb9fa9a1d0ed1d6c67d4df6a0e9b618d1fc2eee03f79a947c3084969cbdaf"
+    "source": "sha256:e8f68119ef1b4f9b1a4689253d0c8fa43a1545c33c188b0127db1abe09a72d75"
   },
   "tabHandoff.summaryNew": {
     "message": "{count, plural, one {# Tab aus {source} wird in einem neuen {profile}-Fenster geöffnet. Nur der ausgewählte importierte Tab wird jetzt geladen; der Rest startet ruhend.} other {# Tabs aus {source} werden in einem neuen {profile}-Fenster geöffnet. Nur der ausgewählte importierte Tab wird jetzt geladen; der Rest startet ruhend.}}",
-    "source": "sha256:eb39c0faa69e47eff58aea5284ba10cfcba7674a66d8c276c38647481e956a56"
+    "source": "sha256:940917a1ace708b3966b93eb3495e3b3fd1571c93af71c88aebaf87c265dfc2b"
   },
   "tabHandoff.otherBrowser": {
     "message": "deinem anderen Browser",
-    "source": "sha256:8aebce69022d889bed38d7ef05abaf2a34d422336e9858dd4b72057c3372c599"
+    "source": "sha256:2156d2bd6d4ebebea719f9622ae0bc40f77c830ae6f507e2b37ac5426e03de2f"
   },
   "tabHandoff.personalProfile": {
     "message": "Personal",
-    "source": "sha256:8edc2c42454e94f8a472a80bfaea15202e667b9263a31b531d42d57b4ca03b3e"
+    "source": "sha256:d6335d7450237b9e52b866c70ea99f2f28788e02d54bfce5512d1931b3f9cb10"
   },
   "tabHandoff.untitled": {
     "message": "Importierter Tab",
-    "source": "sha256:b4257b48c398df585d4878734a58d37214e64ae3a5768673730d5a199dd7338f"
+    "source": "sha256:12ea1ac3028fa03478d634832927970b8ae3e64ed0743c6e157f829fd641b904"
   },
   "tabHandoff.opensFirst": {
     "message": "öffnet zuerst",
-    "source": "sha256:5a1b271c2949aefdad1b6fc77fc7f963eb7abd5f7dbd0e812c22dd4d6e2b1541"
+    "source": "sha256:22fa6e9579d081546faee5ab535f5b8f94354467a572d12880f30779c1f577ce"
   },
   "tabHandoff.skipped": {
     "message": "{count, plural, one {# nicht unterstützter oder unsicherer Tab wurde zurückgelassen.} other {# nicht unterstützte oder unsichere Tabs wurden zurückgelassen.}}",
-    "source": "sha256:5bc02ad75f91f6fa5f218a2871be2338844c0216b7246a753bdda6ab1ff24515"
+    "source": "sha256:fb70e3a9b553f32e567aa3d4b8fb92aa8a4a23e16ba97672d19f0d0ab3c36c4d"
   },
   "tabHandoff.unavailable": {
     "message": "Die Tab-Übergabe ist nicht verfügbar.",
-    "source": "sha256:60ac4fd7fc0c10286cc353768fff5401fc6fb744eaabd67f6639c9c792a397c6"
+    "source": "sha256:6abe88246cd4e17da0bafea74e47913b0db50de6b8bfd484a52e22cd41384d49"
   },
   "tabHandoff.createNew": {
     "message": "Kehre zum Quellbrowser zurück und erstelle eine neue Übergabe.",
-    "source": "sha256:f006e0b290a2b36050b53a70e7348e776f07465d0426fac55bb397cc15f42955"
+    "source": "sha256:1eb5e39253fcb5e299ff5c636c116b0f05c16ba8ab7c07315e2b48b3fe44bc5e"
   },
   "tabHandoff.openFailed": {
-    "message": "Blanc konnte diese Tabs nicht öffnen. Deine vorhandenen Tabs sind unverändert. Versuch es noch einmal.",
-    "source": "sha256:d95d69826a376462d5619bd48be7a39d09ed2baead0438cbf271813c5a7d800d"
+    "message": "Gupta konnte diese Tabs nicht öffnen. Deine vorhandenen Tabs sind unverändert. Versuch es noch einmal.",
+    "source": "sha256:43b07f66a1893cc4de85f6b2dc434a14e47ca64eaaa41a1fc0d9f4ed0781e315"
   },
   "tabHandoff.gone": {
     "message": "Diese Übergabe ist nicht mehr verfügbar.",
-    "source": "sha256:4163bb10588f71c94e4b19d4a0e882c84810b3c429ee631175c7d18ffc322aa7"
+    "source": "sha256:92c61872862a9ac8779fe199262b3e654e7c4f38c6a874a6d51a4a6273ce3fef"
   },
   "tabHandoff.openThrew": {
-    "message": "Blanc konnte diese Tabs nicht öffnen. Versuch die Übergabe noch einmal.",
-    "source": "sha256:62d5e9bfe58454a454adcebf7812bde17b12e457a2fc99ec978ed4e302e65fdb"
+    "message": "Gupta konnte diese Tabs nicht öffnen. Versuch die Übergabe noch einmal.",
+    "source": "sha256:5d19beba1ea4827081826a1e881f5ff4b377ecfadaf464c00ee907e21dcd1278"
   },
   "tabHandoff.unsupported": {
-    "message": "Der Tab-Import ist in diesem Build von Blanc nicht verfügbar.",
-    "source": "sha256:0760260b6a8b59e378d1ef05a3442b8a74bccf2fc00a0a5a246415b3181943e2"
+    "message": "Der Tab-Import ist in diesem Build von Gupta nicht verfügbar.",
+    "source": "sha256:ac549511aedb95726075e8e3a4d1db14d7849d6557f521667c8b22ab47dec7a3"
   },
   "tabHandoff.readFailed": {
-    "message": "Blanc konnte diese Übergabe nicht lesen.",
-    "source": "sha256:9175d119ecd99912e07b467985ccf9913f61c1e763be131d4f25891b49296162"
+    "message": "Gupta konnte diese Übergabe nicht lesen.",
+    "source": "sha256:cd178a0ca46e6b86835e32c6e0befbbdcd261cdb9625a441d0198ee238f07cfe"
   },
   "mahjong.title": {
     "message": "Mahjong",
@@ -5622,8 +5621,8 @@
     "source": "sha256:48eec51acb9a9cee46dd8828bc1c95d51ffabf96d81247fb7fbd2c7f1f62a2f1"
   },
   "mahjong.head.back": {
-    "message": "Zurück zur neuen Blanc-Startseite",
-    "source": "sha256:dcfd9994fbe914f10000e85eb9bb87f9ef392831cb92dcf671bf812a92744ab7"
+    "message": "Zurück zur neuen Gupta-Startseite",
+    "source": "sha256:fc1d37baab67ac621a74ca911ee0c7b73ccfb2e583311031c7ec8de048469d3f"
   },
   "mahjong.head.brand": {
     "message": "mahjong",
@@ -6162,8 +6161,8 @@
     "source": "sha256:b68da143e73e6d42eddc3dd177b6b995873fd78e304927ce8135f45049797f44"
   },
   "mahjong.tile.motif.blancMark": {
-    "message": "Blanc-Zeichen",
-    "source": "sha256:c0b1131a282a557e19788359f0c20d34f0aaf9298294a610bf5e29ca0fb57e09"
+    "message": "Gupta-Zeichen",
+    "source": "sha256:d0b656edacfaf8acbc56aa8489fae5258f71e9b44807edbab1b3abd6082246f5"
   },
   "mahjong.tile.motif.seal": {
     "message": "Siegel",
@@ -6447,7 +6446,7 @@
   },
   "ublock.popup.back": {
     "message": "Zurück zum Website-Schutz",
-    "source": "sha256:655df09a270fc7fa35264180cee2a087b237c4c23ddd33f8441dbbd3f33b6b8b"
+    "source": "sha256:5332f12860cf13ca65e5534b35b252aa3a718fbf9f38fed4fdea7810e74c0b62"
   },
   "ublock.popup.close": {
     "message": "Steuerung von uBlock Origin schließen",
@@ -6682,8 +6681,8 @@
     "source": "sha256:bbc63886a77398708c2b192fcf113d30bcef37ff10bc431a0a94ea86db0468da"
   },
   "ws.error.invalidColor": {
-    "message": "Diese Farbe kann Blanc nicht verwenden. Wähle ein Farbfeld oder gib einen Hex-Wert wie #426C4C ein.",
-    "source": "sha256:945742290b6905be4946023ea93b5eaeacd89a530cc395fa5ff393aabbda4f3a"
+    "message": "Diese Farbe kann Gupta nicht verwenden. Wähle ein Farbfeld oder gib einen Hex-Wert wie #426C4C ein.",
+    "source": "sha256:dad25a3a56bd0f3f07aeff15513b5f23954a6bf84fcd26ebd1427f1a7c2a5d8a"
   },
   "ws.error.invalidSymbol": {
     "message": "Dieses Symbol ist nicht verfügbar. Wähle eines aus der Liste.",
@@ -6832,5 +6831,791 @@
   "ws.editor.retry": {
     "message": "Erneut versuchen",
     "source": "sha256:ab2341248d6702836c2e7982bf70f75cdfb57d31f69323e993225bdc89d0ba31"
+  },
+  "settings.general.newtabWallpaperStill.label": {
+    "message": "Statisches Hintergrundbild",
+    "note": "Settings ? General: synced from English; font/material names kept in English.",
+    "source": "sha256:9c9fe110ce6e2b69455d1ffedee45d958836d95339fef667ba16f96e23cb4967"
+  },
+  "settings.general.newtabWallpaperStill.hint": {
+    "message": "Ein einzelnes Bild statt des Ablaufs zur Tageszeit",
+    "note": "Settings ? General: synced from English; font/material names kept in English.",
+    "source": "sha256:fead52be432d613aa8bb8f6a30f54b00913cda0e5fa0fba25ee7a9deaee2c48f"
+  },
+  "settings.general.newtabWallpaperStill.night": {
+    "message": "Nacht",
+    "note": "Settings ? General: synced from English; font/material names kept in English.",
+    "source": "sha256:1d6bfdafa6464390b6da112a35f7d075b676bc27caaebf14288e8081fefdec9c"
+  },
+  "settings.general.newtabWallpaperStill.dawn": {
+    "message": "Morgendämmerung",
+    "note": "Settings ? General: synced from English; font/material names kept in English.",
+    "source": "sha256:db358ed53af93fc058308f609bfe47af47830192fc9f5ed3c7dc748e375d4a05"
+  },
+  "settings.general.newtabWallpaperStill.day": {
+    "message": "Tag",
+    "note": "Settings ? General: synced from English; font/material names kept in English.",
+    "source": "sha256:b8e11187bd533ab800ef3f6e8250a64957d961e5c8b7c0b25d02b53dc08c4538"
+  },
+  "settings.general.newtabWallpaperStill.dusk": {
+    "message": "Abenddämmerung",
+    "note": "Settings ? General: synced from English; font/material names kept in English.",
+    "source": "sha256:8213b85e9e62a116b6adb0ffacc217e1943fa25de2b13c943c8e6e0ba26cdb2f"
+  },
+  "settings.general.newtabWallpaper.credit": {
+    "message": "Foto von {name}",
+    "note": "Settings ? General: synced from English; font/material names kept in English.",
+    "source": "sha256:3a1aad525d9f7f735a6922421f82fc8feac7177c3858bb2a67be41515f784de9"
+  },
+  "settings.general.newtabWallpaper.creditHint": {
+    "message": "Sonnenuntergangs- und Landschaftsfotos von Unsplash, mit Nennung des Fotografen.",
+    "note": "Settings ? General: synced from English; font/material names kept in English.",
+    "source": "sha256:2a30581e28dcd1017282e33ed7c1efd60a71585b5a3e9334dadb58ee61a89eb1"
+  },
+  "settings.general.newtabClockFont.label": {
+    "message": "Schrift der Startseiten-Uhr",
+    "note": "Settings ? General: synced from English; font/material names kept in English.",
+    "source": "sha256:0957cce6d22e5eeb0148091317dc3b3cef559fd68b74cc6cc14f10c40e7daed0"
+  },
+  "settings.general.newtabClockFont.hint": {
+    "message": "Schriftart für die Billboard-Uhr",
+    "note": "Settings ? General: synced from English; font/material names kept in English.",
+    "source": "sha256:7e659d90f38bbcdb03ed38d877c4faf45e22dd8e789add1915cd38000e10829c"
+  },
+  "settings.general.newtabClockFont.default": {
+    "message": "Standard",
+    "note": "Settings ? General: synced from English; font/material names kept in English.",
+    "source": "sha256:43cbe3096be3d05c1eadbc78814bce34857abdfd0aa7de68ff37d1090bcfd62a"
+  },
+  "settings.general.newtabClockFont.tangerine": {
+    "message": "Tangerine",
+    "note": "Settings ? General: synced from English; font/material names kept in English.",
+    "source": "sha256:72c482683b0a5337792ca30a4ba539ab792d49f8a99194806b4d2d1ba1462641"
+  },
+  "settings.general.newtabClockFont.manrope": {
+    "message": "Manrope",
+    "note": "Settings ? General: synced from English; font/material names kept in English.",
+    "source": "sha256:2db24a940e9099287722e21bdb91510dd62fdf19a38c31037483e3ffb1d4a27a"
+  },
+  "settings.general.newtabClockFont.lavishlyYours": {
+    "message": "Lavishly Yours",
+    "note": "Settings ? General: synced from English; font/material names kept in English.",
+    "source": "sha256:5494e591b654e9e5318fd52a61517a78de9e458a09bd1c872b52afc14fb0470a"
+  },
+  "settings.general.newtabClockFont.cormorantGaramond": {
+    "message": "Cormorant Garamond",
+    "note": "Settings ? General: synced from English; font/material names kept in English.",
+    "source": "sha256:b7cadb48f3d4d07607f53eb4f5dcefb1fa606bf2403dd467a9cf68326bffefe4"
+  },
+  "settings.general.newtabClockFont.libreCaslonText": {
+    "message": "Libre Caslon",
+    "note": "Settings ? General: synced from English; font/material names kept in English.",
+    "source": "sha256:bdfeee3d4ac3ddbea579a53a7cb66972b36e1f8567ffcb2d5947277e49d03770"
+  },
+  "settings.general.newtabClockFont.instrumentSerif": {
+    "message": "Instrument Serif",
+    "note": "Settings ? General: synced from English; font/material names kept in English.",
+    "source": "sha256:410bd068ab107d131e02e7471746cc7f6c9902ae2e7a95057bc6a0acf84bc8f0"
+  },
+  "settings.general.tabLayout.flyout": {
+    "message": "Tab-Popup",
+    "note": "Settings - General: choice in a dropdown or explanation.",
+    "source": "sha256:986c3ef8a84ea07850e17b4af52aa8c5ef4075369f5edcbf517fded3755a9e10"
+  },
+  "settings.general.tabLayout.drawer": {
+    "message": "Unteres Fach",
+    "note": "Settings - General: choice in a dropdown or explanation.",
+    "source": "sha256:bc6e9f1d50f64460e1006f6f901b428d53026661945492840b4fce50c1838201"
+  },
+  "settings.general.tabLayout.cards": {
+    "message": "Kartenleiste",
+    "note": "Settings - General: choice in a dropdown or explanation.",
+    "source": "sha256:88183b8b70901177b75c214c450be1247a934e6d569b1c5857c41d54cdf435ca"
+  },
+  "menu.layoutFlyout": {
+    "message": "Tab-Popup",
+    "note": "Tab Layout choice.",
+    "source": "sha256:e4ff2c065dff0133cdae7cbaf8d69e81db3ae0e3f6207db52d6bab5a4fd5a169"
+  },
+  "menu.layoutDrawer": {
+    "message": "Unteres Fach",
+    "note": "Tab Layout choice.",
+    "source": "sha256:63d1ce8f2115c3a4b59ed78ff60100200f6599a91d18714624692121fc265653"
+  },
+  "menu.layoutCards": {
+    "message": "Kartenleiste",
+    "note": "Tab Layout choice.",
+    "source": "sha256:0b2442177fc996ac78c5403a9b55ba7ceb0c7db3c3cc43921aad0f45f60dc409"
+  },
+  "settings.general.chromeAppearance.label": {
+    "message": "Glas-Effekte",
+    "note": "Settings → General: glass/chrome appearance setting.",
+    "source": "sha256:a1100280394be6ddefcf3a0e5df1d981bba35725d239749940618cb158f3538a"
+  },
+  "settings.general.chromeAppearance.hint": {
+    "message": "Wie die Tab-Oberfläche wirkt: eine weiche, durchscheinende Milchglas-Unschärfe. Verfeinern unter Anpassen.",
+    "note": "Settings → General: glass/chrome appearance setting.",
+    "source": "sha256:5fcfb2dd4c8f3218be559c012036025c968791c9bf044aef302a838b9bfd5343"
+  },
+  "settings.general.chromeAppearance.plain": {
+    "message": "Plain",
+    "note": "Settings → General: glass/chrome appearance setting.",
+    "source": "sha256:98f9f7fc9608da89c4725632d1ed197ebcb566fcec4363a631ec9ff0db183d1f"
+  },
+  "settings.general.chromeAppearance.frosted": {
+    "message": "Milchglas",
+    "note": "Settings → General: glass/chrome appearance setting.",
+    "source": "sha256:ec7b65cd937e774c10ff549046fe97f91fd35b4003d194b7025eb92393ef4fba"
+  },
+  "settings.general.accentColor.label": {
+    "message": "Akzentfarbe",
+    "note": "Settings → General: glass/chrome appearance setting.",
+    "source": "sha256:3f22c97b8be540d63ea399dfd1402eb3f762c06c5e31499e149c313c0688e7d8"
+  },
+  "settings.general.accentColor.hint": {
+    "message": "Wähle eine Farbe für Akzente in der Oberfläche; „Theme“ stellt die Standardfarbe des Themes wieder her",
+    "note": "Settings → General: glass/chrome appearance setting.",
+    "source": "sha256:c56f579390ba6cc1b3dc54915e198cdba7267b873895870df83aed494c91a4c9"
+  },
+  "settings.general.accentColor.reset": {
+    "message": "Theme",
+    "note": "Settings → General: glass/chrome appearance setting.",
+    "source": "sha256:304b1afb92b0d6a3df434c7f15becaff0b2f6f1cdd66b6fae06f61c906477a11"
+  },
+  "mru.header": {
+    "message": "Tabs wechseln",
+    "note": "Title of the MRU switcher card (Ctrl/Cmd+Shift+Tab).",
+    "source": "sha256:cd0163677141fe590898ce5d2485066c60453a30ceb7acf60a9c47dd8681e60e"
+  },
+  "mru.hint": {
+    "message": "⇧Tab blättert · loslassen übernimmt",
+    "note": "Keyboard hint in the MRU switcher card.",
+    "source": "sha256:20ce2d5a73f21fa26084852036073c3f712c874d578706c252526a0b8c69cb75"
+  },
+  "$meta": {
+    "locale": "de",
+    "endonym": "Deutsch",
+    "dir": "ltr",
+    "status": "selectable"
+  },
+  "settings.nav.customize": {
+    "message": "Anpassen",
+    "note": "Settings → Settings page: section link in the Settings sidebar.",
+    "source": "sha256:04a4ccb6ca8bb251c4c7b366cdeebb3b55d8f0ad1b043c303c0fe5d2e64c6e23"
+  },
+  "settings.customize.title": {
+    "message": "Anpassen",
+    "note": "Settings → Customize: section heading.",
+    "source": "sha256:b424765574dc3285be9dd4b7bd03289ea64c7ce5a7f6d165099771ad600872b1"
+  },
+  "settings.customize.hint": {
+    "message": "Stimme das Glas-Material ab. Jede Steuerung zeigt beim Ziehen eine Live-Vorschau auf der Browser-Oberfläche und wird beim Loslassen gespeichert. Die Standardwerte entsprechen dem ausgelieferten Aussehen.",
+    "note": "Settings → Customize: section hint.",
+    "source": "sha256:7f60941b51d569122f8802409c67a5048aef93f4d85f5b3b43db8cee63cbc116"
+  },
+  "settings.customize.glassStrength.label": {
+    "message": "Glasstärke",
+    "note": "Settings → Customize: slider that scales the glass blur.",
+    "source": "sha256:4050f35a5020a20e0f6c12de56904fce2efa47f230dd51c2b0ceaddcafe77c26"
+  },
+  "settings.customize.glassStrength.hint": {
+    "message": "Skaliert, wie stark das Glas-Material den Hintergrund verschwimmen lässt",
+    "note": "Settings → Customize: slider that scales the glass blur.",
+    "source": "sha256:802d9d133e9607e6a48f071ed838e854996355dc891c11fc116d5c9e2f6fa272"
+  },
+  "settings.customize.chromeOpacity.label": {
+    "message": "Transparenz",
+    "note": "Settings → Customize: slider for how see-through the chrome material is.",
+    "source": "sha256:a044e996bc467194afe71bc4fa28c096c125ff2bcca16b389646f1c241da9607"
+  },
+  "settings.customize.chromeOpacity.hint": {
+    "message": "Wie durchsichtig die Oberfläche ist. Niedriger ist klarer, höher ist milchiger",
+    "note": "Settings → Customize: slider for how see-through the chrome material is.",
+    "source": "sha256:0b6d0096a0eaaead15ce2c2e840f225eef52590f54550e85cb99ea830d8264a0"
+  },
+  "settings.customize.chromeGlow.label": {
+    "message": "Glanz & Schatten",
+    "note": "Settings → Customize: slider for the inner highlight and drop shadow.",
+    "source": "sha256:6ce7d14c9c7b48b946321696ee81f360d581c41f8989146c5c20539862822ed8"
+  },
+  "settings.customize.chromeGlow.hint": {
+    "message": "Stärke der inneren Hervorhebung und des Schlagschattens unter der Oberfläche",
+    "note": "Settings → Customize: slider for the inner highlight and drop shadow.",
+    "source": "sha256:5b040eefc00ee5395debc415ddfaa5f561e274366bdc229b15397df0c72a2c09"
+  },
+  "settings.customize.chromeRadius.label": {
+    "message": "Eckenradius",
+    "note": "Settings → Customize: slider for how rounded the chrome surfaces are.",
+    "source": "sha256:4519b719ec57da56dfa55d16f005c6b43db9a820f85679e5eca5dd5c23e139ac"
+  },
+  "settings.customize.chromeRadius.hint": {
+    "message": "Wie stark die Insel und schwebende Oberflächen abgerundet sind, in Pixeln",
+    "note": "Settings → Customize: slider for how rounded the chrome surfaces are.",
+    "source": "sha256:ee1aaf14a9b10546dc173570784eec212f74f70be947d5139eea87879f97ed9f"
+  },
+  "settings.customize.chromeDensity.label": {
+    "message": "Oberflächendichte",
+    "note": "Settings → Customize: slider scaling the height of the strip and island.",
+    "source": "sha256:226ec0b46600091bf24a87209c0805e75bd1a1b07a56e039e1ac6781bb852ce6"
+  },
+  "settings.customize.chromeDensity.hint": {
+    "message": "Skaliert die Höhe der Leiste und der Insel; 100 ist die ausgelieferte Größe",
+    "note": "Settings → Customize: slider scaling the height of the strip and island.",
+    "source": "sha256:606c8fa15c1028a3baa39fbaf72b27d58ec228024ed7350c22ff085bfbe03962"
+  },
+  "settings.customize.accentPresets.label": {
+    "message": "Akzent-Voreinstellungen",
+    "note": "Settings → Customize: one-click accent color swatches.",
+    "source": "sha256:41d7d38ade2999a30824e6818c9350ac6a7a32d47cd29368b4578218af2b60d1"
+  },
+  "settings.customize.accentPresets.hint": {
+    "message": "Farben per Klick für Hervorhebungen; die Akzentfarbe in Allgemein akzeptiert weiterhin jede Farbe",
+    "note": "Settings → Customize: one-click accent color swatches.",
+    "source": "sha256:ce928f9b95c91d0f59d6608dd6e0c7ced237b4f21e1b545eb236351f4526f7a6"
+  },
+  "settings.customize.cursorStyle.label": {
+    "message": "Mauszeiger",
+    "note": "Settings → Customize: choose the mouse pointer set.",
+    "source": "sha256:5c61c9011312631134014851276ecc9d3542b25bc7137f25d92f239355b9c3a3"
+  },
+  "settings.customize.cursorStyle.hint": {
+    "message": "Wähle den Zeiger überall in Gupta aus. System behält den Cursor deines Betriebssystems; die anderen enthalten einen handgezeichneten Satz mit passenden Hotspots.",
+    "note": "Settings → Customize: choose the mouse pointer set.",
+    "source": "sha256:bd8af97a95cc6b608b3c41b7aa13541c0aa007fb51926b2aba23da39a8d72379"
+  },
+  "assistant.open": {
+    "message": "Schnelle Fragen",
+    "note": "Title of the top-right quick-ask bot button.",
+    "source": "sha256:c0493ec16db067a3474f76436798b1a5f4219fd81459c6216f54ce86e9732fd8"
+  },
+  "assistant.title": {
+    "message": "Schnell fragen",
+    "note": "Header of the quick-ask popup.",
+    "source": "sha256:0a3dc37d802a67edcaa9c4473e625961425048166046232f91386efa2f3095a0"
+  },
+  "assistant.placeholder": {
+    "message": "Kurze Frage stellen",
+    "note": "The quick-ask input placeholder.",
+    "source": "sha256:f5e5f252411492634e3e084a084103a68e3793aaf083f7a927c646406f9979b1"
+  },
+  "assistant.error": {
+    "message": "Konnte gerade nicht antworten – versuch es nochmal",
+    "note": "The quick-ask answer failed to appear.",
+    "source": "sha256:b8308466b134efd4a82fd0c7e159033267f45147a2f558fa29a36455b19620a7"
+  },
+  "assistant.model": {
+    "message": "Modell",
+    "note": "The quick-ask model picker label.",
+    "source": "sha256:649f45306c0cf8fc27c53260f0bc02efd35c1e0d82e78c37c10d7d6787285066"
+  },
+  "assistant.ask": {
+    "message": "Nachfragen",
+    "note": "The quick-ask send button.",
+    "source": "sha256:80843bcd0f85ac121c009eb54b760439fcfdf2d97f3c4185ef16659301fed863"
+  },
+  "tabMenu.groupColor": {
+    "message": "Gruppenfarbe",
+    "note": "Gruppenfarbe",
+    "source": "sha256:9e92f6bf8b03ce4f8a02afbdcf463136fd5750d34074e5b237ab6804b34bebea"
+  },
+  "groupColor.grey": {
+    "message": "Grau",
+    "note": "Grau",
+    "source": "sha256:38f4a7bd82914431cae9d17352a7eab94d84035e9d0ea37020cb49d1c51f36ed"
+  },
+  "groupColor.blue": {
+    "message": "Blau",
+    "note": "Blau",
+    "source": "sha256:7f66c55a6892b3038d4ef1a7aad011f456a5bc37c4ae40f8476df14fff184b91"
+  },
+  "groupColor.teal": {
+    "message": "Türkis",
+    "note": "Türkis",
+    "source": "sha256:b3d2d0e3240650fe796020c776c02f355615540f89c608ed83bcd825cdd1d7df"
+  },
+  "groupColor.green": {
+    "message": "Grün",
+    "note": "Grün",
+    "source": "sha256:f5ad00e54f300ad117dc0195cdbf4e090869aa6a268d75e40b3aa96e42285015"
+  },
+  "groupColor.yellow": {
+    "message": "Gelb",
+    "note": "Gelb",
+    "source": "sha256:f74197ae6c4151004da786a92a8742ba9dc3ba4a3cffbdc808b7cea31f942b64"
+  },
+  "groupColor.orange": {
+    "message": "Orangefarben",
+    "note": "Orange",
+    "source": "sha256:6762e2c572b498bd9457eb7c5c15863670b4f08e697f3cecacba295d3ef32a88"
+  },
+  "groupColor.red": {
+    "message": "Rot",
+    "note": "Rot",
+    "source": "sha256:671ed374b7b85fb568c76d8aeff45b18f33e695e40f865160e8200a6e99c8914"
+  },
+  "groupColor.pink": {
+    "message": "Rosa",
+    "note": "Rosa",
+    "source": "sha256:c5f384f149b25debb410bed98770160e039ee554bfcf836b592ec2da2c97c2b8"
+  },
+  "groupColor.purple": {
+    "message": "Lila",
+    "note": "Lila",
+    "source": "sha256:2c55c99af189eae9690bf8cb9bd9ca57da8322d792df918471e876b23d27e0ee"
+  },
+  "mindful.surfaceTitle": {
+    "message": "Bewusste Pause",
+    "source": "sha256:9d58ff368661b6526b7e7314fad70b78616b2bde377aae8fee2c472ddd3c8cb2"
+  },
+  "mindful.pausePrompt": {
+    "message": "Du öffnest {host}",
+    "source": "sha256:4fc4db7dad45281e735ce67c3e7814f8fd07f60590aeb279ac5c2b92bbdfbf1d"
+  },
+  "mindful.breatheIn": {
+    "message": "Einatmen",
+    "source": "sha256:f9bb0c7a329c1c9dc18aa7a243a124ced5227ac546f2c3335b5fe39b1f3ce5ed"
+  },
+  "mindful.breatheOut": {
+    "message": "Ausatmen",
+    "source": "sha256:bbbb75e78bf26743df1020390f56ccdce69cf96c85fbf991fa2eb0702a8c1fd8"
+  },
+  "mindful.continue": {
+    "message": "Weiter zu {host}",
+    "source": "sha256:c528136f44b30cdf587549cc8840395fb06ae293d766c52bd247548d443eb86a"
+  },
+  "mindful.redirect": {
+    "message": "Stattdessen die Umleitungsseite öffnen",
+    "source": "sha256:071c0ca82f3c0fcacb3b2706578d7dc7a74f0ec58196d59a812481b23c3b68dc"
+  },
+  "settings.general.mindfulPause.label": {
+    "message": "Bewusste Pause",
+    "source": "sha256:fd7830a7e455e4b36de36395874440fa1878cc87230ab5f3542df1ca33845d17"
+  },
+  "settings.general.mindfulPause.hint": {
+    "message": "Auf gelisteten Seiten erscheint zuerst eine Atempause von zehn Sekunden, danach die Wahl: die Seite öffnen oder deine Umleitungsadresse öffnen.",
+    "source": "sha256:d83025622d66d24ff16fe70d0f6f708a4b470de722d739c7e71e5dca13ad53e6"
+  },
+  "settings.general.sitesListedHerePause": {
+    "message": "Gelistete Seiten öffnen sich erst nach der Pause.",
+    "source": "sha256:28bd610313c5bc92efeb6804315c7319cbf81c919cd4b6ffb7111dea439f18d5"
+  },
+  "settings.general.mindfulExceptionList.empty": {
+    "message": "Keine Seiten hinzugefügt.",
+    "source": "sha256:20c13f3623c44b407b78f637c4978cf02f8693bd38748afa16ebcc2b4ddd8487"
+  },
+  "settings.general.mindfulExceptionInput.ariaLabel": {
+    "message": "Seite, die vor dem Öffnen pausiert wird",
+    "source": "sha256:097aa1e9029b28f4d232c4025a20143ce7cebd359161cbfe62760ce11836c158"
+  },
+  "settings.general.mindfulExceptionAdd": {
+    "message": "Hinzufügen",
+    "source": "sha256:7d7c6a42342e9c7ebdf88e2103269c7356e0ca8064432093f53c09f8d571f116"
+  },
+  "settings.general.mindfulPause.redirectLabel": {
+    "message": "Umleitungsadresse",
+    "source": "sha256:e7844ac6e235945a829495790a0ee22aab41f04ce0ac36f0ba9088c38dd19fd9"
+  },
+  "settings.general.mindfulPause.redirectHint": {
+    "message": "Wohin die Umleitung geht – zum Beispiel ein Slack- oder Teams-Kanal. Leer lassen versteckt die Wahl.",
+    "source": "sha256:00fa649dfa318b9d92182a21e92e982493fe692d433cdca9fe90364f7a46cf19"
+  },
+  "settings.general.mindfulPause.redirectSave": {
+    "message": "Speichern",
+    "source": "sha256:0e4e857eafad698ce997cadb6b970a1393939b54b3fa20ac5aa6c5ac6702c2d7"
+  },
+  "pagesNav.reminders": {
+    "message": "Erinnerungen",
+    "source": "sha256:b625853d5f1d2ce11c580e2d24be239a9cbae3c9d74833aa17a2277d8739a671"
+  },
+  "reminders.title": {
+    "message": "Erinnerungen",
+    "source": "sha256:f51c348def0a731a123cd15c0179da95e537d506ae53899289aed4ad976e4e32"
+  },
+  "reminders.add": {
+    "message": "Erinnerung hinzufügen",
+    "source": "sha256:16cf8f7317928c27c39d215868e2cd7348e8090e822baa9f763a203a3c9c52ed"
+  },
+  "reminders.placeholder": {
+    "message": "Woran soll ich dich erinnern?",
+    "source": "sha256:2e0bdecc87dba40ec3011e6540369dafd4576fbd5d8b3ce8ffbc7390ea92a921"
+  },
+  "reminders.when": {
+    "message": "Erinnern am",
+    "source": "sha256:6199c6ec93987d16df258fc4c7ef8d47e538f63800919cbf9ab48ea632ecee34"
+  },
+  "reminders.empty": {
+    "message": "Noch keine Erinnerungen.",
+    "source": "sha256:c374fe56570c60e003084dfd2f5c3de22558271312603d4329e42a3bc87e4386"
+  },
+  "reminders.markDone": {
+    "message": "Als erledigt markieren",
+    "source": "sha256:9bd0b04ef53b29ca5657e4bce1584c8c6a67386f690abef3206ac39d5e42607b"
+  },
+  "reminders.delete": {
+    "message": "Löschen",
+    "source": "sha256:9d6661eaeb3e12e55c04b7cd6e8a8db110479c4a0c9a07bfae2e53949c80a58c"
+  },
+  "reminders.clearDone": {
+    "message": "Erledigte entfernen",
+    "source": "sha256:dbc7d81486dee066b72a8f40f1b582235846257d2ea448ed95effa63f4767fe9"
+  },
+  "reminders.due": {
+    "message": "Fällig {when}",
+    "source": "sha256:4bcab14d71d1b976be648f7356e196c6ee0c94241743f4f6a31d3e5e1d292121"
+  },
+  "reminders.overdue": {
+    "message": "Überfällig · {when}",
+    "source": "sha256:5577ce02143fffcdb073f5e3aa51c129da9ee1f19855c969fa4d4dc68ec4209e"
+  },
+  "reminders.finished": {
+    "message": "Erledigt · {when}",
+    "source": "sha256:291e3de951d348b7ae8def64fd6902a52c1638eb4ee54b9e28bd97b8568d5231"
+  },
+  "reminders.notificationTitle": {
+    "message": "Erinnerung",
+    "source": "sha256:4c70e8cfeee2d95385e0cb6d38ac07f2d1008be4ae9acd66adc14380027b1943"
+  },
+  "pill.qr": {
+    "message": "QR-Code für diese Seite anzeigen",
+    "source": "sha256:2c531cfb2ce0590acca620ab6b01eab1239358be7b3ba429310994e50d1115e9"
+  },
+  "pill.calculator": {
+    "message": "Rechner",
+    "note": "Pill button tooltip: opens the built-in calculator and unit converter.",
+    "source": "sha256:782a68455c9c41c87c2eebddfdb7c0489bd8f2028b4ccbe9cd40b98128e80a4d"
+  },
+  "menu.todos": {
+    "message": "Aufgabenliste…",
+    "note": "File menu item that opens the built-in todo list with deadlines.",
+    "source": "sha256:dc8158515da7fd95f9bfbb407bb1b46345bfa2fb756dfa70154f9147ad3c237f"
+  },
+  "pill.todos": {
+    "message": "Aufgabenliste",
+    "note": "Pill button tooltip: opens the built-in todo list.",
+    "source": "sha256:073afb137d828eec13c5274e0bfa96b955f1fa4bbd96ca9b73341340f0cd1b1e"
+  },
+  "todos.title": {
+    "message": "Aufgabenliste",
+    "note": "Todo page: heading and document title.",
+    "source": "sha256:c7a2e93990b8ed4bc66ce401ec49a0d492922d969179ff3a013e8e6dba23e064"
+  },
+  "todos.add": {
+    "message": "Aufgabe hinzufügen",
+    "note": "Todo page: add button.",
+    "source": "sha256:3d6cadee9a013f43b6013588e7120128f7afe73e02c4d3369a1ff94511429e67"
+  },
+  "todos.placeholder": {
+    "message": "Was steht an?",
+    "note": "Todo page: placeholder for the new todo text.",
+    "source": "sha256:1da316c409fa14bae1f713def63faadd71f357c233b8a62996a80a0d9a0cd164"
+  },
+  "todos.deadline": {
+    "message": "Frist",
+    "note": "Todo page: label for the deadline date and time input.",
+    "source": "sha256:92ac2294fb54ec8ab3dece3dcd846c3bb9a39b816270fc7cf9cd486db3b42a85"
+  },
+  "todos.noDeadline": {
+    "message": "Keine Frist",
+    "note": "Todo page: shown for a todo without a deadline.",
+    "source": "sha256:ed5379f538ab617676151768131ca63f084ab0a9edc00a3d8633360288616dfe"
+  },
+  "todos.summary": {
+    "message": "{pending} offen · {overdue} überfällig",
+    "note": "Todo page: pending and overdue counts.",
+    "source": "sha256:3ca083e80742acef52d69b6deb22b5543a10688a39551d7a9a88406337f5f636"
+  },
+  "todos.notificationTitle": {
+    "message": "Aufgabenfrist",
+    "note": "Title of the desktop notification when a todo deadline arrives.",
+    "source": "sha256:f1eee8c951c5345aec43cf41f719d84ca644254d87d8d1a4c8469a39b5911d6a"
+  },
+  "todos.empty": {
+    "message": "Noch keine Aufgaben.",
+    "note": "Todo page: shown when the list is empty.",
+    "source": "sha256:afc54b58900b7fb8d2a24999bab4b901f4ee252d98051268ba32415263de9f09"
+  },
+  "todos.all": {
+    "message": "Alle",
+    "note": "Todo page: filter chip showing every todo.",
+    "source": "sha256:b164796216e98318a6f7c56000d70e96f88a57d6e91737fe36995f242bea66ec"
+  },
+  "todos.pending": {
+    "message": "Offen",
+    "note": "Todo page: filter chip showing unfinished todos.",
+    "source": "sha256:bfdadda02339365577333425f5cc8433c259f091af4bb0dd03bb94b7ea17a169"
+  },
+  "todos.finished": {
+    "message": "Erledigt",
+    "note": "Todo page: filter chip showing finished todos.",
+    "source": "sha256:3a720e8a24b87a218a015b244d7f3cac45caf1c67fbe4fbfa242e1e11ff26bb4"
+  },
+  "menu.alarms": {
+    "message": "Wecker…",
+    "note": "File menu item that opens the built-in alarms.",
+    "source": "sha256:0a4e462f60d97cfd88e4d56d8d59ab2acd684b7eb54801a4b6e117106a169fa7"
+  },
+  "pill.alarms": {
+    "message": "Wecker",
+    "note": "Pill button tooltip: opens the built-in alarms.",
+    "source": "sha256:c487d49d0e47ba464fe308740f9db24b34860b6a7a032c60875ef78018987d00"
+  },
+  "alarms.title": {
+    "message": "Wecker",
+    "note": "Alarms page: heading and document title.",
+    "source": "sha256:71c7173134875687180ce76af298fb198a62c22def6f54105d2f5a4df63ca50c"
+  },
+  "alarms.add": {
+    "message": "Wecker hinzufügen",
+    "note": "Alarms page: add button.",
+    "source": "sha256:7b879e780272bdec95fe65d9eb0626f8bc308270fec27a43e0e0c736d4de2693"
+  },
+  "alarms.label": {
+    "message": "Bezeichnung",
+    "note": "Alarms page: placeholder for an optional alarm label.",
+    "source": "sha256:ac3f4c34d457e7a460b1c7cb676c1bce40ef5279a09523666bfa167fdc8624e1"
+  },
+  "alarms.repeat": {
+    "message": "Täglich wiederholen",
+    "note": "Alarms page: daily repeat checkbox.",
+    "source": "sha256:b43565600bc88e2f1a51612e8d22a88a52528c297115ef62efc9bb1b32cf69cd"
+  },
+  "alarms.empty": {
+    "message": "Noch keine Wecker.",
+    "note": "Alarms page: shown when there are no alarms.",
+    "source": "sha256:b64fcd0e98c8c189aa332253bd095061ea5eec0cbb6bbf85d7ca7f35eb72c9fd"
+  },
+  "alarms.time": {
+    "message": "Weckerzeit",
+    "note": "Alarms page: accessible label for the time input.",
+    "source": "sha256:ddd54a2b27296b10ad96c31a224539d2b06699a35a5180d669635baacd982565"
+  },
+  "alarms.enabled": {
+    "message": "Wecker aktivieren",
+    "note": "Alarms page: accessible label for the enable checkbox.",
+    "source": "sha256:f388a484d2546178246de85871db41eb28f7bd62abf669155b758de92d735cab"
+  },
+  "alarms.notificationTitle": {
+    "message": "Wecker",
+    "note": "Title of the desktop notification when an alarm fires.",
+    "source": "sha256:61b4ef6ef76f594bb661970d78ddc581e154289874dd0cfd128420b9f0c811ba"
+  },
+  "menu.worldClock": {
+    "message": "Weltzeit…",
+    "note": "File menu item that opens the built-in world clock.",
+    "source": "sha256:22042434fed116cab5db90bda70b594ffb826a37ea42d8a8976dbcecf2ed79ae"
+  },
+  "pill.worldClock": {
+    "message": "Weltzeit",
+    "note": "Pill button tooltip: opens the built-in world clock.",
+    "source": "sha256:1dc9c78aa8023620548d46ddb66ee4703defcf63c4133e088b632204bad566d7"
+  },
+  "worldclock.title": {
+    "message": "Weltzeit",
+    "note": "World clock page: heading and document title.",
+    "source": "sha256:26f85f59bafd73223c01906ab0b5dd7b139622e2230b90bee0334e3a1a948e39"
+  },
+  "worldclock.local": {
+    "message": "Ortszeit",
+    "note": "World clock page: label above the local time.",
+    "source": "sha256:b2fe72386fff6f34adfde03e34f455dfa6a25aba586eba9defcb9941b24095f6"
+  },
+  "worldclock.city": {
+    "message": "Stadt",
+    "note": "World clock page: accessible label for the city picker.",
+    "source": "sha256:6483d04b6abc1985851338b6688fbed4b7cabff13c0a825c7800d95f540ec01d"
+  },
+  "worldclock.add": {
+    "message": "Stadt hinzufügen",
+    "note": "World clock page: add button.",
+    "source": "sha256:6fcca0129dc23de81072d2b3ea56e883d650ef0b2d64cc1f4b0af3d154122c0b"
+  },
+  "worldclock.empty": {
+    "message": "Keine Städte hinzugefügt.",
+    "note": "World clock page: shown when there are no cities.",
+    "source": "sha256:33fd6b1bfaff32a7cfe1ee932def605ff409dd8c550f77f50ca49bf138f93a47"
+  },
+  "menu.weather": {
+    "message": "Wetter…",
+    "note": "File menu item that opens the built-in weather page.",
+    "source": "sha256:5ef06e22c06211f3436677710e5cc3784bfb089ac1f64600155c5db93c4a3517"
+  },
+  "pill.weather": {
+    "message": "Wetter",
+    "note": "Pill button tooltip: opens the built-in weather page.",
+    "source": "sha256:2ac61669921361a6896ce1a72fd6d15f82f55bc84846c428ae81aecf94810c12"
+  },
+  "weather.title": {
+    "message": "Wetter",
+    "note": "Weather page: heading and document title.",
+    "source": "sha256:b9205f1844b2a57f2161919b2e838b92968a6d8e61f97937b5fa194b7c2df219"
+  },
+  "weather.placeholder": {
+    "message": "Stadt eingeben",
+    "note": "Weather page: placeholder for the city input.",
+    "source": "sha256:565128730ded009e38c66164a2f35c8b5db807ce496c294db0d5314a7919bb5c"
+  },
+  "weather.lookup": {
+    "message": "Nachsehen",
+    "note": "Weather page: lookup button.",
+    "source": "sha256:8ebfc62995d1cdd3d4a15d5e7831a734570d0cd9f6fa8221e3449923cda82258"
+  },
+  "weather.humidity": {
+    "message": "Luftfeuchtigkeit",
+    "note": "Weather page: humidity label.",
+    "source": "sha256:0757e22c6ff8821686dbf75240b466aad0e1a7bfa32c349e5ccc2984ad76d271"
+  },
+  "weather.wind": {
+    "message": "Wind",
+    "note": "Weather page: wind label.",
+    "source": "sha256:2f37e5ab08530d839281bef2619634132a1f68dc1f78e4f4f5b461cf244eb024"
+  },
+  "weather.clear": {
+    "message": "Klar",
+    "note": "Weather page: clear-sky condition.",
+    "source": "sha256:470f4b3e87df0dff473f9b9b3dfea58ba621f5e5232c139b6cb360dd4bf9f37c"
+  },
+  "weather.cloudy": {
+    "message": "Bewölkt",
+    "note": "Weather page: partly cloudy condition.",
+    "source": "sha256:5451d39257191055e95bdfd65f74114a7af7875bbfb66f1f883e9e01bc18385f"
+  },
+  "weather.overcast": {
+    "message": "Bedeckt",
+    "note": "Weather page: overcast condition.",
+    "source": "sha256:2f6297f6924016835d0c2cfb5d1a8f9b6b87721298e8fbd72c9fe06a1444ec5d"
+  },
+  "weather.fog": {
+    "message": "Nebel",
+    "note": "Weather page: fog condition.",
+    "source": "sha256:c0926eb9f67d0f5bdbb1447a58dc5420f6a95a854cd7d5c2202e235494b071aa"
+  },
+  "weather.rain": {
+    "message": "Regen",
+    "note": "Weather page: rain condition.",
+    "source": "sha256:554544f08e50aef4bfad2939fbc7d9a7689a7445cba6d3658cb5bed481c45a04"
+  },
+  "weather.snow": {
+    "message": "Schnee",
+    "note": "Weather page: snow condition.",
+    "source": "sha256:792d55ede38e414d4939f47fdd4177989ca957c6fea8098977370a7ef4e19c1c"
+  },
+  "weather.storm": {
+    "message": "Gewitter",
+    "note": "Weather page: storm condition.",
+    "source": "sha256:c0b4057e867c454aa920055350190f2e6fa3afd55315d1c2958a601af5e354b8"
+  },
+  "weather.unknown": {
+    "message": "Unbekannte Wetterlage",
+    "note": "Weather page: fallback condition label.",
+    "source": "sha256:f463f3a9b2057ad81327efefccbf9809d65bf8ff8741635779f84e5881850689"
+  },
+  "weather.error.empty": {
+    "message": "Zuerst eine Stadt eingeben.",
+    "note": "Weather page: empty-city error.",
+    "source": "sha256:b107229a312aac0abce8318e986504832a301fe16449afa0908f0d3c6b29fc0f"
+  },
+  "weather.error.notFound": {
+    "message": "Stadt nicht gefunden.",
+    "note": "Weather page: unknown-city error.",
+    "source": "sha256:eaa319dae44da6c1bfc450db0c6574d9a532eebb4baccde66c374121db498f24"
+  },
+  "weather.error.network": {
+    "message": "Wetter ist gerade nicht verfügbar.",
+    "note": "Weather page: network error.",
+    "source": "sha256:b89b37e567e56ca87c574fb19e11eef5c67e03aed31f1b7764e0e00820fde6c6"
+  },
+  "settings.mcp.title": {
+    "message": "Gupta MCP",
+    "note": "Settings: title of the built-in MCP bridge card.",
+    "source": "sha256:7411531d64eaa46ac1bdc0558742353253af4fa8dc1e520c86d0fd18fc1aa736"
+  },
+  "settings.mcp.hint": {
+    "message": "Lass MCP-fähige KI-Apps diesen Browser über eine lokale Verbindung steuern. Gupta sendet nichts an einen entfernten Dienst.",
+    "note": "Settings: explanation of the local MCP bridge.",
+    "source": "sha256:6d35bbaffd005c24f924f2013e3bc5109dc7175872c63512acf6b18d46acef9f"
+  },
+  "settings.mcp.enabled.label": {
+    "message": "MCP-Server aktivieren",
+    "note": "Settings: label for the MCP enable toggle.",
+    "source": "sha256:dc709b8ee91f6521b65f5915b6519ab5503b7551cbf76e7ba06134d633df648a"
+  },
+  "settings.mcp.enabled.hint": {
+    "message": "Startet einen lokalen Endpunkt für KI-Clients. Nur Clients mit Ihrem Schlüssel können sich verbinden.",
+    "note": "Settings: hint for the MCP enable toggle.",
+    "source": "sha256:eeb0022df923fc6459d2e18372df2487fe2c6c0cc923ab2a5312ea66e50e9429"
+  },
+  "settings.mcp.token.label": {
+    "message": "Ihr Schlüssel (BYOK)",
+    "note": "Settings: label for the user-supplied MCP bearer token.",
+    "source": "sha256:b1881b16f98cd65566bc3429e283b20c4c558697ec316027407fd7bf0b125a39"
+  },
+  "settings.mcp.token.hint": {
+    "message": "Wählen Sie ein Geheimnis mit mindestens 16 Zeichen und geben Sie es Ihren KI-Clients als Bearer-Token. Es wird nur auf diesem Gerät gespeichert.",
+    "note": "Settings: hint for the BYOK MCP token.",
+    "source": "sha256:01a45580d15c5ba419b91d2b53e887601dc771713eb419e5fc63ba2b61c1a906"
+  },
+  "settings.mcp.token.save": {
+    "message": "Schlüssel speichern",
+    "note": "Settings: button that saves the MCP key.",
+    "source": "sha256:3aba05936590a5f227003e7c67716d2c73370305afe94c06002461f96c5e7cf0"
+  },
+  "settings.mcp.clients": {
+    "message": "Verbundene KI-Clients",
+    "note": "Settings: heading for the connected MCP clients list.",
+    "source": "sha256:4cf37403ec777eafd58c879ea0263dc1d0213669befea28b26e3de870f8e6667"
+  },
+  "settings.mcp.limit": {
+    "message": "Es können gleichzeitig bis zu 10 KI-Clients verbunden sein.",
+    "note": "Settings: MCP client limit note.",
+    "source": "sha256:b6d0bde396d8615f2f584d44c2fdabbb21071a9edf10c047a65a705fb7645982"
+  },
+  "settings.mcp.revoke": {
+    "message": "Alle trennen",
+    "note": "Settings: button that disconnects every MCP client.",
+    "source": "sha256:d900a80e45d74ccf4bc2d0374e2b2e9dfdd223413acc66c737341976f8d8eb85"
+  },
+  "settings.mcp.empty": {
+    "message": "Keine KI-Clients verbunden.",
+    "note": "Settings: shown when no MCP client is connected.",
+    "source": "sha256:237a1212cd30db6f755622803caed4b75bef149aa3a5b880ca775b762649eedb"
+  },
+  "settings.mcp.status.on": {
+    "message": "Läuft",
+    "note": "Settings: MCP server status when running.",
+    "source": "sha256:4c1c1222716cab4ba7f287073c46afc665b93c29d03d35e00af9fc825405c24e"
+  },
+  "settings.mcp.status.off": {
+    "message": "Gestoppt",
+    "note": "Settings: MCP server status when stopped.",
+    "source": "sha256:e5a14576371e913febe1a32493c3037778b33111055e59b672dcd377042f9dd7"
+  },
+  "settings.mcp.needsToken": {
+    "message": "Geben Sie zuerst einen Schlüssel mit mindestens 16 Zeichen ein.",
+    "note": "Settings: shown when the MCP toggle is on but no valid key is stored.",
+    "source": "sha256:547b50d0c46372ea3a1e8142926ab197e12b67c596af9b4cbe332c347e59d904"
+  },
+  "qr.title": {
+    "message": "QR-Code",
+    "source": "sha256:e82983ff2f0f9e47f95f06a13b1bf9f157fc058582af7b3323113a3baed56272"
+  },
+  "qr.subtitle": {
+    "message": "Scanne den Code mit deinem Smartphone, um diese Seite zu öffnen.",
+    "source": "sha256:74da718ab469dc7bca8de67b207f9a23b28355535426761e7b8cb771345c62c4"
+  },
+  "qr.empty": {
+    "message": "Öffne eine Webseite, um sie als QR-Code zu teilen.",
+    "source": "sha256:c49ca3d9f1697cdea0399be6d35a1d0281f38b61dd1c76700c1868f2857d412c"
+  },
+  "qr.canvasLabel": {
+    "message": "QR-Code für diese Seite",
+    "source": "sha256:74c8a5e57c43cd2908b16dc5adcbee833d8c13b6fae1a26599ebc176cfd93ef4"
+  },
+  "qr.copy": {
+    "message": "Link kopieren",
+    "source": "sha256:8604f6f6dc82be54be0e8a76b5caaf5b809465845ca87253355c8c08e1815f12"
+  },
+  "qr.copied": {
+    "message": "Kopiert",
+    "source": "sha256:0f2458321bb72a8a49ddd22ff47432012550584473d156552b15579b17f812fd"
   }
 }

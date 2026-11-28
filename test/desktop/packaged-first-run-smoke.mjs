@@ -16,7 +16,7 @@ const adblockCacheId = createHash('sha256')
 const adblockCacheFile = `adblock-engine.v4.${adblockCacheId}.bin`;
 
 const defaultExecutable = process.platform === 'darwin'
-  ? path.resolve('dist/mac-arm64/Blanc.app/Contents/MacOS/Blanc')
+  ? path.resolve('dist/mac-arm64/Gupta.app/Contents/MacOS/Blanc')
   : null;
 const executablePath = process.env.BLANC_PACKAGED_EXECUTABLE || defaultExecutable;
 if (!executablePath || !fs.existsSync(executablePath)) {
@@ -37,7 +37,7 @@ const poll = async (read, predicate, message, timeoutMs = 15_000) => {
 };
 
 const readIslandChrome = async (app) => {
-  const page = app.pages().find((candidate) => candidate.url() === 'blanc-chrome://index/');
+  const page = app.pages().find((candidate) => candidate.url() === 'gupta-chrome://index/');
   if (!page) return null;
   return page.evaluate(() => {
     const pill = document.getElementById('islandPill');
@@ -83,7 +83,7 @@ const withPackagedApp = async ({ label, env = {}, launchArgs = [], prepare }, ru
 };
 
 const readStartPage = async (app) => {
-  const page = app.pages().find((candidate) => candidate.url().startsWith('blanc://newtab'));
+  const page = app.pages().find((candidate) => candidate.url().startsWith('gupta://newtab'));
   if (!page) return null;
   return page.evaluate(() => ({
     // The six-step onboarding dialog replaced the privacy card (2026-08-16);
@@ -99,7 +99,7 @@ const readStartPage = async (app) => {
 };
 
 const executeOnStartPage = async (app, source) => {
-  const page = app.pages().find((candidate) => candidate.url().startsWith('blanc://newtab'));
+  const page = app.pages().find((candidate) => candidate.url().startsWith('gupta://newtab'));
   if (!page) throw new Error('new-tab WebContentsView disappeared');
   return page.evaluate((javascript) => globalThis.eval(javascript), source);
 };
@@ -110,9 +110,9 @@ const executeOnStartPage = async (app, source) => {
  * overlay, and the start page in the active tab.
  */
 const readColdLaunchIsland = async (app) => {
-  const chrome = app.pages().find((candidate) => candidate.url() === 'blanc-chrome://index/');
-  const overlay = app.pages().find((candidate) => candidate.url() === 'blanc-chrome://overlay/');
-  const start = app.pages().find((candidate) => candidate.url().startsWith('blanc://newtab'));
+  const chrome = app.pages().find((candidate) => candidate.url() === 'gupta-chrome://index/');
+  const overlay = app.pages().find((candidate) => candidate.url() === 'gupta-chrome://overlay/');
+  const start = app.pages().find((candidate) => candidate.url().startsWith('gupta://newtab'));
   if (!chrome || !overlay || !start) {
     // A startup tab that is not the blank page leaves no start page to read.
     // Report every document instead, or the timeout says only "null" and
@@ -230,7 +230,7 @@ await withPackagedApp({
     'the cold-launch startup tab did not present a blank island',
   );
   // 1. The tab the process opened for itself is blank.
-  assert.equal(cold.startUrl, 'blanc://newtab/', 'the startup tab must be the blank start page');
+  assert.equal(cold.startUrl, 'gupta://newtab/', 'the startup tab must be the blank start page');
   // 2. Nothing has opened the island on the way in. This is the precondition
   //    that makes the typing assertion below mean anything: Cmd/Ctrl+T passes
   //    focusAddress: true and would open the island itself.
@@ -250,7 +250,7 @@ await withPackagedApp({
   //    assertion on either would be decoration. Focus is truthful only in the
   //    browser process, which a packaged build does not expose — it is
   //    asserted on an unpackaged cold launch in cold-launch-smoke.mjs.
-  const start = app.pages().find((candidate) => candidate.url().startsWith('blanc://newtab'));
+  const start = app.pages().find((candidate) => candidate.url().startsWith('gupta://newtab'));
   await start.keyboard.press('g');
   await poll(
     () => readColdLaunchIsland(app),

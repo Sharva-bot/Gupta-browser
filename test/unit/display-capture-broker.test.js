@@ -48,7 +48,7 @@ function pageEvent(id = 7, frameId = 1) {
 }
 
 function overlayEvent() {
-  return { sender: { getURL: () => 'blanc-chrome://overlay/' } };
+  return { sender: { getURL: () => 'gupta-chrome://overlay/' } };
 }
 
 function install(t, extras = {}) {
@@ -75,7 +75,7 @@ function install(t, extras = {}) {
     stubPicker: false,
     timeoutMs: extras.timeoutMs || 30_000,
     isOverlaySender: (event) => {
-      try { return event.sender.getURL() === 'blanc-chrome://overlay/'; } catch { return false; }
+      try { return event.sender.getURL() === 'gupta-chrome://overlay/'; } catch { return false; }
     },
     readTrustedFacts: () => ({
       documentFocused: true,
@@ -901,11 +901,11 @@ test('strip or overlay Stop ends only the named share; other chrome cannot', (t)
   const idA = registry.listShares().find((row) => row.origin === 'https://a.example').shareId;
   const idB = registry.listShares().find((row) => row.origin === 'https://b.example').shareId;
   ipcMain.emit('display-capture:stop', {
-    sender: { getURL: () => 'blanc-chrome://permission/' },
+    sender: { getURL: () => 'gupta-chrome://permission/' },
   }, { shareId: idA });
   assert.equal(registry.listShares().length, 2);
   ipcMain.emit('display-capture:stop', {
-    sender: { getURL: () => 'blanc-chrome://index/' },
+    sender: { getURL: () => 'gupta-chrome://index/' },
   }, { shareId: idA });
   const afterStrip = registry.listShares();
   assert.equal(afterStrip.length, 1);

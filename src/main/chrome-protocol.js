@@ -6,14 +6,16 @@ const { pathToFileURL } = require('node:url');
 const { developmentBrandAssetPath } = require('./development-brand-preview');
 const { captureRuntimeForPlatform } = require('./capture-platform');
 const { stringsScriptFor } = require('./i18n');
+const { CURSOR_ASSET_PATHS } = require('./cursor-style');
 
-const CHROME_SCHEME = 'blanc-chrome';
+const CHROME_SCHEME = 'gupta-chrome';
 // No `persist:` prefix: privileged UI state lives in an in-memory session that
 // ordinary and private browsing WebContents never share.
-const CHROME_PARTITION = 'blanc-chrome';
+const CHROME_PARTITION = 'gupta-chrome';
 const CHROME_INDEX_URL = `${CHROME_SCHEME}://index/`;
 const CHROME_OVERLAY_URL = `${CHROME_SCHEME}://overlay/`;
 const CHROME_PERMISSION_URL = `${CHROME_SCHEME}://permission/`;
+const CHROME_MINDFUL_URL = `${CHROME_SCHEME}://mindful/`;
 const CHROME_FILL_STATUS_URL = `${CHROME_SCHEME}://fill-status/`;
 const CHROME_DISPLAY_CAPTURE_HELPER_URL = `${CHROME_SCHEME}://display-capture-helper/`;
 const RENDERER_DIR = path.join(__dirname, '../renderer');
@@ -40,6 +42,9 @@ const SHARED_ASSETS = new Set([
   // Pure keyboard-gate logic, no IPC and no application data — the chrome
   // strip and the start page share one copy so they cannot disagree.
   '/pages/type-to-open.js',
+  // Selectable cursor PNGs (Settings → Customize); the chrome strip's
+  // stylesheet references them, so they must be reachable here.
+  ...CURSOR_ASSET_PATHS,
 ]);
 const HOST_ASSETS = new Map([
   ['index', new Map([
@@ -69,6 +74,12 @@ const HOST_ASSETS = new Map([
   ['permission', new Map([
     ['/', 'permission.html'],
     ['/permission.js', 'permission.js'],
+  ])],
+  // Mindful Pause: the 10-second breathing surface main attaches over the
+  // page pane while a listed site is pending an open decision.
+  ['mindful', new Map([
+    ['/', 'mindful.html'],
+    ['/mindful.js', 'mindful.js'],
   ])],
   ['fill-status', new Map([
     ['/', 'fill-status.html'],
@@ -144,6 +155,7 @@ module.exports = {
   CHROME_INDEX_URL,
   CHROME_OVERLAY_URL,
   CHROME_PERMISSION_URL,
+  CHROME_MINDFUL_URL,
   CHROME_FILL_STATUS_URL,
   CHROME_DISPLAY_CAPTURE_HELPER_URL,
   STRINGS_VIRTUAL_PATH,

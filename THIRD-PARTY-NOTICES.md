@@ -43,6 +43,14 @@ update procedure.
 Copyright (c) 2024 1Password. Full licence text in
 [compliance/THIRD_PARTY_NOTICES.txt](compliance/THIRD_PARTY_NOTICES.txt).
 
+## pdf.js — Apache 2.0
+
+Copyright (c) Mozilla and pdf.js contributors. The bundled rendering engine
+(`src/renderer/pages/pdf.min.mjs`) and its worker
+(`src/renderer/pages/pdf.worker.min.mjs`) are version 6.3.289 from
+<https://github.com/mozilla/pdf.js>. Full licence text:
+[src/renderer/pages/pdf-APACHE-2.0.txt](src/renderer/pages/pdf-APACHE-2.0.txt).
+
 ## Inter, JetBrains Mono, Caveat, and Newsreader fonts — SIL OFL 1.1
 
 - `src/renderer/pages/inter-latin.woff2` — Copyright 2020 The Inter Project

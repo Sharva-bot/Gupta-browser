@@ -33,7 +33,7 @@ try {
   const receipt = await waitFor(
     () => app.evaluate(async ({ webContents }) => {
       const wc = webContents.getAllWebContents()
-        .find((candidate) => candidate.getURL().startsWith('blanc://settings/'));
+        .find((candidate) => candidate.getURL().startsWith('gupta://settings/'));
       if (!wc) return null;
       return wc.executeJavaScript('window.bowserPages?.settings?.trustReceipt?.()');
     }),
@@ -49,7 +49,7 @@ try {
   const rendered = await waitFor(
     () => app.evaluate(async ({ webContents }) => {
       const wc = webContents.getAllWebContents()
-        .find((candidate) => candidate.getURL().startsWith('blanc://settings/'));
+        .find((candidate) => candidate.getURL().startsWith('gupta://settings/'));
       return wc?.executeJavaScript(`({
         status: document.getElementById('trustReceiptStatus')?.textContent,
         facts: document.getElementById('trustReceiptList')?.textContent,
@@ -69,7 +69,7 @@ try {
   if (process.env.BLANC_CAPTURE_TRUST === '1') {
     const png = await app.evaluate(async ({ webContents }) => {
       const wc = webContents.getAllWebContents()
-        .find((candidate) => candidate.getURL().startsWith('blanc://settings/'));
+        .find((candidate) => candidate.getURL().startsWith('gupta://settings/'));
       await wc.executeJavaScript(`(async () => {
         document.querySelector('a[data-group="trust"]').click();
         await new Promise((resolve) => setTimeout(resolve, 900));

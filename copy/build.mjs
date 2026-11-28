@@ -1,4 +1,4 @@
-// Blanc interface-string substrate (S3): catalog in copy/messages/.
+// Gupta interface-string substrate (S3): catalog in copy/messages/.
 //
 //   node copy/build.mjs                    regenerate runtime catalogs, locale registry, mobile resources
 //   node copy/build.mjs --check            fail on catalog, translation, scope or freshness problems

@@ -35,7 +35,7 @@ writeJson('settings', {
   tabSleep: 'off',
   presentationDefaultsResetVersion: 1,
 });
-const urls = ['blanc://newtab/'];
+const urls = ['gupta://newtab/'];
 const sessionEntry = { id: 'primary', profileId: 'default', workspaceId: null, urls, activeIndex: 0, groups: [], groupIds: [null], pinned: [false], meta: [{ title: 'Start Page', favicon: null }] };
 writeJson('session', { version: 2, activeWindowId: sessionEntry.id, windows: [sessionEntry], urls, activeIndex: 0, groups: [], groupIds: [null], pinned: [false] });
 
@@ -86,9 +86,9 @@ try {
     }
     return null;
   }, Boolean, label, timeoutMs);
-  const chrome = await findPage(async (page) => page.url().startsWith('blanc-chrome://')
+  const chrome = await findPage(async (page) => page.url().startsWith('gupta-chrome://')
     && await page.evaluate(() => typeof window.browserAPI?.setGlanceTab === 'function'), 'Blanc chrome document did not appear');
-  await findPage(async (page) => page.url().startsWith('blanc://newtab/'), 'Start Page did not restore');
+  await findPage(async (page) => page.url().startsWith('gupta://newtab/'), 'Start Page did not restore');
 
   // Open the reference tab first and the main tab last, so the main tab ends
   // up active; then close the restored Start Page and put the reference tab
@@ -100,7 +100,7 @@ try {
   const referenceId = await chrome.evaluate((url) => window.browserAPI.createTab(url), REFERENCE_URL);
   const mainId = await chrome.evaluate((url) => window.browserAPI.createTab(url), MAIN_URL);
   assert.ok(referenceId != null && mainId != null, 'createTab did not return tab ids');
-  const startId = await poll(() => chrome.evaluate(() => window.__captureTabs?.tabs?.find((tab) => String(tab.url).startsWith('blanc://newtab'))?.id), (id) => id != null, 'Start Page tab id not reported');
+  const startId = await poll(() => chrome.evaluate(() => window.__captureTabs?.tabs?.find((tab) => String(tab.url).startsWith('gupta://newtab'))?.id), (id) => id != null, 'Start Page tab id not reported');
   await chrome.evaluate((id) => window.browserAPI.closeTab(id), startId);
 
   const mainPage = await findPage(async (page) => page.url().startsWith('https://www.openstreetmap.org/'), 'map page did not load', 60_000);

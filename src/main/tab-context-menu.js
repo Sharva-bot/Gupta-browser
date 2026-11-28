@@ -5,11 +5,11 @@
 // Menu.popup, mirroring address-menu.js.
 
 const { Menu } = require('electron');
-const { buildTabContextMenu } = require('./tab-context-menu-model');
+const { buildTabContextMenu, buildDropGroupMenu } = require('./tab-context-menu-model');
 
 const PILL_SELECTOR = '#islandPill';
 
-function runTabContextMenuItem(id, { tab, groupId, cleanedUrl, actions }) {
+function runTabContextMenuItem(id, { tab, groupId, colorId, cleanedUrl, actions }) {
   switch (id) {
     case 'copy-link': return actions.copy(tab.url || '');
     // The model computed cleanedUrl when it decided to SHOW the item — copy
@@ -23,6 +23,7 @@ function runTabContextMenuItem(id, { tab, groupId, cleanedUrl, actions }) {
     case 'group-move': return actions.setGroup(tab.id, groupId);
     case 'group-none': return actions.setGroup(tab.id, null);
     case 'group-new': return actions.beginNewGroup(tab.id);
+    case 'group-color': return actions.setGroupColor(tab.id, groupId, colorId);
     case 'glance': return actions.glance(tab.id);
     case 'quiet': return actions.quiet(tab.id);
     case 'new-tab': return actions.newTab();
@@ -45,7 +46,7 @@ function toElectronTemplate(modelItems, { tab, actions }) {
       el.submenu = toElectronTemplate(item.submenu, { tab, actions });
     } else {
       el.click = () => runTabContextMenuItem(item.id,
-        { tab, groupId: item.groupId, cleanedUrl: item.cleanedUrl, actions });
+        { tab, groupId: item.groupId, colorId: item.colorId, cleanedUrl: item.cleanedUrl, actions });
     }
     return el;
   });
@@ -86,7 +87,7 @@ function attachChromeMenu(wc, deps) {
     if (rowId != null) {
       const ctx = deps.resolveTab(rowId);
       if (!ctx) return;
-      const template = buildTabContextMenu({ ...ctx, surface: 'row', t: deps.t });
+      const template = buildTabContextMenu({ ...ctx, surface: 'row', t: deps.t, tColor: deps.tColor ?? deps.t });
       const menu = Menu.buildFromTemplate(toElectronTemplate(template, { tab: ctx.tab, actions: deps.actions }));
       try {
         menu.popup({ window: deps.getWindow(), x: Math.round(params.x), y: Math.round(params.y), sourceType: params.menuSourceType });
@@ -98,7 +99,7 @@ function attachChromeMenu(wc, deps) {
     if (!inPill) return;
     const ctx = deps.resolveActiveTab();
     if (!ctx) return;
-    const template = buildTabContextMenu({ ...ctx, surface: 'pill', t: deps.t });
+    const template = buildTabContextMenu({ ...ctx, surface: 'pill', t: deps.t, tColor: deps.tColor ?? deps.t });
     const menu = Menu.buildFromTemplate(toElectronTemplate(template, { tab: ctx.tab, actions: deps.actions }));
     try {
       menu.popup({ window: deps.getWindow(), x: Math.round(params.x), y: Math.round(params.y), sourceType: params.menuSourceType });
@@ -136,4 +137,15 @@ function attachRowMenu(wc, deps) {
   });
 }
 
-module.exports = { runTabContextMenuItem, attachChromeMenu, attachRowMenu };
+// Dot-drop handoff: the trusted chrome strip drops one tab's pill dot on
+// another and main builds this popup window-relative at the drop point.
+// deps: { window, actions, t }
+function popupDropGroupMenu(deps, { source, target, groups = [], point }) {
+  const template = buildDropGroupMenu({ source, target, groups, t: deps.t });
+  const menu = Menu.buildFromTemplate(toElectronTemplate(template, { tab: source, actions: deps.actions }));
+  try {
+    menu.popup({ window: deps.window, x: Math.round(point?.x ?? 0), y: Math.round(point?.y ?? 0) });
+  } catch { /* window died mid-popup */ }
+}
+
+module.exports = { runTabContextMenuItem, attachChromeMenu, attachRowMenu, popupDropGroupMenu };

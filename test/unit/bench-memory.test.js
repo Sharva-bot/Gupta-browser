@@ -188,13 +188,13 @@ test('the browser process set excludes pre-existing processes but never the root
 
 test('a re-parented helper is still attributed via the bundle path', () => {
   const rows = [
-    { pid: 100, ppid: 1, command: '/Applications/Blanc.app/Contents/MacOS/Blanc' },
+    { pid: 100, ppid: 1, command: '/Applications/Gupta.app/Contents/MacOS/Blanc' },
     // Parent died, launchd adopted it — no longer a descendant of the root.
-    { pid: 105, ppid: 1, command: '/Applications/Blanc.app/Contents/MacOS/Blanc Helper' },
+    { pid: 105, ppid: 1, command: '/Applications/Gupta.app/Contents/MacOS/Gupta Helper' },
   ];
   const pids = proctree.browserProcessSet(rows, {
     rootPid: 100,
-    bundlePath: '/Applications/Blanc.app',
+    bundlePath: '/Applications/Gupta.app',
     excludePids: [],
   });
   assert.deepEqual(pids, [100, 105]);
@@ -646,10 +646,10 @@ test('a real zombie row from ps is classified, not mis-parsed as a command', () 
 });
 
 test('state-less ps output still parses, so the parser tolerates both column sets', () => {
-  const rows = proctree.parsePsSnapshot('  100     1 /Applications/Blanc.app/Contents/MacOS/Blanc\n');
+  const rows = proctree.parsePsSnapshot('  100     1 /Applications/Gupta.app/Contents/MacOS/Blanc\n');
   assert.equal(rows.length, 1);
   assert.equal(rows[0].state, null);
-  assert.equal(rows[0].command, '/Applications/Blanc.app/Contents/MacOS/Blanc');
+  assert.equal(rows[0].command, '/Applications/Gupta.app/Contents/MacOS/Blanc');
 });
 
 test('a process that exited mid-sample is churn, not an undercount', () => {

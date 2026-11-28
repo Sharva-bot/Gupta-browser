@@ -10,10 +10,16 @@ const { createBrowserDataImportService } = require('./browser-data-import');
 const MAX_IMPORT_BYTES = 20 * 1024 * 1024; // 20 MiB
 const history = require('./history');
 const downloads = require('./downloads');
+const reminders = require('./reminders');
+const todos = require('./todos');
+const alarms = require('./alarms');
+const weather = require('./weather');
+const qrCode = require('./qr-code');
+const pdfDocuments = require('./pdf-documents');
+const imageDocuments = require('./image-documents');
 const settings = require('./settings');
 const { runOnePasswordVerify } = require('./onepassword-verify-flow');
 const { createDefaultBrowserStatus } = require('./default-browser-status');
-const patron = require('./patron');
 const sync = require('./sync');
 const { syncErrorText } = require('./sync-messages');
 const telemetry = require('./telemetry');
@@ -30,26 +36,26 @@ const { buildTrustReceipt, inspectLocalSignature } = require('./trust-receipt');
 function trustLinksForVersion(version) {
   const release = encodeURIComponent(String(version));
   return Object.freeze({
-    release: `https://github.com/bnfy/blanc/releases/tag/v${release}`,
-    verification: `https://github.com/bnfy/blanc/blob/v${release}/docs/release-verification.md`,
-    sbom: `https://github.com/bnfy/blanc/releases/download/v${release}/Blanc-${release}.cdx.json`,
-    provenance: 'https://github.com/bnfy/blanc/attestations',
+    release: `https://github.com/sharvagavalkar/gupta/releases/tag/v${release}`,
+    verification: `https://github.com/sharvagavalkar/gupta/blob/v${release}/docs/release-verification.md`,
+    sbom: `https://github.com/sharvagavalkar/gupta/releases/download/v${release}/Gupta-${release}.cdx.json`,
+    provenance: 'https://github.com/sharvagavalkar/gupta/attestations',
   });
 }
 
 // Internal chrome pages (bookmarks, history, downloads, settings, the new
-// tab page) are served over a dedicated `blanc://` scheme instead of
+// tab page) are served over a dedicated `gupta://` scheme instead of
 // file:// so they get a real origin, and so ordinary web content can never
 // link into arbitrary local files.
 const PAGES_DIR = path.join(__dirname, '../renderer/pages');
 /** Must run before app 'ready'. */
 function registerPagesScheme() {
   protocol.registerSchemesAsPrivileged([
-    { scheme: 'blanc', privileges: { standard: true, secure: true } },
+    { scheme: 'gupta', privileges: { standard: true, secure: true } },
     // The privileged strip + overlay cannot remain on file:// when the
     // GrantFileProtocolExtraPrivileges fuse is disabled. Their handler is a
     // separate, exact allowlist in chrome-protocol.js.
-    { scheme: 'blanc-chrome', privileges: { standard: true, secure: true } },
+    { scheme: 'gupta-chrome', privileges: { standard: true, secure: true } },
   ]);
 }
 
@@ -99,11 +105,61 @@ function setupPages(hooks = {}) {
   const stringsScript = hooks.stringsScript ?? (() =>
     stringsScriptFor({ source: fs.readFileSync(path.join(PAGES_DIR, 'strings.en.js'), 'utf8'), formatLocale: 'en', strict: false }));
 
-  const serveBlanc = (request) => {
+  // Virtual cursor.js: tells each internal page which cursor style to apply.
+  // Read at page load; the Settings picker also streams later changes so
+  // picking System reverts every surface without a reload.
+  const cursorScript = () => {
+    const style = settings.getSettings().cursorStyle;
+    const value = ['system', 'ink', 'snow', 'sunrise'].includes(style) ? style : 'system';
+    return [
+      `document.documentElement.dataset.cursor = ${JSON.stringify(value)};`,
+      'window.bowserPages?.settings?.onCursorStyle?.((style) => {',
+      `  if (['system', 'ink', 'snow', 'sunrise'].includes(style)) document.documentElement.dataset.cursor = style;`,
+      '});',
+    ].join('\n');
+  };
+
+  const serveGupta = (request) => {
     const branding = ublockBrandResourcePath(request.url);
     if (branding) return net.fetch(pathToFileURL(branding).toString());
     const { host, pathname } = new URL(request.url);
-    // `blanc://bookmarks/` serves the page itself; any deeper path is a
+    // PDF bytes are never exposed as a file path or written to PAGES_DIR:
+    // the renderer only knows the opaque id minted by pdf-documents.js.
+    if (host === 'pdf' && pathname.startsWith('/document/')) {
+      let id;
+      try {
+        id = decodeURIComponent(pathname.slice('/document/'.length));
+      } catch {
+        return new Response('Bad request', { status: 400 });
+      }
+      const document = (hooks.pdfDocuments?.read(id) ?? pdfDocuments.read(id));
+      if (!document) return new Response('Not found', { status: 404 });
+      return new Response(document.data, {
+        headers: {
+          'content-type': 'application/pdf',
+          'content-length': String(document.data.length),
+          'cache-control': 'no-store',
+        },
+      });
+    }
+    if (host === 'image' && pathname.startsWith('/file/')) {
+      let id;
+      try {
+        id = decodeURIComponent(pathname.slice('/file/'.length));
+      } catch {
+        return new Response('Bad request', { status: 400 });
+      }
+      const image = (hooks.imageDocuments?.read(id) ?? imageDocuments.read(id));
+      if (!image) return new Response('Not found', { status: 404 });
+      return new Response(image.data, {
+        headers: {
+          'content-type': image.mime,
+          'content-length': String(image.data.length),
+          'cache-control': 'no-store',
+        },
+      });
+    }
+    // `gupta://bookmarks/` serves the page itself; any deeper path is a
     // shared asset (pages.css, pages.js) resolved inside PAGES_DIR only.
     // Unknown host → 404; malformed name on a known host → 400.
     const asset = resolvePagesAsset(host, pathname);
@@ -112,6 +168,9 @@ function setupPages(hooks = {}) {
     }
     if (asset.kind === 'strings') {
       return new Response(stringsScript(), { headers: { 'content-type': 'text/javascript; charset=utf-8' } });
+    }
+    if (asset.kind === 'cursor') {
+      return new Response(cursorScript(), { headers: { 'content-type': 'text/javascript; charset=utf-8' } });
     }
     const name = asset.name;
     const defaultPath = path.join(PAGES_DIR, name);
@@ -126,7 +185,7 @@ function setupPages(hooks = {}) {
   };
 
   // The top-level `protocol` module binds only to the default session, so a
-  // tab in any other session gets no `blanc://` handler and loads blank —
+  // tab in any other session gets no `gupta://` handler and loads blank —
   // which is exactly what happened to private new tabs once private browsing
   // moved to its own isolated `session.fromPartition`. Register the handler
   // on every browsing session passed in. (The privileged-scheme registration
@@ -136,7 +195,7 @@ function setupPages(hooks = {}) {
   const addSessions = (additional) => {
     for (const ses of additional ?? []) {
       if (!ses || expectedSessions.has(ses)) continue;
-      ses.protocol.handle('blanc', serveBlanc);
+      ses.protocol.handle('gupta', serveGupta);
       expectedSessions.add(ses);
     }
   };
@@ -183,7 +242,7 @@ function setupPages(hooks = {}) {
   });
 
   // The relay review is a distinct surface from Bring Your Tabs. The latter
-  // owns blanc://tab-import/ and its richer local-session organizer.
+  // owns gupta://tab-import/ and its richer local-session organizer.
   handle('pages:tab-handoff:get', 'tab-handoff', () =>
     hooks.tabHandoff?.get?.() ?? { state: 'empty' });
   handle('pages:tab-handoff:accept', 'tab-handoff', (destination) =>
@@ -336,29 +395,44 @@ function setupPages(hooks = {}) {
   handle('pages:downloads:show', 'downloads', (id) => downloads.showDownloadInFolder(id));
   handle('pages:downloads:clear-finished', 'downloads', () => downloads.clearFinishedDownloads());
 
-  // The renderer never sees the license key or activation id — only the
-  // derived booleans. Internal pages are privileged, but least-privilege
-  // anyway (same reasoning as the preload's protocol re-check).
+  handle('pages:reminders:list', 'reminders', () => reminders.list());
+  handle('pages:reminders:add', 'reminders', (input) => reminders.add(input));
+  handle('pages:reminders:remove', 'reminders', (id) => reminders.remove(id));
+  handle('pages:reminders:mark-done', 'reminders', (id) => reminders.markDone(id));
+  handle('pages:reminders:clear-done', 'reminders', () => reminders.clearDone());
+
+  handle('pages:todos:list', 'todos', () => todos.list());
+  handle('pages:todos:summary', 'todos', () => todos.summary());
+  handle('pages:todos:add', 'todos', (input) => todos.add(input));
+  handle('pages:todos:remove', 'todos', (id) => todos.remove(id));
+  handle('pages:todos:toggle', 'todos', (id) => todos.toggle(id));
+  handle('pages:todos:clear-done', 'todos', () => todos.clearDone());
+
+  handle('pages:alarms:list', 'alarms', () => alarms.list());
+  handle('pages:alarms:add', 'alarms', (input) => alarms.add(input));
+  handle('pages:alarms:remove', 'alarms', (id) => alarms.remove(id));
+  handle('pages:alarms:toggle', 'alarms', (id) => alarms.toggle(id));
+
+  handle('pages:weather:lookup', 'weather', (city) => weather.lookup(city));
+
+  handle('pages:qr:encode', 'qr', (url) => qrCode.encode(url));
+
+  // The renderer gets the persisted settings minus internal sync bookkeeping.
+  // Internal pages are privileged, but least-privilege anyway (same reasoning
+  // as the preload's protocol re-check).
   const clientSettings = () => {
-    // Strip both entitlement records out of `rest` (the renderer sees only
-    // derived booleans). `patron:` is aliased to `_patron` so it does not
-    // shadow the module-level `patron` (the network module) inside this scope.
     const {
-      supporter: record,
-      patron: _patron,
       _syncMeta,
       _syncTieBreakers,
       onePasswordEnabled,
       onePasswordAccount,
+      mcpToken,
       presentationDefaultsResetVersion,
       ...rest
     } = settings.getSettings();
     return {
       ...rest,
       ...(onePasswordAvailable() ? { onePasswordEnabled, onePasswordAccount } : {}),
-      patronActive: settings.isPatronActive(),
-      supporterActive: settings.isPatronActive(), // temporary alias until Phase 4 renames renderer refs
-      supporterActivatedAt: record?.activatedAt ?? null,
     };
   };
 
@@ -367,7 +441,7 @@ function setupPages(hooks = {}) {
     // Only non-secret metadata from this running process, never paths,
     // environment variables, account details or persisted settings.
     appInfo: {
-      blancVersion: app.getVersion(),
+      guptaVersion: app.getVersion(),
       electronVersion: process.versions.electron,
       chromiumVersion: process.versions.chrome,
       platform: process.platform,
@@ -377,10 +451,20 @@ function setupPages(hooks = {}) {
     searchEngines: Object.fromEntries(
       Object.entries(settings.SEARCH_ENGINES).map(([key, { label }]) => [key, label])
     ),
+    // Search places beyond the selected engine: site-name labels are proper
+    // names; the renderer prepends the translated "default engine" option.
+    searchPlaces: Object.fromEntries(
+      Object.entries(settings.SEARCH_PLACES).map(([key, { label }]) => [key, label])
+    ),
     appIcons: settings.APP_ICON_LABELS,
     languages: hooks.i18n?.languagesInfo() ?? { active: 'en', system: 'en', options: [] },
   }));
   handle('pages:settings:check-for-updates', 'settings', () => hooks.checkForUpdates());
+  handle('pages:mcp:status', 'settings', () => hooks.mcp?.status() ?? null);
+  handle('pages:mcp:revoke', 'settings', () => {
+    hooks.mcp?.revokeClients();
+    return hooks.mcp?.status() ?? null;
+  });
   handle('pages:blocking:status', 'settings', () => hooks.blocking?.status() ?? null);
   handle('pages:blocking:retry', 'settings', () => hooks.blocking?.retry() ?? false);
   handle('pages:blocking:open', 'settings', (tool) => hooks.blocking?.open(tool) ?? false);
@@ -392,8 +476,7 @@ function setupPages(hooks = {}) {
     }
     settings.setSettings(next);
     // Echo the persisted non-secret projection so the renderer can reflect the
-    // actual stored state (e.g. a rejected strict-custom DNS transition). Never
-    // raw getSettings() — that includes the supporter key.
+    // actual stored state (e.g. a rejected strict-custom DNS transition).
     return clientSettings();
   });
   // The only renderer write path for uiLanguage: sanitize() has no entry for
@@ -431,7 +514,6 @@ function setupPages(hooks = {}) {
     await shell.openExternal(trustLinks[kind]);
     return { ok: true };
   });
-  handle('pages:settings:supporter-activate', 'settings', (key) => patron.activate(key, t));
   if (onePasswordAvailable()) {
     // App presence is a HINT (movable installs false-negative); Verify is
     // the authoritative check. The verify flow persists first and replies
@@ -507,9 +589,6 @@ function setupPages(hooks = {}) {
     // Least-privilege projection for the onboarding dialog: only the two
     // settings it can change, so a replay shows what is actually saved.
     onboarding: hooks.startPage?.onboardingState?.() ?? null,
-    // patronActive (for the start-page Patron callout) comes from the spread
-    // below: startPageStatus() supplies it, and the same function feeds the
-    // later pages:start:status push, so initial load and live updates agree.
     ...hooks.startPage?.status?.(),
     wallpaperVisible: hooks.startPage?.visibleFor?.(event.sender) === true,
     // Per-tab guard: the shared status never carries profile or privacy.
@@ -536,7 +615,7 @@ function setupPages(hooks = {}) {
   // A narrow footer capability: persist only this boolean and return only
   // its effective state. Never expose the settings or entitlement records.
   handle('pages:start:set-dynamic-wallpaper', 'newtab', (enabled) => {
-    if (typeof enabled === 'boolean') settings.setSettings({ newtabDynamicWallpaper: enabled });
+    if (typeof enabled === 'boolean') settings.setSettings({ newtabWallpaperMode: enabled ? 'dynamic' : 'still' });
     return settings.isDynamicWallpaperEnabled();
   });
   handleEvent('pages:start:open-mahjong', 'newtab', (event, background) =>
@@ -589,8 +668,6 @@ function setupPages(hooks = {}) {
   // the allowlist) and persist a one-time dismissal.
   handle('pages:start:open-settings', 'newtab', (section) => hooks.startPage?.openSettingsSection?.(section));
   handle('pages:start:migration-checklist-dismiss', 'newtab', () => hooks.startPage?.dismissMigrationChecklist?.() === true);
-  // Patron upgrade pill: closing it snoozes it for 90 days (main owns the clock).
-  handle('pages:start:patron-callout-dismiss', 'newtab', () => hooks.startPage?.dismissPatronCallout?.() === true);
 
   // Standalone games invoke from their exact top-level document.
   handleEvent('pages:mahjong:played', ['mahjong'], (event) =>
@@ -636,7 +713,7 @@ function setupPages(hooks = {}) {
   });
 
   // Replays the first-run walkthrough. Main creates and activates the tour
-  // tab — the sheet's own navigation is default-deny for blanc:// URLs, so a
+  // tab — the sheet's own navigation is default-deny for gupta:// URLs, so a
   // renderer-side location.href could never open it.
   handle('pages:settings:welcome-tour', 'settings', () => hooks.startPage?.openWelcomeTour?.());
 

@@ -21,7 +21,7 @@ const favorites = [
   ['youtube', 'https://www.youtube.com/', 'YouTube'],
 ];
 const urls = [
-  'blanc://newtab/',
+  'gupta://newtab/',
   'https://developer.mozilla.org/en-US/docs/Web/API',
   'https://github.com/explore',
   'https://www.theverge.com/tech',
@@ -85,7 +85,7 @@ try {
   // the restored session. Let that handoff settle before retaining a Page.
   await new Promise((resolve) => setTimeout(resolve, 2_000));
   const startPage = await poll(
-    async () => app.pages().find((page) => !page.isClosed() && page.url().startsWith('blanc://newtab/')),
+    async () => app.pages().find((page) => !page.isClosed() && page.url().startsWith('gupta://newtab/')),
     Boolean,
     'installed Start Page did not appear',
   );
@@ -119,7 +119,7 @@ try {
 
   await startPage.locator('#mahjongLink').click();
   const mahjong = await poll(
-    async () => app.pages().find((page) => page.url().startsWith('blanc://mahjong/')),
+    async () => app.pages().find((page) => page.url().startsWith('gupta://mahjong/')),
     Boolean,
     'standalone Mahjong did not open',
   );

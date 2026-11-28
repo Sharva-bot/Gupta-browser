@@ -9,7 +9,7 @@ const { waitForValue } = require('../support/poll');
 async function mainChromePage() {
   for (let attempt = 0; attempt < 40; attempt += 1) {
     const page = ctx.app.windows().find((candidate) =>
-      !candidate.isClosed() && candidate.url() === 'blanc-chrome://index/');
+      !candidate.isClosed() && candidate.url() === 'gupta-chrome://index/');
     if (page) {
       await page.waitForLoadState('domcontentloaded');
       return page;
@@ -400,7 +400,7 @@ When('I dismiss the orphaned Change picker with Escape', async function () {
   // DOM fallback instead.
   await ctx.app.evaluate(({ webContents }) => {
     const overlay = webContents.getAllWebContents()
-      .find((candidate) => candidate.getURL() === 'blanc-chrome://overlay/');
+      .find((candidate) => candidate.getURL() === 'gupta-chrome://overlay/');
     if (!overlay) throw new Error('overlay webContents not found');
     overlay.sendInputEvent({ type: 'keyDown', keyCode: 'Escape' });
     overlay.sendInputEvent({ type: 'keyUp', keyCode: 'Escape' });

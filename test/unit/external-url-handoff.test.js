@@ -219,7 +219,7 @@ test('discarded receiving runtime falls back to the current live window', () => 
 
 test('rejected/non-web URLs and quit never activate windows', () => {
   const f = harness();
-  f.handler.open(['file:///tmp/local', 'blanc://settings/', '--flag']);
+  f.handler.open(['file:///tmp/local', 'gupta://settings/', '--flag']);
   assert.deepEqual(f.created, []);
   f.handler.open(['https://refused.test/']);
   assert.deepEqual(f.activated, []);

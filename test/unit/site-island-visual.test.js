@@ -65,7 +65,7 @@ test('the masthead is a sticky top bar and the navigation hides on scroll down a
 
 test('homepage keeps the Sunrise mark above the hero eyebrow', () => {
   const homepage = source('site/src/pages/index.astro');
-  assert.match(homepage, /src="\/sunrise-hero-mark\.png" alt=""\s*\/?>(?:\s*)<p class="frame-kicker">\s*Blanc Browser\s*<\/p>\s*<h1[^>]*>A little less browser\.<\/h1>/);
+  assert.match(homepage, /src="\/sunrise-hero-mark\.png" alt=""\s*\/?>(?:\s*)<p class="frame-kicker">\s*Gupta Browser\s*<\/p>\s*<h1[^>]*>A little less browser\.<\/h1>/);
   assert.doesNotMatch(layout, /jetbrains-mono/);
 
 });

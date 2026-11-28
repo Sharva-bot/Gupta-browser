@@ -217,7 +217,7 @@ try {
   await popup.locator('body:not(.loading)').waitFor();
   await popup.waitForFunction(() => {
     const mark = document.querySelector('#blancMark');
-    return mark?.src === 'blanc://ubo-brand/sunrise.png' && mark.complete && mark.naturalWidth > 0;
+    return mark?.src === 'gupta://ubo-brand/sunrise.png' && mark.complete && mark.naturalWidth > 0;
   });
   await popup.locator('#switch').waitFor();
   assert.match(await popup.locator('body').innerText(), /1/);
@@ -960,7 +960,7 @@ try {
   await waitForValue(async () => (await call('state')).tabs.find(tab => tab.id === failedId)?.isLoading, value => value === false, 'failed navigation settled');
   assert(!hits.includes('/failure-gated'));
   assert.equal((await call('allowAdsOnActive')).error, 'blocking-not-ready');
-  const recovery = await waitForValue(async () => (await electron.windows()).find(item => item.url().startsWith('blanc://settings/')), Boolean, '/allow-ads recovery');
+  const recovery = await waitForValue(async () => (await electron.windows()).find(item => item.url().startsWith('gupta://settings/')), Boolean, '/allow-ads recovery');
   await recovery.locator('#ublockRetry').waitFor({ state: 'visible' });
   await call('toggleAdblock');
   assert.equal((await call('blockingStatus')).enabled, false, '/block-ads must disable a failed provider');

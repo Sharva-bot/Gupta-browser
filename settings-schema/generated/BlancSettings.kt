@@ -20,6 +20,20 @@ enum class BlancThemePreference(val id: String) {
 
 enum class BlancNewtabLayout(val id: String) { LEDGER("ledger"), BILLBOARD("billboard"), SHELF("shelf"), TALLY("tally") }
 
+enum class BlancNewtabWallpaperMode(val id: String) { STILL("still"), DYNAMIC("dynamic") }
+
+enum class BlancNewtabWallpaperStill(val id: String) { NIGHT("night"), DAWN("dawn"), DAY("day"), DUSK("dusk"), PHOTO01("photo01"), PHOTO02("photo02"), PHOTO03("photo03"), PHOTO04("photo04"), PHOTO05("photo05"), PHOTO06("photo06"), PHOTO07("photo07"), PHOTO08("photo08"), PHOTO09("photo09"), PHOTO10("photo10"), PHOTO11("photo11"), PHOTO12("photo12"), PHOTO13("photo13"), PHOTO14("photo14"), PHOTO15("photo15"), PHOTO16("photo16"), PHOTO17("photo17"), PHOTO18("photo18"), PHOTO19("photo19"), PHOTO20("photo20"), ART01("art01"), ART02("art02"), ART03("art03"), ART04("art04"), ART05("art05"), ART06("art06"), ART07("art07"), ART08("art08"), ART09("art09"), ART10("art10") }
+
+enum class BlancNewtabClockFont(val id: String) {
+    `DEFAULT`("default"),
+    LAVISHLY-YOURS("lavishly-yours"),
+    CORMORANT-GARAMOND("cormorant-garamond"),
+    TANGERINE("tangerine"),
+    LIBRE-CASLON-TEXT("libre-caslon-text"),
+    MANROPE("manrope"),
+    INSTRUMENT-SERIF("instrument-serif")
+}
+
 enum class BlancWebrtcPolicy(val id: String) {
     STANDARD("standard"),
     COMPATIBILITY("compatibility"),
@@ -43,9 +57,9 @@ enum class BlancSecureDns(val id: String) {
 
 enum class BlancTabSleepDelay(val id: String) { OFF("off"), M30("30m"), H1("1h"), H6("6h") }
 
-enum class BlancAppIcon(val id: String, val label: String, val isSupporterOnly: Boolean) {
-    SUNRISE("sunrise", "Sunrise", false),
-    SUNRISE_DARK("sunrise-dark", "Sunrise Dark", false);
+enum class BlancAppIcon(val id: String, val label: String) {
+    SUNRISE("sunrise", "Sunrise"),
+    SUNRISE_DARK("sunrise-dark", "Sunrise Dark");
 }
 
 object BlancSettingsDefaults {
@@ -57,6 +71,9 @@ object BlancSettingsDefaults {
     val theme = BlancThemePreference.SYSTEM
     const val newtabDynamicWallpaper = false
     val newtabLayout = BlancNewtabLayout.BILLBOARD
+    val newtabWallpaperMode = BlancNewtabWallpaperMode.STILL
+    val newtabWallpaperStill = BlancNewtabWallpaperStill.NIGHT
+    val newtabClockFont = BlancNewtabClockFont.`DEFAULT`
     val webrtcPolicy = BlancWebrtcPolicy.STANDARD
     val webrtcAudioBuffer = BlancWebrtcAudioBuffer.AUTOMATIC
     val secureDns = BlancSecureDns.AUTO
@@ -64,5 +81,5 @@ object BlancSettingsDefaults {
     val appIcon = BlancAppIcon.SUNRISE
     const val usagePing = true
     val tabSleep = BlancTabSleepDelay.H1
-    // adblockExceptions defaults to emptyList(); supporter defaults to null (structural).
+    // adblockExceptions defaults to emptyList().
 }

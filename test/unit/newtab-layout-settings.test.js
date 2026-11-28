@@ -254,12 +254,12 @@ test('each start page has a separate Mahjong link and no iframe', () => {
   const pages = fs.readFileSync(path.join(__dirname, '../../src/main/pages.js'), 'utf8');
   const main = fs.readFileSync(path.join(__dirname, '../../src/main/main.js'), 'utf8');
   assert.equal((html.match(/data-layout-pick=/g) || []).length, 4);
-  assert.match(html, /id="mahjongLink" href="blanc:\/\/mahjong\/" target="_blank"/);
-  assert.match(script, /'blanc:\/\/mahjong\/\?private=1'/);
+  assert.match(html, /id="mahjongLink" href="gupta:\/\/mahjong\/" target="_blank"/);
+  assert.match(script, /'gupta:\/\/mahjong\/\?private=1'/);
   assert.match(script, /start\.openMahjong\(event\.metaKey \|\| event\.ctrlKey\)/);
   assert.match(preload, /openMahjong: \(background = false\) => invoke\('pages:start:open-mahjong'/);
   assert.match(pages, /handleEvent\('pages:start:open-mahjong', 'newtab'/);
-  assert.match(main, /openMahjong: \(wc, background\) => \{[\s\S]*?source\.private \? 'blanc:\/\/mahjong\/\?private=1'/);
+  assert.match(main, /openMahjong: \(wc, background\) => \{[\s\S]*?source\.private \? 'gupta:\/\/mahjong\/\?private=1'/);
   assert.doesNotMatch(html, /<iframe|layoutMahjong|mahjongFooterToggle/);
   assert.doesNotMatch(script, /mahjongFrame|mahjongFooterHidden|postMessage/);
 });
@@ -307,7 +307,6 @@ test('time-of-day wallpaper is free, strict, persistent and synced without its l
   settings.setSettings({ newtabDynamicWallpaper: 'true' });
   assert.equal(settings.isDynamicWallpaperEnabled(), false);
   settings.setSettings({ newtabDynamicWallpaper: true });
-  assert.equal(settings.isPatronActive(), false);
   assert.equal(settings.isDynamicWallpaperEnabled(), true);
   await waitForJson(path.join(userData, 'settings.json'), (json) => json.newtabDynamicWallpaper === true);
   settings = loadSettings(userData);

@@ -46,7 +46,7 @@ App-icon colorways:
 
 Platform-packaged forms of the same mark:
 
-- `build/windows-icons/icon-sunrise.ico`
+- `build/windows-icons/icon-gupta.ico`
 - `ios/Blanc/Blanc/Assets.xcassets/AppIcon.appiconset/icon-sunrise.png`
 - `src/renderer/pages/icon.svg`
 - `site/public/sunrise-hero-mark.png` and `src/renderer/sunrise-hero-mark.png` —
@@ -91,6 +91,12 @@ and mark as though it were an official release is not — see
   Their owners retain their rights; these files are not covered by Blanc’s MIT
   grant. Credits and source pages are recorded in
   `site/public/revamp/credits.txt` and `docs/website-revamp-assets.json`.
+- `src/renderer/pages/bg/photo01.jpg` through `bg/photo20.webp` — bundled
+  start-page wallpaper photography sourced from [Unsplash](https://unsplash.com).
+  Each photo remains the property of its photographer and is covered by the
+  [Unsplash License](https://unsplash.com/license), not Blanc's MIT grant.
+  Photographer credits are shown beside each thumbnail in Settings and recorded
+  per file in `src/renderer/pages/bg/themes.json`.
 - Screenshots, videos, demos, and other media in this repository may reproduce
   third-party websites, interfaces, names, logos, icons, or other content. The
   MIT grant covers only the portions of those files owned by Bananify Creative;

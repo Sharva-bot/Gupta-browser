@@ -2,7 +2,7 @@ const { PRIMARY_WINDOW_ID, entryFrom } = require('./session-workspace');
 
 const RECOVERY_WINDOW_ID = 'recovery';
 
-function summarizeRecoveryWindows(windows, { newTabUrl = 'blanc://newtab/' } = {}) {
+function summarizeRecoveryWindows(windows, { newTabUrl = 'gupta://newtab/' } = {}) {
   const normalized = Array.isArray(windows)
     ? windows.map((windowState, index) => entryFrom(
       windowState,

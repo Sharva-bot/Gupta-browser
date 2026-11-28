@@ -1,5 +1,5 @@
 // Pure Mahjong-solitaire logic. This module deliberately has no DOM or
-// Electron dependency: it is shared by the blanc://mahjong renderer and the
+// Electron dependency: it is shared by the gupta://mahjong renderer and the
 // Node unit suite.
 (() => {
   'use strict';

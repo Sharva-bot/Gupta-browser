@@ -30,7 +30,7 @@ test('rapid navigation interrupts and settles the first load before the next cal
   } });
   await start(() => calls.length === 1);
   const second = queueTabNavigation(wc, { isCurrent: () => true, run: () => calls.push('second') });
-  assert.equal(shouldPresentTabLoadFailure(wc, -2, 'blanc://newtab/'), false, 'superseded native failures do not replace the newest request');
+  assert.equal(shouldPresentTabLoadFailure(wc, -2, 'gupta://newtab/'), false, 'superseded native failures do not replace the newest request');
   await Promise.all([first, second]);
   assert.equal(wc.stops, 1);
   assert.deepEqual(calls, ['first', 'second']);
@@ -50,7 +50,7 @@ test('queued navigation rejects changed identity/ownership and destroyed guests'
 test('error presentation excludes cancellation and recursive local errors but keeps network/certificate failures', () => {
   const wc = contents();
   assert.equal(shouldPresentTabLoadFailure(wc, -3, 'https://example.com'), false);
-  assert.equal(shouldPresentTabLoadFailure(wc, -2, 'blanc://error/?url=failed'), false);
+  assert.equal(shouldPresentTabLoadFailure(wc, -2, 'gupta://error/?url=failed'), false);
   assert.equal(shouldPresentTabLoadFailure(wc, -2, 'https://example.com'), true);
   assert.equal(shouldPresentTabLoadFailure(wc, -202, 'https://example.com'), true);
 });

@@ -2,7 +2,7 @@
 
 # window.bowserPages
 
-Exposed by `src/main/tab-preload.js` to the top-level `blanc://` page on each host below. pages.js binds every channel to the same hosts and to the live surface that owns the page.
+Exposed by `src/main/tab-preload.js` to the top-level `gupta://` page on each host below. pages.js binds every channel to the same hosts and to the live surface that owns the page.
 
 | Member | Kind | Channel | Hosts | Description |
 | --- | --- | --- | --- | --- |
@@ -25,7 +25,7 @@ Exposed by `src/main/tab-preload.js` to the top-level `blanc://` page on each ho
 | `start.openSpaces` | invoke | `pages:start:open-spaces` | newtab | Open the Spaces menu from the moving-in checklist. |
 | `start.setLayout` | invoke | `pages:start:set-layout` | newtab | Save the Start Page layout. |
 | `start.setDynamicWallpaper` | invoke | `pages:start:set-dynamic-wallpaper` | newtab | Turn the dynamic Start Page wallpaper on or off. |
-| `start.openMahjong` | invoke | `pages:start:open-mahjong` | newtab | Open blanc://mahjong as an ordinary tab. |
+| `start.openMahjong` | invoke | `pages:start:open-mahjong` | newtab | Open gupta://mahjong as an ordinary tab. |
 | `start.layoutUsed` | invoke | `pages:start:layout-used` | newtab | Record the once-per-session newtab_layout usage event (subject to telemetry consent). |
 | `start.openIsland` | invoke | `pages:start:open-island` | newtab | Type-to-open: summon the Island panel seeded with the typed character. |
 | `start.retryStartup` | invoke | `pages:start:startup-retry` | newtab | Retry a blocker startup that failed. |
@@ -34,7 +34,6 @@ Exposed by `src/main/tab-preload.js` to the top-level `blanc://` page on each ho
 | `start.completePrivacy` | invoke | `pages:start:privacy-complete` | newtab | Save the fresh-profile privacy choices. |
 | `start.openSettings` | invoke | `pages:start:open-settings` | newtab | Open Settings at a section. |
 | `start.dismissMigrationChecklist` | invoke | `pages:start:migration-checklist-dismiss` | newtab | Dismiss the migration checklist. |
-| `start.dismissPatronCallout` | invoke | `pages:start:patron-callout-dismiss` | newtab | Hide the start page's Patron upgrade pill for 90 days. |
 | `start.defaultBrowser` | invoke | `pages:default-browser:get` | newtab | Default-browser status, for onboarding. |
 | `start.setDefaultBrowser` | invoke | `pages:default-browser:set` | newtab | Ask to become the default browser (opens system settings on Windows). |
 | `start.onboardingSet` | invoke | `pages:start:onboarding-set` | newtab | Save onboarding progress. |
@@ -79,7 +78,7 @@ Exposed by `src/main/tab-preload.js` to the top-level `blanc://` page on each ho
 | `settings.onBlockingStatus` | event | `pages:blocking:status` | settings | Blocking provider status changed. |
 | `settings.checkForUpdates` | invoke | `pages:settings:check-for-updates` | settings | Check for an app update now. |
 | `settings.onAppearance` | event | `pages:settings:appearance` | settings | Appearance changed outside the page (for example /theme). |
-| `settings.activateSupporter` | invoke | `pages:settings:supporter-activate` | settings | Activate a Patron key. The key stays in main. |
+| `settings.onCursorStyle` | event | `pages:cursor:style` | settings | The selected mouse cursor set changed (system, ink, snow or sunrise); the page applies it to its documentElement dataset. |
 | `settings.syncGet` | invoke | `pages:settings:sync-get` | settings | Profile Sync status. Never carries keys. |
 | `settings.syncEnable` | invoke | `pages:settings:sync-enable` | settings | Turn on Profile Sync. |
 | `settings.syncPreflight` | invoke | `pages:settings:sync-preflight` | settings | Check a sync passphrase before enabling. |
@@ -106,6 +105,19 @@ Exposed by `src/main/tab-preload.js` to the top-level `blanc://` page on each ho
 | `diagnostics.status` | invoke | `pages:diagnostics:status` | settings | Local diagnostics status. |
 | `diagnostics.export` | invoke | `pages:diagnostics:export` | settings | Export local diagnostics through a native save dialog. |
 | `diagnostics.clear` | invoke | `pages:diagnostics:clear` | settings | Clear local diagnostics. |
+| `todos.list` | invoke | `pages:todos:list` | todos | List todos. |
+| `todos.summary` | invoke | `pages:todos:summary` | todos | Return pending and overdue counts. |
+| `todos.add` | invoke | `pages:todos:add` | todos | Add a todo with an optional deadline. |
+| `todos.remove` | invoke | `pages:todos:remove` | todos | Delete a todo. |
+| `todos.toggle` | invoke | `pages:todos:toggle` | todos | Toggle a todo done state. |
+| `todos.clearDone` | invoke | `pages:todos:clear-done` | todos | Remove finished todos. |
+| `alarms.list` | invoke | `pages:alarms:list` | alarms | List saved alarms. |
+| `alarms.add` | invoke | `pages:alarms:add` | alarms | Add an alarm. |
+| `alarms.remove` | invoke | `pages:alarms:remove` | alarms | Delete an alarm. |
+| `alarms.toggle` | invoke | `pages:alarms:toggle` | alarms | Enable or disable an alarm. |
+| `weather.lookup` | invoke | `pages:weather:lookup` | weather | Look up current weather for a city via Open-Meteo. |
+| `settings.mcpStatus` | invoke | `pages:mcp:status` | settings | Return the local MCP server status and connected AI clients. |
+| `settings.mcpRevoke` | invoke | `pages:mcp:revoke` | settings | Disconnect every AI client from the local MCP server. |
 
 ## Signals
 
@@ -113,11 +125,11 @@ IPC the preload sends without exposing an API to the page.
 
 | Channel | Documents | Description |
 | --- | --- | --- |
-| `page-tint:changed` | https://example.com/, http://example.com/, blanc://newtab/ | Isolated-world invalidation for the strip's page tint: no arguments, no API exposed to the page. |
+| `page-tint:changed` | https://example.com/, http://example.com/, gupta://newtab/ | Isolated-world invalidation for the strip's page tint: no arguments, no API exposed to the page. |
 
 # window.blancFillStatus
 
-Exposed by `src/main/fill-status-preload.js` to blanc-chrome://fill-status/ only.
+Exposed by `src/main/fill-status-preload.js` to gupta-chrome://fill-status/ only.
 
 | Member | Kind | Channel | Description |
 | --- | --- | --- | --- |

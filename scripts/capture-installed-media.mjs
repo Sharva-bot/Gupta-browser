@@ -92,7 +92,7 @@ try {
     for (const page of app.pages()) if (!page.isClosed() && await predicate(page).catch(() => false)) return page;
     return null;
   }, Boolean, label, timeoutMs);
-  const chrome = await findPage(async (page) => page.url().startsWith('blanc-chrome://')
+  const chrome = await findPage(async (page) => page.url().startsWith('gupta-chrome://')
     && await page.evaluate(() => typeof window.browserAPI?.openIsland === 'function'), 'Blanc chrome document did not appear');
 
   // Tab ids come from the shipped tabs:updated broadcast.

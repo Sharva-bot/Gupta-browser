@@ -41,10 +41,9 @@ can free renderer memory. Choose Off, 30 minutes, 1 hour, or 6 hours. A quiet
 tab reloads when revisited; exact live page state is not guaranteed. Tabs with
 protected activity or uncertain eligibility remain awake.
 
-Blanc Spaces are an optional Patron feature, available through
-`/space` (the older `/workspace` still works). Creating one requires an active
-subscription. Existing spaces can still be renamed or removed after a
-subscription lapses.
+Spaces are free, available through
+`/space` (the older `/workspace` still works). Create, rename, and remove them
+at any time.
 
 ## Favorites, imports, history, and downloads
 
@@ -113,7 +112,7 @@ remain denied.
 
 In Settings, name a profile and choose **Create profile window**. Named
 profiles separate cookies, site data, favorites, history, download metadata,
-and remembered permissions. Device preferences and Patron remain shared.
+and remembered permissions. Device preferences remain shared.
 Profile Sync is limited to Personal.
 
 To enable sync for Personal, enter a sync name and passphrase in Settings

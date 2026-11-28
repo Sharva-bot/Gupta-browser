@@ -66,12 +66,12 @@ function controlledSheet() {
 test('only the newest utility destination starts when requests queue in one turn', async () => {
   const { schedule } = loadQueue();
   const h = controlledSheet();
-  const runtime = { utilitySheetView: h.sheet.view, utilitySheetUrl: 'blanc://bookmarks/' };
+  const runtime = { utilitySheetView: h.sheet.view, utilitySheetUrl: 'gupta://bookmarks/' };
   const first = schedule(runtime, h.sheet, runtime.utilitySheetUrl);
-  runtime.utilitySheetUrl = 'blanc://downloads/';
+  runtime.utilitySheetUrl = 'gupta://downloads/';
   const second = schedule(runtime, h.sheet, runtime.utilitySheetUrl);
   await new Promise((resolve) => setImmediate(resolve));
-  assert.deepEqual(h.calls, ['blanc://downloads/']);
+  assert.deepEqual(h.calls, ['gupta://downloads/']);
   h.pending.shift()();
   await Promise.all([first, second]);
 });
@@ -79,19 +79,19 @@ test('only the newest utility destination starts when requests queue in one turn
 test('a later utility load waits for the active native load to settle', async () => {
   const { schedule } = loadQueue();
   const h = controlledSheet();
-  const runtime = { utilitySheetView: h.sheet.view, utilitySheetUrl: 'blanc://bookmarks/' };
+  const runtime = { utilitySheetView: h.sheet.view, utilitySheetUrl: 'gupta://bookmarks/' };
   const first = schedule(runtime, h.sheet, runtime.utilitySheetUrl);
   await Promise.resolve();
-  assert.deepEqual(h.calls, ['blanc://bookmarks/']);
+  assert.deepEqual(h.calls, ['gupta://bookmarks/']);
 
-  runtime.utilitySheetUrl = 'blanc://downloads/';
+  runtime.utilitySheetUrl = 'gupta://downloads/';
   const second = schedule(runtime, h.sheet, runtime.utilitySheetUrl);
   await Promise.resolve();
-  assert.deepEqual(h.calls, ['blanc://bookmarks/'], 'loadURL calls must never overlap');
+  assert.deepEqual(h.calls, ['gupta://bookmarks/'], 'loadURL calls must never overlap');
   h.pending.shift()();
   await first;
   await Promise.resolve();
-  assert.deepEqual(h.calls, ['blanc://bookmarks/', 'blanc://downloads/']);
+  assert.deepEqual(h.calls, ['gupta://bookmarks/', 'gupta://downloads/']);
   assert.equal(h.maximumActive(), 1);
   h.pending.shift()();
   await second;
@@ -100,17 +100,17 @@ test('a later utility load waits for the active native load to settle', async ()
 test('hiding the sheet cancels a queued destination', async () => {
   const { schedule, cancel } = loadQueue();
   const h = controlledSheet();
-  const runtime = { utilitySheetView: h.sheet.view, utilitySheetUrl: 'blanc://bookmarks/' };
+  const runtime = { utilitySheetView: h.sheet.view, utilitySheetUrl: 'gupta://bookmarks/' };
   const first = schedule(runtime, h.sheet, runtime.utilitySheetUrl);
   await Promise.resolve();
 
-  runtime.utilitySheetUrl = 'blanc://downloads/';
+  runtime.utilitySheetUrl = 'gupta://downloads/';
   const second = schedule(runtime, h.sheet, runtime.utilitySheetUrl);
   runtime.utilitySheetUrl = null;
   cancel(h.sheet.view);
   h.pending.shift()();
   await Promise.all([first, second]);
-  assert.deepEqual(h.calls, ['blanc://bookmarks/']);
+  assert.deepEqual(h.calls, ['gupta://bookmarks/']);
 });
 
 
@@ -119,7 +119,7 @@ test('a failed current utility load discards stale sheet state', async () => {
   const { schedule } = loadQueue((runtime, sheet) => failed.push([runtime, sheet]));
   const h = controlledSheet();
   h.sheet.wc.loadURL = () => Promise.reject(new Error('renderer exited'));
-  const runtime = { utilitySheetView: h.sheet.view, utilitySheetUrl: 'blanc://settings/' };
+  const runtime = { utilitySheetView: h.sheet.view, utilitySheetUrl: 'gupta://settings/' };
   await schedule(runtime, h.sheet, runtime.utilitySheetUrl);
   assert.equal(failed.length, 1);
   assert.equal(failed[0][0], runtime);
@@ -132,7 +132,7 @@ test('a superseded failed navigation cannot discard a replacement sheet', async 
   const h = controlledSheet();
   let reject;
   h.sheet.wc.loadURL = () => new Promise((_resolve, fail) => { reject = fail; });
-  const runtime = { utilitySheetView: h.sheet.view, utilitySheetUrl: 'blanc://settings/' };
+  const runtime = { utilitySheetView: h.sheet.view, utilitySheetUrl: 'gupta://settings/' };
   const pending = schedule(runtime, h.sheet, runtime.utilitySheetUrl);
   await Promise.resolve();
   runtime.utilitySheetView = {};
@@ -151,14 +151,14 @@ test('a superseded failure on the same view leaves the newest request queued', a
     h.calls.push(url);
     return url.includes('history') ? new Promise((_resolve, fail) => { reject = fail; }) : Promise.resolve();
   };
-  const runtime = { utilitySheetView: h.sheet.view, utilitySheetUrl: 'blanc://history/' };
+  const runtime = { utilitySheetView: h.sheet.view, utilitySheetUrl: 'gupta://history/' };
   const first = schedule(runtime, h.sheet, runtime.utilitySheetUrl);
   await Promise.resolve();
-  runtime.utilitySheetUrl = 'blanc://settings/';
+  runtime.utilitySheetUrl = 'gupta://settings/';
   const second = schedule(runtime, h.sheet, runtime.utilitySheetUrl);
   reject(new Error('old load failed'));
   await Promise.all([first, second]);
-  assert.deepEqual(h.calls, ['blanc://history/', 'blanc://settings/']);
+  assert.deepEqual(h.calls, ['gupta://history/', 'gupta://settings/']);
   assert.equal(failed.length, 0);
 });
 
@@ -171,7 +171,7 @@ test('a utility load that never settles is discarded at the deadline', async (t)
   const { schedule, deadline } = loadQueue((runtime, sheet) => failed.push([runtime, sheet]));
   assert.ok(deadline >= 5000 && deadline <= 15000, `deadline ${deadline} ms`);
   const h = controlledSheet();
-  const runtime = { utilitySheetView: h.sheet.view, utilitySheetUrl: 'blanc://settings/' };
+  const runtime = { utilitySheetView: h.sheet.view, utilitySheetUrl: 'gupta://settings/' };
   schedule(runtime, h.sheet, runtime.utilitySheetUrl);
   await Promise.resolve();
   t.mock.timers.tick(deadline - 1);
@@ -186,7 +186,7 @@ test('a utility load that settles in time disarms the deadline', async (t) => {
   const failed = [];
   const { schedule, deadline } = loadQueue(() => failed.push(true));
   const h = controlledSheet();
-  const runtime = { utilitySheetView: h.sheet.view, utilitySheetUrl: 'blanc://settings/' };
+  const runtime = { utilitySheetView: h.sheet.view, utilitySheetUrl: 'gupta://settings/' };
   const pending = schedule(runtime, h.sheet, runtime.utilitySheetUrl);
   await Promise.resolve();
   h.pending.shift()();
@@ -200,15 +200,15 @@ test('hiding or redirecting the sheet disarms the old deadline', async (t) => {
   const failed = [];
   const { schedule, cancel, deadline } = loadQueue(() => failed.push(true));
   const hidden = controlledSheet();
-  const hiddenRuntime = { utilitySheetView: hidden.sheet.view, utilitySheetUrl: 'blanc://settings/' };
+  const hiddenRuntime = { utilitySheetView: hidden.sheet.view, utilitySheetUrl: 'gupta://settings/' };
   schedule(hiddenRuntime, hidden.sheet, hiddenRuntime.utilitySheetUrl);
   hiddenRuntime.utilitySheetUrl = null;
   cancel(hidden.sheet.view);
 
   const moved = controlledSheet();
-  const movedRuntime = { utilitySheetView: moved.sheet.view, utilitySheetUrl: 'blanc://settings/' };
+  const movedRuntime = { utilitySheetView: moved.sheet.view, utilitySheetUrl: 'gupta://settings/' };
   schedule(movedRuntime, moved.sheet, movedRuntime.utilitySheetUrl);
-  movedRuntime.utilitySheetUrl = 'blanc://history/';
+  movedRuntime.utilitySheetUrl = 'gupta://history/';
   t.mock.timers.tick(deadline);
   assert.equal(failed.length, 0);
 });

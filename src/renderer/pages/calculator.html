@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'" />
+    <link rel="icon" type="image/png" href="icon-sunrise.png" />
+    <script src="strings.js"></script>
+    <script src="i18n.js"></script>
+    <script src="cursor.js"></script>
+    <link rel="stylesheet" href="pages.css" />
+    <link rel="stylesheet" href="calculator.css" />
+    <title>Calculator</title>
+  </head>
+  <body class="calc-body">
+    <header class="calc-header">
+      <div class="calc-brand">
+        <span class="calc-mark" aria-hidden="true">∑</span>
+        <h1>Calculator</h1>
+      </div>
+      <nav class="calc-tabs" role="tablist" aria-label="Calculator views">
+        <button type="button" role="tab" id="tabCalculator" data-view="calculator" aria-selected="true" aria-controls="calcView">Calculator</button>
+        <button type="button" role="tab" id="tabConverter" data-view="converter" aria-selected="false" aria-controls="converterView">Unit converter</button>
+      </nav>
+    </header>
+
+    <main class="calc-main">
+      <section id="calcView" class="calc-view" role="tabpanel" aria-labelledby="tabCalculator">
+        <div class="calc-workspace">
+          <div class="calc-display">
+            <div id="calcPreview" class="calc-preview" aria-hidden="true"></div>
+            <div id="calcDisplay" class="calc-display-value" role="status" aria-live="polite">0</div>
+            <div class="calc-display-meta"><span id="angleBadge">DEG</span></div>
+          </div>
+
+          <div class="calc-controls">
+            <button type="button" id="sciToggle" class="calc-toggle" aria-pressed="true">Scientific</button>
+            <button type="button" id="angleToggle" class="calc-toggle" aria-label="Toggle degrees or radians">DEG</button>
+            <span class="calc-hint">Type with your keyboard, or tap the keys.</span>
+          </div>
+
+          <div id="sciPad" class="calc-grid calc-sci">
+            <button type="button" class="calc-key is-fn" data-insert="sin(">sin</button>
+            <button type="button" class="calc-key is-fn" data-insert="cos(">cos</button>
+            <button type="button" class="calc-key is-fn" data-insert="tan(">tan</button>
+            <button type="button" class="calc-key is-fn" data-insert="asin(">sin⁻¹</button>
+            <button type="button" class="calc-key is-fn" data-insert="acos(">cos⁻¹</button>
+            <button type="button" class="calc-key is-fn" data-insert="atan(">tan⁻¹</button>
+            <button type="button" class="calc-key is-fn" data-insert="log(">log</button>
+            <button type="button" class="calc-key is-fn" data-insert="ln(">ln</button>
+            <button type="button" class="calc-key is-fn" data-insert="sqrt(" aria-label="Square root">√</button>
+            <button type="button" class="calc-key is-fn" data-insert="^2" aria-label="Squared">x²</button>
+            <button type="button" class="calc-key is-fn" data-insert="^" aria-label="Power">xʸ</button>
+            <button type="button" class="calc-key is-fn" data-insert="!" aria-label="Factorial">n!</button>
+            <button type="button" class="calc-key is-fn" data-insert="pi" aria-label="Pi">π</button>
+            <button type="button" class="calc-key is-fn" data-insert="e" aria-label="Euler's number">e</button>
+            <button type="button" class="calc-key is-op" data-insert="(" aria-label="Open parenthesis">(</button>
+            <button type="button" class="calc-key is-op" data-insert=")" aria-label="Close parenthesis">)</button>
+            <button type="button" class="calc-key" data-insert="%" aria-label="Percent">%</button>
+            <button type="button" class="calc-key" data-action="backspace" aria-label="Backspace">⌫</button>
+          </div>
+
+          <div class="calc-grid calc-basic">
+            <button type="button" class="calc-key is-accent" data-action="clear" aria-label="All clear">AC</button>
+            <button type="button" class="calc-key" data-action="sign" aria-label="Change sign">±</button>
+            <button type="button" class="calc-key" data-action="backspace" aria-label="Backspace">⌫</button>
+            <button type="button" class="calc-key is-op" data-insert="/" aria-label="Divide">÷</button>
+            <button type="button" class="calc-key" data-insert="7">7</button>
+            <button type="button" class="calc-key" data-insert="8">8</button>
+            <button type="button" class="calc-key" data-insert="9">9</button>
+            <button type="button" class="calc-key is-op" data-insert="*" aria-label="Multiply">×</button>
+            <button type="button" class="calc-key" data-insert="4">4</button>
+            <button type="button" class="calc-key" data-insert="5">5</button>
+            <button type="button" class="calc-key" data-insert="6">6</button>
+            <button type="button" class="calc-key is-op" data-insert="-" aria-label="Subtract">−</button>
+            <button type="button" class="calc-key" data-insert="1">1</button>
+            <button type="button" class="calc-key" data-insert="2">2</button>
+            <button type="button" class="calc-key" data-insert="3">3</button>
+            <button type="button" class="calc-key is-op" data-insert="+" aria-label="Add">+</button>
+            <button type="button" class="calc-key calc-zero" data-insert="0">0</button>
+            <button type="button" class="calc-key" data-insert="." aria-label="Decimal point">.</button>
+            <button type="button" class="calc-key is-equals" data-action="equals" aria-label="Equals">=</button>
+          </div>
+        </div>
+
+        <aside class="calc-history-panel" aria-label="Calculation history">
+          <div class="calc-history-head">
+            <h2>History</h2>
+            <button type="button" id="clearHistory" class="calc-link">Clear</button>
+          </div>
+          <ol id="historyList" class="calc-history"></ol>
+          <p id="historyEmpty" class="calc-history-empty">Your calculations will appear here.</p>
+        </aside>
+      </section>
+
+      <section id="converterView" class="conv-view" role="tabpanel" aria-labelledby="tabConverter" hidden>
+        <div id="convCategories" class="conv-categories" role="tablist" aria-label="Unit category"></div>
+
+        <div class="conv-card">
+          <div class="conv-field">
+            <label for="convValue">Value</label>
+            <div class="conv-input-row">
+              <input id="convValue" class="conv-input" type="text" inputmode="decimal" value="1" autocomplete="off" spellcheck="false" />
+              <select id="convFrom" class="conv-select" aria-label="From unit"></select>
+            </div>
+          </div>
+          <button type="button" id="convSwap" class="conv-swap" aria-label="Swap units">⇅</button>
+          <div class="conv-field">
+            <label for="convResult">Result</label>
+            <div class="conv-input-row">
+              <output id="convResult" class="conv-result" aria-live="polite">—</output>
+              <select id="convTo" class="conv-select" aria-label="To unit"></select>
+            </div>
+          </div>
+        </div>
+
+        <div class="conv-all">
+          <div class="conv-all-head">
+            <h2 id="convCatName">Length</h2>
+            <span>All units</span>
+          </div>
+          <ul id="convAll" class="conv-all-list"></ul>
+        </div>
+      </section>
+    </main>
+
+    <script type="module" src="calculator.js"></script>
+  </body>
+</html>

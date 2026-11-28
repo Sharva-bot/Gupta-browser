@@ -74,7 +74,7 @@ test('dangerous OS schemes and privileged internals are consumed without launch'
 });
 
 test('browser-owned and malformed URLs are not external handoffs', () => {
-  for (const url of ['blanc://settings/', 'blob:https://example.com/x',
+  for (const url of ['gupta://settings/', 'blob:https://example.com/x',
     'C:\\Windows', ' claude://login', 'clau\nde://login', 'claude://login?x=\u0000',
     'canva://login?x="quoted"', 'canva://login\\evil']) {
     assert.equal(classifyExternalNavigation(url, { trusted: false }).action, 'none', url);

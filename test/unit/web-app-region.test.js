@@ -33,7 +33,7 @@ function runPreload({ protocol, pathname }) {
 test('browsed pages get a light-DOM native drag-region reset', () => {
   for (const location of [
     { protocol: 'https:', pathname: '/design/project' },
-    { protocol: 'blanc:', pathname: '/newtab/' },
+    { protocol: 'gupta:', pathname: '/newtab/' },
     { protocol: 'file:', pathname: '/Users/me/page.html' },
   ]) {
     const inserted = runPreload(location);
@@ -46,7 +46,7 @@ test('browsed pages get a light-DOM native drag-region reset', () => {
 test('the trusted strip keeps its intentional native drag region', () => {
   const inserted = runPreload({
     protocol: 'file:',
-    pathname: '/Applications/Blanc.app/Contents/Resources/app.asar/src/renderer/index.html',
+    pathname: '/Applications/Gupta.app/Contents/Resources/app.asar/src/renderer/index.html',
   });
 
   assert.equal(inserted.length, 0);

@@ -1,22 +1,48 @@
-const { Menu, clipboard } = require('electron');
+const { clipboard } = require('electron');
 const settings = require('./settings');
 const { VIEW_SOURCE_PREFIX, canViewSource } = require('./view-source');
 
 /**
  * Right-click menu for tab web content. Electron ships NO default context
- * menu — without this, right-click does nothing at all.
+ * menu �?" without this, right-click does nothing at all.
+ *
+ * The menu is rendered by the overlay renderer (a Gupta-styled HTML surface),
+ * NOT by Electron's native Menu: native popups always look like the OS/Chrome
+ * menu, which is the one piece of chrome the app could not restyle. Every
+ * entry therefore carries a stable id; the matching click closure stays in
+ * this process (it holds webContents refs) and `showContextMenu` receives the
+ * descriptor plus a Map the caller keeps until the chosen id comes back.
  *
  * `actions` supplies tab-model callbacks so this module doesn't import
- * main.js (which requires this file — avoid the cycle):
- *   openBackgroundTab(url) — new tab, not activated
- *   openTab(url)           — new tab, activated
- *   t(key, params)         — the interface translator
+ * main.js (which requires this file �?" avoid the cycle):
+ *   openBackgroundTab(url) �?" new tab, not activated
+ *   openTab(url)           �?" new tab, activated
+ *   showContextMenu(payload) �?" render { items, handlers, point }
+ *   t(key, params)         �?" the interface translator
  */
 function attachContextMenu(wc, actions, menuGate = null) {
   const { t } = actions;
   const showContextMenu = (params) => {
     const items = [];
-    const push = (item) => items.push(item);
+    const handlers = new Map();
+    let seq = 0;
+    const push = (item) => {
+      if (item.type === 'separator') {
+        if (items.length && items[items.length - 1].type !== 'separator') items.push({ type: 'separator' });
+        return;
+      }
+      if (item.visible === false) return;
+      const id = `ctx-${seq++}`;
+      handlers.set(id, item.click);
+      items.push({
+        type: 'item',
+        id,
+        label: String(item.label ?? ''),
+        accelerator: item.accelerator ?? null,
+        enabled: item.enabled !== false,
+        checked: item.checked === true,
+      });
+    };
     const sep = () => {
       if (items.length && items[items.length - 1].type !== 'separator') push({ type: 'separator' });
     };
@@ -59,7 +85,7 @@ function attachContextMenu(wc, actions, menuGate = null) {
     } else if (params.selectionText.trim()) {
       push({ label: t('menu.copy'), accelerator: 'CmdOrCtrl+C', click: () => wc.copy() });
       const query = params.selectionText.trim().slice(0, 100);
-      const shown = query.length > 30 ? `${query.slice(0, 30)}…` : query;
+      const shown = query.length > 30 ? `${query.slice(0, 30)}�?�` : query;
       push({ label: t('contextMenu.searchFor', { query: shown }), click: () => actions.openTab(settings.searchUrlFor(query)) });
       sep();
     }
@@ -69,7 +95,7 @@ function attachContextMenu(wc, actions, menuGate = null) {
       push({ label: t('contextMenu.back'), enabled: wc.navigationHistory.canGoBack(), click: () => wc.navigationHistory.goBack() });
       push({ label: t('contextMenu.forward'), enabled: wc.navigationHistory.canGoForward(), click: () => wc.navigationHistory.goForward() });
       push({ label: t('menu.reload'), click: () => wc.reload() });
-      // New tab, NOT in-place — and don't "simplify" this to wc.loadURL().
+      // New tab, NOT in-place �?" and don't "simplify" this to wc.loadURL().
       // Chromium REPLACES the current history entry when navigating to
       // view-source: of the page you're already on (measured: entry count
       // stays flat), so Back would silently skip the article you were
@@ -90,7 +116,9 @@ function attachContextMenu(wc, actions, menuGate = null) {
     const extensionItems = actions.extensionItems?.(params) ?? [];
     if (extensionItems.length) { sep(); for (const item of extensionItems) push(item); }
 
-    Menu.buildFromTemplate(items).popup();
+    while (items.length && items[items.length - 1].type === 'separator') items.pop();
+    if (!items.length) return;
+    actions.showContextMenu?.({ items, handlers, point: { x: params.x, y: params.y } });
   };
   wc.on('context-menu', (_event, params) => {
     if (menuGate?.(params) === false) return;

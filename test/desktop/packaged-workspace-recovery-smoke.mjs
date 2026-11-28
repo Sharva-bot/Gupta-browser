@@ -9,7 +9,7 @@ import fixtures from './support/workspace-fixtures.js';
 
 const require = createRequire(import.meta.url);
 const pkg = require('../../package.json');
-const executable = process.env.BLANC_PACKAGED_EXECUTABLE || path.resolve('dist/mac-arm64/Blanc.app/Contents/MacOS/Blanc');
+const executable = process.env.BLANC_PACKAGED_EXECUTABLE || path.resolve('dist/mac-arm64/Gupta.app/Contents/MacOS/Blanc');
 assert.ok(fs.existsSync(executable), 'Set BLANC_PACKAGED_EXECUTABLE to a packaged Blanc executable');
 const profile = fs.mkdtempSync(path.join(os.tmpdir(), 'blanc-workspace-restart-'));
 const fixture = await fixtures.startWorkspaceFixtures();
@@ -35,11 +35,11 @@ async function launch() {
     env: { ...cleanEnv, BLANC_TEST: '0' },
   });
   app.context.setDefaultTimeout(10_000);
-  chrome = await wait(() => Promise.resolve(app.pages().find(page => page.url() === 'blanc-chrome://index/')), Boolean, 'packaged chrome');
+  chrome = await wait(() => Promise.resolve(app.pages().find(page => page.url() === 'gupta-chrome://index/')), Boolean, 'packaged chrome');
   await ready();
   // Production projection, no main-process inspector or test hook.
   await chrome.evaluate(() => window.browserAPI.openPage('settings'));
-  const settings = await wait(() => Promise.resolve(app.pages().find(page => page.url().startsWith('blanc://settings/'))), Boolean, 'packaged settings');
+  const settings = await wait(() => Promise.resolve(app.pages().find(page => page.url().startsWith('gupta://settings/'))), Boolean, 'packaged settings');
   const info = await settings.evaluate(async () => (await window.bowserPages.settings.get()).appInfo);
   assert.equal(info.blancVersion, pkg.version);
   assert.equal(info.electronVersion, pkg.devDependencies.electron.replace(/^[~^]/, ''));

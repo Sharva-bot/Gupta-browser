@@ -45,10 +45,10 @@ async function connect() {
   browser = await chromium.connectOverCDP(endpoint); context = browser.contexts()[0];
   ownedPid = await pid();
   context.setDefaultTimeout(15000);
-  chrome = await at('blanc-chrome://index/');
+  chrome = await at('gupta-chrome://index/');
   await chrome.waitForFunction(() => !!window.browserAPI);
   await chrome.evaluate(() => window.browserAPI.openPage('settings'));
-  settings = await at('blanc://settings/');
+  settings = await at('gupta://settings/');
   await settings.waitForFunction(() => !!window.bowserPages?.settings);
 }
 async function ready(provider) {
@@ -102,7 +102,7 @@ async function restartChoice(provider) {
     } catch { restartAttempt.launchMetadataUnavailable = true; }
   }
   await clickWhenSettled(chrome.locator('#pillShield'), 'Island shield');
-  const overlay = await at('blanc-chrome://overlay/');
+  const overlay = await at('gupta-chrome://overlay/');
   await overlay.locator('#shieldPopChangeProvider').click();
   await overlay.locator(`[name="shieldProvider"][value="${provider}"]`).check();
   assert.equal(await overlay.locator('#shieldPopApply').innerText(), 'Restart Blanc');
@@ -140,7 +140,7 @@ async function dashboard() {
 async function popup(tabId) {
   await chrome.evaluate(id => window.browserAPI.switchTab(id), tabId);
   await clickWhenSettled(chrome.locator('#pillShield'), 'Island shield');
-  const overlay = await at('blanc-chrome://overlay/'); await overlay.locator('#shieldPopUblock').click();
+  const overlay = await at('gupta-chrome://overlay/'); await overlay.locator('#shieldPopUblock').click();
   const p = await waitForValue(() => pages().find(p => p.url().includes('/popup-fenix.html')), Boolean, 'original popup');
   await p.locator('body:not(.loading)').waitFor();
   await p.waitForFunction(() => document.querySelector('#blancMark')?.naturalWidth > 0);
@@ -150,8 +150,8 @@ try {
   app = await launchPackagedOverCdp({ executablePath: executable, debugPort: port, launchViaOpen: process.platform === 'darwin', args: [`--user-data-dir=${profile}`, '--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1, EXCLUDE localhost', ...(process.env.BLANC_UBLOCK_NATIVE_LOG ? ['--enable-logging=file', `--log-file=${process.env.BLANC_UBLOCK_NATIVE_LOG}`] : [])], env: cleanEnv, timeoutMs: 40000 });
   browser = app.browser; context = app.context; context.setDefaultTimeout(15000);
   ownedPid = await pid();
-  chrome = await at('blanc-chrome://index/'); await chrome.waitForFunction(() => !!window.browserAPI);
-  await chrome.evaluate(() => window.browserAPI.openPage('settings')); settings = await at('blanc://settings/');
+  chrome = await at('gupta-chrome://index/'); await chrome.waitForFunction(() => !!window.browserAPI);
+  await chrome.evaluate(() => window.browserAPI.openPage('settings')); settings = await at('gupta://settings/');
   await ready('blanc');
   report.runtime = await settings.evaluate(async () => (await window.bowserPages.settings.get()).appInfo);
   stage = 'shield switch and actual restart'; await open('/start'); await restartChoice('ublock-origin');
@@ -170,8 +170,8 @@ try {
   await logger.locator('#netInspector').waitFor(); report.checks.popupMarkAndMoreAndLogger = true;
   stage = 'private isolation';
   const priv = await open('/private-marker', { private: true });
-  await clickWhenSettled(chrome.locator('#pillShield'), 'Island shield'); const overlay = await at('blanc-chrome://overlay/');
-  assert.equal(await overlay.locator('#shieldPopCurrentProvider').innerText(), 'Blanc Blocker');
+  await clickWhenSettled(chrome.locator('#pillShield'), 'Island shield'); const overlay = await at('gupta-chrome://overlay/');
+  assert.equal(await overlay.locator('#shieldPopCurrentProvider').innerText(), 'Gupta Blocker');
   assert.equal(await overlay.locator('#shieldPopUblock').isVisible(), false);
   await overlay.locator('#shieldPopClose').click();
   assert(!(await logger.locator('body').innerText()).includes('/private-marker'));
@@ -196,10 +196,10 @@ try {
   const beforeClose = await pid();
   await chrome.evaluate(() => window.browserAPI.closeWindow());
   if (process.platform === 'darwin') {
-    await waitForValue(() => pages().filter(p => p.url() === 'blanc-chrome://index/').length, n => n === 0, 'Mac window closed'); assert(alive(beforeClose));
+    await waitForValue(() => pages().filter(p => p.url() === 'gupta-chrome://index/').length, n => n === 0, 'Mac window closed'); assert(alive(beforeClose));
     const appPath = path.resolve(path.dirname(executable), '../..');
     const child = spawn('open', [appPath]); await new Promise((resolve, reject) => { child.on('error', reject); child.on('exit', code => code === 0 ? resolve() : reject(new Error('LaunchServices reopen failed'))); });
-    chrome = await at('blanc-chrome://index/'); await chrome.evaluate(() => window.browserAPI.openPage('settings')); settings = await at('blanc://settings/'); await ready('ublock-origin');
+    chrome = await at('gupta-chrome://index/'); await chrome.evaluate(() => window.browserAPI.openPage('settings')); settings = await at('gupta://settings/'); await ready('ublock-origin');
     report.checks.macWindowCloseAndLaunchServicesReopen = true;
     stage = 'native Mac quit'; console.log('READY_FOR_NATIVE_QUIT');
     await waitForValue(() => browser.isConnected(), connected => !connected, 'native quit', 120000);

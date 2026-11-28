@@ -15,7 +15,7 @@ test('Favorites exposes an exact in-sheet Bring tabs entry point', () => {
 
   assert.match(html, /<button id="bringTabsBtn" type="button">Bring open tabs…<\/button>/);
   assert.match(renderer, /bringTabsBtn\.addEventListener\('click'/);
-  assert.match(renderer, /window\.location\.href = 'blanc:\/\/tab-import\/'/);
+  assert.match(renderer, /window\.location\.href = 'gupta:\/\/tab-import\/'/);
   assert.doesNotMatch(renderer, /bringTabsBtn[\s\S]{0,300}https?:\/\//,
     'the Favorites entry must stay on the allowlisted utility origin');
 });
@@ -52,7 +52,7 @@ test('Bring Your Tabs groups profiles under bundled browser artwork', () => {
   assert.match(renderer, /suggestSourceGroups/);
   assert.match(copy, /saved, restorable session/);
   assert.match(copy, /depends on its startup setting/);
-  assert.match(copy, /Blanc only reads it and never removes tabs/);
+  assert.match(copy, /Gupta only reads it and never removes tabs/);
   assert.match(copy, /will not use an older snapshot/);
   assert.match(renderer, /waiting\.textContent = t\('tabImport\.source\.waiting'\)/);
   assert.match(renderer, /button\.disabled = true/);
@@ -79,8 +79,8 @@ test('Bring Your Tabs groups profiles under bundled browser artwork', () => {
 test('the shared start-page checklist promotes the local Bring Your Tabs flow', () => {
   const html = withoutInterfaceKeys(read('src/renderer/pages/newtab.html'));
   const css = read('src/renderer/pages/pages.css');
-  assert.equal((html.match(/href="blanc:\/\/tab-import\/"/g) ?? []).length, 1);
-  assert.match(html, /id="migrationTabsAction" class="migration-task" href="blanc:\/\/tab-import\/"/);
+  assert.equal((html.match(/href="gupta:\/\/tab-import\/"/g) ?? []).length, 1);
+  assert.match(html, /id="migrationTabsAction" class="migration-task" href="gupta:\/\/tab-import\/"/);
   assert.match(css, /:root\[data-theme="private"\] \.migration-checklist-shell/,
     'private start tabs must not advertise a regular-profile migration action');
 });
@@ -106,7 +106,7 @@ test('/bring-tabs is catalogued and dispatches through the privileged page allow
   )?.[0];
   assert.ok(handler, 'tabs:open-page handler not found');
   assert.match(handler, /'tab-import'/);
-  assert.match(handler, /openInternalPage\(`blanc:\/\/\$\{name\}\/`\)/);
+  assert.match(handler, /openInternalPage\(`gupta:\/\/\$\{name\}\/`\)/);
 });
 
 test('onboarding import step exposes the open-tab handoff on both paths', () => {
@@ -117,6 +117,6 @@ test('onboarding import step exposes the open-tab handoff on both paths', () => 
   assert.match(html, /id="obBringTabs"[^>]*>Bring your open tabs…</);
   assert.doesNotMatch(renderer, /folder in as tabs|without importing everything/);
   assert.match(renderer, /bringTabsBtn\.addEventListener\('click'/);
-  assert.match(renderer, /window\.location\.href = 'blanc:\/\/tab-import\/'/);
+  assert.match(renderer, /window\.location\.href = 'gupta:\/\/tab-import\/'/);
   assert.match(renderer, /state\.importHandoff = 'post-import'/);
 });

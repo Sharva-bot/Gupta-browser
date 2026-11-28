@@ -1,6 +1,7 @@
 {
   "schemaVersion": 1,
   "runtimeAllowedLicenseExpressions": [
+    "Apache-2.0",
     "BlueOak-1.0.0",
     "CC-BY-SA-3.0-or-later",
     "ISC",
@@ -29,6 +30,11 @@
       "license": "MIT",
       "evidence": "compliance/evidence/lazy-val-1.0.5-LICENSE.txt",
       "reason": "lazy-val 1.0.5 declares MIT and its author in package.json but publishes no license file."
+    },
+    "qrcode-generator@2.0.4": {
+      "license": "MIT",
+      "evidence": "compliance/evidence/qrcode-generator-2.0.4-LICENSE.txt",
+      "reason": "qrcode-generator 2.0.4 declares MIT in package.json and its bundled source header, but the npm tarball ships no license file."
     }
   },
   "assets": [
@@ -63,6 +69,28 @@
       "license": "OFL-1.1",
       "licenseFile": "src/renderer/pages/jetbrains-mono-OFL.txt",
       "homepage": "https://github.com/JetBrains/JetBrainsMono"
+    },
+    {
+      "id": "pdfjs-engine",
+      "name": "pdf.js PDF rendering engine",
+      "version": "6.3.289",
+      "type": "file",
+      "file": "src/renderer/pages/pdf.min.mjs",
+      "license": "Apache-2.0",
+      "licenseFile": "src/renderer/pages/pdf-APACHE-2.0.txt",
+      "homepage": "https://github.com/mozilla/pdf.js",
+      "attribution": "Mozilla and pdf.js contributors."
+    },
+    {
+      "id": "pdfjs-worker",
+      "name": "pdf.js worker",
+      "version": "6.3.289",
+      "type": "file",
+      "file": "src/renderer/pages/pdf.worker.min.mjs",
+      "license": "Apache-2.0",
+      "licenseFile": "src/renderer/pages/pdf-APACHE-2.0.txt",
+      "homepage": "https://github.com/mozilla/pdf.js",
+      "attribution": "Mozilla and pdf.js contributors."
     },
     {
       "id": "caveat-font",

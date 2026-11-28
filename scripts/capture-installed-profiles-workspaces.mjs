@@ -36,7 +36,7 @@ const favorites = [
   ['hacker-news', 'https://news.ycombinator.com/', 'Hacker News'],
   ['verge', 'https://www.theverge.com/', 'The Verge'],
 ];
-const urls = ['blanc://newtab/', 'https://developer.mozilla.org/en-US/docs/Web/API', 'https://github.com/explore'];
+const urls = ['gupta://newtab/', 'https://developer.mozilla.org/en-US/docs/Web/API', 'https://github.com/explore'];
 const groups = [{ id: 'capture-research', name: 'research', collapsed: false }];
 const groupIds = [null, 'capture-research', 'capture-research'];
 const meta = [
@@ -133,16 +133,16 @@ try {
     }
     return null;
   }, Boolean, label);
-  const isStartPage = (page) => page.url().startsWith('blanc://newtab/');
+  const isStartPage = (page) => page.url().startsWith('gupta://newtab/');
   // The strip document is the one whose shipped preload exposes openPage.
-  const chrome = await findPage(async (page) => page.url().startsWith('blanc-chrome://')
+  const chrome = await findPage(async (page) => page.url().startsWith('gupta-chrome://')
     && await page.evaluate(() => typeof window.browserAPI?.openPage === 'function'), 'Blanc chrome document did not appear');
   await findPage(async (page) => isStartPage(page), 'Start Page did not restore');
 
   // 1. Settings → Profiles: open Settings through the shipped preload action,
   // then choose the Profiles group with the sheet's own navigation link.
   await chrome.evaluate(() => window.browserAPI.openPage('settings'));
-  const settings = await findPage(async (page) => page.url().startsWith('blanc://settings/'), 'Settings sheet did not open');
+  const settings = await findPage(async (page) => page.url().startsWith('gupta://settings/'), 'Settings sheet did not open');
   await settings.locator('.settings-nav a[data-group="profiles"]').click();
   await settings.locator('#profilesList > *').first().waitFor({ state: 'visible' });
   await poll(async () => (await settings.locator('#profilesList').innerText()).includes('Studio'), Boolean, 'Studio profile not listed');

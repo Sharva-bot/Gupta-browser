@@ -1,7 +1,7 @@
 'use strict';
 // Blanc interface strings: an ICU MessageFormat subset (placeholders, one
 // plural per message, numbered non-nesting tags) plus the DOM applier.
-// Served flat to every blanc-chrome:// and blanc:// document AND required by
+// Served flat to every gupta-chrome:// and gupta:// document AND required by
 // main and by node tests. Output is always plain text: callers assign it with
 // textContent/setAttribute, never innerHTML.
 (function (root, factory) {

@@ -184,7 +184,7 @@ Then('the proxied navigation fails', async function () {
     { timeout: 15_000 });
   const dom = await readTab(this, this.authTabId);
   assert.doesNotMatch(dom.text, /PROTECTED-CONTENT/, 'the proxied resource must not have been obtained');
-  assert.ok(/407 body for fixture-proxy/.test(dom.text) || dom.href.startsWith('blanc://error/'),
+  assert.ok(/407 body for fixture-proxy/.test(dom.text) || dom.href.startsWith('gupta://error/'),
     `expected the 407 body or Blanc's error page, got ${JSON.stringify(dom)}`);
 });
 

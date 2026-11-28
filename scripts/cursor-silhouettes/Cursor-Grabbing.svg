@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32">
+  <!-- HOTSPOT (16,16) fist center - closed fist: four knuckle arcs with soft
+       valleys between them, a tucked thumb knob on the lower left, rounded
+       fist base. -->
+  <g fill="#000000" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M 10.6 14.6
+             Q 10.6 12.0 11.9 12.0
+             Q 13.5 12.0 13.7 13.6
+             L 13.8 14.6
+             L 14.0 13.0
+             Q 14.2 11.4 15.7 11.4
+             Q 17.2 11.4 17.4 13.0
+             L 17.5 14.6
+             L 17.8 14.0
+             Q 17.9 11.8 19.4 11.8
+             Q 20.9 11.8 21.1 13.3
+             L 21.2 14.6
+             L 21.5 13.9
+             Q 21.6 12.6 22.9 12.6
+             Q 24.4 12.6 24.5 14.3
+             L 24.6 17.0
+             Q 24.6 26.0 15.6 26.0
+             L 12.0 26.0
+             Q 8.6 26.0 8.4 22.6
+             Q 6.2 21.7 6.2 19.6
+             Q 6.2 17.9 8.4 17.9
+             L 10.6 18.0 Z"/>
+  </g>
+</svg>

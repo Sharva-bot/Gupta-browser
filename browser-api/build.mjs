@@ -222,7 +222,7 @@ export function checkPreload(contract, source) {
   for (const href of contract.surfaces) {
     if (!read('linux', href).exposed) problems.push(`surface ${href}: browserAPI not exposed`);
   }
-  for (const href of ['blanc-chrome://fill-status/', 'blanc://newtab/', 'https://example.com/', 'blanc-chrome://index/?x']) {
+  for (const href of ['gupta-chrome://fill-status/', 'gupta://newtab/', 'https://example.com/', 'gupta-chrome://index/?x']) {
     if (read('linux', href).exposed) problems.push(`untrusted document ${href}: browserAPI exposed`);
   }
 
@@ -1209,7 +1209,7 @@ export function listFixtures() {
     history.addVisit('https://example.com/a', 'Example');
     history.addVisit('https://example.com/a', 'Example, retitled');
     history.addVisit('https://example.org/', '');
-    history.addVisit('blanc://newtab/', 'Not recorded');
+    history.addVisit('gupta://newtab/', 'Not recorded');
     history.updateTitle('https://example.org/', 'Org');
     history.cacheSiteIcon('https://example.com/a', icon);
     history.cacheSiteIcon('https://example.org/', 'data:image/png;base64,invalid');
@@ -1252,7 +1252,7 @@ export function listFixtures() {
       tabs: [
         { url: 'https://example.com/a', title: 'Example', groupId: 'g1', pinned: true },
         { url: 'https://example.com/b' },
-        { url: 'blanc://settings/' },
+        { url: 'gupta://settings/' },
         null,
       ],
       groups: [{ id: 'g1', name: 'research' }, { id: 2, name: 'bad' }],
@@ -1325,7 +1325,7 @@ export function payloadFixtures() {
     }
   }
 
-  const urls = ['https://example.com/a', 'http://example.com/', 'http://localhost:3000/', 'blanc://newtab/', 'file:///tmp/x.html', 'not a url', ''];
+  const urls = ['https://example.com/a', 'http://example.com/', 'http://localhost:3000/', 'gupta://newtab/', 'file:///tmp/x.html', 'not a url', ''];
   const cert = sanitizeCertificate({ subjectName: 'example.com', issuerName: 'Example CA', validStart: 1700000000, validExpiry: 1800000000, fingerprint: 'sha256/abc' });
   const statuses = [
     undefined,

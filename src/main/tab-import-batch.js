@@ -22,14 +22,14 @@ function reorderTabOrderForBatch(tabOrder, createdIds, insertAt) {
   return order;
 }
 
-function resolveBatchGroupId(groups, groupName, createdGroupIds, randomId = () => crypto.randomUUID()) {
+function resolveBatchGroupId(groups, groupName, createdGroupIds, randomId = () => crypto.randomUUID(), colorForName = (name) => require('./group-colors').groupColorForName(name)) {
   const name = normalizeGroupName(groupName);
   if (!name) return null;
   const existing = groups.find((group) => group.name === name);
   if (existing) return existing.id;
   const id = String(randomId() ?? '');
   if (!id) return null;
-  groups.push({ id, name, collapsed: false });
+  groups.push({ id, name, collapsed: false, color: colorForName(name) });
   createdGroupIds.push(id);
   return id;
 }

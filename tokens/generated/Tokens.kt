@@ -52,6 +52,11 @@ object BlancTokens {
         BlancTheme.DARK -> "rgba(245, 245, 245, 0.12)"
         BlancTheme.PRIVATE -> "rgba(245, 245, 245, 0.12)"
     }
+    fun onAccent(theme: BlancTheme): String = when (theme) {
+        BlancTheme.LIGHT -> "#ffffff"
+        BlancTheme.DARK -> "#121212"
+        BlancTheme.PRIVATE -> "#121212"
+    }
     fun sunriseBg(theme: BlancTheme): String = when (theme) {
         BlancTheme.LIGHT -> "#f7f0e5"
         BlancTheme.DARK -> "#17130f"
@@ -102,12 +107,31 @@ object BlancTokens {
         BlancTheme.DARK -> "#0e0e0e"
         BlancTheme.PRIVATE -> "#0a0a0a"
     }
+    fun glassFace(theme: BlancTheme): String = when (theme) {
+        BlancTheme.LIGHT -> "rgba(255, 255, 255, calc(0.12 * var(--glass-opacity)))"
+        BlancTheme.DARK -> "rgba(24, 24, 28, calc(0.42 * var(--glass-opacity)))"
+        BlancTheme.PRIVATE -> "rgba(24, 24, 28, calc(0.42 * var(--glass-opacity)))"
+    }
+    fun glassFaceStrong(theme: BlancTheme): String = when (theme) {
+        BlancTheme.LIGHT -> "rgba(255, 255, 255, calc(0.2 * var(--glass-opacity)))"
+        BlancTheme.DARK -> "rgba(38, 38, 44, calc(0.5 * var(--glass-opacity)))"
+        BlancTheme.PRIVATE -> "rgba(38, 38, 44, calc(0.5 * var(--glass-opacity)))"
+    }
+    fun glassEdge(theme: BlancTheme): String = when (theme) {
+        BlancTheme.LIGHT -> "rgba(255, 255, 255, 0.35)"
+        BlancTheme.DARK -> "rgba(255, 255, 255, 0.18)"
+        BlancTheme.PRIVATE -> "rgba(255, 255, 255, 0.18)"
+    }
+    fun glassEdgeStrong(theme: BlancTheme): String = when (theme) {
+        BlancTheme.LIGHT -> "rgba(255, 255, 255, 0.5)"
+        BlancTheme.DARK -> "rgba(255, 255, 255, 0.3)"
+        BlancTheme.PRIVATE -> "rgba(255, 255, 255, 0.3)"
+    }
     fun selectCaret(theme: BlancTheme): String = when (theme) {
         BlancTheme.LIGHT -> "url(\"select-caret.svg\")"
         BlancTheme.DARK -> "url(\"select-caret-dark.svg\")"
         BlancTheme.PRIVATE -> "url(\"select-caret-dark.svg\")"
     }
-    const val patronGold: String = "#d4ad66"
     const val spaceSage: String = "#426c4c"
     const val spaceSky: String = "#376694"
     const val spaceIris: String = "#6757a3"
@@ -131,7 +155,7 @@ object BlancTokens {
     const val shadowPopover: String = "inset 0 1px 0 rgba(255,255,255,0.55), inset 0 -6px 10px -8px rgba(14,14,14,0.12), inset 0 -1px 0 rgba(14,14,14,0.035), 0 10px 44px -4px rgba(14,14,14,0.12)"
     const val shadowPill: String = "inset 0 1px 0 rgba(255,255,255,0.65), inset 1px 0 0.5px -0.5px rgba(255,255,255,0.28), inset -1px 0 0.5px -0.5px rgba(255,255,255,0.28), inset 0 -5px 7px -6px rgba(14,14,14,0.16), inset 0 -1px 0 rgba(14,14,14,0.045), 0 2px 16px -3px rgba(14,14,14,0.10)"
     const val shadowIslandResting: String = "inset 0 1px 0 rgba(255,255,255,.72), inset 0 -1px 0 rgba(14,14,14,.035), 0 5px 18px -12px rgba(14,14,14,.24)"
-    const val stripH: String = "68px"
+    const val stripH: String = "calc(68px * var(--chrome-density))"
     const val pillZoom: String = "1.15"
     const val radius: String = "6px"
     const val radiusSm: String = "8px"
@@ -139,7 +163,22 @@ object BlancTokens {
     const val radiusLg: String = "14px"
     const val radiusXl: String = "20px"
     const val radiusFull: String = "999px"
-    const val islandRestingHeight: String = "44px"
-    const val islandRestingRadius: String = "17px"
+    const val islandRestingHeight: String = "calc(44px * var(--chrome-density))"
+    const val islandRestingRadius: String = "var(--chrome-radius)"
     const val islandPanelRadius: String = "18px"
+    const val glassStrength: String = "1"
+    const val glassOpacity: String = "1"
+    const val glassGlow: String = "1"
+    const val chromeRadius: String = "17px"
+    const val chromeDensity: String = "1"
+    const val cursorDefault: String = "default"
+    const val cursorPointer: String = "pointer"
+    const val cursorText: String = "text"
+    const val cursorCrosshair: String = "crosshair"
+    const val cursorGrab: String = "grab"
+    const val cursorGrabbing: String = "grabbing"
+    const val cursorColResize: String = "col-resize"
+    const val cursorRowResize: String = "row-resize"
+    const val cursorWait: String = "wait"
+    const val cursorNotAllowed: String = "not-allowed"
 }

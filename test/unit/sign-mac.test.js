@@ -15,11 +15,11 @@ test('mac signer overrides only Electron Helper (Plugin)', () => {
     identity: 'identity',
     optionsForFile: () => ({ entitlements: '/repo/build/entitlements.mac.inherit.plist' }),
   }, root);
-  assert.equal(options.optionsForFile('/app/Blanc Helper.app').entitlements,
+  assert.equal(options.optionsForFile('/app/Gupta Helper.app').entitlements,
     '/repo/build/entitlements.mac.inherit.plist');
-  assert.equal(options.optionsForFile('/app/Blanc Helper (Renderer).app').entitlements,
+  assert.equal(options.optionsForFile('/app/Gupta Helper (Renderer).app').entitlements,
     '/repo/build/entitlements.mac.inherit.plist');
-  assert.equal(options.optionsForFile('/app/Blanc Helper (Plugin).app').entitlements,
+  assert.equal(options.optionsForFile('/app/Gupta Helper (Plugin).app').entitlements,
     path.join(root, 'build', 'entitlements.mac.plugin.plist'));
   assert.equal(options.identity, 'identity');
 });
@@ -31,12 +31,12 @@ test('post-sign DER checks require typed true values and the exact WebAuthn grou
     '  47:d=2  hl=2 l=53 cons: SEQUENCE',
     '  49:d=3  hl=2 l=22 prim: UTF8STRING :keychain-access-groups',
     '  73:d=3  hl=2 l=27 cons: SEQUENCE',
-    '  75:d=4  hl=2 l=25 prim: UTF8STRING :XYGUCY4498.me.bnfy.bowser',
+    '  75:d=4  hl=2 l=25 prim: UTF8STRING :XYGUCY4498.com.sharva.gupta',
   ];
   assert.equal(derBooleanTrueFromLines(lines, 'com.apple.security.cs.allow-jit'), true);
   assert.equal(derBooleanTrueFromLines(lines, 'com.apple.security.cs.disable-library-validation'), false);
   assert.equal(derArrayContainsFromLines(
-    lines, 'keychain-access-groups', 'XYGUCY4498.me.bnfy.bowser'
+    lines, 'keychain-access-groups', 'XYGUCY4498.com.sharva.gupta'
   ), true);
   assert.equal(derArrayContainsFromLines(
     lines, 'keychain-access-groups', 'ATTACKER.example'

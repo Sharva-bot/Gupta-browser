@@ -6,10 +6,10 @@ const { UBLOCK_BRAND_URL, ublockBrandResourcePath } = require('../../src/main/ub
 test('the first-party brand endpoint exposes the exact reserved PNG only', () => {
   assert.equal(ublockBrandResourcePath(UBLOCK_BRAND_URL), path.resolve(__dirname, '../../src/renderer/sunrise-hero-mark.png'));
   for (const url of [
-    'blanc://ubo-brand/', 'blanc://ubo-brand/sunrise.png?x=1',
-    'blanc://ubo-brand/sunrise.png#x', 'blanc://ubo-brand/%73unrise.png',
-    'blanc://ubo-brand/pages.js', 'blanc://ubo-brand/../sunrise.png',
-    'blanc://owner@ubo-brand/sunrise.png', 'blanc://ubo-brand:9/sunrise.png',
+    'gupta://ubo-brand/', 'gupta://ubo-brand/sunrise.png?x=1',
+    'gupta://ubo-brand/sunrise.png#x', 'gupta://ubo-brand/%73unrise.png',
+    'gupta://ubo-brand/pages.js', 'gupta://ubo-brand/../sunrise.png',
+    'gupta://owner@ubo-brand/sunrise.png', 'gupta://ubo-brand:9/sunrise.png',
     'https://ubo-brand/sunrise.png',
   ]) assert.equal(ublockBrandResourcePath(url), null, url);
 });

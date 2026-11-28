@@ -41,7 +41,7 @@ try {
   const call = (method, ...args) => callTestHook(app, method, args);
   await call('openFavoritesSheet');
   const sheet = await waitForValue(
-    () => Promise.resolve(app.context().pages().find((page) => page.url().startsWith('blanc://bookmarks/'))),
+    () => Promise.resolve(app.context().pages().find((page) => page.url().startsWith('gupta://bookmarks/'))),
     Boolean, 'Favorites sheet',
   );
   await sheet.locator('.folder-chip').first().waitFor();

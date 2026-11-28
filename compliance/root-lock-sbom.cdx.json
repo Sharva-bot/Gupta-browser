@@ -5,8 +5,8 @@
   "metadata": {
     "component": {
       "type": "application",
-      "bom-ref": "application:root:blanc@1.34.0",
-      "name": "blanc dependency lock",
+      "bom-ref": "application:root:gupta-browser@1.34.0",
+      "name": "gupta-browser dependency lock",
       "version": "1.34.0",
       "description": "Complete root npm supply-chain inventory, including development and optional packages."
     },
@@ -16674,6 +16674,51 @@
     },
     {
       "type": "library",
+      "bom-ref": "pkg:npm/qrcode-generator@2.0.4",
+      "name": "qrcode-generator",
+      "version": "2.0.4",
+      "scope": "required",
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "9994a23fa4676c7978c4bd80a791df9232e79b17ca70f5a959efdcfb95f10ae7ad11e9ea98d15fd451ff7ed5cf0ad146e7f4c3a1b8ec8f3eac48d2f44abf19f6"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "purl": "pkg:npm/qrcode-generator@2.0.4",
+      "properties": [
+        {
+          "name": "blanc:development",
+          "value": "false"
+        },
+        {
+          "name": "blanc:lockPath",
+          "value": "node_modules/qrcode-generator"
+        },
+        {
+          "name": "blanc:optional",
+          "value": "false"
+        },
+        {
+          "name": "blanc:workspace",
+          "value": "root"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/qrcode-generator/-/qrcode-generator-2.0.4.tgz"
+        }
+      ]
+    },
+    {
+      "type": "library",
       "bom-ref": "pkg:npm/quick-lru@5.1.1",
       "name": "quick-lru",
       "version": "5.1.1",
@@ -20938,7 +20983,7 @@
   ],
   "dependencies": [
     {
-      "ref": "application:root:blanc@1.34.0",
+      "ref": "application:root:gupta-browser@1.34.0",
       "dependsOn": [
         "pkg:npm/%401password/sdk@0.5.0",
         "pkg:npm/%40cucumber/cucumber@13.2.1",
@@ -20952,6 +20997,7 @@
         "pkg:npm/eslint@10.12.0",
         "pkg:npm/globals@17.13.0",
         "pkg:npm/playwright@1.63.0",
+        "pkg:npm/qrcode-generator@2.0.4",
         "pkg:npm/sharp@0.35.5"
       ]
     },
@@ -23163,6 +23209,10 @@
       "dependsOn": [
         "pkg:npm/hookified@2.2.0"
       ]
+    },
+    {
+      "ref": "pkg:npm/qrcode-generator@2.0.4",
+      "dependsOn": []
     },
     {
       "ref": "pkg:npm/quick-lru@5.1.1",

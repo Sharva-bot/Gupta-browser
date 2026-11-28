@@ -42,7 +42,7 @@ function rememberHiddenTopSite(key) {
   }
 }
 
-// Opened as a private tab (blanc://newtab/?private=1): private theme,
+// Opened as a private tab (gupta://newtab/?private=1): private theme,
 // and the ledger's margin copy explains the deal instead of stats.
 if (isPrivate) document.documentElement.dataset.theme = 'private';
 
@@ -138,34 +138,6 @@ function renderLaunchStatus({ startup, recovery, privacy } = {}) {
     privacy,
   }, state.onboarding);
 }
-
-// Quiet Patron pill on the footer's left. Hidden for Patrons, for 90 days
-// after it is closed (main owns that clock), and, whatever the Patron state,
-// in private tabs: a private window is never a place to sell. Driven from
-// both the initial pages:start:data load and every later pages:start:status
-// push.
-const patronCalloutEl = document.getElementById('patronCallout');
-const patronCalloutHide = document.getElementById('patronCalloutHide');
-const patronCallout = { active: false, snoozedUntil: 0 };
-function renderPatronCallout() {
-  const hide = patronCallout.active || Date.now() < patronCallout.snoozedUntil || isPrivate;
-  patronCalloutEl.hidden = hide;
-}
-function applyPatronStatus(status) {
-  if ('patronActive' in status) patronCallout.active = !!status.patronActive;
-  if ('patronCalloutSnoozedUntil' in status) patronCallout.snoozedUntil = Number(status.patronCalloutSnoozedUntil) || 0;
-  renderPatronCallout();
-}
-// A page left open past the snooze's end shows the pill the next time it is
-// on screen; the 90-day span is too long for a single timer.
-document.addEventListener('visibilitychange', () => {
-  if (!document.hidden) renderPatronCallout();
-});
-patronCalloutHide.addEventListener('click', () => {
-  patronCallout.snoozedUntil = Infinity;
-  renderPatronCallout();
-  window.bowserPages?.start.dismissPatronCallout().catch(() => {});
-});
 
 // Main owns durable checklist progress; this renderer only reflects that
 // projection. The one local exception is the 1.5 s final confirmation, which
@@ -767,8 +739,8 @@ function stopClock() {
 // A separate footer action opens the standalone game. Target=_blank is
 // adopted by the browser's managed-tab handler; its session follows this tab.
 document.getElementById('mahjongLink').href = isPrivate
-  ? 'blanc://mahjong/?private=1'
-  : 'blanc://mahjong/';
+  ? 'gupta://mahjong/?private=1'
+  : 'gupta://mahjong/';
 document.getElementById('mahjongLink').addEventListener('click', (event) => {
   event.preventDefault();
   window.bowserPages.start.openMahjong(event.metaKey || event.ctrlKey).catch(() => {});
@@ -830,13 +802,29 @@ const favoritesReady = window.bowserPages?.bookmarks.list().then((items) => {
 
 const wallpaper = window.blancNewtabWallpaper.mount(document, window);
 const wallpaperToggle = document.getElementById('dynamicWallpaperToggle');
+// Static wallpaper artwork shares the theme overlay; hidden unless 'still'.
+const stillWallpaper = document.createElement('div');
+stillWallpaper.className = 'start-wallpaper-still';
+stillWallpaper.setAttribute('aria-hidden', 'true');
+document.body.prepend(stillWallpaper);
 let dynamicWallpaperEnabled = false;
-let wallpaperUpdatePending = false;
-function applyDynamicWallpaper(enabled) {
-  dynamicWallpaperEnabled = enabled === true;
+function applyWallpaperState(state) {
+  const mode = state.wallpaperMode ?? (state.dynamicWallpaperEnabled ? 'dynamic' : 'still');
+  dynamicWallpaperEnabled = mode === 'dynamic';
   wallpaper.setEnabled(dynamicWallpaperEnabled);
   wallpaperToggle.setAttribute('aria-pressed', String(dynamicWallpaperEnabled));
-  wallpaperToggle.disabled = wallpaperUpdatePending;
+  if (mode === 'still' && state.wallpaperStill) {
+    stillWallpaper.dataset.wallpaperStill = state.wallpaperStill;
+    stillWallpaper.classList.add('is-visible');
+  } else {
+    stillWallpaper.classList.remove('is-visible');
+  }
+  if ('clockFont' in state) document.body.dataset.clockFont = state.clockFont || 'default';
+}
+applyWallpaperState({});
+let wallpaperUpdatePending = false;
+function applyDynamicWallpaper(enabled) {
+  applyWallpaperState({ dynamicWallpaperEnabled: enabled === true, wallpaperMode: enabled ? 'dynamic' : 'still' });
 }
 wallpaperToggle.addEventListener('click', async () => {
   wallpaperUpdatePending = true;
@@ -852,7 +840,7 @@ wallpaperToggle.addEventListener('click', async () => {
 });
 const dataReady = window.bowserPages?.start.data().then((data) => {
   wallpaper.setVisible(data.wallpaperVisible === true);
-  applyDynamicWallpaper(data.dynamicWallpaperEnabled);
+  applyWallpaperState(data);
   migrationChecklistUtilitySheetVisible = data.utilitySheetVisible === true;
   Object.assign(state, {
     layout: data.layout ?? 'billboard',
@@ -867,7 +855,6 @@ const dataReady = window.bowserPages?.start.data().then((data) => {
   topSitesOffset = state.topSites.length;
   topSitesExhausted = isPrivate || state.topSites.length < TOP_SITES_PAGE_SIZE;
   renderLaunchStatus({ startup: data.startup, recovery: data.recovery, privacy: data.privacy });
-  applyPatronStatus(data);
   renderMigrationChecklist(data.migrationChecklist ?? null);
   if (!isPrivate) {
     document.getElementById('footerLeft').textContent = t('newtab.footer.blocked', { count: state.blockedThisWeek });
@@ -888,10 +875,9 @@ window.bowserPages?.start.onRemoteTabs(renderRemote);
 window.bowserPages?.start.onStatus((status) => {
   renderLaunchStatus(status);
   if (status && 'dynamicWallpaperEnabled' in status) {
-    applyDynamicWallpaper(status.dynamicWallpaperEnabled);
+    applyWallpaperState(status);
   }
   if (status?.layout && status.layout !== state.layout) applyLayout(status.layout);
-  if (status) applyPatronStatus(status);
   if (status && 'migrationChecklist' in status) {
     renderMigrationChecklist(status.migrationChecklist ?? null);
   }

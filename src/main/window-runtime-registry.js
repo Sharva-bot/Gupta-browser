@@ -74,6 +74,9 @@ function createRuntime({ id = null, profileId = DEFAULT_PROFILE_ID } = {}) {
     overlayPrefill: null,
     /** Optional panel intent such as the explicit Glance tab picker. */
     overlayPurpose: null,
+    /** Click closures for the open HTML context menu, keyed by item id.
+     * Only the descriptor crosses IPC; the actions stay main-side. */
+    contextMenuHandlers: null,
     /** Chip right edge (window coords) captured when the shield popover
      * opens; reused if bounds recompute (e.g. window resize) while it's up. */
     shieldAnchorRight: null,
@@ -105,6 +108,12 @@ function createRuntime({ id = null, profileId = DEFAULT_PROFILE_ID } = {}) {
      * while permissionPrompts is non-empty. */
     permissionView: null,
     permissionViewAttached: false,
+    /** The full-pane Mindful Pause surface (mindful.html); attached only
+     * while mindfulPending holds one paused navigation. */
+    mindfulView: null,
+    mindfulViewAttached: false,
+    /** The one paused navigation: { tabId, targetUrl, host, redirectUrl }. */
+    mindfulPending: null,
     /** The floating bottom-center 1Password fill capsule (fill-status.html);
      * attached only while a fill message is showing. `Loaded` is the
      * has-finished-first-load fast-path flag for the surface's readiness
@@ -148,6 +157,10 @@ function createRuntime({ id = null, profileId = DEFAULT_PROFILE_ID } = {}) {
     islandProximityPending: null,
     /** Pending detach of the overlay view while its panel retracts. */
     overlayExitTimer: null,
+    /** Live state of the Ctrl/Cmd+Shift+Tab MRU switcher while its overlay is
+     * open: a bounded, prefix-frozen id order, the highlighted index, and the
+     * commit timer (see tab-mru.js). Memory-only, like activationHistory. */
+    mruSwitcher: null,
   };
   runtimes.push(runtime);
   return runtime;
@@ -196,12 +209,16 @@ function detachWindow(runtime) {
   runtime.workspaceSwitcherOpen = false;
   runtime.overlayPrefill = null;
   runtime.overlayPurpose = null;
+  runtime.contextMenuHandlers = null;
   runtime.glanceTabId = null;
   runtime.utilitySheetView = null;
   runtime.utilitySheetUrl = null;
   runtime.utilitySheetEscapeArmed = false;
   runtime.permissionView = null;
   runtime.permissionViewAttached = false;
+  runtime.mindfulView = null;
+  runtime.mindfulViewAttached = false;
+  runtime.mindfulPending = null;
   runtime.fillStatusView = null;
   runtime.fillStatusViewAttached = false;
   runtime.fillStatusViewLoaded = false;

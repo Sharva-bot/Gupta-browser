@@ -27,7 +27,7 @@
     "src/renderer/overlay.html": {
       "state": "guarded",
       "allow": [
-        "Blanc Blocker",
+        "Gupta Blocker",
         "uBlock Origin",
         "EasyList + EasyPrivacy"
       ]
@@ -67,13 +67,13 @@
     "src/renderer/pages/settings.html": {
       "state": "guarded",
       "allow": [
-        "Blanc",
+        "Gupta",
         "Electron",
         "Chromium",
         "Cloudflare",
         "Mullvad",
         "uBlock Origin",
-        "Blanc Blocker",
+        "Gupta Blocker",
         "1Password"
       ]
     },
@@ -84,10 +84,11 @@
         "Windows",
         "Linux",
         "uBlock Origin",
-        "Blanc Blocker",
+        "Gupta Blocker",
         "Cloudflare",
         "Quad9",
-        "Mullvad"
+        "Mullvad",
+        "settings.general.newtabWallpaperStill.${id}"
       ]
     },
     "src/renderer/pages/settings-sync-setup-model.js": {
@@ -105,7 +106,7 @@
     "src/renderer/pages/newtab.html": {
       "state": "guarded",
       "allow": [
-        "Blanc"
+        "Gupta"
       ]
     },
     "src/renderer/pages/newtab.js": {
@@ -150,6 +151,78 @@
     },
     "src/renderer/pages/downloads.js": {
       "state": "guarded",
+      "allow": []
+    },
+    "src/renderer/pages/reminders.html": {
+      "state": "guarded",
+      "allow": []
+    },
+    "src/renderer/pages/reminders.js": {
+      "state": "guarded",
+      "allow": []
+    },
+    "src/renderer/pages/qr.html": {
+      "state": "guarded",
+      "allow": []
+    },
+    "src/renderer/pages/qr.js": {
+      "state": "guarded",
+      "allow": []
+    },
+    "src/renderer/pages/pdf.html": {
+      "state": "pending",
+      "allow": []
+    },
+    "src/renderer/pages/pdf.js": {
+      "state": "pending",
+      "allow": []
+    },
+    "src/renderer/pages/image.html": {
+      "state": "pending",
+      "allow": []
+    },
+    "src/renderer/pages/image.js": {
+      "state": "pending",
+      "allow": []
+    },
+    "src/renderer/pages/calculator.html": {
+      "state": "pending",
+      "allow": []
+    },
+    "src/renderer/pages/calculator.js": {
+      "state": "pending",
+      "allow": []
+    },
+    "src/renderer/pages/todos.html": {
+      "state": "pending",
+      "allow": []
+    },
+    "src/renderer/pages/todos.js": {
+      "state": "pending",
+      "allow": []
+    },
+    "src/renderer/pages/alarms.html": {
+      "state": "pending",
+      "allow": []
+    },
+    "src/renderer/pages/alarms.js": {
+      "state": "pending",
+      "allow": []
+    },
+    "src/renderer/pages/worldclock.html": {
+      "state": "pending",
+      "allow": []
+    },
+    "src/renderer/pages/worldclock.js": {
+      "state": "pending",
+      "allow": []
+    },
+    "src/renderer/pages/weather.html": {
+      "state": "pending",
+      "allow": []
+    },
+    "src/renderer/pages/weather.js": {
+      "state": "pending",
       "allow": []
     },
     "src/renderer/pages/shortcuts.html": {
@@ -247,7 +320,7 @@
     "src/main/linux-sandbox-launch.js": {
       "state": "guarded",
       "allow": [
-        "Blanc"
+        "Gupta"
       ]
     },
     "src/main/webauthn.js": {
@@ -269,12 +342,6 @@
     "src/main/ublock-dashboard-mainworld.js": {
       "state": "guarded",
       "allow": []
-    },
-    "src/main/patron.js": {
-      "state": "guarded",
-      "allow": [
-        "Blanc"
-      ]
     },
     "src/main/sync.js": {
       "state": "guarded",

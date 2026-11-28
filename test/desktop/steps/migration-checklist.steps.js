@@ -165,7 +165,7 @@ Then('the moving-in checklist popover closes and its pill has focus', async func
 Then('the Settings sheet is at the {string} section', async function (section) {
   await waitForValue(
     () => this.call('utilitySurface'),
-    (surf) => surf?.visible === true && surf.ready === true && surf.url === `blanc://settings/#group-${section}`,
+    (surf) => surf?.visible === true && surf.ready === true && surf.url === `gupta://settings/#group-${section}`,
     `the Settings sheet at #group-${section}`,
   );
 });

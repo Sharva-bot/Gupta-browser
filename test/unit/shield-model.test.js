@@ -12,39 +12,39 @@ const shieldProviderModel = (status, privateTab = false) => shieldModel.shieldPr
 const HTTP = 'https://www.theverge.com/article';
 
 test('chip is hidden without a blockable host', () => {
-  for (const url of ['blanc://newtab/', 'view-source:https://a.com/', '', null, 'devtools://x']) {
+  for (const url of ['gupta://newtab/', 'view-source:https://a.com/', '', null, 'devtools://x']) {
     assert.equal(shieldChipState({ url, blockedCount: 5, excepted: false, adblockEnabled: true }).mode, 'hidden');
   }
 });
 
 test('chip is quiet at zero blocked while protected', () => {
   const s = shieldChipState({ url: HTTP, blockedCount: 0, excepted: false, adblockEnabled: true });
-  assert.deepEqual(s, { mode: 'quiet', count: 0, title: 'Blanc Blocker — protected, nothing blocked yet — click for site controls' });
+  assert.deepEqual(s, { mode: 'quiet', count: 0, title: 'Gupta Blocker — protected, nothing blocked yet — click for site controls' });
 });
 
 test('chip counts while protected, singular at 1', () => {
   const many = shieldChipState({ url: HTTP, blockedCount: 12, excepted: false, adblockEnabled: true });
   assert.equal(many.mode, 'count');
   assert.equal(many.count, 12);
-  assert.equal(many.title, 'Blanc Blocker — 12 ads & trackers blocked here — click for site controls');
+  assert.equal(many.title, 'Gupta Blocker — 12 ads & trackers blocked here — click for site controls');
   const one = shieldChipState({ url: HTTP, blockedCount: 1, excepted: false, adblockEnabled: true });
-  assert.equal(one.title, 'Blanc Blocker — 1 ad or tracker blocked here — click for site controls');
+  assert.equal(one.title, 'Gupta Blocker — 1 ad or tracker blocked here — click for site controls');
 });
 
 test('chip is off when the site is excepted — site tooltip wins over global', () => {
   for (const adblockEnabled of [true, false]) {
     const s = shieldChipState({ url: HTTP, blockedCount: 0, excepted: true, adblockEnabled });
-    assert.deepEqual(s, { mode: 'off', count: 0, title: 'Blanc Blocker off for this site — click for site controls' });
+    assert.deepEqual(s, { mode: 'off', count: 0, title: 'Gupta Blocker off for this site — click for site controls' });
   }
 });
 
 test('chip is off with the global tooltip when blocking is off everywhere', () => {
   const s = shieldChipState({ url: HTTP, blockedCount: 0, excepted: false, adblockEnabled: false });
-  assert.deepEqual(s, { mode: 'off', count: 0, title: 'Blanc Blocker is off everywhere — click for details' });
+  assert.deepEqual(s, { mode: 'off', count: 0, title: 'Gupta Blocker is off everywhere — click for details' });
 });
 
 test('popover is null without a blockable host', () => {
-  assert.equal(shieldPopoverModel({ url: 'blanc://settings/', blockedCount: 0, excepted: false, adblockEnabled: true }), null);
+  assert.equal(shieldPopoverModel({ url: 'gupta://settings/', blockedCount: 0, excepted: false, adblockEnabled: true }), null);
 });
 
 test('popover site variant, protection on, count lines', () => {
@@ -121,14 +121,14 @@ test('uBO popover distinguishes unavailable filtering and global disable from an
 });
 
 test('uBO still withholds site controls on internal pages', () => {
-  assert.equal(shieldPopoverModel({ url: 'blanc://newtab/', provider: 'ublock-origin', adblockEnabled: true }), null);
-  assert.equal(shieldChipState({ url: 'blanc://newtab/', provider: 'ublock-origin', adblockEnabled: true }).mode, 'hidden');
+  assert.equal(shieldPopoverModel({ url: 'gupta://newtab/', provider: 'ublock-origin', adblockEnabled: true }), null);
+  assert.equal(shieldChipState({ url: 'gupta://newtab/', provider: 'ublock-origin', adblockEnabled: true }).mode, 'hidden');
 });
 
 test('provider selection remains separate from the active blocker until restart in either direction', () => {
   for (const [active, selected, activeLabel, selectedLabel] of [
-    ['blanc', 'ublock-origin', 'Blanc Blocker', 'uBlock Origin'],
-    ['ublock-origin', 'blanc', 'uBlock Origin', 'Blanc Blocker'],
+    ['blanc', 'ublock-origin', 'Gupta Blocker', 'uBlock Origin'],
+    ['ublock-origin', 'blanc', 'uBlock Origin', 'Gupta Blocker'],
   ]) {
     const model = shieldProviderModel({ active, selected, restartPending: true, phase: 'ready', enabled: true, supported: true });
     assert.equal(model.active, active);
@@ -137,7 +137,7 @@ test('provider selection remains separate from the active blocker until restart 
     assert.equal(model.ublockAvailable, true);
     assert.equal(model.canOpenUblock, active === 'ublock-origin');
     assert.match(model.detail, new RegExp(`${selectedLabel} selected`));
-    assert.match(model.detail, /Restart Blanc to apply/);
+    assert.match(model.detail, /Restart Gupta to apply/);
     assert.match(model.detail, new RegExp(`${activeLabel} is still active`));
   }
 });
@@ -155,7 +155,7 @@ test('pending restart preserves the running provider failure, disable, or startu
       const model = shieldProviderModel({ active, selected, restartPending: true, supported: true, phase, enabled });
       assert.equal(model.active, active);
       assert.equal(model.selected, selected);
-      assert.match(model.detail, /selected.*Restart Blanc to apply/);
+      assert.match(model.detail, /selected.*Restart Gupta to apply/);
       assert.match(model.detail, expected);
       assert.doesNotMatch(model.detail, /is (still )?active|protected/i);
     }
@@ -169,7 +169,7 @@ test('unsupported uBO stays unavailable while the Blanc selection remains usable
   assert.equal(model.canOpenUblock, false);
   assert.match(model.availability, /uBlock Origin is unavailable/);
   assert.equal(model.detail, 'Active');
-  assert.match(model.scope, /Private tabs use Blanc Blocker/);
+  assert.match(model.scope, /Private tabs use Gupta Blocker/);
   assert.match(model.scope, /Each blocker keeps its own site settings/);
 });
 
@@ -185,7 +185,7 @@ test('private shield stays with Blanc and cannot open or select the ordinary uBO
     assert.equal(model.ublockAvailable, false);
     assert.equal(model.canOpenUblock, false);
     assert.match(model.detail, /can’t load uBO in temporary private sessions/);
-    assert.match(model.detail, /Blanc Blocker protects this tab/);
+    assert.match(model.detail, /Gupta Blocker protects this tab/);
     assert.equal(model.availability, '');
     assert.equal(model.scope, '');
   }
@@ -233,7 +233,7 @@ test('connectionState treats loopback HTTP as local', () => {
 });
 
 test('connectionState is null where no scheme claim can be made', () => {
-  for (const url of ['blanc://newtab/', 'file:///tmp/a.html', 'not a url', '', null, undefined]) {
+  for (const url of ['gupta://newtab/', 'file:///tmp/a.html', 'not a url', '', null, undefined]) {
     assert.equal(connectionState(url), null, String(url));
   }
 });
@@ -339,7 +339,7 @@ for (const fallback of ['manifest-v2-retired', 'ublock-unavailable']) test(`MV2 
   const model = shieldProviderModel(state);
   assert.equal(model.active, 'blanc'); assert.equal(model.selected, 'ublock-origin');
   assert.equal(model.choice, 'blanc'); assert.equal(model.restartPending, false);
-  assert.match(model.detail, /Blanc Blocker is protecting/);
+  assert.match(model.detail, /Gupta Blocker is protecting/);
   assert.match(model.detail, /uBO settings are saved/);
   assert.match(model.detail, fallback === 'manifest-v2-retired' ? /engine can’t run/ : /isn’t available in this build/);
   assert.equal(model.canOpenUblock, false); assert.equal(model.ublockAvailable, false);

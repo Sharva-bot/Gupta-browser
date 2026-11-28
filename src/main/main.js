@@ -100,8 +100,10 @@ const {
   CHROME_OVERLAY_URL,
   CHROME_PERMISSION_URL,
   CHROME_FILL_STATUS_URL,
+  CHROME_MINDFUL_URL,
   setupChromeProtocol,
 } = require('./chrome-protocol');
+const mindfulPause = require('./mindful-pause');
 const { evaluateAdmission, evaluateDocumentVisible } = require('./display-capture-admission');
 const { parseDisplayMediaOptions } = require('./display-capture-constraints');
 const { createBrokerRegistry } = require('./display-capture-state');
@@ -162,6 +164,7 @@ const {
   downloadsActivity,
   acknowledgeDownloads,
   discardProfileDownloads,
+  recordLocalFile,
 } = require('./downloads');
 const { attachAddressMenu } = require('./address-menu');
 const { installDockMenu } = require('./dock-menu');
@@ -169,13 +172,21 @@ const { createDockReopenLifecycle } = require('./dock-reopen');
 /** Handle from installDockMenu ({ update }); null until app-ready (macOS). */
 let dockMenuHandle = null;
 const { closableTabIds, pickSurvivorTabId } = require('./tab-context-menu-model');
-const { attachChromeMenu, attachRowMenu } = require('./tab-context-menu');
+const { attachChromeMenu, attachRowMenu, popupDropGroupMenu } = require('./tab-context-menu');
 const { attachWorkspaceRowMenu } = require('./workspace-context-menu');
 const settings = require('./settings');
-const patron = require('./patron');
+const { installDevToolsTheme } = require('./devtools-theme');
 const bookmarks = require('./bookmarks');
+const assistant = require('./assistant');
+const mediaControls = require('./media-controls');
 const { groupFavoritesForMenu, mayWriteFavoriteFavicon } = require('./bookmark-data');
 const history = require('./history');
+const reminders = require('./reminders');
+const todos = require('./todos');
+const alarms = require('./alarms');
+const { createMcpService } = require('./mcp-server');
+const pdfDocuments = require('./pdf-documents');
+const imageDocuments = require('./image-documents');
 const { siteKey: topSiteKey } = require('./top-sites');
 const { JsonStore, discardProfileStoreEntries, enableTempSweep } = require('./store');
 const { persistableEntries, sessionTabMeta } = require('./session-snapshot');
@@ -198,7 +209,6 @@ const {
   migrationChecklistForTab,
   spaceTaskIntroduction,
 } = require('./migration-checklist');
-const { patronCalloutSnoozedUntil } = require('./patron-callout');
 const localProfiles = require('./local-profiles');
 const profileDeletions = require('./profile-deletions');
 const {
@@ -207,6 +217,11 @@ const {
 } = require('./local-profile-context');
 const { filterRestoredSession, restoreTargetId } = require('./session-restore');
 const { UTILITY_PAGES, isUtilityUrl } = require('./utility-pages');
+const {
+  PAGE_INSPECTOR_WORLD_ID,
+  isInspectablePage,
+  buildPageInspectorSource,
+} = require('./page-inspector');
 const {
   MAX_TAB_IMPORT_ENVELOPE_BYTES,
   MAX_TAB_IMPORT_TABS,
@@ -258,7 +273,9 @@ const { createSearchSuggestionService } = require('./search-suggestions');
 const { createAdblockStartupController } = require('./adblock-startup');
 const {
   normalizeTabLayout,
+  TAB_LAYOUTS,
   normalizeVerticalTabsWidth,
+  VERTICAL_TABS_COLLAPSED_WIDTH,
   calculateChromeLayout,
   calculateShieldBounds,
   calculateSpacesBounds,
@@ -275,6 +292,7 @@ const {
   installPlatformMainMenuShortcut,
   menuLabelText,
   popupPlatformMainMenu,
+  popupPoint,
 } = require('./platform-main-menu');
 const { showAboutPanel } = require('./about-panel');
 const { webUrlsFromArgv } = require('./startup-urls');
@@ -296,6 +314,7 @@ const {
   reorderTabOrderForBatch,
   resolveBatchGroupId,
 } = require('./tab-import-batch');
+const { groupColorForName, cleanGroupColor, isGroupColorId, GROUP_COLOR_IDS } = require('./group-colors');
 const { createOnePasswordClient } = require('./onepassword-client');
 const {
   isOnePasswordAvailable,
@@ -339,10 +358,10 @@ const onePasswordBroker = ONE_PASSWORD_AVAILABLE
   ? createOnePasswordClient({ utilityProcess, deviceSupported: ONE_PASSWORD_DEVICE_SUPPORTED })
   : null;
 
-const NEW_TAB_URL = 'blanc://newtab/';
+const NEW_TAB_URL = 'gupta://newtab/';
 const newTabUrl = () => settings.getSettings().homePage || NEW_TAB_URL;
 // The query flag tells the newtab page to show private copy + theme.
-const PRIVATE_NEW_TAB_URL = 'blanc://newtab/?private=1';
+const PRIVATE_NEW_TAB_URL = 'gupta://newtab/?private=1';
 const certificateObserver = createCertificateObserver();
 // Session-only "continue anyway" choices for local certificate failures
 // (certificate spec §4.1). Eviction closes the session's pooled connections
@@ -378,6 +397,7 @@ let testFillStatusOutcome = null;
 
 const { AsyncLocalStorage } = require('node:async_hooks');
 const windowRuntimes = require('./window-runtime-registry');
+const tabMru = require('./tab-mru');
 const { isValidPrefillChar } = require('./island-typing');
 
 // The owning window-runtime for the current async execution — set by
@@ -483,7 +503,7 @@ async function openUblockPopup(anchor) {
   if (ublockPopups.has(runtime.id)) { closeUblockPopup(runtime.id); return; }
   const tab = tabs.get(runtime.activeTabId);
   const provider = blockingProviders?.forTab(tab);
-  if (!provider?.extensionId || provider.status().phase !== 'ready') { openInternalPage('blanc://settings/'); return; }
+  if (!provider?.extensionId || provider.status().phase !== 'ready') { openInternalPage('gupta://settings/'); return; }
   const generation = runtime.surfaceGeneration;
   if (tab.asleep) await wakeTab(tab.id);
   if (runtime.surfaceGeneration !== generation || runtime.activeTabId !== tab.id
@@ -580,7 +600,7 @@ function beginTabImportSourceRead() {
   return () => tabImportSourceRequests.get(runtime.id) === request &&
     runtime.surfaceGeneration === generation &&
     !!runtime.window && !runtime.window.isDestroyed() &&
-    sameUtilityPage(runtime.utilitySheetUrl, 'blanc://tab-import/');
+    sameUtilityPage(runtime.utilitySheetUrl, 'gupta://tab-import/');
 }
 
 function tabImportOwner() {
@@ -842,8 +862,8 @@ function focusPendingTabHandoff() {
     : null;
   if (!runtime?.window || runtime.window.isDestroyed()) return false;
   withWindowRuntime(runtime, () => {
-    if (!sameUtilityPage(runtime.utilitySheetUrl, 'blanc://tab-handoff/')) {
-      showUtilityPage('blanc://tab-handoff/');
+    if (!sameUtilityPage(runtime.utilitySheetUrl, 'gupta://tab-handoff/')) {
+      showUtilityPage('gupta://tab-handoff/');
     }
     bringExternalWindowToFront(app, runtime.window);
     liveUtilitySheet(runtime)?.wc.focus();
@@ -966,10 +986,10 @@ async function processTabHandoff(url) {
 function refreshTabHandoffSheet(runtime) {
   if (runtime.window && !runtime.window.isDestroyed()) {
     withWindowRuntime(runtime, () => {
-      if (sameUtilityPage(runtime.utilitySheetUrl, 'blanc://tab-handoff/')) {
+      if (sameUtilityPage(runtime.utilitySheetUrl, 'gupta://tab-handoff/')) {
         hideUtilitySheet({ refocusContent: false, discardTabHandoff: false });
       }
-      showUtilityPage('blanc://tab-handoff/');
+      showUtilityPage('gupta://tab-handoff/');
       bringExternalWindowToFront(app, runtime.window);
     });
   }
@@ -1480,7 +1500,7 @@ let tabHandoffClaimInFlight = false;
 let activeTabHandoffRequest = null;
 
 // While enabled blocking is compiling its lists, main-frame HTTP(S)
-// navigations are held here. Local blanc:// chrome remains available, so an
+// navigations are held here. Local gupta:// chrome remains available, so an
 // offline filter failure always has a usable recovery surface.
 let startupNavigationGateActive = false;
 const startupQueuedNavigations = new Map();
@@ -1764,6 +1784,11 @@ if (chromeMajor) {
   });
 }
 
+// DevTools opens as its own `devtools://` WebContents, so it can be skinned
+// from the main process. Register before 'ready' alongside the UA override so
+// no inspector window slips through unstyled.
+installDevToolsTheme();
+
 /** Privileged chrome must never become a general-purpose browser surface. */
 function lockPrivilegedNavigation(wc, trustedUrl) {
   const allowOnlyExactMainFrame = (event) => {
@@ -1876,7 +1901,7 @@ function handleNativeThemeUpdated() {
 }
 
 // Swap the chosen macOS Dock icon. Windows uses one fixed Sunrise icon embedded
-// into Blanc.exe by electron-builder. Every settings write and appearance
+// into Gupta.exe by electron-builder. Every settings write and appearance
 // change calls this; the applier skips the slow reload unless the icon the
 // Dock would show changes.
 let applyDockIcon;
@@ -2005,7 +2030,7 @@ const DIRTY_PROBE_SOURCE = `(() => {
 async function probeTabDirty(tab, wc) {
   // Our error page holds no recoverable work. It would otherwise fail safe on
   // its privileged frame and defeat the space-saving use case for dead tabs.
-  if (typeof tab.url === 'string' && tab.url.startsWith('blanc://error')) {
+  if (typeof tab.url === 'string' && tab.url.startsWith('gupta://error')) {
     tab.deepScrolled = false;
     return { dirty: false, hasSessionStorage: false };
   }
@@ -2456,7 +2481,7 @@ async function failWake(tab, generation, { failedUrl = tab.url } = {}) {
       url: failedUrl ?? '', code: 'wake-failed',
       desc: mainI18n.t('error.reloadFailed'), title: tab.title ?? '',
     });
-    const destination = `blanc://error/?${q}`;
+    const destination = `gupta://error/?${q}`;
     await wc.loadURL(destination).catch(() => {});
   }
   if (tab.wakeGeneration !== generation) return false;
@@ -2802,6 +2827,11 @@ function cancelPermissionPromptsForTab(tabId) {
 // one coherent value throughout a layout transition.
 const initialPresentationSettings = settings.getSettings();
 let tabLayout = normalizeTabLayout(initialPresentationSettings.tabLayout);
+// Cmd/Ctrl+Alt+V flips between the Island and whichever tab layout the user
+// last picked, so the shortcut is a return trip to their chosen surface rather
+// than a vertical-tabs-only toggle. Session-scoped; seeded from the saved
+// layout so the first press already has a sensible destination.
+let lastTabLayoutChoice = tabLayout === 'island' ? 'vertical' : tabLayout;
 let onePasswordConfigurationKey = JSON.stringify([
   initialPresentationSettings.onePasswordEnabled,
   initialPresentationSettings.onePasswordAccount,
@@ -2812,6 +2842,15 @@ let onePasswordConfigurationKey = JSON.stringify([
 let verticalTabsPreferredWidth = normalizeVerticalTabsWidth(
   initialPresentationSettings.verticalTabsWidth
 );
+// Auto-hide reveal state. Settings owns whether the rail hides at all
+// (railAutoHide, device-local, off by default); this transient flag says
+// whether it is currently awake. Hovering the collapsed strip, focusing rail
+// content, and the strip's Auto hide chip all funnel through setRailRevealed,
+// so child-view bounds and the renderer's rail state move in one step.
+let railRevealed = false;
+// Last applied auto-hide preference, so the settings fan-out only relays out
+// when that setting actually flipped (every other settings write is unrelated).
+let railAutoHideApplied = initialPresentationSettings.railAutoHide === true;
 
 // The island's expanded states (command bar, ⌘L palette, find capsule)
 // render in a separate always-on-top WebContentsView so they float OVER
@@ -2834,7 +2873,18 @@ function currentChromeLayout() {
     chromeHeight: rt().chromeHeight,
     tabLayout,
     verticalTabsWidth: verticalTabsPreferredWidth,
+    railCollapsed: railCollapsedNow(),
   });
+}
+
+function railAutoHideEnabled() {
+  return settings.getSettings().railAutoHide === true;
+}
+
+// Collapsed only ever means "vertical layout, auto-hide on, not revealed".
+// The website pane reclaims everything but the reveal strip.
+function railCollapsedNow() {
+  return tabLayout === 'vertical' && railAutoHideEnabled() && !railRevealed;
 }
 
 /* ---- Island proximity ---------------------------------------------------
@@ -2922,11 +2972,18 @@ function watchCursorFor(wc, offset, bind) {
 
 function verticalTabsMetrics(layout = currentChromeLayout()) {
   return {
-    verticalTabsWidth: layout.verticalTabsWidth,
+    // While collapsed the rail is only the reveal strip; the preferred width
+    // stays in the payload so the renderer can restore the rail's content
+    // layout without waiting for a second round trip.
+    verticalTabsWidth: layout.railCollapsed
+      ? layout.verticalTabsCollapsedWidth
+      : layout.verticalTabsWidth,
     verticalTabsPreferredWidth: layout.verticalTabsPreferredWidth,
     verticalTabsMinWidth: layout.verticalTabsMinWidth,
     verticalTabsMaxWidth: layout.verticalTabsMaxWidth,
     verticalTabsDefaultWidth: layout.verticalTabsDefaultWidth,
+    verticalTabsCollapsed: layout.railCollapsed === true,
+    verticalTabsCollapsedWidth: layout.verticalTabsCollapsedWidth ?? VERTICAL_TABS_COLLAPSED_WIDTH,
   };
 }
 
@@ -2955,6 +3012,13 @@ function overlayBounds() {
   const layout = currentChromeLayout();
   const glance = glanceGeometry(layout);
   if (rt().overlayMode === 'display-share') {
+    const { width, height } = rt().window.getContentBounds();
+    return { x: 0, y: 0, width, height };
+  }
+  if (rt().overlayMode === 'context-menu') {
+    // The menu is anchored at the click point, which can be anywhere in the
+    // page (including under the rail/glance split), so this mode needs the
+    // whole content area and clamps itself in the renderer.
     const { width, height } = rt().window.getContentBounds();
     return { x: 0, y: 0, width, height };
   }
@@ -3020,6 +3084,36 @@ function overlayBounds() {
       anchorLeft: rt().spacesAnchorLeft,
       anchorBottom: rt().spacesAnchorBottom,
     });
+  }
+  if (rt().overlayMode === 'switcher') {
+    // Full-window Alt-Tab overlay: the view stretches across the whole content
+    // area and the renderer draws its own dimming scrim behind the card grid.
+    const bounds = rt().window.getContentBounds();
+    return { x: 0, y: 0, width: bounds.width, height: bounds.height };
+  }
+  if (rt().overlayMode === 'assistant') {
+    // Top-right quick-ask card, just below the strip. Bounded so short
+    // windows never clip it.
+    const win = rt().window.getContentBounds();
+    const width = Math.min(380, win.width - 24);
+    const height = Math.min(460, win.height - rt().chromeHeight - 24);
+    return {
+      x: win.width - width - 12,
+      y: rt().chromeHeight + 8,
+      width,
+      height,
+    };
+  }
+  if (rt().overlayMode === 'media') {
+    const win = rt().window.getContentBounds();
+    const width = Math.min(320, win.width - 24);
+    const height = Math.min(230, win.height - rt().chromeHeight - 24);
+    return {
+      x: win.width - width - 12,
+      y: rt().chromeHeight + 8,
+      width,
+      height,
+    };
   }
   return layout.panelBounds;
 }
@@ -3149,6 +3243,185 @@ function detachPermissionView() {
     hideOverlayView(rt().window, rt().permissionView);
   }
 }
+
+// --- Mindful Pause surface (full pane) ------------------------------------
+// Opening a user-listed site first shows gupta-chrome://mindful — a
+// 10-second breathing surface over the page pane (currentChromeLayout()
+// pageBounds, so the strip, rail, and island chrome stay usable) — with two
+// choices: continue to the site, or load the redirect address configured in
+// Settings. One pause at a time per window; switching tabs or closing the
+// pending tab cancels it, and Escape dismisses without opening anything.
+
+function mindfulViewBounds() {
+  return { ...currentChromeLayout().pageBounds };
+}
+
+function ensureMindfulView() {
+  if (rt().mindfulView && !rt().mindfulView.webContents.isDestroyed()) return rt().mindfulView;
+  const owner = rt();
+  rt().mindfulView = new WebContentsView({
+    webPreferences: {
+      partition: CHROME_PARTITION,
+      preload: path.join(__dirname, 'preload.js'),
+      contextIsolation: true,
+      nodeIntegration: false,
+      sandbox: true,
+    },
+  });
+  const view = rt().mindfulView;
+  const wcId = view.webContents.id;
+  windowRuntimes.registerChromeSurface(owner, wcId);
+  view.webContents.once('destroyed', bindWindowRuntime(owner, () => {
+    windowRuntimes.unregisterChromeSurface(wcId);
+    if (rt().mindfulView === view) {
+      rt().mindfulView = null;
+      rt().mindfulViewAttached = false;
+      rt().mindfulPending = null;
+    }
+    setImmediate(() => {
+      const window = owner.window;
+      if (window && !window.isDestroyed() && window.contentView.children.includes(view)) {
+        window.contentView.removeChildView(view);
+      }
+    });
+  }));
+  view.setBackgroundColor('#00000000');
+  lockPrivilegedNavigation(view.webContents, CHROME_MINDFUL_URL);
+  installChromeShortcuts(view.webContents);
+  // Escape on the surface dismisses the pause without opening the site;
+  // the pending tab is left wherever it already is.
+  view.webContents.on('before-input-event', bindWindowRuntime(owner, (_event, input) => {
+    if (input?.key === 'Escape' && input.type === 'keyDown') cancelMindfulPause();
+  }));
+  view.webContents.loadURL(CHROME_MINDFUL_URL).catch(() => {
+    // A failed privileged load must never strand the pending tab behind a
+    // blank surface. Fail closed: the open does not proceed unattended —
+    // the pause simply disappears and the user re-navigates themselves.
+    if (rt().mindfulView === view) cancelMindfulPause();
+  });
+  // A prompt pushed before the document finished loading would be lost;
+  // replay the pending decision like the permission prompter does.
+  view.webContents.once('did-finish-load', bindWindowRuntime(owner, () => {
+    if (rt().mindfulPending && rt().mindfulPending.wcId === wcId) {
+      sendMindfulPrompt(view.webContents, rt().mindfulPending);
+    }
+  }));
+  return view;
+}
+
+function mindfulPromptPayload(pending) {
+  return {
+    host: pending.host,
+    hasRedirect: !!pending.redirectUrl,
+  };
+}
+
+function sendMindfulPrompt(webContents, pending) {
+  try {
+    webContents.send('mindful:prompt', mindfulPromptPayload(pending));
+  } catch {
+    // A destroyed view during teardown must not throw out of a broadcast.
+  }
+  // The FIRST button click keeps focus on the surface; a page keystroke is
+  // not a permission to open (same rule as the permission prompter).
+}
+
+function attachMindfulView() {
+  if (!hasLiveWindow()) return;
+  const view = ensureMindfulView();
+  view.setBounds(mindfulViewBounds());
+  view.setVisible(true);
+  showOverlayView(rt().window, view);
+  rt().mindfulViewAttached = true;
+  bumpSurfaceGeneration();
+  cancelAddressBarFocusReclaim();
+  // The surface takes the keyboard: Escape must dismiss, and a keystroke
+  // meant for a page must not start opening anything while paused.
+  view.webContents.focus();
+}
+
+function detachMindfulView() {
+  if (!rt().mindfulViewAttached) return;
+  rt().mindfulViewAttached = false;
+  if (hasLiveWindow() && rt().mindfulView) {
+    hideOverlayView(rt().window, rt().mindfulView);
+  }
+}
+
+/** Dismiss the pause without opening anything. The pending tab stays wherever
+ * it already is; freeing the surface's renderer keeps idle windows light. */
+function cancelMindfulPause() {
+  rt().mindfulPending = null;
+  detachMindfulView();
+}
+
+/** The gate itself: called from the three navigation entry points before
+ * anything loads. Returns true when the pause now owns the open. */
+function showMindfulPause(tabId, targetUrl) {
+  const decision = mindfulPause.gateDecision(settings.getSettings(), targetUrl);
+  if (!decision.gated) return false;
+  if (!hasLiveWindow()) return false;
+  // One pause at a time: a second gated open replaces the first (the old
+  // pending tab is simply left as it is).
+  rt().mindfulPending = {
+    tabId,
+    targetUrl,
+    wcId: null,
+    host: decision.host,
+    redirectUrl: decision.redirectUrl,
+  };
+  attachMindfulView();
+  // The surface may still be loading its first document; a ready one gets
+  // the prompt immediately.
+  const view = rt().mindfulView;
+  if (view && !view.webContents.isDestroyed()) {
+    const wc = view.webContents;
+    rt().mindfulPending.wcId = wc.id;
+    if (wc.getURL().startsWith(CHROME_MINDFUL_URL) && !wc.isLoading()) {
+      sendMindfulPrompt(wc, rt().mindfulPending);
+    }
+  }
+  return true;
+}
+
+/** 'continue': wake (if quiet) and load the paused URL exactly like the
+ * original navigation wanted. Never runs unattended — callers must clear
+ * mindfulPending when detaching without continuing. */
+function completeMindfulContinue(pending) {
+  const tab = tabs.get(pending.tabId);
+  if (!tab) return;
+  setActiveTab(pending.tabId);
+  if (tab.asleep) {
+    wakeTab(pending.tabId, { navigateTo: pending.targetUrl }).catch(() => {});
+    return;
+  }
+  const wc = liveContents(tab);
+  if (!wc) return;
+  queueTabNavigation(wc, {
+    isCurrent: () => tabs.get(pending.tabId) === tab && liveContents(tab) === wc,
+    run: (contents) => contents.loadURL(pending.targetUrl),
+  });
+}
+
+/** 'redirect': the same tab goes to the Settings redirect address instead.
+ * The pause's tab already sits on a blank page (tabs:create path) or a chain
+ * of listed sites (will-navigate path), so loading here is always safe. */
+function completeMindfulRedirect(pending) {
+  const tab = tabs.get(pending.tabId);
+  if (!tab) return;
+  setActiveTab(pending.tabId);
+  if (tab.asleep) {
+    wakeTab(pending.tabId, { navigateTo: pending.redirectUrl }).catch(() => {});
+    return;
+  }
+  const wc = liveContents(tab);
+  if (!wc) return;
+  queueTabNavigation(wc, {
+    isCurrent: () => tabs.get(pending.tabId) === tab && liveContents(tab) === wc,
+    run: (contents) => contents.loadURL(pending.redirectUrl),
+  });
+}
+
 
 // --- 1Password fill capsule view (fill-status.html) ---------------------
 // Same lifecycle family as the permission view above, with one deliberate
@@ -3427,8 +3700,49 @@ function refocusOverlayAfterMenu() {
   }
 }
 
+/**
+ * Show the Gupta-skinned right-click menu for a page. The overlay renderer
+ * draws it from a flat descriptor; the click closures stay here (they hold
+ * webContents references that must never cross IPC) and are looked up by id
+ * when the renderer reports the choice.
+ */
+function showPageContextMenu(tab, payload) {
+  if (!hasLiveWindow() || !payload || !Array.isArray(payload.items) || !payload.items.length) return;
+  let origin = { x: 0, y: 0 };
+  try {
+    const view = tab?.view;
+    if (view && !view.webContents.isDestroyed()) origin = view.getBounds();
+    else origin = currentTabBounds(tab);
+  } catch { /* the view can vanish between the gesture and this turn */ }
+  rt().contextMenuHandlers = payload.handlers instanceof Map ? payload.handlers : new Map();
+  const point = payload.point ?? { x: 0, y: 0 };
+  showOverlay('context-menu', {
+    purpose: {
+      // Window coordinates == overlay coordinates (the overlay spans the
+      // content area in this mode).
+      x: Math.round(origin.x + point.x),
+      y: Math.round(origin.y + point.y),
+      items: payload.items.map((item) => item.type === 'separator'
+        ? { type: 'separator' }
+        : {
+            ...item,
+            accelerator: item.accelerator ? formatAccelerator(item.accelerator) : null,
+          }),
+    },
+  });
+}
+
+function runContextMenuItem(id) {
+  const handlers = rt().contextMenuHandlers;
+  rt().contextMenuHandlers = null;
+  hideOverlay({ refocusContent: true });
+  const run = handlers?.get?.(id);
+  if (typeof run === 'function') run();
+}
+
 function showOverlay(mode, { prefill, purpose } = {}) {
   if (!hasLiveWindow() || !rt().overlayView) return;
+  if (mode !== 'switcher' && rt().mruSwitcher) cancelMruSwitcher();
   closeUblockPopup(rt().id);
   if (rt().overlayMode === 'display-share'
       && (mode !== 'display-share' || purpose?.requestId !== rt().overlayPurpose?.requestId)) {
@@ -3503,11 +3817,14 @@ function openIslandTyping(char) {
   showOverlay('panel', { prefill: char });
 }
 
+// --- Verify selection with Gupta AI (one-click context-menu fact check) ---
+
 /** How long the panel takes to retract, and the Spaces menu to fade back
  * into its mark. Keep in step with styles.css. */
 const OVERLAY_RETRACT_MS = 200;
 
 function hideOverlay({ refocusContent = true, reason = null } = {}) {
+  cancelMruSwitcher();
   resetOverlayDragState(rt());
   cancelAddressBarFocusReclaim();
   if (!rt().overlayMode) return;
@@ -3517,6 +3834,9 @@ function hideOverlay({ refocusContent = true, reason = null } = {}) {
   const closingTrigger = rt().shieldTrigger;
   rt().overlayMode = null;
   rt().overlayPurpose = null;
+  // A dismissed context menu drops its closures with it; leaving them around
+  // would keep tab webContents alive through the Map.
+  rt().contextMenuHandlers = null;
   if (closingMode === 'panel' || closingMode === 'palette') revealAddressBarTab();
   if (closingMode === 'display-share' && reason !== 'display-share-resolved') {
     displayCapturePicker?.cancel(closingPurpose?.requestId);
@@ -3603,7 +3923,7 @@ function liveUtilitySheet(runtime = rt()) {
 function broadcastStartPageUtilitySheetVisibility(runtime, visible) {
   for (const id of runtime.tabOrder) {
     const tab = tabs.get(id);
-    if (!tab?.url?.startsWith('blanc://newtab')) continue;
+    if (!tab?.url?.startsWith('gupta://newtab')) continue;
     liveContents(tab)?.send('pages:start:utility-sheet-visibility', visible === true);
   }
 }
@@ -3790,8 +4110,8 @@ function createUtilitySheet() {
 }
 
 /** Page identity, not URL spelling: each utility page is one document per
- * blanc:// host, and accepted spellings differ (typed "blanc://settings"
- * vs the menu's "blanc://settings/"). */
+ * gupta:// host, and accepted spellings differ (typed "gupta://settings"
+ * vs the menu's "gupta://settings/"). */
 function sameUtilityPage(a, b) {
   try { return new URL(a).host === new URL(b).host; } catch { return false; }
 }
@@ -3849,14 +4169,14 @@ function focusUtilitySheet(runtime, sheet) {
 }
 
 function discardUtilityImportState(runtime, { discardTabHandoff = true } = {}) {
-  if (sameUtilityPage(runtime.utilitySheetUrl, 'blanc://tab-import/')) {
+  if (sameUtilityPage(runtime.utilitySheetUrl, 'gupta://tab-import/')) {
     forgetTabImportForRuntime(runtime.id, 'cancel');
     // F45: closing Bring Your Tabs also drops a parsed Arc sidebar.
     arcImport.discard();
   }
   if (
     discardTabHandoff &&
-    sameUtilityPage(runtime.utilitySheetUrl, 'blanc://tab-handoff/') &&
+    sameUtilityPage(runtime.utilitySheetUrl, 'gupta://tab-handoff/') &&
     pendingTabHandoff?.runtimeId === runtime.id
   ) {
     pendingTabHandoff = null;
@@ -4122,7 +4442,7 @@ function normalizeAddressInput(input) {
   const scheme = trimmed.match(/^([a-zA-Z][a-zA-Z0-9+.-]*):\/\//)?.[1]?.toLowerCase();
   if (scheme) {
     // Script-executing schemes must never be navigable from the address bar.
-    if (scheme === 'http' || scheme === 'https' || scheme === 'blanc') return trimmed;
+    if (scheme === 'http' || scheme === 'https' || scheme === 'gupta') return trimmed;
     return settings.searchUrlFor(trimmed);
   }
   if (/^localhost(:\d+)?(\/|$)/.test(trimmed)) return `http://${trimmed}`;
@@ -4150,6 +4470,9 @@ function navigateTabToAddress(id, rawText) {
   const target = normalizeAddressInput(rawText);
   // A typed utility address opens the sheet, never navigates the tab.
   if (isUtilityUrl(target)) return openInternalPage(target);
+  // Mindful Pause gate: a listed site is paused here exactly like everywhere
+  // else; continuing re-runs this same pipeline with the pause's decision.
+  if (showMindfulPause(id, target)) return;
   rt().tabsWantingAddressBarFocus.delete(id);
   // A quiet tab navigates in one step: restore() and a navigation are mutually
   // exclusive, so this spends the snapshot and loads the target directly.
@@ -4342,6 +4665,10 @@ app.on('will-quit', () => {
   }
   blockingProviders?.stop();
   onePasswordBroker?.stop();
+  reminders.dispose();
+  todos.dispose();
+  alarms.dispose();
+  mcpService?.dispose();
 });
 app.on('before-quit', () => {
   forEachWindowRuntime((runtime) => {
@@ -4648,6 +4975,23 @@ function currentTabsPayload() {
     // snapshots, seeds, slot metadata, and view references stay in main.
     closed: projectEntries(runtime.closedEntries ?? []),
     tabLayout,
+    // Auto-hide state: the setting plus this window's live reveal flag. The
+    // rail and the strip chip are presentations of this payload, never owners.
+    railAutoHide: settings.getSettings().railAutoHide === true,
+    railCollapsed: railCollapsedNow(),
+    // Every layout is reachable now, so the chrome never hides its layout
+    // affordances. The field stays for the chrome payload contract.
+    tabLayoutsEnabled: true,
+    chromeAppearance: settings.getSettings().chromeAppearance,
+    chromeCustomization: {
+      glassStrength: settings.getSettings().glassStrength,
+      chromeRadius: settings.getSettings().chromeRadius,
+      chromeOpacity: settings.getSettings().chromeOpacity,
+      chromeGlow: settings.getSettings().chromeGlow,
+      chromeDensity: settings.getSettings().chromeDensity,
+    },
+    cursorStyle: settings.getSettings().cursorStyle,
+    accentColor: (settings.getSettings().accentColor || null),
     adblockEnabled: settings.getSettings().adblockEnabled,
     shieldPopover: activeShieldPopover(serialized),
     ...captureBroadcastState(serialized),
@@ -4678,6 +5022,72 @@ function broadcastTabs() {
   const payload = currentTabsPayload();
   rt().window.webContents.send('tabs:updated', payload);
   runtime.overlayView?.webContents.send('tabs:updated', payload);
+}
+
+/** Timestamp used for screenshot filenames: YYYY-MM-DD-HHmmss. */
+function screenshotStamp(date = new Date()) {
+  const p = (n) => String(Math.max(0, n)).padStart(2, '0');
+  return `${date.getFullYear()}-${p(date.getMonth() + 1)}-${p(date.getDate())}-${p(date.getHours())}${p(date.getMinutes())}${p(date.getSeconds())}`;
+}
+
+/** Built-in screenshot: capture the visible tab (or the full page when asked),
+ * write it into the OS Downloads folder and copy it onto the clipboard. The
+ * finished file is registered in the downloads store so the Transfers page /
+ * pill show it like any real download. */
+async function captureScreenshot({ fullPage = false } = {}) {
+  const tab = rt().activeTabId ? tabs.get(rt().activeTabId) : null;
+  const wc = liveContents(tab);
+  if (!wc) return false;
+  let image = null;
+  if (fullPage) {
+    try {
+      const metrics = await wc.executeJavaScript(
+        `(() => { const d = document.documentElement; return { w: Math.max(d.scrollWidth, d.clientWidth), h: Math.max(d.scrollHeight, d.clientHeight) }; })()`,
+        true,
+      );
+      if (metrics?.w > 0 && metrics?.h > 0 && wc.debugger?.isAttached?.()) {
+        const { data } = await wc.debugger.sendCommand('Page.captureScreenshot', {
+          format: 'png',
+          captureBeyondViewport: true,
+          clip: { x: 0, y: 0, width: Math.ceil(metrics.w), height: Math.ceil(metrics.h), scale: 1 },
+        });
+        image = nativeImage.createFromBuffer(Buffer.from(String(data), 'base64'));
+      }
+    } catch {
+      image = null;
+    }
+  }
+  if (!image || image.isEmpty()) {
+    try {
+      image = await wc.capturePage();
+    } catch {
+      return false;
+    }
+  }
+  if (!image || image.isEmpty()) return false;
+  const base = `Gupta-Screenshot-${screenshotStamp()}`;
+  const filePath = path.join(app.getPath('downloads'), `${base}.png`);
+  try {
+    fs.writeFileSync(filePath, image.toPNG());
+  } catch {
+    return false;
+  }
+  try {
+    clipboard.writeImage(image);
+  } catch {
+    // Clipboard can be unavailable in locked/kiosk sessions; the file stands.
+  }
+  try {
+    recordLocalFile({
+      filename: path.basename(filePath),
+      savedPath: filePath,
+      size: fs.statSync(filePath).size,
+    });
+    broadcastDownloadsActivity();
+  } catch {
+    // The artifact exists even if the list bookkeeping failed.
+  }
+  return true;
 }
 
 function broadcastDownloadsActivity() {
@@ -4712,6 +5122,9 @@ function resizeActiveView() {
   if (rt().fillStatusViewAttached && rt().fillStatusView) {
     rt().fillStatusView.setBounds(fillStatusViewBounds());
   }
+  if (rt().mindfulViewAttached && rt().mindfulView) {
+    rt().mindfulView.setBounds(mindfulViewBounds());
+  }
   const sheet = rt().utilitySheetUrl ? liveUtilitySheet() : null;
   if (sheet) sheet.view.setBounds(layout.utilityBounds);
   // The BrowserWindow renderer and native child views must move in the same
@@ -4736,6 +5149,33 @@ function previewVerticalTabsWidth(nextWidth) {
     : { verticalTabsPreferredWidth };
 }
 
+// Wake or sleep the auto-hide rail. Geometry is recomputed for every live
+// window because the page pane grows/shrinks by the rail's width; the payload
+// broadcast then teaches the chrome document which state to draw. When
+// auto-hide is off (or the layout isn't vertical) this is a no-op aside from
+// recording intent, so a later reveal after switching layouts stays coherent.
+function setRailRevealed(next) {
+  const revealed = next === true;
+  if (revealed === railRevealed) return railRevealed;
+  railRevealed = revealed;
+  if (tabLayout === 'vertical' && railAutoHideEnabled()) {
+    forEachWindowRuntime(() => resizeActiveView(), { liveOnly: true });
+    broadcastTabs();
+  }
+  return railRevealed;
+}
+
+// Persist the Auto hide chip. Main is the only writer; the settings fan-out
+// (onSettingsChanged) repaints the rail, so this returns the effective value.
+function setRailAutoHide(enabled) {
+  const next = enabled === true;
+  if (railAutoHideEnabled() === next) return next;
+  // Enabling sleeps the rail immediately: the chip lives in the strip, so the
+  // collapse animation is the user's confirmation that the toggle landed.
+  railRevealed = false;
+  return settings.setSettings({ railAutoHide: next }).railAutoHide === true;
+}
+
 function setVerticalTabsWidth(nextWidth) {
   const next = normalizeVerticalTabsWidth(nextWidth);
   // Pointer previews already moved the live geometry; this write commits the
@@ -4747,10 +5187,29 @@ function setVerticalTabsWidth(nextWidth) {
   return settings.setSettings({ verticalTabsWidth: next }).verticalTabsWidth;
 }
 
+// Visible menu labels for each tab layout. Keys are static strings so the
+// i18n-scope guard can verify every one against the catalog.
+const LAYOUT_MENU_KEYS = {
+  island: 'menu.layoutIsland',
+  vertical: 'menu.layoutVertical',
+  flyout: 'menu.layoutFlyout',
+  drawer: 'menu.layoutDrawer',
+  cards: 'menu.layoutCards',
+};
+
+// User decision: Vertical tabs is the stable layout; every other tab surface
+// is still experimental, so the picker marks it Beta instead of hiding it.
+const BETA_TAB_LAYOUTS = new Set(['island', 'flyout', 'drawer', 'cards']);
+
 function applyTabLayout(nextLayout) {
   const next = normalizeTabLayout(nextLayout);
+  // Every layout is selectable; only Vertical tabs is stable today, so the
+  // picker marks the rest Beta rather than hiding them behind a gate.
   if (next === tabLayout) return false;
   tabLayout = next;
+  // A layout switch always presents the full rail; auto-hide (when enabled)
+  // takes over again the next time the pointer leaves it.
+  railRevealed = false;
 
   forEachWindowRuntime(() => {
     // A floating overlay is tied to the old pane center. Dismiss it in the
@@ -4767,7 +5226,8 @@ function applyTabLayout(nextLayout) {
 }
 
 function setTabLayout(nextLayout) {
-  if (nextLayout !== 'island' && nextLayout !== 'vertical') return tabLayout;
+  if (!TAB_LAYOUTS.has(nextLayout)) return tabLayout;
+  if (nextLayout !== 'island') lastTabLayoutChoice = nextLayout;
   if (nextLayout === tabLayout) return tabLayout;
   // onSettingsChanged synchronously calls applyTabLayout after the validated
   // write, keeping menu, geometry, and renderer payload in one transition.
@@ -4775,7 +5235,46 @@ function setTabLayout(nextLayout) {
 }
 
 function toggleTabLayout() {
-  return setTabLayout(tabLayout === 'vertical' ? 'island' : 'vertical');
+  // User decision: the shortcut always lands on the user's chosen layout �?"
+  // never an Island detour. When the rail is ALREADY the chosen surface the
+  // chord acts on its visibility instead of dead-ending: with auto-hide on it
+  // sleeps as a 20px strip, so the shortcut wakes (or re-sleeps) the sidebar.
+  // That is the "open the tab bar" affordance the keyboard needed.
+  if (tabLayout === lastTabLayoutChoice) {
+    if (tabLayout !== 'vertical' || !railAutoHideEnabled()) return false;
+    setRailRevealed(!railRevealed);
+    return true;
+  }
+  return setTabLayout(lastTabLayoutChoice);
+}
+
+// The Island pill's own layout picker: a native radio menu listing every
+// layout, so switching never requires the Window menu or a layout that only
+// exists in Settings. Every label comes from LAYOUT_MENU_KEYS so the
+// i18n-scope guard still sees static keys. Vertical tabs is the stable
+// layout; the rest carry the Beta badge (see BETA_TAB_LAYOUTS).
+function popupTabLayoutMenu(window, point) {
+  if (!window || window.isDestroyed()) return Promise.resolve(false);
+  const t = mainI18n.t;
+  const beta = t('settings.general.betaBadge');
+  const menu = Menu.buildFromTemplate(
+    [...TAB_LAYOUTS].map((layout) => ({
+      label: escapeMenuLabel(
+        `${t(LAYOUT_MENU_KEYS[layout])}${BETA_TAB_LAYOUTS.has(layout) ? ` (${beta})` : ''}`
+      ),
+      type: 'radio',
+      checked: tabLayout === layout,
+      click: () => setTabLayout(layout),
+    }))
+  );
+  const { x, y } = popupPoint(point, window.getContentBounds());
+  return new Promise((resolve, reject) => {
+    try {
+      menu.popup({ window, x, y, callback: () => resolve(true) });
+    } catch (error) {
+      reject(error);
+    }
+  });
 }
 
 function installVerticalTabsShortcut(webContents, owner = rt()) {
@@ -4832,6 +5331,128 @@ function installGlanceShortcut(webContents, owner = rt()) {
   }));
 }
 
+// --- MRU tab switcher (Ctrl/Cmd+Shift+Tab) ---------------------------------
+// Alt-Tab held over this window's own tabs: the overlay shows the tab list in
+// activation order (most recent first), repeated Tab presses cycle backward
+// while the hold continues, and the commit timer (or Escape, blur, or a click)
+// resolves the highlighted row. Frozen list, bounded rows, no channel of its
+// own — selection rides a re-asserted overlay:show payload.
+
+const MRU_SWITCHER_ROWS = 9;
+const MRU_SWITCHER_COMMIT_MS = 1200;
+
+function mruablyAlive(runtime) {
+  return (id) => {
+    const tab = tabs.get(id);
+    return !!tab && windowRuntimes.runtimeForTab(id) === runtime && !tab.sleeping;
+  };
+}
+
+/** The full MRU projection sent with the overlay payload; rows render from
+ * the tabs broadcast the overlay already holds. */
+function mruEntries(runtime) {
+  return tabMru.buildMruOrder({
+    history: runtime.activationHistory,
+    activeId: runtime.activeTabId,
+    tabOrder: runtime.tabOrder,
+    cap: MRU_SWITCHER_ROWS + 8,
+    isAlive: mruablyAlive(runtime),
+  });
+}
+
+function openMruSwitcher() {
+  const runtime = rt();
+  if (!hasLiveWindow()) return;
+  const order = mruEntries(runtime);
+  if (order.length === 0) return;
+  // Select the previous tab first, like the OS task switcher's origin+1.
+  const index = order.length > 1 ? 1 : 0;
+  runtime.mruSwitcher = { order, index, timer: null };
+  activateMruSwitcherTimer(runtime);
+  showOverlay('switcher', { purpose: { index, ids: order } });
+}
+
+/** Advancing is user input: keep the pending commit alive across repeats but
+ * never fire while the hold continues (the timer only runs between presses). */
+function activateMruSwitcherTimer(runtime) {
+  if (!runtime.mruSwitcher) return;
+  if (runtime.mruSwitcher.timer) clearTimeout(runtime.mruSwitcher.timer);
+  runtime.mruSwitcher.timer = setTimeout(bindWindowRuntime(runtime, () => {
+    runtime.mruSwitcher?.timer && clearTimeout(runtime.mruSwitcher.timer);
+    commitMruSwitcher();
+  }), MRU_SWITCHER_COMMIT_MS);
+}
+
+function advanceMruSwitcher() {
+  const runtime = rt();
+  if (!runtime.mruSwitcher) return openMruSwitcher({ fromKeydown: true });
+  // Close tabs under the hold may have emptied the frozen prefix: rebuild.
+  const live = mruEntries(runtime);
+  runtime.mruSwitcher.order = compactMruList(runtime.mruSwitcher.order, live);
+  const liveLen = runtime.mruSwitcher.order.length;
+  if (liveLen === 0) { cancelMruSwitcherTimer(runtime); return; }
+  const next = tabMru.nextMruIndex(runtime.mruSwitcher.index, liveLen);
+  if (next == null) return;
+  runtime.mruSwitcher.index = next;
+  activateMruSwitcherTimer(runtime);
+  rt().overlayView?.webContents.send('overlay:show', {
+    mode: 'switcher',
+    prefill: null,
+    purpose: { index: next, ids: runtime.mruSwitcher.order },
+  });
+}
+
+/** Dead entries drop out without re-shuffling the survivors. */
+function compactMruList(frozen, live) {
+  return frozen.filter((id) => live.includes(id));
+}
+
+/** HOLD PATIENT: the timer only runs EXACTLY between user presses. */
+function cancelMruSwitcherTimer(runtime) {
+  const state = runtime.mruSwitcher;
+  if (!state) return;
+  if (state.timer) { clearTimeout(state.timer); state.timer = null; }
+}
+
+function cancelMruSwitcher() {
+  const runtime = rt();
+  cancelMruSwitcherTimer(runtime);
+  runtime.mruSwitcher = null;
+}
+
+function commitMruSwitcher() {
+  const runtime = rt();
+  const state = runtime.mruSwitcher;
+  if (!state) return;
+  const liveList = state.order.filter((id) => mruablyAlive(runtime)(id));
+  const index = tabMru.clampMruIndex(state.index, liveList.length);
+  cancelMruSwitcher();
+  if (index == null || !liveList[index]) return;
+  setActiveTab(liveList[index]);
+}
+
+function installMruSwitcherShortcut(webContents, owner = rt()) {
+  webContents.on('before-input-event', bindWindowRuntime(owner, (event, input) => {
+    const primary = process.platform === 'darwin'
+      ? input.meta && !input.control
+      : input.control && !input.meta;
+    // Alt-Tab feel: letting go of the modifier while the switcher is held
+    // commits the highlighted tab instead of waiting out the idle timer.
+    if (input.type === 'keyUp') {
+      if (rt().mruSwitcher && ['Control', 'Shift', 'Meta'].includes(String(input.key))) {
+        event.preventDefault();
+        commitMruSwitcher();
+      }
+      return;
+    }
+    if (input.type !== 'keyDown') return;
+    if (String(input.key) !== 'Tab' || !input.shift || !primary || input.alt) return;
+    event.preventDefault();
+    if (rt().mruSwitcher) advanceMruSwitcher();
+    else openMruSwitcher({ fromKeydown: true });
+  }));
+}
+
 function activeBrowserCommandTab(runtime) {
   const tab = tabs.get(runtime.activeTabId);
   return tab && windowRuntimes.runtimeForTab(tab.id) === runtime &&
@@ -4859,9 +5480,11 @@ const executeBrowserCommand = createBrowserCommandExecutor({
   find: openFindBar,
   reload: runtime => reloadBrowserCommandTab(runtime),
   'hard-reload': runtime => reloadBrowserCommandTab(runtime, true),
-  history: () => openInternalPage('blanc://history/'),
-  downloads: () => openInternalPage('blanc://downloads/'),
-  settings: () => openInternalPage('blanc://settings/'),
+  history: () => openInternalPage('gupta://history/'),
+  downloads: () => openInternalPage('gupta://downloads/'),
+  settings: () => openInternalPage('gupta://settings/'),
+  screenshot: () => captureScreenshot(),
+  'screenshot-full': () => captureScreenshot({ fullPage: true }),
 });
 
 // Test-only, bounded, credential-free command delivery diagnostics.
@@ -4896,6 +5519,7 @@ function installChromeShortcuts(webContents, owner = rt()) {
   });
   installVerticalTabsShortcut(webContents, owner);
   installGlanceShortcut(webContents, owner);
+  installMruSwitcherShortcut(webContents, owner);
   installOnePasswordShortcut(webContents, owner);
   // Escape dismisses a visible fill capsule no matter which surface holds
   // focus (the capsule's own document also handles Escape when focused).
@@ -5111,8 +5735,11 @@ function groupTabByName(tabId, rawName) {
   if (!tab || !name) return;
   let group = rt().groups.find((g) => g.name === name);
   if (!group) {
-    group = { id: crypto.randomUUID(), name, collapsed: false };
+    group = { id: crypto.randomUUID(), name, collapsed: false, color: groupColorForName(name) };
     rt().groups.push(group);
+  } else if (!isGroupColorId(group.color)) {
+    // Records predating group colors keep null until the user picks one.
+    group.color = cleanGroupColor(group.color);
   }
   tab.groupId = group.id;
   pruneEmptyGroups();
@@ -5125,6 +5752,18 @@ function toggleGroupCollapsed(groupId) {
   if (!group) return;
   group.collapsed = !group.collapsed;
   broadcastTabs();
+}
+
+/** "/group" palette: recolor a group. The color is display-only metadata
+ * (session + workspace persisted, renderer projection); grey groups read as
+ * uncolored. The tabs payload carries the group record whole, so one
+ * broadcast refreshes every surface. */
+function setGroupColor(groupId, color) {
+  if (!rt().groups.some((g) => g.id === groupId)) return;
+  rt().groups = rt().groups.map((g) =>
+    g.id === groupId ? { ...g, color: cleanGroupColor(color) } : g);
+  broadcastTabs();
+  scheduleMenuRebuild();
 }
 
 /** Jump to a group: activate its first tab and unfold it. */
@@ -5667,7 +6306,7 @@ function applyWorkspaceToWindow(runtime, workspace) {
     // mirror image of workspaceCapture's fix above, on the read side).
     runtime.groups = (Array.isArray(workspace.groups) ? workspace.groups : [])
       .filter((group) => group && typeof group.id === 'string' && typeof group.name === 'string')
-      .map((group) => ({ id: group.id, name: group.name, collapsed: !!group.collapsed }));
+      .map((group) => ({ id: group.id, name: group.name, collapsed: !!group.collapsed, color: cleanGroupColor(group.color) }));
 
     // 6. Drop utility/forbidden URLs and keep the parallel columns zipped —
     // exactly what releaseStartup does before creating anything.
@@ -5893,9 +6532,11 @@ initTabView({
       && settings.getSettings().adblockEnabled
       && ['epicker-ui.html', 'dom-inspector.html'].some(name => url.startsWith(`${prefix}web_accessible_resources/${name}?`));
   },
+  // Page right-click: rendered by the overlay renderer so the menu wears the
+  // app's own skin instead of the native/Chrome popup. See context-menu.js.
+  showContextMenu: (tab, payload) => showPageContextMenu(tab, payload),
   extensionContextItems: (tab, params) => {
-    const provider = blockingProviders?.forTab(tab);
-    if (!provider || provider.status().phase !== 'ready') return [];
+    const provider = blockingProviders?.forTab(tab);    if (!provider || provider.status().phase !== 'ready') return [];
     if (provider.registry.idForTab(tab) === undefined) return [];
     const projected = provider.registry.project(tab);
     const contents = liveContents(tab); const generation = tab.navEpoch; const menuFrame = params.frame || contents?.mainFrame;
@@ -5920,6 +6561,10 @@ initTabView({
   // Optional (not in tab-view's required list): active-tab main-frame and
   // same-document navigations dismiss that window's fill capsule.
   dismissFillStatusForNavigation: (owner) => fillStatusSurface?.invalidatePending(owner.id),
+  // Optional: gate page-initiated (link click, script) navigation to a
+  // mindful-pause site exactly like typed navigation. Returning true means
+  // the pause now owns that open; tab-view must preventDefault it.
+  onMindfulGateRequest: (tab, url) => showMindfulPause(tab.id, url),
   // Optional ambient-hint triggers (fill-hint.js owns all revalidation).
   onFillHintLoad: (tab) => fillHintScheduler?.notePageLoad(tab),
   onFillHintInPageNavigation: (tab) => fillHintScheduler?.noteInPageNavigation(tab),
@@ -6179,7 +6824,7 @@ function startPageViewVisible(tab) {
 
 function sendWindowStartPageVisibility(runtime) {
   for (const tab of tabs.values()) {
-    if (tab.runtimeId === runtime.id && tab.url?.startsWith('blanc://newtab')) {
+    if (tab.runtimeId === runtime.id && tab.url?.startsWith('gupta://newtab')) {
       liveContents(tab)?.send('pages:start:visibility', startPageViewVisible(tab));
     }
   }
@@ -6187,7 +6832,7 @@ function sendWindowStartPageVisibility(runtime) {
 
 function setTabViewVisible(tab, visible) {
   tab.view.setVisible(visible);
-  if (tab.url?.startsWith('blanc://newtab')) {
+  if (tab.url?.startsWith('gupta://newtab')) {
     liveContents(tab)?.send('pages:start:visibility', startPageViewVisible(tab));
   }
 }
@@ -6294,6 +6939,10 @@ function setActiveTab(id, {
 
   // Re-selecting the active tab is a no-op.
   if (id === rt().activeTabId) return;
+  // A pause belongs to the tab that triggered it: switching away abandons
+  // the decision, so the surface never lingers over an unrelated page. The
+  // pending tab is left as it is — re-navigating re-runs the gate.
+  if (rt().mindfulPending && rt().mindfulPending.tabId !== id) cancelMindfulPause();
   // A real tab switch is a surface transition: without this, switching away
   // and back during a broker await would restore every current-state
   // predicate and let the fill proceed on a tab the user left.
@@ -6320,7 +6969,7 @@ function setActiveTab(id, {
   // Find state is per-tab; a stale capsule over a different page misleads.
   // The shield popover describes one tab's site — same rule. The Spaces menu
   // describes this window, but a switch away from it is a fresh context too.
-  if (['find', 'shield', 'capture', 'spaces'].includes(rt().overlayMode)) {
+  if (['find', 'shield', 'capture', 'spaces', 'switcher'].includes(rt().overlayMode)) {
     hideOverlay({ refocusContent: false });
   }
 
@@ -6597,7 +7246,7 @@ function reopenGroupEntry(entry) {
   const runtime = rt();
   let group = runtime.groups.find((g) => g.name === entry.group.name);
   if (!group) {
-    group = { id: entry.group.id, name: entry.group.name, collapsed: !!entry.group.collapsed };
+    group = { id: entry.group.id, name: entry.group.name, collapsed: !!entry.group.collapsed, color: cleanGroupColor(entry.group.color) };
     runtime.groups.splice(Math.min(entry.group.index, runtime.groups.length), 0, group);
   }
   const ids = entry.tabs.map((member) => {
@@ -6675,6 +7324,8 @@ function closeTab(id) {
   // evidence the tier check reads (§5.1b).
   const promptPending = permissionPendingTabIds().has(id);
   cancelPermissionPromptsForTab(id);
+  // Closing the paused tab abandons the pause with it.
+  if (rt().mindfulPending?.tabId === id) cancelMindfulPause();
 
   const closedIndex = rt().tabOrder.indexOf(id);
   let parked = false;
@@ -6849,6 +7500,34 @@ function closeOtherTabsInWindow(keepId) {
  * load or crashed-overlay recreate, silently grouping the active tab. */
 function beginNewGroup(tabId) {
   showOverlay('panel', { prefill: '/group ', purpose: { beginGroupTabId: tabId } });
+}
+
+/** A pill dot dragged onto another dot: open the same group vocabulary as the
+ * tab context menu at the drop point. Both ids are re-validated as live tabs
+ * of THIS window; the point is the trusted chrome strip's window-relative
+ * coordinates (it already acts on arbitrary tab ids through browserAPI). */
+function groupDropMenuHandle() {
+  return (_e, { sourceId, targetId, point } = {}) => {
+    const owner = rt();
+    if (!owner.window || owner.window.isDestroyed() || owner.closing) return;
+    const resolve = (rawId) => tabs.has(rawId) ? rawId : (tabs.has(Number(rawId)) ? Number(rawId) : null);
+    const srcId = resolve(sourceId);
+    const dstId = resolve(targetId);
+    if (srcId == null || dstId == null || srcId === dstId) return;
+    if (windowRuntimes.runtimeForTab(srcId) !== owner || windowRuntimes.runtimeForTab(dstId) !== owner) return;
+    const source = tabs.get(srcId);
+    if (source.private !== tabs.get(dstId)?.private) return; // never mix private/open scopes
+    if (Number.isNaN(Number(point?.x)) || Number.isNaN(Number(point?.y))) return;
+    popupDropGroupMenu(
+      { window: owner.window, actions: menuContextActions(owner), t: mainI18n.t },
+      {
+        source: { id: srcId, groupId: source.groupId ?? null },
+        target: { id: dstId, groupId: tabs.get(dstId).groupId ?? null },
+        groups: owner.groups.map((g) => ({ id: g.id, name: g.name, color: cleanGroupColor(g.color) })),
+        point: { x: Number(point.x), y: Number(point.y) },
+      },
+    );
+  };
 }
 
 function reopenEntry(entry) {
@@ -7043,12 +7722,34 @@ function openInternalPage(url) {
   }
 }
 
+/** Choose a local PDF in a native dialog and open it in the in-app annotator.
+ *  Only an opaque id reaches the renderer; main owns the bytes and the path. */
+async function openPdfFromDialog() {
+  const picked = await pdfDocuments.openDialog({
+    parent: hasLiveWindow() ? rt().window : undefined,
+    title: mainI18n.t('menu.openPdf'),
+  });
+  if (picked.cancelled || !picked.ok) return;
+  openInternalPage(`gupta://pdf/?id=${encodeURIComponent(picked.id)}`);
+}
+
+/** Choose a local image and open it in the in-app editor. Only an opaque id
+ *  and a display name reach the renderer; main owns the bytes and the path. */
+async function openImageFromDialog() {
+  const picked = await imageDocuments.openDialog({
+    parent: hasLiveWindow() ? rt().window : undefined,
+    title: mainI18n.t('menu.openImage'),
+  });
+  if (picked.cancelled || !picked.ok) return;
+  const document = imageDocuments.read(picked.id);
+  openInternalPage(`gupta://image/?id=${encodeURIComponent(picked.id)}&name=${encodeURIComponent(document?.name ?? 'image')}`);
+}
+
 // The ONLY place a Settings section name becomes a URL fragment. Allowlisted,
-// never interpolated from renderer text (blanc://settings/ is privileged).
+// never interpolated from renderer text (gupta://settings/ is privileged).
 // Used by the chrome's tabs:open-page and by the start page's moving-in checklist.
 const SETTINGS_SECTION_FRAGMENTS = Object.freeze({
   blocking: '#group-privacy',
-  patron: '#group-patron',
   sync: '#group-sync',
   onepassword: '#onePasswordSettings',
 });
@@ -7056,7 +7757,7 @@ function openSettingsSection(section) {
   const fragment = Object.prototype.hasOwnProperty.call(SETTINGS_SECTION_FRAGMENTS, section)
     ? SETTINGS_SECTION_FRAGMENTS[section]
     : '';
-  openInternalPage(`blanc://settings/${fragment}`);
+  openInternalPage(`gupta://settings/${fragment}`);
 }
 
 function toggleBookmarkForActiveTab() {
@@ -7161,6 +7862,29 @@ function openFindBar() {
   showOverlay('find');
 }
 
+/** Run the pill's eyedropper or font identifier on the active tab. The page
+ * half owns the crosshair and tooltip and resolves with the picked string; main
+ * writes it to the clipboard, so the page never needs clipboard access and the
+ * value cannot be rewritten by page script on its way back. */
+async function inspectActivePage(mode) {
+  const tab = tabs.get(rt().activeTabId);
+  if (!tab || !isInspectablePage(tab.url)) return;
+  if (tab.asleep && !(await wakeTab(tab.id))) return;
+  const contents = liveContents(tab);
+  if (!contents || contents.isDestroyed()) return;
+  let picked;
+  try {
+    picked = await contents.executeJavaScriptInIsolatedWorld(
+      PAGE_INSPECTOR_WORLD_ID,
+      [{ code: buildPageInspectorSource(mode) }]
+    );
+  } catch {
+    return;
+  }
+  if (!picked || typeof picked.value !== 'string' || !picked.value) return;
+  clipboard.writeText(picked.value);
+}
+
 /** ⌘L opens the expanded island and closes it again. Both expanded states share
  * the pill's anchor, so it doesn't matter which one is up — either way the
  * island is open and the shortcut should put it away. The find capsule is a
@@ -7256,6 +7980,9 @@ function isTrustedChromeSender(event) {
       : null,
     rt().fillStatusView && !rt().fillStatusView.webContents.isDestroyed()
       ? { webContents: rt().fillStatusView.webContents, url: CHROME_FILL_STATUS_URL }
+      : null,
+    rt().mindfulView && !rt().mindfulView.webContents.isDestroyed()
+      ? { webContents: rt().mindfulView.webContents, url: CHROME_MINDFUL_URL }
       : null,
   ]);
 }
@@ -7502,6 +8229,14 @@ function registerIpcHandlers() {
   darkWebsites.install();
   chromeHandle('tabs:create', (_e, url, opts) => {
     const isPrivate = !!opts?.private;
+    // Mindful Pause: a listed URL births the paused tab on a blank page and
+    // the breathing surface owns the open; continuing loads the real target.
+    if (url && showMindfulPause(null, url)) {
+      const id = createTab(isPrivate ? PRIVATE_NEW_TAB_URL : newTabUrl(), { private: isPrivate });
+      rt().mindfulPending.tabId = id;
+      setActiveTab(id, { focusAddress: false });
+      return id;
+    }
     // A plain new tab is deliberately ungrouped — createTab defaults groupId
     // to null and we intentionally don't pass one. Only window.open/context-
     // menu children inherit the opener's group (see CLAUDE.md → Tab groups);
@@ -7549,12 +8284,16 @@ function registerIpcHandlers() {
     // The renderer may still be showing completions returned by the previous
     // default after Settings or Profile Sync changes it. Treat its provider id
     // as display metadata only: submission always honors the current default.
-    const engine = settings.currentSearchEngine();
-    const target = engine.url(query.trim());
+    // The selected search place wins over the completions' engine label: a
+    // chosen site (Reddit, Quora, YouTube, Wikipedia) receives the query
+    // through its own search. The same searchUrlFor() path the address bar
+    // uses, so the two can't drift.
+    const place = settings.currentSearchPlace();
+    const target = place.url(query.trim());
     rt().tabsWantingAddressBarFocus.delete(id);
     if (testSearchNavigationCapture) {
       testSearchSubmission = {
-        engine: engine.id,
+        engine: place.id,
         query: query.trim(),
         url: target,
       };
@@ -7599,6 +8338,7 @@ function registerIpcHandlers() {
   chromeHandle('tabs:group-by-name', (_e, id, name) => groupTabByName(id, name));
   chromeHandle('tabs:toggle-group-collapsed', (_e, groupId) => toggleGroupCollapsed(groupId));
   chromeHandle('tabs:focus-group', (_e, groupId) => focusGroup(groupId));
+  chromeHandle('tabs:drop-group-menu', groupDropMenuHandle());
   chromeHandle('tabs:close-group', (_e, groupId) => closeGroup(groupId));
   chromeHandle('tabs:toggle-bookmark', () => toggleBookmarkForActiveTab());
   chromeHandle('tabs:save-favorite', (_e, folder) => saveActiveTabAsFavorite(folder));
@@ -7607,8 +8347,8 @@ function registerIpcHandlers() {
   chromeHandle('tabs:duplicate', (_e, id) => duplicateTab(id));
   chromeHandle('tabs:open-page', (_e, name, section) => {
     if (name === 'settings') return openSettingsSection(section);
-    if (['bookmarks', 'history', 'downloads', 'tab-import'].includes(name)) {
-      openInternalPage(`blanc://${name}/`);
+    if (['bookmarks', 'history', 'downloads', 'tab-import', 'reminders', 'calculator', 'todos', 'alarms', 'worldclock', 'weather'].includes(name)) {
+      openInternalPage(`gupta://${name}/`);
     }
   });
   chromeHandle('tabs:get-all', () => ({
@@ -7618,6 +8358,17 @@ function registerIpcHandlers() {
     groups: rt().groups,
     closed: projectEntries(rt().closedEntries ?? []),
     tabLayout,
+    tabLayoutsEnabled: true,
+    chromeAppearance: settings.getSettings().chromeAppearance,
+    chromeCustomization: {
+      glassStrength: settings.getSettings().glassStrength,
+      chromeRadius: settings.getSettings().chromeRadius,
+      chromeOpacity: settings.getSettings().chromeOpacity,
+      chromeGlow: settings.getSettings().chromeGlow,
+      chromeDensity: settings.getSettings().chromeDensity,
+    },
+    cursorStyle: settings.getSettings().cursorStyle,
+    accentColor: (settings.getSettings().accentColor || null),
     ...verticalTabsMetrics(),
   }));
   chromeHandle('tabs:find', (_e, id, query, options) => {
@@ -7664,6 +8415,52 @@ function registerIpcHandlers() {
   // The pill's own keydown, when the pill holds keyboard focus.
   chromeOn('chrome:open-island-typing', (_e, char) => openIslandTyping(char));
   chromeOn('chrome:open-find', () => showOverlay('find'));
+  chromeOn('chrome:pick-page-color', () => { inspectActivePage('color').catch(() => {}); });
+  chromeOn('chrome:identify-page-font', () => { inspectActivePage('font').catch(() => {}); });
+  // Top-right bot button: a small quick-ask popup. Same control re-clicked
+  // toggles shut, like the shield popover.
+  chromeOn('chrome:open-assistant', () => {
+    if (rt().overlayMode === 'assistant') return hideOverlay({ refocusContent: false });
+    showOverlay('assistant');
+  });
+  chromeHandle('assistant:ask', async (_e, question) => assistant.answerQuestion(question));
+  chromeOn('chrome:open-media', () => {
+    if (rt().overlayMode === 'media') return hideOverlay({ refocusContent: false });
+    showOverlay('media');
+  });
+  chromeOn('chrome:open-image', () => { void openImageFromDialog(); });
+  chromeHandle('media:state', async () => {
+    const tab = tabs.get(rt().activeTabId);
+    const contents = tab && liveContents(tab);
+    if (!contents) return { ...mediaControls.EMPTY_MEDIA_STATE };
+    try {
+      const raw = await contents.executeJavaScript(mediaControls.MEDIA_PROBE, true);
+      return mediaControls.normalizeMediaState(raw);
+    } catch {
+      return { ...mediaControls.EMPTY_MEDIA_STATE };
+    }
+  });
+  chromeHandle('media:control', async (_e, action, seconds) => {
+    const tab = tabs.get(rt().activeTabId);
+    const contents = tab && liveContents(tab);
+    if (!contents) return false;
+    try {
+      return !!(await contents.executeJavaScript(mediaControls.controlExpression(action, seconds), true));
+    } catch {
+      return false;
+    }
+  });
+  chromeOn('chrome:open-external', (_e, url) => {
+    if (typeof url !== 'string') return;
+    let parsed;
+    try {
+      parsed = new URL(url);
+    } catch {
+      return;
+    }
+    if (parsed.protocol !== 'http:' && parsed.protocol !== 'https:') return;
+    shell.openExternal(url);
+  });
   chromeOn('chrome:open-shield', (_e, anchor) => {
     const trigger = anchor?.trigger === 'insecure' ? 'insecure' : 'shield';
     closeUblockPopup(rt().id);
@@ -7737,6 +8534,22 @@ function registerIpcHandlers() {
     hideOverlay({ refocusContent: false });
     focusCaptureSurface(surfaceId);
   });
+  // The QR sheet re-publishes the active page's address for a phone camera.
+  // Only a committed http(s) page qualifies: app surfaces and chrome:// have
+  // nothing a phone could usefully open here.
+  chromeHandle('chrome:show-qr', (event) => {
+    if (event.sender !== rt().window?.webContents) return false;
+    const tab = rt().activeTabId ? tabs.get(rt().activeTabId) : null;
+    const url = tab ? (liveContents(tab)?.getURL?.() ?? tab.url) : null;
+    try {
+      const scheme = new URL(url).protocol;
+      if (scheme !== 'http:' && scheme !== 'https:') return false;
+    } catch {
+      return false;
+    }
+    showUtilityPage(`gupta://qr/?url=${encodeURIComponent(url)}`);
+    return true;
+  });
   chromeHandle('chrome:open-main-menu', (event, point) => {
     // The rich preload is shared with the overlay, but the visible platform
     // menu button exists only in the strip document. Keep this entry point as
@@ -7744,14 +8557,27 @@ function registerIpcHandlers() {
     if (event.sender !== rt().window?.webContents) return false;
     return popupPlatformMainMenu({ Menu, window: rt().window, point });
   });
+  chromeHandle('chrome:open-layout-menu', (event, point) => {
+    // The layout picker lives in the strip pill only; the rich preload is
+    // shared with the overlay, so keep the entry point as narrow as the UI.
+    if (event.sender !== rt().window?.webContents) return false;
+    return popupTabLayoutMenu(rt().window, point);
+  });
   chromeHandle('chrome:set-tab-layout', (_e, layout) => setTabLayout(layout));
   chromeOn('chrome:preview-vertical-tabs-width', (_e, width) =>
     previewVerticalTabsWidth(width));
   chromeHandle('chrome:set-vertical-tabs-width', (_e, width) =>
     setVerticalTabsWidth(width));
+  // Auto-hide rail: reveal is a transient pointer/focus signal (send), while
+  // the chip's preference is persisted (invoke, returns the effective value).
+  chromeOn('chrome:set-rail-revealed', (_e, revealed) => setRailRevealed(revealed));
+  chromeHandle('chrome:set-rail-auto-hide', (_e, enabled) => setRailAutoHide(enabled));
   chromeOn('chrome:resize-glance', (_e, point) => resizeGlanceAt(point));
   chromeHandle('chrome:reset-glance', () => resetGlanceRatio());
   chromeOn('overlay:close', (_e, reason) => hideOverlay({ reason }));
+  // A choice in the HTML context menu. The id was minted by context-menu.js
+  // and its closure lives on this runtime; the renderer never sees the action.
+  chromeOn('overlay:context-action', (_e, id) => runContextMenuItem(id));
   // The overlay has drawn the expanding panel exactly over the resting pill.
   // Only now may the strip hide the pill: the two are separate views painting
   // on their own schedules, and hiding it any earlier left nothing on screen
@@ -7774,15 +8600,12 @@ function registerIpcHandlers() {
     chromeHandle('chrome:onepassword-fill', () => fillLoginFromOnePassword());
   }
 
-  // Named Workspaces. Per the locked spec, Patron only ever ADDS: list/open/
-  // rename/remove stay fully usable on a lapsed Patron (it's the user's own
-  // data), so save-as and create-blank are the ONLY handlers that re-check
-  // entitlement. Open and create accept only a main-issued decision token
-  // or the non-destructive new-window alternative. chromeHandle makes rt() and
-  // namedWorkspaces' ambient local-profile context resolve to the REQUESTING
-  // window/profile rather than whichever window last ran — a raw
-  // ipcMain.handle would silently read/write the wrong profile's
-  // workspaces.json.
+  // Named Workspaces. Spaces are free for everyone: list/open/rename/remove,
+  // save-as and create-blank are all fully usable, and switching spaces is
+  // never refused for a limit. chromeHandle makes rt() and namedWorkspaces'
+  // ambient local-profile context resolve to the REQUESTING window/profile
+  // rather than whichever window last ran — a raw ipcMain.handle would
+  // silently read/write the wrong profile's workspaces.json.
   chromeOn('chrome:workspaces-cancel', () => workspaceController.cancel(rt()));
   chromeHandle('chrome:workspaces-list', () => workspacesProjection());
   chromeHandle('chrome:workspaces-save-as', (_e, name, identity) => {
@@ -8009,7 +8832,7 @@ function tabMenuItems(owner = rt()) {
     try {
       domain = new URL(tab.url).hostname || tab.url;
     } catch {
-      /* not a parseable URL (blank tab, blanc:// page) — show it as-is */
+      /* not a parseable URL (blank tab, gupta:// page) — show it as-is */
     }
     const label = `${tab.title || mainI18n.t('tab.untitled')} — ${domain}${group ? ` (${group.name})` : ''}`;
     return {
@@ -8068,7 +8891,7 @@ function formatAccelerator(accelerator) {
   return [...mods, label].join('');
 }
 
-/** Rows for blanc://shortcuts/, read from the LIVE application menu so the
+/** Rows for gupta://shortcuts/, read from the LIVE application menu so the
  * page can never drift from the real bindings, plus static extras for the
  * island's non-menu keys. Hidden items (silent aliases like ⌘=) are
  * skipped; the nine ⌘1–9 items collapse into one row. */
@@ -8136,11 +8959,10 @@ const SLASH_COMMANDS = [
   ['/dark-site', 'slash.darkSite.hint'],
   ['/1password', 'slash.1password.hint'],
   ['/theme [system|light|dark]', 'slash.theme.doc'],
-  ['/patron', 'slash.patron.hint'],
   ['/space', 'slash.space.hint'],
 ];
 
-// A hand-picked subset of the full inventory (blanc://shortcuts/, via
+// A hand-picked subset of the full inventory (gupta://shortcuts/, via
 // listShortcuts()) for a quick reference right in the Help menu — not
 // exhaustive by design, "Show All Shortcuts…" links to the rest.
 // This chord is deliberately macOS-only: Ctrl+Alt is AltGr on international
@@ -8156,6 +8978,8 @@ const COMMON_KEYSTROKES = [
   ['menu.newPrivateTab', 'CmdOrCtrl+Shift+N'],
   ['menu.closeTab', 'CmdOrCtrl+W'],
   ['menu.reopenClosedTab', 'CmdOrCtrl+Shift+T'],
+  ['menu.screenshot', 'CmdOrCtrl+Shift+S'],
+  ['menu.screenshotFullPage', 'CmdOrCtrl+Shift+Alt+S'],
   ['menu.searchCommands', 'CmdOrCtrl+L'],
   ['menu.findInPage', 'CmdOrCtrl+F'],
   ...(ONE_PASSWORD_ACCELERATOR
@@ -8244,6 +9068,13 @@ function buildMenuForRuntime(runtime) {
         command('new-tab'),
         command('new-private-tab'),
         command('close-tab'),
+        { label: t('menu.openPdf'), click: bound(() => void openPdfFromDialog()) },
+        { label: t('menu.openImage'), click: bound(() => void openImageFromDialog()) },
+        { label: t('menu.calculator'), click: bound(() => openInternalPage('gupta://calculator/')) },
+    { label: t('menu.todos'), click: bound(() => openInternalPage('gupta://todos/')) },
+    { label: t('menu.alarms'), click: bound(() => openInternalPage('gupta://alarms/')) },
+    { label: t('menu.worldClock'), click: bound(() => openInternalPage('gupta://worldclock/')) },
+    { label: t('menu.weather'), click: bound(() => openInternalPage('gupta://weather/')) },
         {
           ...command('reopen-tab'),
           enabled: (runtime.closedEntries?.length ?? 0) > 0,
@@ -8263,7 +9094,7 @@ function buildMenuForRuntime(runtime) {
       label: t('menu.profiles'),
       submenu: [
         { label: t('menu.newProfileWindow'), click: bound(() => openNewProfileWindow()) },
-        { label: t('menu.manageProfiles'), click: bound(() => openInternalPage('blanc://settings/#group-profiles')) },
+        { label: t('menu.manageProfiles'), click: bound(() => openInternalPage('gupta://settings/#group-profiles')) },
         { type: 'separator' },
         ...profileItems,
       ],
@@ -8335,20 +9166,12 @@ function buildMenuForRuntime(runtime) {
         },
         {
           label: t('menu.tabLayout'),
-          submenu: [
-            {
-              label: t('menu.layoutIsland'),
-              type: 'radio',
-              checked: tabLayout === 'island',
-              click: bound(() => setTabLayout('island')),
-            },
-            {
-              label: t('menu.layoutVertical'),
-              type: 'radio',
-              checked: tabLayout === 'vertical',
-              click: bound(() => setTabLayout('vertical')),
-            },
-          ],
+          submenu: [...TAB_LAYOUTS].map((layout) => ({
+            label: t(LAYOUT_MENU_KEYS[layout] ?? 'menu.layoutTab_island'),
+            type: 'radio',
+            checked: tabLayout === layout,
+            click: bound(() => setTabLayout(layout)),
+          })),
         },
         {
           id: 'toggle-glance',
@@ -8357,6 +9180,9 @@ function buildMenuForRuntime(runtime) {
           enabled: !!activeGlanceTab() || rt().tabOrder.length > 1,
           click: bound(toggleGlance),
         },
+        { type: 'separator' },
+        { label: t('menu.screenshot'), accelerator: 'CmdOrCtrl+Shift+S', click: bound(() => captureScreenshot()) },
+        { label: t('menu.screenshotFullPage'), accelerator: 'CmdOrCtrl+Shift+Alt+S', click: bound(() => captureScreenshot({ fullPage: true })) },
         { type: 'separator' },
         { role: 'toggleDevTools', label: t('menu.toggleDevTools') },
       ],
@@ -8387,6 +9213,8 @@ function buildMenuForRuntime(runtime) {
         { type: 'separator' },
         {
           label: t('tabMenu.newGroup'),
+          // Ctrl/Cmd+G: the same "New Group…" handoff as the context menu.
+          accelerator: 'CmdOrCtrl+G',
           enabled: !!rt().activeTabId,
           click: bound(() => { if (hasLiveWindow()) { rt().window.focus(); showOverlay('palette', { prefill: '/group ' }); } }),
         },
@@ -8420,7 +9248,7 @@ function buildMenuForRuntime(runtime) {
         {
           label: t(tabs.get(rt().activeTabId)?.bookmarked ? 'tabMenu.removeFavorite' : 'menu.addFavorite'),
           accelerator: 'CmdOrCtrl+D',
-          // Same guard as toggleBookmarkForActiveTab itself — blanc://
+          // Same guard as toggleBookmarkForActiveTab itself — gupta://
           // pages and blank tabs can't be favorited, so don't offer to.
           enabled: /^https?:\/\//.test(tabs.get(rt().activeTabId)?.url ?? ''),
           click: bound(toggleBookmarkForActiveTab),
@@ -8438,7 +9266,7 @@ function buildMenuForRuntime(runtime) {
         // Only divide the favorites list from Show Favorites when there ARE
         // favorites — otherwise the two separators would collapse into one gap.
         ...(favItems.length ? [{ type: 'separator' }] : []),
-        { label: t('menu.showFavorites'), accelerator: isMac ? 'Cmd+Alt+B' : 'Ctrl+Shift+O', click: bound(() => openInternalPage('blanc://bookmarks/')) },
+        { label: t('menu.showFavorites'), accelerator: isMac ? 'Cmd+Alt+B' : 'Ctrl+Shift+O', click: bound(() => openInternalPage('gupta://bookmarks/')) },
         command('history'),
       ],
     },
@@ -8460,7 +9288,7 @@ function buildMenuForRuntime(runtime) {
             ...COMMON_KEYSTROKES.map(([key, accelerator]) => ({ label: mn(`${t(key)} — ${formatAccelerator(accelerator)}`) })),
             { label: `${t('menu.tabOrGroupRange')} — ${formatAccelerator('CmdOrCtrl+1')}–9` },
             { type: 'separator' },
-            { label: t('menu.showAllShortcuts'), accelerator: 'CmdOrCtrl+/', click: bound(() => openInternalPage('blanc://shortcuts/')) },
+            { label: t('menu.showAllShortcuts'), accelerator: 'CmdOrCtrl+/', click: bound(() => openInternalPage('gupta://shortcuts/')) },
           ],
         },
         ...(isMac ? [] : [
@@ -8484,7 +9312,8 @@ function tabContextData(tab, owner) {
       asleep: !!tab.asleep, bookmarked: !!tab.bookmarked,
       groupId: tab.groupId ?? null, capturing: !!tab.capturing,
     },
-    groups: owner.groups.map((g) => ({ id: g.id, name: g.name })),
+    groups: owner.groups.map((g) => ({ id: g.id, name: g.name, color: cleanGroupColor(g.color) })),
+    groupColorIds: GROUP_COLOR_IDS,
     activeTabId: owner.activeTabId,
     canCloseOthers: closableTabIds({ tabOrder: owner.tabOrder, tabsById: tabs, keepId: tab.id }).length > 0,
     canMoveToNewWindow: owner.tabOrder.length > 1,
@@ -8510,6 +9339,7 @@ function menuContextActions(owner) {
     toggleMute: b((id) => toggleTabMuted(id)),
     toggleFavorite: b((id) => toggleBookmarkForTab(id)),
     setGroup: b((id, gid) => setTabGroup(id, gid)),
+    setGroupColor: b((_tabId, groupId, color) => setGroupColor(groupId, color)),
     beginNewGroup: b((id) => beginNewGroup(id)),
     // Mirrors the row's glance chip: once the pane actually opens, dismiss the
     // panel so it isn't left floating over the fresh Glance split (a quiet tab
@@ -8530,9 +9360,10 @@ function createMainWindow(runtime = primaryRuntime, options = {}) {
 }
 
 function profileWindowTitle(profile) {
+  const appName = app.getName();
   return profile?.id === DEFAULT_PROFILE_ID
-    ? 'Blanc'
-    : `${profile?.name ?? mainI18n.t('profile.unnamed')} — Blanc`;
+    ? appName
+    : `${profile?.name ?? mainI18n.t('profile.unnamed')} — ${appName}`;
 }
 
 function createMainWindowForRuntime(runtime, { ensureStartTab = false } = {}) {
@@ -8543,7 +9374,7 @@ function createMainWindowForRuntime(runtime, { ensureStartTab = false } = {}) {
   installProfileSessionPolicies(runtime.profileId);
   const localProfile = localProfiles.getLocalProfile(runtime.profileId);
   // Packaged Windows builds inherit the multi-resolution icon embedded in
-  // Blanc.exe. Unpackaged development needs the same icon supplied explicitly
+  // Gupta.exe. Unpackaged development needs the same icon supplied explicitly
   // because its executable is Electron.exe.
   const windowIcon = windowsDevelopmentIconPath({ app });
   const newWindow = new BrowserWindow({
@@ -9325,7 +10156,7 @@ function windowRuntimeSnapshots() {
       const tab = tabs.get(id);
       return tab ? { id, url: tab.url, private: !!tab.private } : null;
     }).filter(Boolean),
-    groups: runtime.groups.map(({ id, name, collapsed }) => ({ id, name, collapsed })),
+    groups: runtime.groups.map(({ id, name, collapsed, color }) => ({ id, name, collapsed, color: cleanGroupColor(color) })),
     attached: !!runtime.window && !runtime.window.isDestroyed(),
   }));
 }
@@ -9442,6 +10273,7 @@ let lastDarkWebsitesKey = null;
 let displayCaptureRegistry = null;
 let displayCaptureBroker = null;
 let displayCapturePicker = null;
+let mcpService = null;
 let displayCaptureHelperWindow = null; // hidden BrowserWindow; released on the last visible close
 
 app.whenReady().then(bindWindowRuntime(primaryRuntime, async () => {
@@ -9450,6 +10282,48 @@ app.whenReady().then(bindWindowRuntime(primaryRuntime, async () => {
   // handler, and it must not start Blanc on that instance's profile (#724).
   if (!ownsInstanceLock) return;
   mainI18n.init();
+  mcpService = createMcpService({
+    listTabs: () => serializeTabs().map(({ id, title, url }) => ({ id, title, url })),
+    activeTabId: () => rt().activeTabId,
+    getTab: (id) => {
+      const tab = tabs.get(id);
+      return tab ? { id: tab.id, title: tab.title, url: tab.url } : null;
+    },
+    activateTab: (id) => {
+      if (!tabs.has(id)) return false;
+      activateTabFromRail(id);
+      return true;
+    },
+    createTab: (url) => createTab(url) ?? null,
+    closeTab: (id) => {
+      if (!tabs.has(id)) return false;
+      closeTab(id);
+      return true;
+    },
+    navigateTab: (id, url) => {
+      const contents = liveContents(tabs.get(id));
+      if (!contents) return null;
+      contents.loadURL(url).catch(() => {});
+      return id;
+    },
+    runInTab: async (id, script) => {
+      const contents = liveContents(tabs.get(id));
+      if (!contents) throw new Error('Tab is unavailable.');
+      return contents.executeJavaScript(script, true);
+    },
+    captureTab: async (id) => {
+      const contents = liveContents(tabs.get(id));
+      if (!contents) return null;
+      const image = await contents.capturePage();
+      return image.toPNG().toString('base64');
+    },
+  });
+  mcpService.apply(settings.getSettings());
+  // Reminders restore their due-time timer from reminders.json; anything that
+  // came due while Blanc was closed is surfaced once at startup.
+  reminders.init({ i18n: mainI18n });
+  todos.init({ i18n: mainI18n });
+  alarms.init({ i18n: mainI18n });
   // Remove a badge left by an older build and keep the app-global native badge
   // empty if a service worker writes it. Page scripts are neutralized before
   // they run by the frame-only preload installed below.
@@ -10028,6 +10902,18 @@ app.whenReady().then(bindWindowRuntime(primaryRuntime, async () => {
     }
   });
 
+  // The mindful surface's two well-formed buttons (browserAPI.mindfulRespond).
+  chromeOn('mindful:respond', (_e, { action }) => {
+    const sender = rt(); // the sender's runtime, established by chromeOn
+    const pending = sender.mindfulPending;
+    if (!pending) return; // answered twice, cancelled, or the wrong window
+    sender.mindfulPending = null;
+    detachMindfulView();
+    if (action === 'continue') completeMindfulContinue(pending);
+    else if (action === 'redirect') completeMindfulRedirect(pending);
+    // An unknown action dismisses without opening anything (fail closed).
+  });
+
   // downloads.js invokes this from its own session/DownloadItem listeners —
   // a native event boundary main.js doesn't control — so the callback must
   // rebind the runtime itself rather than rely on setupDownloads' call site.
@@ -10066,13 +10952,10 @@ app.whenReady().then(bindWindowRuntime(primaryRuntime, async () => {
         searchSuggestions: current.searchSuggestions,
         usagePing: current.usagePing,
       },
-      // Drives the start page's Patron callout. Broadcast on every
-      // settings change (below), and setPatron() fires those listeners, so
-      // an activation mid-session hides the callout without a reload.
-      patronActive: settings.isPatronActive(),
-      // A closed Patron pill stays away for 90 days on this device.
-      patronCalloutSnoozedUntil: patronCalloutSnoozedUntil(current.patronCalloutDismissedAt, Date.now()),
       dynamicWallpaperEnabled: settings.isDynamicWallpaperEnabled(),
+      wallpaperMode: settings.newtabWallpaperMode(),
+      wallpaperStill: settings.newtabWallpaperStill(),
+      clockFont: settings.newtabClockFont(),
       // Start-page moving-in checklist. Shared across tabs; the send sites
       // apply the per-tab profile/private guard.
       migrationChecklist: migrationChecklistState({
@@ -10087,14 +10970,18 @@ app.whenReady().then(bindWindowRuntime(primaryRuntime, async () => {
   const broadcastStartPageStatus = () => {
     const status = startPageStatus();
     for (const runtime of windowRuntimes.all()) {
-      if (sameUtilityPage(runtime.utilitySheetUrl, 'blanc://settings/')) {
+      if (sameUtilityPage(runtime.utilitySheetUrl, 'gupta://settings/')) {
         liveUtilitySheet(runtime)?.wc.send('pages:settings:appearance', {
           newtabDynamicWallpaper: settings.getSettings().newtabDynamicWallpaper,
+          wallpaperMode: settings.newtabWallpaperMode(),
+          wallpaperStill: settings.newtabWallpaperStill(),
+          clockFont: settings.newtabClockFont(),
         });
+        liveUtilitySheet(runtime)?.wc.send('pages:cursor:style', settings.getSettings().cursorStyle);
       }
     }
     for (const tab of tabs.values()) {
-      if (!tab.url?.startsWith('blanc://newtab')) continue;
+      if (!tab.url?.startsWith('gupta://newtab')) continue;
       liveContents(tab)?.send('pages:start:status', {
         ...status,
         migrationChecklist: migrationChecklistForTab(
@@ -10121,6 +11008,8 @@ app.whenReady().then(bindWindowRuntime(primaryRuntime, async () => {
       open: (tool) => openUblockTool(tool),
     },
     sessions: browsingSessions,
+    pdfDocuments,
+    imageDocuments,
     developmentBrandMarkPath,
     developmentDockIconPath,
     developmentDarkDockIconPath,
@@ -10153,13 +11042,18 @@ app.whenReady().then(bindWindowRuntime(primaryRuntime, async () => {
       },
     },
     errorPage: { continueUnsafe: continueUnsafeForSender },
+    mcp: {
+      status: () => mcpService?.status() ?? null,
+      revokeClients: () => mcpService?.revokeClients(),
+    },
     pageSurfaces: {
       owns: (host, wc) => {
         const runtime = runtimeForPageWebContents(wc);
         if (!runtime) return false;
         return withWindowRuntime(runtime, () => {
           if (UTILITY_PAGES.has(host)) return liveUtilitySheet()?.wc === wc;
-          if (host !== 'newtab' && host !== 'mahjong' && host !== 'error') return false;
+          if (host !== 'newtab' && host !== 'mahjong' && host !== 'error'
+              && host !== 'todos' && host !== 'alarms' && host !== 'weather') return false;
           const tabId = tabIdByWebContentsId.get(wc.id);
           return !!tabId && windowRuntimes.runtimeForTab(tabId) === runtime;
         });
@@ -10259,17 +11153,13 @@ app.whenReady().then(bindWindowRuntime(primaryRuntime, async () => {
         showOverlay('panel', { purpose: { openSpaces: true } });
         return true;
       },
-      dismissPatronCallout: () => {
-        settings.setSettings({ patronCalloutDismissedAt: Date.now() });
-        return true;
-      },
       // Runs inside runInPageRuntime, so the sheet opens in the start page's own window.
       openSettingsSection: (section) => openSettingsSection(String(section ?? '')),
       setLayout: (name) => settings.setSettings({ newtabLayout: name }),
       openMahjong: (wc, background) => {
         const source = tabs.get(tabIdByWebContentsId.get(wc.id));
         if (!source || !liveContents(source)) return false;
-        const url = source.private ? 'blanc://mahjong/?private=1' : 'blanc://mahjong/';
+        const url = source.private ? 'gupta://mahjong/?private=1' : 'gupta://mahjong/';
         const id = createTab(url, { private: source.private, groupId: source.groupId });
         if (!id) return false;
         if (!background) setActiveTab(id);
@@ -10279,7 +11169,7 @@ app.whenReady().then(bindWindowRuntime(primaryRuntime, async () => {
       // Runs inside runInPageRuntime, so the tab lands in the sheet's own
       // window and createTab's dismissal closes the sheet under it.
       openWelcomeTour: () => {
-        const id = createTab('blanc://newtab/?tour=1');
+        const id = createTab('gupta://newtab/?tour=1');
         if (id) setActiveTab(id);
       },
       // Only what the onboarding dialog can itself change — never the whole
@@ -10711,6 +11601,19 @@ app.whenReady().then(bindWindowRuntime(primaryRuntime, async () => {
   // from setSettings()/etc, which can be reached from pages.js's OWN unbound
   // 'pages:settings:set' IPC handler — not only from already-bound callers here.
   settings.onSettingsChanged((s) => {
+    mcpService?.apply(s);
+    // Auto-hide rail: only a transition needs work, but that transition moves
+    // the website pane's left edge in every live window. The chip and the
+    // Settings row (future) both land here through setSettings.
+    const nextRailAutoHide = s.railAutoHide === true;
+    if (nextRailAutoHide !== railAutoHideApplied) {
+      railAutoHideApplied = nextRailAutoHide;
+      railRevealed = false;
+      if (tabLayout === 'vertical') {
+        forEachWindowRuntime(() => resizeActiveView(), { liveOnly: true });
+        forEachWindowRuntime(() => broadcastTabs(), { liveOnly: true });
+      }
+    }
     const nextOnePasswordConfigurationKey = JSON.stringify([
       s.onePasswordEnabled,
       s.onePasswordAccount,
@@ -10761,10 +11664,6 @@ app.whenReady().then(bindWindowRuntime(primaryRuntime, async () => {
         if (s.islandSiteColors && active) scheduleSampleTint(active);
       }, { liveOnly: true });
     }
-    // setPatron() uses this same fan-out after activation and each scheduled
-    // subscription validation. Re-project the derived entitlement so an open
-    // Workspaces popover hides or restores creation controls immediately;
-    // never expose the Patron record itself to chrome.
     broadcastWorkspacesUpdated();
     // WebRTC reapply is unconditional — setWebRTCIPHandlingPolicy is a cheap,
     // idempotent per-tab call and settings writes are infrequent/user-initiated.
@@ -10816,7 +11715,7 @@ app.whenReady().then(bindWindowRuntime(primaryRuntime, async () => {
         runtime.overlayView?.webContents.send('chrome:remote-tabs-updated', devices);
         for (const id of runtime.tabOrder) {
           const tab = tabs.get(id);
-          if (!tab?.url?.startsWith('blanc://newtab')) continue;
+          if (!tab?.url?.startsWith('gupta://newtab')) continue;
           liveContents(tab)?.send('pages:start:remote-tabs', devices);
         }
       });
@@ -10873,7 +11772,7 @@ app.whenReady().then(bindWindowRuntime(primaryRuntime, async () => {
       activeIndex: cleaned.activeIndex,
       groups: (Array.isArray(saved.groups) ? saved.groups : [])
         .filter((group) => group && typeof group.id === 'string' && typeof group.name === 'string')
-        .map((group) => ({ id: group.id, name: group.name, collapsed: !!group.collapsed })),
+        .map((group) => ({ id: group.id, name: group.name, collapsed: !!group.collapsed, color: cleanGroupColor(group.color) })),
     };
   });
   if (!savedWindows.length) {
@@ -11153,7 +12052,11 @@ app.whenReady().then(bindWindowRuntime(primaryRuntime, async () => {
     // still suspended so neither its id nor its disposable new tab can enter
     // session.json.
     const recoveryRuntime = windowRuntimes.all().find((runtime) => runtime.id === RECOVERY_WINDOW_ID);
-    if (recoveryRuntime?.window && !recoveryRuntime.window.isDestroyed()) {
+    // Only the recovery flow creates a runtime with the reserved 'recovery' id
+    // (session-workspace.js refuses to persist it). Destroy the host only then:
+    // a stale restored runtime that happens to carry the id must be treated as
+    // an ordinary window, never torn down at the end of startup.
+    if (recoveryRequired && recoveryRuntime?.window && !recoveryRuntime.window.isDestroyed()) {
       recoveryRuntime.window.destroy();
     }
 
@@ -11187,14 +12090,6 @@ app.whenReady().then(bindWindowRuntime(primaryRuntime, async () => {
     tabHandoffsFlushable = true;
     withWindowRuntime(focusedRuntime, flushTabHandoffs);
     maybeSendLaunchPing();
-
-    // Patron subscription revalidation — off the critical path, after the
-    // navigation gate is released and session restore is done. The model's
-    // own once-per-day cadence guard makes a too-frequent call a no-op.
-    setImmediate(() => {
-      patron.validateIfDue().catch(() => {});
-      setInterval(() => patron.validateIfDue().catch(() => {}), patron.DAY_MS);
-    });
   };
 
   const attachAdblockToAllProfileSessions = async () => {

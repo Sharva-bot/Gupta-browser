@@ -400,7 +400,7 @@ function loadManagedRoot({ platform = 'linux', managed = true, privateTab = fals
 test('managed Aura tool stays hidden and rooted through error URLs and removes its native view after destruction', () => {
   const h = loadManagedRoot();
   assert.equal(h.root(), true);
-  h.tab.url = 'blanc://error';
+  h.tab.url = 'gupta://error';
   assert.equal(h.root(), true);
   assert.deepEqual(h.calls, ['hide', 'attach-first', 'hide']);
   assert.equal(h.handlers.length, 1, 'repeated switches must not accumulate destruction listeners');

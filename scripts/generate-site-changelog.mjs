@@ -15,7 +15,7 @@ const ROOT = path.resolve(path.dirname(SCRIPT_PATH), '..');
 // lists, and paragraphs whose text is a list of typed inline spans; see
 // parseGeneratedNotes below.
 const DEFAULT_OUTPUT_DIR = path.join(ROOT, 'site', 'src', 'data');
-const REPOSITORY_URL = 'https://github.com/bnfy/blanc';
+const REPOSITORY_URL = 'https://github.com/sharvagavalkar/gupta';
 
 // The app shipped as "Bowser" through v0.15.x, so old release notes still carry
 // the former name and its `getbowser.com` domain. The marketing site must only
@@ -27,7 +27,7 @@ function scrubLegacyName(text) {
     .replace(/\bbowser\b/gi, 'Blanc');
 }
 
-// Accepts bnfy/blanc and bnfy/bowser: releases up to v0.15.x were published
+// Accepts sharvagavalkar/gupta and sharvagavalkar/bowser: releases up to v0.15.x were published
 // while the repo was still named "bowser", so their generated notes carry the
 // old path. Rewrite it to the current name so no "bowser" URL ever reaches a
 // visitor — GitHub 301s renamed-repo URLs and PR/tag numbers survive a rename,
@@ -38,7 +38,7 @@ function blancGithubUrl(value, allowedKinds = ['pull', 'compare', 'releases']) {
     if (url.protocol !== 'https:' || url.hostname !== 'github.com' || url.port || url.username || url.password) return null;
     const match = url.pathname.match(/^\/bnfy\/(?:blanc|bowser)\/(pull|compare|releases)(?:\/|$)/);
     if (!match || !allowedKinds.includes(match[1])) return null;
-    url.pathname = url.pathname.replace('/bnfy/bowser/', '/bnfy/blanc/');
+    url.pathname = url.pathname.replace('/sharvagavalkar/bowser/', '/sharvagavalkar/gupta/');
     return url.href;
   } catch {
     return null;
@@ -89,7 +89,7 @@ function parseJsonDocuments(input) {
 function fetchReleases() {
   const stdout = execFileSync(
     'gh',
-    ['api', '--paginate', 'repos/bnfy/blanc/releases?per_page=100'],
+    ['api', '--paginate', 'repos/sharvagavalkar/gupta/releases?per_page=100'],
     { cwd: ROOT, encoding: 'utf8', maxBuffer: 20 * 1024 * 1024 }
   );
   return parseJsonDocuments(stdout).flatMap((document) => Array.isArray(document) ? document : [document]);

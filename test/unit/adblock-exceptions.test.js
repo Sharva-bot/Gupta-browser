@@ -36,13 +36,13 @@ test('only http(s) pages carry an exception hostname', () => {
   assert.equal(blockableHostname('http://example.com'), 'example.com');
   // An internal page has no ads to allow. Left unfiltered, "/allow-ads" on a
   // new tab would file "newtab" and then suppress cosmetic filtering across
-  // every blanc:// page.
-  assert.equal(blockableHostname('blanc://newtab/'), null);
+  // every gupta:// page.
+  assert.equal(blockableHostname('gupta://newtab/'), null);
   assert.equal(blockableHostname('devtools://devtools/bundled/x.html'), null);
   assert.equal(blockableHostname('file:///Users/me/page.html'), null);
   assert.equal(blockableHostname(''), null);
   assert.equal(blockableHostname(null), null);
-  assert.equal(hostnameForWebContents(fakeWebContents('blanc://newtab/')), null);
+  assert.equal(hostnameForWebContents(fakeWebContents('gupta://newtab/')), null);
 });
 
 // The regression this suite exists to pin: an exception outranks the global

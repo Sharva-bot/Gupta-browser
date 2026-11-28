@@ -7,7 +7,7 @@ const UNSAFE_SANDBOX_SWITCHES = Object.freeze([
   'disable-seccomp-filter-sandbox', 'disable-webnn-compiler-sandbox',
 ]);
 const UNSAFE_EXEC_SWITCH = new RegExp(`(?:^|[\\s"'])--?(?:${UNSAFE_SANDBOX_SWITCHES.join('|')})(?=$|[\\s"'=])`);
-const SETUP_GUIDE_URL = 'https://github.com/bnfy/blanc/blob/main/docs/linux-appimage-troubleshooting.md';
+const SETUP_GUIDE_URL = 'https://github.com/sharvagavalkar/gupta/blob/main/docs/linux-appimage-troubleshooting.md';
 // This check runs first in main.js, before settings load and the profile path
 // is final, so the interface language cannot be known: the refusal is always
 // English, from the catalog.
@@ -34,14 +34,14 @@ function canCopyLink(env) {
 // Native dialogs cannot render links, so the guide is offered as buttons.
 async function offerSetupGuide({ dialog, shell, clipboard, argv, env }) {
   const copyable = canCopyLink(env);
-  // When Blanc is the default browser, opening the guide relaunches this same
+  // When Gupta is the default browser, opening the guide relaunches this same
   // refused build with the guide's URL; that launch never offers to open it.
   const relaunchedForGuide = argv.includes(SETUP_GUIDE_URL);
   const buttons = [...(relaunchedForGuide ? [] : [OPEN_GUIDE]), ...(copyable ? [COPY_LINK] : []), QUIT];
   const params = { refusal: REFUSAL, url: SETUP_GUIDE_URL };
   const { response } = await dialog.showMessageBox({
     type: 'error',
-    title: 'Blanc',
+    title: 'Gupta',
     message: t('linuxSandbox.message'),
     detail: !relaunchedForGuide ? t('linuxSandbox.detail', params)
       : t(copyable ? 'linuxSandbox.detailCopy' : 'linuxSandbox.detailOpenElsewhere', params),
@@ -51,7 +51,7 @@ async function offerSetupGuide({ dialog, shell, clipboard, argv, env }) {
   });
   const choice = buttons[response];
   // On Linux, openExternal resolves even when xdg-open is missing or fails, so
-  // Blanc cannot detect a failed open; the dialog has already shown the URL.
+  // Gupta cannot detect a failed open; the dialog has already shown the URL.
   if (choice === OPEN_GUIDE) return shell.openExternal(SETUP_GUIDE_URL);
   if (choice !== COPY_LINK) return;
   clipboard.writeText(SETUP_GUIDE_URL);
@@ -59,7 +59,7 @@ async function offerSetupGuide({ dialog, shell, clipboard, argv, env }) {
   // when its owning process exits.
   await dialog.showMessageBox({
     type: 'info',
-    title: 'Blanc',
+    title: 'Gupta',
     message: t('linuxSandbox.copied.message'),
     detail: t('linuxSandbox.copied.detail'),
     buttons: [QUIT],

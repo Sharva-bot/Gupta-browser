@@ -99,7 +99,7 @@ export function validateManifest(data, root = ROOT) {
 
 function cell(value) { return String(value).replaceAll('|', '\\|').replaceAll('\n', ' '); }
 function link(ref) {
-  return `[${cell(ref.kind ?? 'publication')}: ${cell(ref.path)}](https://github.com/bnfy/blanc/blob/${ref.commit}/${ref.path})`;
+  return `[${cell(ref.kind ?? 'publication')}: ${cell(ref.path)}](https://github.com/sharvagavalkar/gupta/blob/${ref.commit}/${ref.path})`;
 }
 export function render(data) {
   const rows = data.scenarios.map(row => `| ${cell(row.id)} | ${cell(row.category)} | ${row.os}/${row.architecture} | ${cell(row.expected)} | ${row.result} | ${row.classification} | ${row.evidenceDate} | ${row.evidence.map(link).join('<br>') || 'None'} | ${cell(row.notes)} |`).join('\n');

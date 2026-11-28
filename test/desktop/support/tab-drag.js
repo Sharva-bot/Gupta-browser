@@ -12,7 +12,7 @@ async function chromePage() {
   const deadline = Date.now() + 7000;
   for (;;) {
     const page = ctx.app.windows().find((candidate) =>
-      !candidate.isClosed() && candidate.url() === 'blanc-chrome://index/');
+      !candidate.isClosed() && candidate.url() === 'gupta-chrome://index/');
     if (page) {
       await page.waitForLoadState('domcontentloaded');
       return page;

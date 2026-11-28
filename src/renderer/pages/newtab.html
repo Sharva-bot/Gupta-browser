@@ -5,6 +5,7 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:;" />
   <script src="strings.js"></script>
   <script src="i18n.js"></script>
+  <script src="cursor.js"></script>
   <title data-i18n="tab.untitled">New Tab</title>
   <link rel="icon" type="image/png" href="icon-sunrise.png" />
   <link rel="stylesheet" href="pages.css" />
@@ -14,7 +15,7 @@
   <section id="startupCard" class="launch-card" aria-labelledby="startupTitle" hidden>
     <div class="launch-card-kicker" data-i18n="newtab.startup.kicker">browser protection</div>
     <h2 id="startupTitle" data-i18n="newtab.startup.preparing">Preparing blocking…</h2>
-    <p id="startupMessage" data-i18n="newtab.startup.preparingMessage">Blanc is preparing its local ad and tracker filters before opening web pages.</p>
+    <p id="startupMessage" data-i18n="newtab.startup.preparingMessage">Gupta is preparing its local ad and tracker filters before opening web pages.</p>
     <div id="startupActions" class="launch-card-actions" hidden>
       <button id="startupRetry" type="button" data-i18n="newtab.startup.retry">Retry</button>
       <button id="startupContinue" type="button" class="quiet" data-i18n="newtab.startup.continue">Continue without blocking</button>
@@ -26,9 +27,9 @@
     <p id="recoveryError" class="section-hint" role="status" hidden></p>
   </section>
 
-  <header class="start-header" aria-label="Blanc start page" data-i18n-aria-label="newtab.header">
+  <header class="start-header" aria-label="Gupta start page" data-i18n-aria-label="newtab.header">
     <div class="start-brand">
-      <img class="start-brand-mark" src="sunrise-mark.png" alt="" />
+      <img class="start-brand-mark" src="gupta-logo.png" alt="" />
       <span id="startDate" class="start-brand-date"></span>
     </div>
   </header>
@@ -42,7 +43,7 @@
       <div class="ledger-spread">
         <div class="ledger-col ledger-col-primary">
           <section class="ledger-section">
-            <a class="ledger-label" href="blanc://bookmarks/" data-i18n="pagesNav.bookmarks">Favorites</a>
+            <a class="ledger-label" href="gupta://bookmarks/" data-i18n="pagesNav.bookmarks">Favorites</a>
             <div id="favoritesList" class="ledger-list"></div>
           </section>
         </div>
@@ -136,7 +137,7 @@
               </button>
             </li>
             <li id="migrationTabsTask">
-              <a id="migrationTabsAction" class="migration-task" href="blanc://tab-import/">
+              <a id="migrationTabsAction" class="migration-task" href="gupta://tab-import/">
                 <span class="migration-task-check" aria-hidden="true"></span>
                 <span class="migration-task-label" data-i18n="newtab.checklist.tabs">Bring your tabs</span>
                 <span class="page-sr-only migration-task-status" data-i18n="newtab.checklist.notCompleted">Not completed</span>
@@ -151,12 +152,6 @@
             </li>
           </ul>
         </aside>
-      </span>
-      <span id="patronCallout" class="patron-pill js-patron-callout" hidden>
-        <a href="blanc://settings/#group-patron"><img class="patron-cta-mark" src="sunrise-mark.png" alt="" /><span data-i18n="newtab.patron.become">Become a Blanc Patron</span></a>
-        <button id="patronCalloutHide" class="start-pill-close" type="button" aria-label="Hide the Blanc Patron invitation for 90 days" data-i18n-aria-label="newtab.patron.hide">
-          <svg viewBox="0 0 10 10" width="10" height="10" aria-hidden="true"><path d="M2 2l6 6M8 2l-6 6"></path></svg>
-        </button>
       </span>
     </span>
     <span class="footer-appearance">
@@ -189,7 +184,7 @@
       </div>
     </span>
     <span class="footer-right">
-      <a id="mahjongLink" href="blanc://mahjong/" target="_blank" data-i18n="newtab.mahjong">Mahjong</a>
+      <a id="mahjongLink" href="gupta://mahjong/" target="_blank" data-i18n="newtab.mahjong">Mahjong</a>
       <span id="goAnywhere"></span>
     </span>
   </footer>
@@ -210,13 +205,12 @@
           <span class="ob-tile"><svg viewBox="0 0 16 16" width="20" height="20"><circle cx="8" cy="8" r="5.75"></circle><path d="M2.5 8h11M8 2.25c-1.8 1.6-2.7 3.5-2.7 5.75S6.2 12.15 8 13.75c1.8-1.6 2.7-3.5 2.7-5.75S9.8 3.85 8 2.25z"></path></svg></span>
           <span class="ob-tile"><svg viewBox="0 0 16 16" width="20" height="20"><path d="M2.75 12.5c0-4.5 2.5-8.25 5.25-8.25s5.25 3.75 5.25 8.25"></path><path d="M8 4.25V2.5M5 12.5h6"></path></svg></span>
           <picture class="ob-app-icon">
-            <source media="(prefers-color-scheme: dark)" srcset="icon-sunrise-dark.png" />
-            <img src="icon-sunrise.png" width="64" height="64" alt="Blanc" />
+            <img src="gupta-logo.png" width="64" height="64" alt="Gupta" />
           </picture>
           <span class="ob-tile"><svg viewBox="0 0 16 16" width="20" height="20"><rect x="2.75" y="3.25" width="10.5" height="9.5" rx="1.5"></rect><path d="M2.75 6h10.5M5 4.6h.01M6.8 4.6h.01"></path></svg></span>
           <span class="ob-tile"><svg viewBox="0 0 16 16" width="20" height="20"><path d="M3.5 11.5c-.6-1-1-2.2-1-3.5a5.5 5.5 0 1 1 11 0c0 1.3-.4 2.5-1 3.5"></path><circle cx="8" cy="8" r="1.75"></circle><path d="M8 9.75V13"></path></svg></span>
         </div>
-        <h1 data-i18n="onboarding.default.title">Make Blanc your default</h1>
+        <h1 data-i18n="onboarding.default.title">Make Gupta your default</h1>
         <p data-i18n="onboarding.default.body">Links from other apps open here. You can change this anytime in Settings.</p>
         <div class="ob-cta-row"><button id="obSetDefault" class="ob-btn-default" type="button" data-i18n="onboarding.default.set">Set as default</button></div>
       </section>
@@ -225,8 +219,7 @@
           <span class="ob-tile ob-tile-sm"><svg viewBox="0 0 16 16" width="18" height="18"><path d="M8 13.25C4.6 11 2.75 8.9 2.75 6.6a2.85 2.85 0 0 1 5.25-1.54A2.85 2.85 0 0 1 13.25 6.6c0 2.3-1.85 4.4-5.25 6.65z"></path></svg></span>
           <svg class="ob-arrow" viewBox="0 0 16 16" width="20" height="20"><path d="M2.5 8h11M10.25 4.75 13.5 8l-3.25 3.25"></path></svg>
           <picture class="ob-app-icon ob-app-icon-sm">
-            <source media="(prefers-color-scheme: dark)" srcset="icon-sunrise-dark.png" />
-            <img src="icon-sunrise.png" width="60" height="60" alt="Blanc" />
+            <img src="gupta-logo.png" width="60" height="60" alt="Gupta" />
           </picture>
         </div>
         <h1 data-i18n="onboarding.import.title">Bring your bookmarks</h1>
@@ -262,15 +255,15 @@
         </div>
       </section>
       <section data-step="4" hidden>
-        <h1 data-i18n="onboarding.privacy.title">Choose what Blanc may send</h1>
-        <p data-i18n="onboarding.privacy.body">Blanc checks for app updates and ships its blocking lists with each release. These optional choices start sending only after you save them by continuing. You can turn either off now or later in Settings:</p>
+        <h1 data-i18n="onboarding.privacy.title">Choose what Gupta may send</h1>
+        <p data-i18n="onboarding.privacy.body">Gupta checks for app updates and ships its blocking lists with each release. These optional choices start sending only after you save them by continuing. You can turn either off now or later in Settings:</p>
         <div class="ob-control-row ob-control-row-tall">
           <span data-i18n="onboarding.privacy.suggestions">Search suggestions<small>Eligible typed prefixes go to your selected search provider, including Google if selected. Private tabs and recognized sensitive-looking text are excluded.</small></span>
           <button id="obSuggestions" class="ob-toggle" type="button" role="switch" aria-checked="true" aria-label="Search suggestions" data-i18n-aria-label="onboarding.privacy.suggestionsLabel"><span class="ob-knob"></span></button>
         </div>
         <div class="ob-control-row ob-control-row-tall">
-          <span data-i18n="onboarding.privacy.ping">Help improve Blanc<small>Pseudonymous launch and feature counts go to Blanc’s Cloudflare collector and its optional Google Analytics mirror: random install/session IDs (install ID hashed by the collector), version, platform, architecture, coarse OS and fixed feature names. No browsing data; private-tab feature activity is excluded.</small></span>
-          <button id="obPing" class="ob-toggle" type="button" role="switch" aria-checked="true" aria-label="Help improve Blanc" data-i18n-aria-label="onboarding.privacy.pingLabel"><span class="ob-knob"></span></button>
+          <span data-i18n="onboarding.privacy.ping">Help improve Gupta<small>Pseudonymous launch and feature counts go to Gupta’s Cloudflare collector and its optional Google Analytics mirror: random install/session IDs (install ID hashed by the collector), version, platform, architecture, coarse OS and fixed feature names. No browsing data; private-tab feature activity is excluded.</small></span>
+          <button id="obPing" class="ob-toggle" type="button" role="switch" aria-checked="true" aria-label="Help improve Gupta" data-i18n-aria-label="onboarding.privacy.pingLabel"><span class="ob-knob"></span></button>
         </div>
         <p class="ob-privacy-details"><a data-i18n="onboarding.privacy.details" href="https://blanc.day/trust#connections" target="_blank" rel="noopener noreferrer">Connections and privacy controls ↗</a></p>
         <span id="obPrivacyError" class="ob-error" role="status"></span>

@@ -57,7 +57,7 @@ async function clientFor(account) {
   const sdk = require('@1password/sdk');
   cachedClient = await sdk.createClient({
     auth: new sdk.DesktopAuth(normalized),
-    integrationName: 'Blanc Browser',
+    integrationName: 'Gupta Browser',
     integrationVersion: `v${version}`,
   });
   return cachedClient;

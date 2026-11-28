@@ -4,7 +4,7 @@
 //   node scripts/measure-installed-blocked-count.mjs https://www.nytimes.com/ [...]
 //
 // Each page gets three runs, each in a fresh disposable profile with the
-// default Blanc Blocker. The count is read from the strip's shield chip 10 s
+// default Gupta Blocker. The count is read from the strip's shield chip 10 s
 // after the page appears: some pages retry blocked requests and never settle,
 // so only a fixed moment is comparable. Nothing is clicked or changed.
 import assert from 'node:assert/strict';
@@ -45,7 +45,7 @@ for (const url of urls) for (let run = 1; run <= 3; run++) {
     app = await launchPackagedOverCdp({ executablePath, args: [`--user-data-dir=${profile}`], env: { ...process.env, BLANC_TEST: '0' }, launchViaOpen: true });
     const chrome = await poll(async () => {
       for (const page of app.pages()) {
-        if (page.url().startsWith('blanc-chrome://') && await page.evaluate(() => !!document.getElementById('pillShield')).catch(() => false)) return page;
+        if (page.url().startsWith('gupta-chrome://') && await page.evaluate(() => !!document.getElementById('pillShield')).catch(() => false)) return page;
       }
       return null;
     }, 'Blanc chrome document did not appear');
@@ -69,6 +69,6 @@ for (const url of urls) for (let run = 1; run <= 3; run++) {
 }
 process.stdout.write(`${JSON.stringify({
   measuredAt: new Date().toISOString(), version, build,
-  method: 'Fresh disposable profile per run with the default Blanc Blocker; shield chip count read 10 s after the page target appears; no scrolling or interaction.',
+  method: 'Fresh disposable profile per run with the default Gupta Blocker; shield chip count read 10 s after the page target appears; no scrolling or interaction.',
   runs,
 }, null, 2)}\n`);

@@ -26,9 +26,9 @@ for (const platform of ['darwin', 'win32', 'linux']) {
       assert.doesNotMatch(page, /tryStartCanvasPipeline|createScriptProcessor|__blancAdapterConsumer/);
       assert.match(page, /wrapTrack\(event\.track/);
     }
-    assert.equal(chromeResourcePath('blanc-chrome://display-capture-helper/display-capture-helper.js', platform), path.join(ROOT, 'src/renderer', runtime.helper));
-    assert.equal(chromeResourcePath('blanc-chrome://display-capture-helper/display-capture-helper-playout.js', platform), null);
-    assert.equal(chromeResourcePath('blanc-chrome://display-capture-helper/display-capture-helper.js?platform=linux', platform), null);
+    assert.equal(chromeResourcePath('gupta-chrome://display-capture-helper/display-capture-helper.js', platform), path.join(ROOT, 'src/renderer', runtime.helper));
+    assert.equal(chromeResourcePath('gupta-chrome://display-capture-helper/display-capture-helper-playout.js', platform), null);
+    assert.equal(chromeResourcePath('gupta-chrome://display-capture-helper/display-capture-helper.js?platform=linux', platform), null);
   });
 }
 

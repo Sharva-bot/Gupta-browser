@@ -174,7 +174,7 @@ function install(refs) {
     try { return t.view.webContents.getURL(); } catch { return ''; }
   };
   // The ACTUAL committed WebContents URL — not the model's stored .url, which
-  // can still read blanc://newtab after a load fails and the page is blank.
+  // can still read gupta://newtab after a load fails and the page is blank.
   // Regression checks for "did this page really load" must use this.
   const committedUrlOf = (t) => { try { return t.view.webContents.getURL(); } catch { return ''; } };
   const isLoadingOf = (t) => { try { return t.view.webContents.isLoadingMainFrame(); } catch { return false; } };
@@ -217,7 +217,7 @@ function install(refs) {
   function pushRemoteDevices(devices) {
     getOverlayWebContents()?.send('chrome:remote-tabs-updated', devices);
     for (const tab of tabs.values()) {
-      if (urlOf(tab).startsWith('blanc://newtab')) {
+      if (urlOf(tab).startsWith('gupta://newtab')) {
         tab.view?.webContents?.send('pages:start:remote-tabs', devices);
       }
     }
@@ -269,7 +269,7 @@ function install(refs) {
     let last = null;
     for (;;) {
       const surface = getUtilitySheetState();
-      if (surface?.visible && surface.ready && surface.url === 'blanc://tab-import/') {
+      if (surface?.visible && surface.ready && surface.url === 'gupta://tab-import/') {
         try { last = await readTabImportDom(); } catch { last = null; }
       } else {
         last = null;
@@ -307,7 +307,7 @@ function install(refs) {
     let dom = await readTabImportDom();
     if (!surface?.visible || !dom || (activeTabImportFixtureName && activeTabImportFixtureName !== name)) {
       if (surface?.visible) hideUtilitySheet();
-      openInternalPage('blanc://tab-import/');
+      openInternalPage('gupta://tab-import/');
       dom = await waitForTabImportDom(
         (value) => value?.step === 'source' && value.sourceLabels.includes(fixture.sourceLabel),
         `${fixture.sourceLabel} source button`,
@@ -351,7 +351,7 @@ function install(refs) {
     let dom = await readTabImportDom();
     if (!surface?.visible || !dom || (activeTabImportFixtureName && activeTabImportFixtureName !== name)) {
       if (surface?.visible) hideUtilitySheet();
-      openInternalPage('blanc://tab-import/');
+      openInternalPage('gupta://tab-import/');
       dom = await waitForTabImportDom(
         (value) => value?.step === 'source' && value.sourceLabels.includes(fixture.sourceLabel),
         `${fixture.sourceLabel} source button`,
@@ -709,7 +709,7 @@ function install(refs) {
     async seedBillboardHistory() {
       const current = tabs.get(getActiveTabId());
       await current?.view?.webContents?.session.clearStorageData({
-        origin: 'blanc://newtab',
+        origin: 'gupta://newtab',
         storages: ['localstorage'],
       });
       for (const [url, title] of [
@@ -721,7 +721,7 @@ function install(refs) {
         ['https://youtube.com/watch?v=three', 'YouTube – videos worth watching'],
         ['https://developer.mozilla.org/docs', 'MDN Web Docs'],
         ['https://nintendo.com/', 'Nintendo – Official Site'],
-        ['https://blanc.day/', 'Blanc Browser – browse without the baggage'],
+        ['https://blanc.day/', 'Gupta Browser – browse without the baggage'],
       ]) history.addVisit(url, title);
       for (const [url, file] of [
         ['https://youtube.com/', ['favicons', 'youtube.com.ico']],
@@ -791,6 +791,14 @@ function install(refs) {
     },
     setSearchSuggestions(on) { settings.setSettings({ searchSuggestions: !!on }); },
     setUsagePing(on) { settings.setSettings({ usagePing: !!on }); },
+  setMcp({ enabled, token } = {}) {
+    const partial = {};
+    if (typeof enabled === 'boolean') partial.mcpEnabled = enabled;
+    if (typeof token === 'string') partial.mcpToken = token;
+    settings.setSettings(partial);
+    const current = settings.getSettings();
+    return { enabled: current.mcpEnabled, tokenSet: current.mcpToken.length >= 16 };
+  },
     searchSuggestions() { return settings.getSettings().searchSuggestions; },
     settingsSyncValues() { return settings.exportForSync().values; },
     darkWebsitesSettings() {
@@ -821,7 +829,7 @@ function install(refs) {
     setNewtabLayout(layout) { return settings.setSettings({ newtabLayout: layout }).newtabLayout; },
     readNewtabLayoutDom() {
       const tab = tabs.get(getActiveTabId());
-      if (!tab || !urlOf(tab).startsWith('blanc://newtab')) return null;
+      if (!tab || !urlOf(tab).startsWith('gupta://newtab')) return null;
       return tab.view.webContents.executeJavaScript(`(() => ({
         layout: document.body.dataset.layout ?? null,
         active: document.querySelector('[data-layout-pick].active')?.dataset.layoutPick ?? null,
@@ -832,7 +840,7 @@ function install(refs) {
     },
     readMigrationChecklistDom() {
       const tab = tabs.get(getActiveTabId());
-      const wc = tab && urlOf(tab).startsWith('blanc://newtab') ? liveContents(tab) : null;
+      const wc = tab && urlOf(tab).startsWith('gupta://newtab') ? liveContents(tab) : null;
       if (!wc) return null;
       return wc.executeJavaScript(`(() => {
         const shell = document.getElementById('migrationChecklistShell');
@@ -871,11 +879,11 @@ function install(refs) {
       })()`);
     },
     // F35-10/11/12/13: one read of the frame — footer checklist pill, active
-    // layout content, footer, Patron slot and empty hints — so scenarios can
-    // prove "nothing covers content" without per-layout selectors.
+    // layout content, footer and empty hints — so scenarios can prove
+    // "nothing covers content" without per-layout selectors.
     readStartFrameGeometry() {
       const tab = tabs.get(getActiveTabId());
-      const wc = tab && urlOf(tab).startsWith('blanc://newtab') ? liveContents(tab) : null;
+      const wc = tab && urlOf(tab).startsWith('gupta://newtab') ? liveContents(tab) : null;
       if (!wc) return null;
       return wc.executeJavaScript(`(() => {
         const rect = (element) => {
@@ -894,8 +902,6 @@ function install(refs) {
         const content = [...rootEl.querySelectorAll('a, button, h2, .ledger-label, .shelf-card, .tally-chart, .tally-caption, .bb-clock, .bb-blocked, .start-empty-hint')]
           .map((element) => ({ selector: element.id ? '#' + element.id : element.className || element.tagName, rect: rect(element) }))
           .filter((entry) => entry.rect);
-        const patron = document.getElementById('patronCallout');
-        const footerLeft = document.querySelector('#layoutFooter .footer-left');
         const root = document.documentElement;
         return {
           layout,
@@ -906,10 +912,6 @@ function install(refs) {
           shell,
           content,
           footer: rect(document.getElementById('layoutFooter')),
-          patronInLayout: !!rootEl.querySelector('.js-patron-callout'),
-          patronInFooterLeft: !!patron && patron.parentElement === footerLeft,
-          patronVisible: !!patron && !patron.hidden && !!rect(patron),
-          patron: patron && !patron.hidden ? rect(patron) : null,
           emptyHints: [...rootEl.querySelectorAll('.start-empty-hint')].filter((element) => rect(element)).length,
         };
       })()`);
@@ -918,7 +920,7 @@ function install(refs) {
     // forced to a long worst case, so a scenario can sweep widths.
     readStartFooterLayout(blockedText) {
       const tab = tabs.get(getActiveTabId());
-      const wc = tab && urlOf(tab).startsWith('blanc://newtab') ? liveContents(tab) : null;
+      const wc = tab && urlOf(tab).startsWith('gupta://newtab') ? liveContents(tab) : null;
       if (!wc) return null;
       return wc.executeJavaScript(`(() => {
         if (${JSON.stringify(blockedText ?? null)} !== null) {
@@ -949,7 +951,7 @@ function install(refs) {
     // between the window top and the fixed footer.
     readBillboardVerticalBox() {
       const tab = tabs.get(getActiveTabId());
-      const wc = tab && urlOf(tab).startsWith('blanc://newtab') ? liveContents(tab) : null;
+      const wc = tab && urlOf(tab).startsWith('gupta://newtab') ? liveContents(tab) : null;
       if (!wc) return null;
       return wc.executeJavaScript(`(() => {
         const shown = [...document.getElementById('layoutBillboard').children].filter((element) => {
@@ -976,7 +978,7 @@ function install(refs) {
     },
     readStartBlockedCard() {
       const tab = tabs.get(getActiveTabId());
-      const wc = tab && urlOf(tab).startsWith('blanc://newtab') ? liveContents(tab) : null;
+      const wc = tab && urlOf(tab).startsWith('gupta://newtab') ? liveContents(tab) : null;
       if (!wc) return null;
       return wc.executeJavaScript(`(() => {
         const card = document.getElementById('shBlocked')?.closest('.shelf-card');
@@ -985,7 +987,7 @@ function install(refs) {
     },
     readShelfGeometry() {
       const tab = tabs.get(getActiveTabId());
-      const wc = tab && urlOf(tab).startsWith('blanc://newtab') ? liveContents(tab) : null;
+      const wc = tab && urlOf(tab).startsWith('gupta://newtab') ? liveContents(tab) : null;
       if (!wc) return null;
       return wc.executeJavaScript(`(() => {
         const rect = (element) => {
@@ -1004,7 +1006,7 @@ function install(refs) {
     },
     readTallyGeometry() {
       const tab = tabs.get(getActiveTabId());
-      const wc = tab && urlOf(tab).startsWith('blanc://newtab') ? liveContents(tab) : null;
+      const wc = tab && urlOf(tab).startsWith('gupta://newtab') ? liveContents(tab) : null;
       if (!wc) return null;
       return wc.executeJavaScript(`(() => {
         const rect = (element) => {
@@ -1023,7 +1025,7 @@ function install(refs) {
     },
     clickMigrationChecklist(action) {
       const tab = tabs.get(getActiveTabId());
-      const wc = tab && urlOf(tab).startsWith('blanc://newtab') ? liveContents(tab) : null;
+      const wc = tab && urlOf(tab).startsWith('gupta://newtab') ? liveContents(tab) : null;
       if (!wc) return false;
       const ids = {
         sync: 'migrationSyncAction',
@@ -1069,22 +1071,6 @@ function install(refs) {
         spaceComplete: current.spaceMigrationCompleted,
       };
     },
-    setPatronCalloutDismissedAt(ms) {
-      settings.setSettings({ patronCalloutDismissedAt: Number(ms) });
-      return settings.getSettings().patronCalloutDismissedAt;
-    },
-    patronCalloutDismissedAt() { return settings.getSettings().patronCalloutDismissedAt; },
-    clickPatronCalloutClose() {
-      const tab = tabs.get(getActiveTabId());
-      const wc = tab && urlOf(tab).startsWith('blanc://newtab') ? liveContents(tab) : null;
-      if (!wc) return false;
-      return wc.executeJavaScript(`(() => {
-        const btn = document.getElementById('patronCalloutHide');
-        if (!btn || btn.closest('[hidden]')) return false;
-        btn.click();
-        return document.getElementById('patronCallout').hidden;
-      })()`);
-    },
     setMigrationChecklistProgress(syncComplete, tabsComplete, spaceComplete = false) {
       settings.setSettings({ syncMigrationCompleted: !!syncComplete, tabImportCompleted: !!tabsComplete, spaceMigrationCompleted: !!spaceComplete });
       return true;
@@ -1101,7 +1087,7 @@ function install(refs) {
     syncEnabled() { return sync.status().enabled === true; },
     async readStartPageFontUsage() {
       const tab = tabs.get(getActiveTabId());
-      if (!tab || !urlOf(tab).startsWith('blanc://newtab')) return null;
+      if (!tab || !urlOf(tab).startsWith('gupta://newtab')) return null;
       const page = await tab.view.webContents.executeJavaScript(`(async () => {
         await document.fonts.load('22px "Newsreader Condensed"');
         const selectors = [
@@ -1139,7 +1125,7 @@ function install(refs) {
     },
     async readStartPageLayoutFit() {
       const tab = tabs.get(getActiveTabId());
-      if (!tab || !urlOf(tab).startsWith('blanc://newtab')) return null;
+      if (!tab || !urlOf(tab).startsWith('gupta://newtab')) return null;
       const audit = `(() => {
         scrollTo(0, 0);
         const root = document.documentElement;
@@ -1218,7 +1204,7 @@ function install(refs) {
     },
     readBillboardSites() {
       const tab = tabs.get(getActiveTabId());
-      if (!tab || !urlOf(tab).startsWith('blanc://newtab')) return null;
+      if (!tab || !urlOf(tab).startsWith('gupta://newtab')) return null;
       return tab.view.webContents.executeJavaScript(`(() => ({
         sites: [...document.querySelectorAll('#bbFavorites .bb-site')].map((item) => ({
           key: item.dataset.siteKey,
@@ -1241,7 +1227,7 @@ function install(refs) {
     },
     hideBillboardSite(key) {
       const tab = tabs.get(getActiveTabId());
-      if (!tab || !urlOf(tab).startsWith('blanc://newtab')) return false;
+      if (!tab || !urlOf(tab).startsWith('gupta://newtab')) return false;
       return tab.view.webContents.executeJavaScript(`(() => {
         const item = [...document.querySelectorAll('#bbFavorites .bb-site')]
           .find((candidate) => candidate.dataset.siteKey === ${JSON.stringify(String(key))});
@@ -1254,7 +1240,7 @@ function install(refs) {
     },
     setBillboardHidden(keys) {
       const tab = tabs.get(getActiveTabId());
-      if (!tab || !urlOf(tab).startsWith('blanc://newtab')) return false;
+      if (!tab || !urlOf(tab).startsWith('gupta://newtab')) return false;
       const bounded = Array.isArray(keys) ? keys.slice(0, 200).map(String) : [];
       return tab.view.webContents.executeJavaScript(`(() => {
         localStorage.setItem(
@@ -1266,7 +1252,7 @@ function install(refs) {
     },
     async readMahjongDom() {
       const tab = tabs.get(getActiveTabId());
-      const wc = tab && urlOf(tab).startsWith('blanc://mahjong/') ? liveContents(tab) : null;
+      const wc = tab && urlOf(tab).startsWith('gupta://mahjong/') ? liveContents(tab) : null;
       if (!wc) return null;
       try {
         return await wc.executeJavaScript(`(() => {
@@ -1327,7 +1313,7 @@ function install(refs) {
     },
     async readMahjongDealState() {
       const tab = tabs.get(getActiveTabId());
-      const wc = tab && urlOf(tab).startsWith('blanc://mahjong/') ? liveContents(tab) : null;
+      const wc = tab && urlOf(tab).startsWith('gupta://mahjong/') ? liveContents(tab) : null;
       if (!wc) return null;
       try {
         return await wc.executeJavaScript(`(() => game ? ({
@@ -1345,7 +1331,7 @@ function install(refs) {
     },
     async copyMahjongDealFromBoards() {
       const tab = tabs.get(getActiveTabId());
-      const wc = tab && urlOf(tab).startsWith('blanc://mahjong/') ? liveContents(tab) : null;
+      const wc = tab && urlOf(tab).startsWith('gupta://mahjong/') ? liveContents(tab) : null;
       if (!wc) return null;
       try {
         return await wc.executeJavaScript(`(async () => {
@@ -1369,7 +1355,7 @@ function install(refs) {
     },
     async readMahjongCompletionGeometry() {
       const tab = tabs.get(getActiveTabId());
-      const wc = tab && urlOf(tab).startsWith('blanc://mahjong/') ? liveContents(tab) : null;
+      const wc = tab && urlOf(tab).startsWith('gupta://mahjong/') ? liveContents(tab) : null;
       if (!wc) return null;
       try {
         return await wc.executeJavaScript(`(async () => {
@@ -1451,7 +1437,7 @@ function install(refs) {
     },
     async readMahjongRecordsGeometry() {
       const tab = tabs.get(getActiveTabId());
-      const wc = tab && urlOf(tab).startsWith('blanc://mahjong/') ? liveContents(tab) : null;
+      const wc = tab && urlOf(tab).startsWith('gupta://mahjong/') ? liveContents(tab) : null;
       if (!wc) return null;
       try {
         return await wc.executeJavaScript(`(async () => {
@@ -1485,7 +1471,7 @@ function install(refs) {
     },
     async clickMahjongFreeTile() {
       const tab = tabs.get(getActiveTabId());
-      const wc = tab && urlOf(tab).startsWith('blanc://mahjong/') ? liveContents(tab) : null;
+      const wc = tab && urlOf(tab).startsWith('gupta://mahjong/') ? liveContents(tab) : null;
       if (!wc) return false;
       try {
         return await wc.executeJavaScript(`(() => {
@@ -1500,7 +1486,7 @@ function install(refs) {
     },
     async rapidUndoMahjongMatch() {
       const tab = tabs.get(getActiveTabId());
-      const wc = tab && urlOf(tab).startsWith('blanc://mahjong/') ? liveContents(tab) : null;
+      const wc = tab && urlOf(tab).startsWith('gupta://mahjong/') ? liveContents(tab) : null;
       if (!wc) return null;
       try {
         return await wc.executeJavaScript(`(async () => {
@@ -1539,7 +1525,7 @@ function install(refs) {
     },
     async auditMahjongCorrectness() {
       const tab = tabs.get(getActiveTabId());
-      const wc = tab && urlOf(tab).startsWith('blanc://mahjong/') ? liveContents(tab) : null;
+      const wc = tab && urlOf(tab).startsWith('gupta://mahjong/') ? liveContents(tab) : null;
       if (!wc) return null;
       try {
         return await wc.executeJavaScript(`(async () => {
@@ -1707,7 +1693,7 @@ function install(refs) {
     },
     clickNewtabLayoutSwitcher(name) {
       const tab = tabs.get(getActiveTabId());
-      if (!tab || !urlOf(tab).startsWith('blanc://newtab')) return false;
+      if (!tab || !urlOf(tab).startsWith('gupta://newtab')) return false;
       return tab.view.webContents.executeJavaScript(`(() => {
         const popover = document.getElementById('customizePopover');
         const opener = document.getElementById('customizeButton');
@@ -1722,7 +1708,7 @@ function install(refs) {
     },
     openStartCustomize() {
       const tab = tabs.get(getActiveTabId());
-      const wc = tab && urlOf(tab).startsWith('blanc://newtab') ? liveContents(tab) : null;
+      const wc = tab && urlOf(tab).startsWith('gupta://newtab') ? liveContents(tab) : null;
       if (!wc) return false;
       return wc.executeJavaScript(`(() => {
         const popover = document.getElementById('customizePopover');
@@ -1734,7 +1720,7 @@ function install(refs) {
     },
     readStartCustomize() {
       const tab = tabs.get(getActiveTabId());
-      const wc = tab && urlOf(tab).startsWith('blanc://newtab') ? liveContents(tab) : null;
+      const wc = tab && urlOf(tab).startsWith('gupta://newtab') ? liveContents(tab) : null;
       if (!wc) return null;
       return wc.executeJavaScript(`(() => ({
         open: document.getElementById('customizePopover')?.matches(':popover-open') ?? false,
@@ -1745,7 +1731,7 @@ function install(refs) {
     },
     pressStartPageKey(keyCode) {
       const tab = tabs.get(getActiveTabId());
-      const wc = tab && urlOf(tab).startsWith('blanc://newtab') ? liveContents(tab) : null;
+      const wc = tab && urlOf(tab).startsWith('gupta://newtab') ? liveContents(tab) : null;
       if (!wc) return false;
       wc.focus();
       wc.sendInputEvent({ type: 'keyDown', keyCode: String(keyCode) });
@@ -1754,7 +1740,7 @@ function install(refs) {
     },
     readMahjongFooterLink() {
       const tab = tabs.get(getActiveTabId());
-      const wc = tab && urlOf(tab).startsWith('blanc://newtab') ? liveContents(tab) : null;
+      const wc = tab && urlOf(tab).startsWith('gupta://newtab') ? liveContents(tab) : null;
       if (!wc) return null;
       return wc.executeJavaScript(`(() => ({
         href: document.getElementById('mahjongLink')?.href ?? null,
@@ -1766,7 +1752,7 @@ function install(refs) {
     },
     clickMahjongFooterLink() {
       const tab = tabs.get(getActiveTabId());
-      const wc = tab && urlOf(tab).startsWith('blanc://newtab') ? liveContents(tab) : null;
+      const wc = tab && urlOf(tab).startsWith('gupta://newtab') ? liveContents(tab) : null;
       if (!wc) return false;
       return wc.executeJavaScript(`(() => {
         const link = document.getElementById('mahjongLink');
@@ -1777,7 +1763,7 @@ function install(refs) {
     },
     readOnboardingDom() {
       const tab = tabs.get(getActiveTabId());
-      if (!tab || !urlOf(tab).startsWith('blanc://newtab')) return null;
+      if (!tab || !urlOf(tab).startsWith('gupta://newtab')) return null;
       return tab.view.webContents.executeJavaScript(`(() => ({
         shown: !(document.getElementById('onboardDialog')?.hidden ?? true),
         step: document.getElementById('onboardDialog')?.dataset.step ?? null,
@@ -1786,7 +1772,7 @@ function install(refs) {
     async auditOnboardingInvitationTypography() {
       const tab = tabs.get(getActiveTabId());
       const wc = tab?.view?.webContents;
-      if (!wc || !urlOf(tab).startsWith('blanc://newtab')) return null;
+      if (!wc || !urlOf(tab).startsWith('gupta://newtab')) return null;
       const debuggerWasAttached = wc.debugger.isAttached();
       if (!debuggerWasAttached) wc.debugger.attach('1.3');
 
@@ -1882,7 +1868,7 @@ function install(refs) {
     },
     skipOnboarding() {
       const tab = tabs.get(getActiveTabId());
-      if (!tab || !urlOf(tab).startsWith('blanc://newtab')) return false;
+      if (!tab || !urlOf(tab).startsWith('gupta://newtab')) return false;
       return tab.view.webContents.executeJavaScript(`(() => {
         const skip = document.getElementById('obSkip');
         if (!skip || document.getElementById('onboardDialog').hidden) return false;
@@ -1953,7 +1939,6 @@ function install(refs) {
     secureDnsTemplate() { return settings.getSettings().secureDnsTemplate; },
     webrtcPolicy() { return settings.getSettings().webrtcPolicy; },
     setSecureDns(dns, template = '') { settings.setSettings({ secureDns: dns, secureDnsTemplate: template }); },
-    clearSupporter() { settings.setPatron(null); },
     addException(h) {
       const cur = settings.getSettings().adblockExceptions;
       settings.setSettings({ adblockExceptions: [...cur, h] });
@@ -2177,8 +2162,6 @@ function install(refs) {
       return true;
     },
 
-    setSupporterActive() { settings.setPatron({ kind: 'founding', key: 'test', activationId: 'test', benefitId: null, activatedAt: 0 }); },
-
     // ---- address-bar context menu (F19-2/F19-3) ----
     // A native Menu.popup() can't be driven by Playwright, so these bind the
     // same pure/action layers the popup runs: buildAddressMenu for contents,
@@ -2227,9 +2210,9 @@ function install(refs) {
       return classifyExternalNavigation(url).action !== 'none';
     },
     handoffDecision(url) { return classifyExternalNavigation(url).action; },
-    openDownloads() { openInternalPage('blanc://downloads/'); },
-    openHistorySheet() { openInternalPage('blanc://history/'); },
-    openSettings() { openInternalPage('blanc://settings/'); },
+    openDownloads() { openInternalPage('gupta://downloads/'); },
+    openHistorySheet() { openInternalPage('gupta://history/'); },
+    openSettings() { openInternalPage('gupta://settings/'); },
     async settingsProfileRows() {
       const wc = getUtilitySheetWebContents();
       if (!wc) return [];
@@ -2672,7 +2655,7 @@ function install(refs) {
     async remoteStartPageRows() {
       const rows = [];
       for (const tab of tabs.values()) {
-        if (!urlOf(tab).startsWith('blanc://newtab')) continue;
+        if (!urlOf(tab).startsWith('gupta://newtab')) continue;
         try {
           const rendered = await tab.view.webContents.executeJavaScript(
             `(async () => {
@@ -2720,8 +2703,8 @@ function install(refs) {
       visit(Menu.getApplicationMenu());
       return labels;
     },
-    openFavoritesSheet() { openInternalPage('blanc://bookmarks/'); },
-    openTabImport() { openInternalPage('blanc://tab-import/'); },
+    openFavoritesSheet() { openInternalPage('gupta://bookmarks/'); },
+    openTabImport() { openInternalPage('gupta://tab-import/'); },
     readTabImportDom,
     getTabImportSessionProjection() { return projectRootTabImportSession(); },
     async applyTabImportFixture(name, options = {}) {
@@ -2875,7 +2858,7 @@ function install(refs) {
     },
     showTestFirstRunMigration() {
       const tab = tabs.get(getActiveTabId());
-      if (!tab || !urlOf(tab).startsWith('blanc://newtab')) return false;
+      if (!tab || !urlOf(tab).startsWith('gupta://newtab')) return false;
       tab.view.webContents.send('pages:start:status', {
         startup: { phase: 'skipped', attempt: 0, error: null },
         privacy: {
@@ -2891,7 +2874,7 @@ function install(refs) {
     // "migration" now means the dialog's import step.
     readFirstRunMigrationDom() {
       const tab = tabs.get(getActiveTabId());
-      if (!tab || !urlOf(tab).startsWith('blanc://newtab')) return null;
+      if (!tab || !urlOf(tab).startsWith('gupta://newtab')) return null;
       return tab.view.webContents.executeJavaScript(`(() => ({
         initialReady: (document.getElementById('footerLeft')?.textContent ?? '').length > 0,
         privacyHidden: document.getElementById('onboardDialog')?.hidden ?? true,
@@ -2908,7 +2891,7 @@ function install(refs) {
     // hooks below have their surface on screen.
     openFirstRunImportStep() {
       const tab = tabs.get(getActiveTabId());
-      if (!tab || !urlOf(tab).startsWith('blanc://newtab')) return false;
+      if (!tab || !urlOf(tab).startsWith('gupta://newtab')) return false;
       return tab.view.webContents.executeJavaScript(`(() => {
         const dialog = document.getElementById('onboardDialog');
         if (!dialog || dialog.hidden) return false;
@@ -2918,7 +2901,7 @@ function install(refs) {
     },
     clickFirstRunMigrationFind() {
       const tab = tabs.get(getActiveTabId());
-      if (!tab || !urlOf(tab).startsWith('blanc://newtab')) return false;
+      if (!tab || !urlOf(tab).startsWith('gupta://newtab')) return false;
       return tab.view.webContents.executeJavaScript(`(() => {
         const button = document.getElementById('obLook');
         if (!button || button.hidden) return false;
@@ -2928,7 +2911,7 @@ function install(refs) {
     },
     clickFirstRunMigration() {
       const tab = tabs.get(getActiveTabId());
-      if (!tab || !urlOf(tab).startsWith('blanc://newtab')) return false;
+      if (!tab || !urlOf(tab).startsWith('gupta://newtab')) return false;
       return tab.view.webContents.executeJavaScript(`(() => {
         const dialog = document.getElementById('onboardDialog');
         if (!dialog || dialog.hidden || dialog.dataset.step !== '1') return false;
@@ -2942,7 +2925,7 @@ function install(refs) {
     },
     clickFirstRunBringTabs() {
       const tab = tabs.get(getActiveTabId());
-      if (!tab || !urlOf(tab).startsWith('blanc://newtab')) return false;
+      if (!tab || !urlOf(tab).startsWith('gupta://newtab')) return false;
       return tab.view.webContents.executeJavaScript(`(() => {
         const button = document.getElementById('obBringTabs');
         if (!button || button.hidden) return false;
@@ -2958,7 +2941,7 @@ function install(refs) {
     async followNewtabFavoritesLink() {
       const t = tabs.get(getActiveTabId());
       const clicked = await t.view.webContents.executeJavaScript(
-        `(() => { const a = document.querySelector('a[href="blanc://bookmarks/"]'); if (a) a.click(); return !!a; })()`);
+        `(() => { const a = document.querySelector('a[href="gupta://bookmarks/"]'); if (a) a.click(); return !!a; })()`);
       if (!clicked) throw new Error('newtab ledger has no favorites link');
     },
     seedFavorite(url, title, favicon) {
@@ -2992,14 +2975,6 @@ function install(refs) {
       const clicked = await wc.executeJavaScript(
         `(() => { const a = document.querySelector('a[href^="https"], a[href^="http"]'); if (a) a.click(); return !!a; })()`);
       if (!clicked) throw new Error('no outbound link rendered in sheet');
-    },
-    async clickPatronCheckout() {
-      const wc = getUtilitySheetWebContents();
-      if (!wc) throw new Error('sheet not open');
-      const clicked = await wc.executeJavaScript(
-        `(() => { const a = document.getElementById('patronCheckout'); if (a) { a.click(); return true; } return false; })()`);
-      if (clicked !== true) throw new Error('Patron checkout CTA not rendered in Settings');
-      return true;
     },
     attemptChromeNavigation(url) { return attemptChromeNavigation(String(url)); },
     chromeUrl() { return getChromeUrl(); },
@@ -3151,7 +3126,6 @@ function install(refs) {
         // leak that seed into later scenarios.
         usagePing: false,
       });
-      settings.setPatron(null);
       clearTestSearchSuggestionFixture();
       setTestSearchNavigationCapture(false);
       broadcastTabs();

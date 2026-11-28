@@ -39,18 +39,18 @@ test('bridges.json validates and lists each member once', () => {
 test('a renamed bowserPages channel is reported', () => {
   const problems = api.checkPagesPreload(api.loadBridges(),
     mutate(TAB_PRELOAD, "invoke('pages:history:clear')", "invoke('pages:history:wipe')"));
-  expectProblem(problems, 'blanc://history/ history.clear', "'pages:history:wipe'");
+  expectProblem(problems, 'gupta://history/ history.clear', "'pages:history:wipe'");
 });
 
 test('a member exposed on a host the contract does not list is reported', () => {
   const problems = api.checkPagesPreload(api.loadBridges(),
     mutate(TAB_PRELOAD, "mahjong: { played: () => invoke('pages:mahjong:played') },",
       "mahjong: { played: () => invoke('pages:mahjong:played') },\n      history: { clear: () => invoke('pages:history:clear') },"));
-  expectProblem(problems, 'blanc://mahjong/', '"history.clear"', 'limits to history');
+  expectProblem(problems, 'gupta://mahjong/', '"history.clear"', 'limits to history');
 });
 
 test('a bridge exposed to a web page is reported', () => {
-  const anyScheme = mutate(TAB_PRELOAD, "if (window.location.protocol === 'blanc:') {", 'if (true) {');
+  const anyScheme = mutate(TAB_PRELOAD, "if (window.location.protocol === 'gupta:') {", 'if (true) {');
   const problems = api.checkPagesPreload(api.loadBridges(),
     mutate(anyScheme, "} else if (host === 'mahjong') {", "} else if (host === 'mahjong' || host === 'example.com') {"));
   expectProblem(problems, 'untrusted document https://example.com/');
@@ -77,7 +77,7 @@ test('an event that stops returning its unsubscribe, or forwards ipcRenderer.on,
 test('the page-tint signal leaking to another internal page is reported', () => {
   const problems = api.checkPagesPreload(api.loadBridges(),
     mutate(TAB_PRELOAD, "window.location.host === 'newtab'", "window.location.host !== ''"));
-  expectProblem(problems, 'blanc://settings/', "'page-tint:changed'");
+  expectProblem(problems, 'gupta://settings/', "'page-tint:changed'");
 });
 
 test('pages.js allowing an extra host, or denying a listed one, is reported', () => {

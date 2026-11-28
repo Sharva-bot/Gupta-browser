@@ -88,8 +88,8 @@ test('archived monogram vectors preserve their supplied geometry as transparent 
 
   const onboarding = source('src/renderer/pages/newtab.html');
   assert.doesNotMatch(onboarding, /ob-blanc-mark|icon\.svg/);
-  assert.equal((onboarding.match(/srcset="icon-sunrise-dark\.png"/g) ?? []).length, 2);
-  assert.equal((onboarding.match(/src="icon-sunrise\.png"/g) ?? []).length, 2);
+  assert.equal((onboarding.match(/srcset="icon-sunrise-dark\.png"/g) ?? []).length, 0);
+  assert.equal((onboarding.match(/src="gupta-logo\.png"/g) ?? []).length, 3);
   assert.doesNotMatch(onboarding, new RegExp(OLD_GEOMETRY.replace('.', '\\.')));
 });
 
@@ -113,13 +113,13 @@ test('current and archived icon artwork retain their canonical identity sources'
   );
   const appIconCatalog = JSON.parse(source('ios/Blanc/Blanc/Assets.xcassets/AppIcon.appiconset/Contents.json'));
   assert.equal(appIconCatalog.images[0].filename, 'icon-sunrise.png');
-  assert.ok(fs.statSync(path.join(ROOT, 'build/windows-icons/icon-sunrise.ico')).size > 10_000);
+  assert.ok(fs.statSync(path.join(ROOT, 'build/windows-icons/icon-gupta.ico')).size > 10_000);
 });
 
 test('internal pages use Sunrise artwork instead of the retired B favicon', () => {
   const pages = [
     'bookmarks', 'downloads', 'error', 'history',
-    'mahjong', 'newtab', 'settings', 'shortcuts', 'tab-handoff', 'tab-import',
+    'mahjong', 'newtab', 'image', 'pdf', 'qr', 'reminders', 'settings', 'shortcuts', 'tab-handoff', 'tab-import', 'calculator', 'todos', 'alarms', 'worldclock', 'weather',
   ];
   for (const page of pages) {
     const html = source(`src/renderer/pages/${page}.html`);

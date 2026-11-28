@@ -252,6 +252,7 @@
       hit = null;
       if (!wasActive) { source = null; return; }
       if (wasDragging) fx.release(id);
+      fx.setGapCollapse?.(false);
       fx.removeGhost();
       fx.setIndicator(null);
       fx.setSourceDim(false);
@@ -267,6 +268,7 @@
       fx.setDragging(true);
       model = fx.readModel();
       fx.setSourceDim(true);
+      fx.setGapCollapse?.(true);
       fx.showGhost(source, lastY);
       fx.suppressClick();
       fx.onActiveChange(true);
@@ -281,6 +283,7 @@
       // synchronously, and that must not cancel the drop being committed.
       phase = 'settling';
       fx.release(pointerId);
+      fx.setGapCollapse?.(false);
       fx.removeGhost();
       fx.setIndicator(null);
       if (frame) { fx.cancelFrame(frame); frame = 0; }
@@ -382,6 +385,121 @@
 
     const rectOf = (el) => el.getBoundingClientRect();
     const visible = (r) => r.height > 0;
+    const reducedMotion = () =>
+      typeof win.matchMedia === 'function' && win.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    // ---- Spring layer (visual only; main stays the only mutator) ----
+    // Two readings, both positional and therefore layout-truthful:
+    //   1. gap collapse — while the source row is lifted, its same-section
+    //      siblings below it slide shut with spring easing and a slight
+    //      stagger, instead of the list holding an open wound.
+    //   2. FLIP on commit — main's reorder broadcast re-orders real rows; we
+    //      capture resting rects before replaceChildren, measure after, and
+    //      spring every moved row from old to new. Never synthesizes layout.
+    // Arm survives ~1.2s past drag end so the commit broadcast that follows a
+    // drop still animates; real drag windows never animate idle browsing.
+    const GAP_SPRING_MS = 360;
+    const GAP_STAGGER_MS = 14;
+    const FLIP_WINDOW_MS = 1200;
+    let gapRows = [];
+    let flipArmed = false;
+    let flipWindowTimer = 0;
+
+    const rowKey = (el) =>
+      el.dataset.dragHeader !== undefined ? `g:${el.dataset.groupId}` : el.dataset.tabId;
+    const rowTargets = () =>
+      [...list.querySelectorAll('[data-drag-tab], [data-drag-header]')];
+
+    function clearGapRowsInstant() {
+      for (const el of gapRows) {
+        el.classList.remove('tab-drag-gap');
+        el.style.removeProperty('--gap-shift');
+        el.style.removeProperty('transition-delay');
+      }
+      gapRows = [];
+    }
+
+    function setGapCollapse(on) {
+      clearGapRowsInstant();
+      if (!on || reducedMotion()) return;
+      const row = sourceEl?.closest?.('[data-drag-tab]');
+      if (!row) return; // group-header drags lift whole sections; no local wound
+      const section = row.closest('[data-drag-section]');
+      if (!section) return;
+      const rowsHere = [...section.querySelectorAll('[data-drag-tab]')]
+        .filter((el) => visible(rectOf(el)));
+      const idx = rowsHere.indexOf(row);
+      if (idx === -1) return;
+      // Height + gap measured from the real next row, so irregular spacing
+      // collapses correctly.
+      const next = rowsHere[idx + 1];
+      if (!next) return;
+      const shift = rectOf(next).top - rectOf(row).top;
+      if (!(Math.abs(shift) >= 2)) return;
+      const following = rowsHere.slice(idx + 1);
+      following.forEach((el, i) => {
+        el.style.setProperty('--gap-shift', `${-shift}px`);
+        el.style.setProperty('transition-delay', `${Math.min(i * GAP_STAGGER_MS, 90)}ms`);
+        el.classList.add('tab-drag-gap');
+      });
+      gapRows = following;
+    }
+
+    let flipCapture = null;
+    let flipApply = null;
+    let prevRects = null;
+    let sourceKey = null;
+    let movedEls = [];
+    {
+      flipCapture = () => {
+        prevRects = null;
+        if (!flipArmed || reducedMotion()) return;
+        const rects = new Map();
+        for (const el of rowTargets()) {
+          const r = rectOf(el);
+          if (!visible(r)) continue;
+          // A gap-shifted row's rect includes its transform; subtract it so the
+          // stored value is the resting position the spring flies FROM.
+          const shift = el.classList.contains('tab-drag-gap')
+            ? parseFloat(el.style.getPropertyValue('--gap-shift')) || 0
+            : 0;
+          rects.set(rowKey(el), { top: r.top - shift, height: r.height });
+        }
+        prevRects = rects.size ? rects : null;
+      };
+      flipApply = () => {
+        if (!prevRects || reducedMotion() || list.dataset.tabDragging) { prevRects = null; return; }
+        const rects = prevRects;
+        prevRects = null;
+        movedEls = [];
+        for (const el of rowTargets()) {
+          const prev = rects.get(rowKey(el));
+          if (!prev) continue;
+          const r = rectOf(el);
+          if (!visible(r)) continue;
+          const dy = prev.top - r.top;
+          if (Math.abs(dy) < 2) continue;
+          el.style.transition = 'none';
+          el.style.transform = `translateY(${dy}px)`;
+          if (rowKey(el) === sourceKey) el.classList.add('tab-drag-landed');
+          movedEls.push(el);
+        }
+        if (!movedEls.length) return;
+        win.requestAnimationFrame(() => {
+          for (const el of movedEls) {
+            el.style.transition = `transform var(--drag-spring-ms, 430ms) var(--drag-spring, cubic-bezier(0.22, 1.4, 0.4, 1))`;
+            el.style.transform = '';
+          }
+          const settled = movedEls.slice();
+          win.setTimeout(() => {
+            for (const el of settled) {
+              el.style.removeProperty('transition');
+              el.classList.remove('tab-drag-landed');
+            }
+          }, 640);
+        });
+      };
+    }
 
     function readModel() {
       const listRect = rectOf(list);
@@ -434,7 +552,16 @@
       readModel,
       capture: (id) => { try { list.setPointerCapture(id); } catch {} },
       release: (id) => { try { if (list.hasPointerCapture(id)) list.releasePointerCapture(id); } catch {} },
-      setDragging: (on) => { if (on) list.dataset.tabDragging = 'true'; else delete list.dataset.tabDragging; },
+      setDragging: (on) => {
+        if (on) {
+          list.dataset.tabDragging = 'true';
+          flipArmed = true;
+          sourceKey = sourceEl ? rowKey(sourceEl) : null;
+        } else {
+          delete list.dataset.tabDragging;
+          clearGapRowsInstant();
+        }
+      },
       setSourceDim: (on) => sourceEl?.classList.toggle('tab-drag-source', on),
       showGhost: (_source, y) => {
         const grab = sourceEl.matches('[data-drag-section]') ? sourceEl.querySelector('[data-drag-header]') : sourceEl;
@@ -467,8 +594,15 @@
       },
       scrollBy: (dy) => { list.scrollTop += dy; },
       onDrop,
+      setGapCollapse,
       onActiveChange: (active) => {
-        if (!active) sourceEl = null;
+        if (!active) {
+          sourceEl = null;
+          // Arm the commit-capture window before the drop's broadcast lands.
+          flipArmed = true;
+          if (flipWindowTimer) win.clearTimeout(flipWindowTimer);
+          flipWindowTimer = win.setTimeout(() => { flipArmed = false; }, FLIP_WINDOW_MS);
+        }
         onActiveChange?.(active);
       },
       announce,
@@ -476,6 +610,29 @@
       cancelFrame: (h) => win.cancelAnimationFrame(h),
       suppressClick: () => { suppressClickArmed = true; },
     });
+
+    // Pointer velocity, measured in the adapter (the pure state machine stays
+    // position-only): the ghost leans a few degrees with vertical motion and
+    // rights itself when the pointer slows.
+    let lastTiltStamp = 0;
+    let lastTiltY = 0;
+    list.addEventListener('pointermove', (event) => {
+      if (!ghost || event.timeStamp === lastTiltStamp) return;
+      const dt = Math.max(8, event.timeStamp - lastTiltStamp);
+      const vy = (event.clientY - lastTiltY) / dt; // px per ms
+      lastTiltStamp = event.timeStamp;
+      lastTiltY = event.clientY;
+      if (reducedMotion()) return;
+      const tilt = Math.max(-6, Math.min(6, vy * 3.5));
+      ghost.style.setProperty('--drag-tilt', `${tilt.toFixed(2)}deg`);
+    }, { passive: true });
+    list.addEventListener('pointerdown', (event) => {
+      lastTiltStamp = event.timeStamp;
+      lastTiltY = event.clientY;
+    });
+    // Arm during the drag itself is already covered by setDragging(true);
+    // the FLIP window trails it (see onActiveChange) so the commit broadcast
+    // lands inside an armed capture.
 
     list.addEventListener('pointerdown', (event) => {
       suppressClickArmed = false;
@@ -513,6 +670,10 @@
       isActive: () => session.isActive(),
       cancel: () => session.cancel(),
       notePayload: (payload) => session.notePayload(payload),
+      // Fencepost hooks the host renderers call around row re-renders:
+      // capture before replaceChildren, apply right after.
+      flipCapture: () => flipCapture(),
+      flipApply: () => flipApply(),
     };
   }
 

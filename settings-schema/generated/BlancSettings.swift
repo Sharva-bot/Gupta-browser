@@ -30,6 +30,20 @@ public enum BlancThemePreference: String, CaseIterable {
 
 public enum BlancNewtabLayout: String, CaseIterable { case ledger, billboard, shelf, tally }
 
+public enum BlancNewtabWallpaperMode: String, CaseIterable { case still, dynamic }
+
+public enum BlancNewtabWallpaperStill: String, CaseIterable { case night, dawn, day, dusk, photo01, photo02, photo03, photo04, photo05, photo06, photo07, photo08, photo09, photo10, photo11, photo12, photo13, photo14, photo15, photo16, photo17, photo18, photo19, photo20, art01, art02, art03, art04, art05, art06, art07, art08, art09, art10 }
+
+public enum BlancNewtabClockFont: String, CaseIterable {
+    case `default`
+    case lavishly-yours
+    case cormorant-garamond
+    case tangerine
+    case libre-caslon-text
+    case manrope
+    case instrument-serif
+}
+
 public enum BlancWebrtcPolicy: String, CaseIterable {
     case standard
     case compatibility
@@ -62,11 +76,6 @@ public enum BlancAppIcon: String, CaseIterable {
         case .sunriseDark: return "Sunrise Dark"
         }
     }
-    public var isSupporterOnly: Bool {
-        switch self {
-        default: return false
-        }
-    }
 }
 
 public struct BlancSettingsDefaults {
@@ -78,6 +87,9 @@ public struct BlancSettingsDefaults {
     public static let theme: BlancThemePreference = .system
     public static let newtabDynamicWallpaper: Bool = false
     public static let newtabLayout: BlancNewtabLayout = .billboard
+    public static let newtabWallpaperMode: BlancNewtabWallpaperMode = .still
+    public static let newtabWallpaperStill: BlancNewtabWallpaperStill = .night
+    public static let newtabClockFont: BlancNewtabClockFont = .`default`
     public static let webrtcPolicy: BlancWebrtcPolicy = .standard
     public static let webrtcAudioBuffer: BlancWebrtcAudioBuffer = .automatic
     public static let secureDns: BlancSecureDns = .auto
@@ -85,5 +97,5 @@ public struct BlancSettingsDefaults {
     public static let appIcon: BlancAppIcon = .sunrise
     public static let usagePing: Bool = true
     public static let tabSleep: BlancTabSleepDelay = .h1
-    // adblockExceptions defaults to []; supporter defaults to nil (structural).
+    // adblockExceptions defaults to [].
 }

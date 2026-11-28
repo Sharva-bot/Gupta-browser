@@ -62,7 +62,7 @@ test('on a phone the link offers the share sheet and is not counted as a downloa
   assert.equal(f.note.hidden, false);
   await f.click();
   assert.equal(f.prevented(), 1);
-  assert.deepEqual(f.calls.share, [{ title: 'Blanc Browser', text: 'Blanc is a desktop browser for macOS, Windows and Linux.', url: 'https://blanc.day/download' }]);
+  assert.deepEqual(f.calls.share, [{ title: 'Gupta Browser', text: 'Blanc is a desktop browser for macOS, Windows and Linux.', url: 'https://blanc.day/download' }]);
   assert.deepEqual(f.calls.copy, []);
   assert.deepEqual(f.calls.assign, []);
 });

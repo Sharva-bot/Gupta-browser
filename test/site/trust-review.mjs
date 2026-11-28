@@ -20,7 +20,7 @@ async function run({choice,storageBlocked=false,js=true},fn) {
     page.on('request',r=>requests.push(r.url())); page.on('pageerror',e=>errors.push(e.message));
     await app.context().route('https://**/*',route=>{
       const isReleaseAPI=new URL(route.request().url()).hostname==='api.github.com';
-      return route.fulfill({status:200,contentType:isReleaseAPI?'application/json':'application/javascript',body:isReleaseAPI?JSON.stringify({assets:[{name:'Blanc-1.25.0-arm64.dmg'},{name:'Blanc-Setup-1.25.0.exe'},{name:'Blanc-1.25.0.AppImage'}]}):'void 0;'});
+      return route.fulfill({status:200,contentType:isReleaseAPI?'application/json':'application/javascript',body:isReleaseAPI?JSON.stringify({assets:[{name:'Blanc-1.25.0-arm64.dmg'},{name:'Gupta-Setup-1.25.0.exe'},{name:'Blanc-1.25.0.AppImage'}]}):'void 0;'});
     });
     if(js) await page.addInitScript(({choice,storageBlocked})=>{
       if(storageBlocked) Object.defineProperty(window,'localStorage',{get(){throw new Error('Blocked fixture storage');}});

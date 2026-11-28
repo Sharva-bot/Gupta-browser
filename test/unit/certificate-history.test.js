@@ -21,7 +21,7 @@ test('fresh record: pending for the committed origin, else a stored exception, e
   assert.deepEqual(freshCertificateRecord({ committedUrl: A, pending: { url: B, certificate: cert }, stored: null }), MARK);
   assert.deepEqual(freshCertificateRecord({ committedUrl: A, pending: null, stored: { certificate: cert } }), MARK);
   assert.equal(freshCertificateRecord({ committedUrl: A, pending: { url: 'https://10.0.0.1/', certificate: cert }, stored: null }), null);
-  assert.equal(freshCertificateRecord({ committedUrl: 'blanc://error/?x', pending: { url: A, certificate: cert }, stored: { certificate: cert } }), null);
+  assert.equal(freshCertificateRecord({ committedUrl: 'gupta://error/?x', pending: { url: A, certificate: cert }, stored: { certificate: cert } }), null);
 });
 
 test('a trusted same-host load gets its own entry; Back restores the unsafe entry and Forward does not', () => {

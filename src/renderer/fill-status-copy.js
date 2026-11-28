@@ -1,7 +1,7 @@
 'use strict';
 // The fill capsule's copy table: which strings each fill kind shows. The text
 // itself lives in the interface catalog (copy/messages, keys fill.<kind>.*).
-// Served to the capsule renderer over blanc-chrome:// (built with the page's
+// Served to the capsule renderer over gupta-chrome:// (built with the page's
 // blancI18n) AND required by main for the native dialog fallback (built with
 // mainI18n) — no other file may define fill-flow copy. Fixed strings only:
 // nothing here may ever embed page-, vault-, or account-derived data, so no

@@ -30,8 +30,8 @@ import poll from './support/poll.js';
 const { callTestHook } = testHookCall;
 const { waitForValue } = poll;
 
-const NEW_TAB_URL = 'blanc://newtab/';
-const CHROME_INDEX_URL = 'blanc-chrome://index/';
+const NEW_TAB_URL = 'gupta://newtab/';
+const CHROME_INDEX_URL = 'gupta-chrome://index/';
 
 // A fresh profile, so first-run onboarding is on screen throughout. That is
 // deliberate — it is the launch a new user gets — and it does not weaken the
