@@ -176,8 +176,10 @@
   "dependencies": {
     "@1password/sdk": "0.5.0",
     "@ghostery/adblocker-electron": "^2.18.2",
+    "electron-chrome-extensions": "^4.10.0",
     "electron-updater": "^6.8.9",
-    "qrcode-generator": "^2.0.4"
+    "qrcode-generator": "^2.0.4",
+    "unzip-crx-3": "^0.2.0"
   },
   "build": {
     "appId": "com.sharva.gupta",

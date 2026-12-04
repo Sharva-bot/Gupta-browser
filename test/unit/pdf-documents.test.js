@@ -13,6 +13,7 @@ const pdf = Buffer.from('%PDF-1.7\n1 0 obj\n<<>>\nendobj\n%%EOF\n');
 test('validatePdf accepts a real PDF header and bounds', () => {
   assert.deepEqual(validatePdf({ name: 'report.pdf', data: pdf }), { ok: true });
   assert.deepEqual(validatePdf({ name: 'report.PDF', data: pdf }), { ok: true });
+  assert.deepEqual(validatePdf({ name: 'report.pdf', data: Buffer.concat([Buffer.from('\ufeff  '), pdf]) }), { ok: true });
 });
 
 test('validatePdf rejects names, empty files, oversized files and non-PDF bytes', () => {

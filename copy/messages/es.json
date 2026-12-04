@@ -1,13 +1,53 @@
 {
+  "settings.siteAnalysis.button": {
+    "message": "Analizar sitio actual",
+    "note": "Settings: analyze the active website and build a recreation prompt.",
+    "source": "sha256:8fa0c786bf58cd12cc7b7031b0b916f33f2ba1d3f821b451c1187b3a1296ceff"
+  },
+  "settings.siteAnalysis.copy": {
+    "message": "Copiar prompt de diseño",
+    "note": "Settings: copy the generated website recreation prompt.",
+    "source": "sha256:bef2e562fece251ba0a6d90e8415df4b0812abaa047988d912518b170d38bdd5"
+  },
+  "settings.siteAnalysis.scanning": {
+    "message": "Analizando el sitio actual…",
+    "note": "Settings: status while a site is being analyzed.",
+    "source": "sha256:c2c79aa97f414774decdffb43a70322945c56afc7f4f908f6eee30c1dd46f32d"
+  },
+  "settings.siteAnalysis.ready": {
+    "message": "Prompt de diseño listo.",
+    "note": "Settings: status after a site analysis succeeds.",
+    "source": "sha256:918b7e49e712543ed1ecaf6fa184d01f7666a184bb5d9cc9d72a028267ff7c9c"
+  },
+  "settings.siteAnalysis.noSite": {
+    "message": "Abre primero una pestaña http(s).",
+    "note": "Settings: status when no website tab is available to analyze.",
+    "source": "sha256:78f1e6eab5e413f628767550b9f45ddbd1c69bc7d2c137a374fef11ed61b4efb"
+  },
+  "settings.siteAnalysis.failed": {
+    "message": "No se pudo analizar esa página.",
+    "note": "Settings: status when site analysis fails.",
+    "source": "sha256:4076a835632bf8345dcde7a2e12d653a45ecf4a54e1c9e8448da4c11c4e4cba8"
+  },
+  "pdf.openError": {
+    "message": "Gupta no pudo abrir ese PDF. Asegúrate de que sea un PDF válido de menos de 64 MB.",
+    "note": "Settings: shown when opening a local PDF fails.",
+    "source": "sha256:51271e1104d95a3748b3023661f1886fce0bd0b7e3b90d23bc51fe3585cc111e"
+  },
+  "pill.extensions": {
+    "message": "Extensiones",
+    "note": "Island pill: opens the Gupta-styled extensions panel.",
+    "source": "sha256:f99f71db2b92f1104790b8a68f0cf066afff9ed023c62ac89de16a6448b660ab"
+  },
   "media.title": {
     "message": "Reproduciendo",
     "note": "Now-playing card: heading.",
     "source": "sha256:d18534c7e7c906aade158f9851f9938da68936e6949e9a8a061e9cd0ea81ff11"
   },
   "media.empty": {
-    "message": "No se está reproduciendo nada en esta pestaña",
+    "message": "No se está reproduciendo nada en ninguna pestaña",
     "note": "Now-playing card: shown when the active tab has no media element.",
-    "source": "sha256:bd7a7ce21a1a9f4d2261b8e3ff82d5ea79cf53460c9cc74eada56d09dfda5ab6"
+    "source": "sha256:896c88bef6140e8708509604a2fe61057b4346643fc83bcb47e2fcf1aceb0fe7"
   },
   "media.play": {
     "message": "Reproducir",
@@ -3085,7 +3125,7 @@
   },
   "settings.general.tabLayout.hint": {
     "message": "Elige d�nde viven las pesta�as: en la p�ldora Island, en una barra izquierda o en uno de los tres pop-ups flotantes; la b�squeda y los comandos siempre permanecen en Island",
-    "source": "sha256:55247fe6fb021358ac7115bb6ee74fd4a7b27b0045f7ff614a37bc7921036b69"
+    "source": "sha256:00ccd7be1550f34a49a62cdfac363cda7900c29c6f33ee820aa93ae76b725b01"
   },
   "settings.general.tabLayout.island": {
     "message": "Island",
@@ -3094,6 +3134,12 @@
   "settings.general.tabLayout.vertical": {
     "message": "Pestañas verticales",
     "source": "sha256:0b1e0ccf994248d3b48459ef3f43d41bcf238f95989b7f44ac4f2038a40b8fe1"
+  },
+  "settings.general.tabLayout.horizontal": {
+    "message": "Pestañas horizontales",
+    "note": "Ajustes General: opción en el desplegable.",
+    "maxLength": 32,
+    "source": "sha256:821263bf2109ecde7b2eb5497e70874af2a5f7a5c09d7607d1e0fd4f6e1c416e"
   },
   "settings.general.tabSleep.label": {
     "message": "Poner en reposo las pestañas inactivas",
@@ -6946,6 +6992,11 @@
     "note": "Tab Layout choice.",
     "source": "sha256:0b2442177fc996ac78c5403a9b55ba7ceb0c7db3c3cc43921aad0f45f60dc409"
   },
+  "menu.layoutHorizontal": {
+    "message": "Pestañas horizontales",
+    "note": "Elección de diseño de pestañas: pestañas en una franja horizontal.",
+    "source": "sha256:0f3f1327f5b70210e46312c696e23eab872a48243ed3c0dadfe3349b47894d3b"
+  },
   "settings.general.chromeAppearance.label": {
     "message": "Efectos de vidrio",
     "note": "Settings → General: glass/chrome appearance setting.",
@@ -7557,6 +7608,16 @@
     "message": "Guardar clave",
     "note": "Settings: button that saves the MCP key.",
     "source": "sha256:3aba05936590a5f227003e7c67716d2c73370305afe94c06002461f96c5e7cf0"
+  },
+  "settings.mcp.copyPrompt": {
+    "message": "Copiar instrucciones de configuración",
+    "note": "Settings: button that copies a ready-to-paste MCP connection prompt.",
+    "source": "sha256:94ca581af6b897ff4d7b44d18387da8c81daaaccaa10174ade8adefc9f26392c"
+  },
+  "settings.mcp.promptCopied": {
+    "message": "Instrucciones copiadas.",
+    "note": "Settings: status text after copying the MCP connection prompt.",
+    "source": "sha256:f4cf9ab39a01c3addc820f8499332521b19ce8e56e46e6c8c36ac6ed80a9af72"
   },
   "settings.mcp.clients": {
     "message": "Clientes de IA conectados",

@@ -41,17 +41,42 @@ function normalizeMediaState(raw) {
   };
 }
 
+/** Pick one track to display when every open tab is probed: a playing track
+ * with a title wins, then any playing track, then any labelled track. */
+function mergeMediaStates(states) {
+  const present = (Array.isArray(states) ? states : []).filter((state) => state?.present);
+  if (!present.length) return { ...EMPTY_MEDIA_STATE };
+  return present.find((state) => !state.paused && state.title)
+    || present.find((state) => !state.paused)
+    || present.find((state) => state.title || state.src)
+    || present[0];
+}
+
 function controlExpression(action, seconds) {
-  const find = "const nodes = [...document.querySelectorAll('audio, video')];\n    const el = nodes.find((n) => !n.paused) || nodes[0];\n    if (!el) return false;";
-  if (action === 'toggle') {
-    return `(() => {\n    ${find}\n    if (el.paused) el.play().catch(() => {}); else el.pause();\n    return true;\n  })()`;
+  // Control every media element in this tab, not just the first one. Main
+  // applies the same expression to every live tab, which is what makes the
+  // now-playing card window-wide instead of active-tab-only.
+  const find = "const nodes = [...document.querySelectorAll('audio, video')];\n    if (!nodes.length) return false;\n    const targets = nodes.some((n) => !n.paused) ? nodes.filter((n) => !n.paused) : nodes;";
+  if (action === 'toggle' || action === 'play' || action === 'pause') {
+    const verb = action === 'toggle'
+      ? 'if (el.paused) el.play().catch(() => {}); else el.pause();'
+      : action === 'play'
+        ? 'if (el.paused) el.play().catch(() => {});'
+        : 'if (!el.paused) el.pause();';
+    return `(() => {\n    ${find}\n    for (const el of targets) { ${verb} }\n    return true;\n  })()`;
   }
   if (action === 'seek') {
     const value = Number(seconds);
     if (!Number.isFinite(value) || value < 0) return 'false';
-    return `(() => {\n    ${find}\n    try { el.currentTime = ${value}; } catch {}\n    return true;\n  })()`;
+    return `(() => {\n    ${find}\n    for (const el of targets) { try { el.currentTime = ${value}; } catch {} }\n    return true;\n  })()`;
   }
   return 'false';
 }
 
-module.exports = { EMPTY_MEDIA_STATE, MEDIA_PROBE, normalizeMediaState, controlExpression };
+module.exports = {
+  EMPTY_MEDIA_STATE,
+  MEDIA_PROBE,
+  normalizeMediaState,
+  mergeMediaStates,
+  controlExpression,
+};

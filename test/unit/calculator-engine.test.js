@@ -60,6 +60,20 @@ test('converts length, temperature, time and data', async () => {
   assert.equal(convert(1, 'area', 'ha', 'm2'), 10000);
 });
 
+test('unit converter covers 100+ units across every major category', async () => {
+  const { UNIT_CATEGORIES, convert } = await engine;
+  const total = UNIT_CATEGORIES.reduce((sum, category) => sum + category.units.length, 0);
+  assert.ok(total >= 140, `expected 140+ units, got ${total}`);
+  for (const id of ['length', 'mass', 'temperature', 'area', 'volume', 'speed', 'time', 'data',
+    'pressure', 'energy', 'power', 'force', 'angle', 'frequency', 'fuel', 'torque', 'flow',
+    'datarate', 'radiation', 'concentration', 'current', 'voltage', 'resistance', 'capacitance']) {
+    assert.ok(UNIT_CATEGORIES.some((category) => category.id === id), id);
+  }
+  assert.ok(Math.abs(convert(10, 'fuel', 'mpg', 'l100km') - 23.52) < 0.02);
+  assert.ok(Math.abs(convert(1, 'torque', 'nm', 'lbft') - 0.7376) < 0.001);
+  assert.equal(convert(1, 'datarate', 'mbps', 'MBs').toFixed(3), '0.125');
+});
+
 test('rejects unknown units', async () => {
   const { convert } = await engine;
   assert.throws(() => convert(1, 'length', 'm', 'furlong'), /unknown unit/);

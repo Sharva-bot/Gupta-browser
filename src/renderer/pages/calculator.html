@@ -11,7 +11,12 @@
     <link rel="stylesheet" href="calculator.css" />
     <title>Calculator</title>
   </head>
-  <body class="calc-body">
+  <body class="sheet calc-sheet calc-body">
+    <div class="page">
+    <nav class="page-nav">
+      <a href="gupta://downloads/" data-i18n="pagesNav.downloads">Downloads</a>
+      <a href="gupta://todos/" data-i18n="todos.title">Todo list</a>
+    </nav>
     <header class="calc-header">
       <div class="calc-brand">
         <span class="calc-mark" aria-hidden="true">∑</span>
@@ -36,6 +41,12 @@
             <button type="button" id="sciToggle" class="calc-toggle" aria-pressed="true">Scientific</button>
             <button type="button" id="angleToggle" class="calc-toggle" aria-label="Toggle degrees or radians">DEG</button>
             <span class="calc-hint">Type with your keyboard, or tap the keys.</span>
+          </div>
+
+          <div class="calc-url-row">
+            <label for="sciUrl">Scientific URL</label>
+            <input id="sciUrl" type="url" placeholder="https://example.com/scientific" autocomplete="off" spellcheck="false" />
+            <button type="button" id="sciUrlSave">Save</button>
           </div>
 
           <div id="sciPad" class="calc-grid calc-sci">
@@ -100,7 +111,7 @@
             <label for="convValue">Value</label>
             <div class="conv-input-row">
               <input id="convValue" class="conv-input" type="text" inputmode="decimal" value="1" autocomplete="off" spellcheck="false" />
-              <select id="convFrom" class="conv-select" aria-label="From unit"></select>
+              <span class="conv-select-wrap"><select id="convFrom" class="conv-select" aria-label="From unit"></select><span class="conv-select-chevron" aria-hidden="true">▾</span></span>
             </div>
           </div>
           <button type="button" id="convSwap" class="conv-swap" aria-label="Swap units">⇅</button>
@@ -108,7 +119,7 @@
             <label for="convResult">Result</label>
             <div class="conv-input-row">
               <output id="convResult" class="conv-result" aria-live="polite">—</output>
-              <select id="convTo" class="conv-select" aria-label="To unit"></select>
+              <span class="conv-select-wrap"><select id="convTo" class="conv-select" aria-label="To unit"></select><span class="conv-select-chevron" aria-hidden="true">▾</span></span>
             </div>
           </div>
         </div>
@@ -122,7 +133,9 @@
         </div>
       </section>
     </main>
+    </div>
 
+    <script src="sheet.js"></script>
     <script type="module" src="calculator.js"></script>
   </body>
 </html>

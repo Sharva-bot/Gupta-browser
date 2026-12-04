@@ -103,6 +103,7 @@
   const assistantForm = document.getElementById('assistantForm');
   const assistantAskBtn = document.getElementById('assistantAskBtn');
   const mediaPop = document.getElementById('mediaPop');
+  const extensionsPop = document.getElementById('extensionsPop');
   const mediaEmpty = document.getElementById('mediaEmpty');
   const mediaBody = document.getElementById('mediaBody');
   const mediaTitle = document.getElementById('mediaTitle');
@@ -1936,7 +1937,7 @@
     if (next !== 'panel' && next !== 'palette' && next !== 'spaces') closeWorkspaceSwitcher();
     mruSwitcherEl.hidden = next !== 'switcher';
     backdrop.hidden = next !== 'panel' && next !== 'palette' && next !== 'switcher'
-      && next !== 'context-menu';
+      && next !== 'context-menu' && next !== 'extensions';
     if (next === 'context-menu') renderContextMenu(purpose);
     else clearContextMenu();
     panelAnchor.hidden = next !== 'panel' && next !== 'palette';
@@ -1950,6 +1951,7 @@
     glancePickerEl.hidden = next !== 'glance';
     assistantPop.hidden = next !== 'assistant';
     mediaPop.hidden = next !== 'media';
+    extensionsPop.hidden = next !== 'extensions';
 
     if (next === 'panel' || next === 'palette') {
       if (!reshow) {
@@ -2041,6 +2043,8 @@
       refreshMedia();
       mediaTimer = setInterval(refreshMedia, 500);
       mediaToggle.focus();
+    } else if (next === 'extensions') {
+      window.blancExtensionsPanel?.render();
     }
   }
 
@@ -2697,6 +2701,7 @@
     shieldConnected = false;
     glancePickerEl.hidden = true;
     assistantPop.hidden = true;
+    extensionsPop.hidden = true;
     assistantInput.value = '';
     assistantInput.disabled = false;
     assistantAskBtn.disabled = assistantBusy;

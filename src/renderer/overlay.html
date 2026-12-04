@@ -2,11 +2,12 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; font-src 'self'; img-src 'self' data: blanc:;" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; font-src 'self'; img-src 'self' data: blanc: crx:;" />
   <script src="strings.js"></script>
   <script src="i18n.js"></script>
   <title data-i18n="overlay.surfaceTitle">Gupta Overlay</title>
   <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="extensions-panel.css" />
 </head>
 <body class="overlay-body">
   <div id="backdrop" hidden></div>
@@ -247,7 +248,7 @@
         <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m5 5 6 6m0-6-6 6"/></svg>
       </button>
     </header>
-    <div id="mediaEmpty" class="media-empty" data-i18n="media.empty">Nothing is playing in this tab</div>
+    <div id="mediaEmpty" class="media-empty" data-i18n="media.empty">Nothing is playing in any tab</div>
     <div id="mediaBody" class="media-body" hidden>
       <div class="media-track"><span id="mediaTitle"></span><span id="mediaArtist"></span></div>
       <input id="mediaSeek" class="media-seek" type="range" min="0" max="100" value="0" step="1" aria-label="Seek" data-i18n-aria-label="media.seek" />
@@ -255,11 +256,14 @@
       <div class="media-actions"><button id="mediaToggle" class="media-toggle" type="button" aria-label="Play" data-i18n-aria-label="media.play"><svg viewBox="0 0 16 16"><path d="M5.5 3.5 12 8l-6.5 4.5z"/></svg></button></div>
     </div>
   </section>
+  <section id="extensionsPop" class="extensions-pop" role="dialog" aria-label="Extensions" data-i18n-aria-label="pill.extensions" hidden>
+  </section>
 <script src="tab-drag.js"></script>
 <script src="chrome-appearance.js"></script>
 <script src="space-identity.js"></script>
   <script src="space-picker.js"></script>
   <script src="workspace-ui.js"></script>
+  <script src="extensions-panel.js"></script>
   <script src="overlay.js"></script>
 </body>
 </html>

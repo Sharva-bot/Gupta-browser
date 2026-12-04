@@ -1,13 +1,53 @@
 {
+  "settings.siteAnalysis.button": {
+    "message": "Scan current site",
+    "note": "Settings: analyze the active website and build a recreation prompt.",
+    "source": ""
+  },
+  "settings.siteAnalysis.copy": {
+    "message": "Copy design prompt",
+    "note": "Settings: copy the generated website recreation prompt.",
+    "source": ""
+  },
+  "settings.siteAnalysis.scanning": {
+    "message": "Scanning the current site…",
+    "note": "Settings: status while a site is being analyzed.",
+    "source": ""
+  },
+  "settings.siteAnalysis.ready": {
+    "message": "Design prompt ready.",
+    "note": "Settings: status after a site analysis succeeds.",
+    "source": ""
+  },
+  "settings.siteAnalysis.noSite": {
+    "message": "Open an http(s) website tab first.",
+    "note": "Settings: status when no website tab is available to analyze.",
+    "source": ""
+  },
+  "settings.siteAnalysis.failed": {
+    "message": "That page could not be analyzed.",
+    "note": "Settings: status when site analysis fails.",
+    "source": ""
+  },
+  "pdf.openError": {
+    "message": "Gupta could not open that PDF. Make sure it is a valid PDF under 64 MB.",
+    "note": "Settings: shown when opening a local PDF fails.",
+    "source": ""
+  },
   "$note": "Source of every Gupta-authored interface string. Edit here, translate in the same PR, run copy:ack for the keys you translated, then copy:build.",
+  "pill.extensions": {
+    "message": "Extensions",
+    "note": "Island pill: opens the Gupta-styled extensions panel.",
+    "source": ""
+  },
   "media.title": {
     "message": "Now playing",
     "note": "Now-playing card: heading.",
     "source": ""
   },
   "media.empty": {
-    "message": "Nothing is playing in this tab",
-    "note": "Now-playing card: shown when the active tab has no media element.",
+    "message": "Nothing is playing in any tab",
+    "note": "Now-playing card: shown when no open tab has a media element.",
     "source": ""
   },
   "media.play": {
@@ -3229,7 +3269,7 @@
     "note": "Settings → General: setting name."
   },
   "settings.general.tabLayout.hint": {
-    "message": "Choose where tabs live: in the Island pill, a left rail, or one of the three floating popups; search and commands always stay in the Island",
+    "message": "Choose where tabs live: in the horizontal tab strip, the Island pill, a left rail, or one of the floating popups; search and commands always stay in the Island",
     "note": "Settings → General: explanation under a setting."
   },
   "settings.general.tabLayout.island": {
@@ -3256,6 +3296,11 @@
     "message": "Card rail",
     "note": "Settings → General: choice in a dropdown — large floating tab cards anchored top-left.",
     "maxLength": 16
+  },
+  "settings.general.tabLayout.horizontal": {
+    "message": "Horizontal tabs",
+    "note": "Settings General: choice in a dropdown.",
+    "maxLength": 32
   },
   "settings.general.tabSleep.label": {
     "message": "Quiet inactive tabs",
@@ -7192,6 +7237,10 @@
     "message": "Card Rail",
     "note": "Tab Layout choice: large floating tab cards anchored top-left."
   },
+  "menu.layoutHorizontal": {
+    "message": "Horizontal Tabs",
+    "note": "Tab Layout choice: tabs in a horizontal strip pinned at the top."
+  },
   "settings.general.chromeAppearance.label": {
     "message": "Glass effects",
     "note": "Settings → General: glass/chrome appearance setting."
@@ -7757,6 +7806,16 @@
   "settings.mcp.token.save": {
     "message": "Save key",
     "note": "Settings: button that saves the MCP key.",
+    "source": ""
+  },
+  "settings.mcp.copyPrompt": {
+    "message": "Copy setup prompt",
+    "note": "Settings: button that copies a ready-to-paste MCP connection prompt.",
+    "source": ""
+  },
+  "settings.mcp.promptCopied": {
+    "message": "Setup prompt copied.",
+    "note": "Settings: status text after copying the MCP connection prompt.",
     "source": ""
   },
   "settings.mcp.clients": {

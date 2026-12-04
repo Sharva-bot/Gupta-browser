@@ -4,6 +4,7 @@ const {
   EMPTY_MEDIA_STATE,
   MEDIA_PROBE,
   normalizeMediaState,
+  mergeMediaStates,
   controlExpression,
 } = require('../../src/main/media-controls');
 
@@ -30,8 +31,18 @@ test('normalizes media state and clamps playback position', () => {
   assert.equal(state.paused, false);
 });
 
+test('mergeMediaStates picks a playing track from any tab', () => {
+  assert.deepEqual(mergeMediaStates([]), { ...EMPTY_MEDIA_STATE });
+  const paused = normalizeMediaState({ title: 'Paused', src: 'a', paused: true });
+  const playing = normalizeMediaState({ title: 'Playing', src: 'b', paused: false });
+  assert.equal(mergeMediaStates([paused, null, playing]).title, 'Playing');
+  assert.equal(mergeMediaStates([paused]).title, 'Paused');
+});
+
 test('control expressions are numeric-only and safe', () => {
   assert.match(controlExpression('toggle'), /el\.play\(\)/);
+  assert.match(controlExpression('play'), /el\.play\(\)/);
+  assert.match(controlExpression('pause'), /el\.pause\(\)/);
   assert.match(controlExpression('seek', 42.5), /currentTime = 42\.5/);
   assert.equal(controlExpression('seek', NaN), 'false');
   assert.equal(controlExpression('seek', -1), 'false');

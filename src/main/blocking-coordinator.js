@@ -9,13 +9,16 @@ function createBlockingCoordinator() {
   const sessions = new WeakMap();
   function ensure(session) {
     if (sessions.has(session)) return sessions.get(session);
-    const state = { provider: null, gate: null, beforeSendHeaders: null, observing: false };
+    const state = { provider: null, gate: null, beforeSendHeaders: null, requestObserver: null, observing: false };
     sessions.set(session, state);
     for (const event of CALLBACK_EVENTS) {
       session.webRequest[event]({ urls: ['<all_urls>'] }, (details, callback) => {
         let settled = false;
         const respond = value => { if (!settled) { settled = true; callback(value || {}); } };
-        if (event === 'onBeforeRequest' && state.gate?.(details)) return respond({ cancel: true });
+        if (event === 'onBeforeRequest') {
+          try { state.requestObserver?.(event, details); } catch {}
+          if (state.gate?.(details)) return respond({ cancel: true });
+        }
         const run = async () => {
           const policy = event === 'onBeforeSendHeaders' && state.beforeSendHeaders
             ? state.beforeSendHeaders(details) : {};
@@ -37,15 +40,28 @@ function createBlockingCoordinator() {
     // Only uBO needs the five observation stages. Blanc's network/CSP
     // decisions and independent browser policies keep the three callbacks.
     for (const event of OBSERVE_EVENTS) {
-      session.webRequest[event]({ urls: ['<all_urls>'] }, observing ? details => {
+      session.webRequest[event]({ urls: ['<all_urls>'] }, observing || state.requestObserver ? details => {
+        try { state.requestObserver?.(event, details); } catch {}
         const current = state.provider;
-        Promise.resolve().then(() => state.provider === current && current?.observe?.(event, details)).catch(() => {});
+        if (observing) {
+          Promise.resolve().then(() => state.provider === current && current?.observe?.(event, details)).catch(() => {});
+        }
       } : null);
     }
   }
+  function setRequestObserver(session, observer) {
+    const state = ensure(session);
+    state.requestObserver = typeof observer === 'function' ? observer : null;
+    // Force the OBSERVE_EVENTS listeners to be re-installed with the new
+    // observer while preserving any provider-owned observation.
+    state.observing = null;
+    setProvider(session, state.provider);
+  }
+
   return {
     ensure,
     setProvider,
+    setRequestObserver,
     setGate: (session, gate) => { ensure(session).gate = gate; },
     setBeforeSendHeaders: (session, policy) => { ensure(session).beforeSendHeaders = policy; },
   };

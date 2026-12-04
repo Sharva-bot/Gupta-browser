@@ -160,6 +160,12 @@ export interface DownloadsPagesAPI {
     /** Remove finished downloads from the list; files stay on disk. IPC: invoke `pages:downloads:clear-finished`. */
     clearFinished: () => Promise<unknown>;
   };
+  uploads: {
+    /** List observed file uploads for the active profile. IPC: invoke `pages:uploads:list`. */
+    list: () => Promise<unknown>;
+    /** Clear finished upload records. IPC: invoke `pages:uploads:clear`. */
+    clear: () => Promise<unknown>;
+  };
 }
 
 /** window.bowserPages on gupta://settings/ */
@@ -219,6 +225,8 @@ export interface SettingsPagesAPI {
     openTrustLink: (kind: unknown) => Promise<unknown>;
     /** Return the local MCP server status and connected AI clients. IPC: invoke `pages:mcp:status`. */
     mcpStatus: () => Promise<unknown>;
+    /** Analyze the active website's design language and return a copyable recreation prompt. IPC: invoke `pages:site:analyze`. */
+    analyzeSite: () => Promise<unknown>;
     /** Disconnect every AI client from the local MCP server. IPC: invoke `pages:mcp:revoke`. */
     mcpRevoke: () => Promise<unknown>;
   };
@@ -336,6 +344,14 @@ export interface TabHandoffPagesAPI {
 
 /** window.bowserPages on gupta://todos/ */
 export interface TodosPagesAPI {
+  surface: {
+    /** Close the utility sheet hosting this page. IPC: invoke `pages:surface:close`. */
+    close: () => Promise<unknown>;
+    /** Tell main that the next Escape belongs to an in-page consumer (an open picker) before the sheet dismisses. IPC: invoke `pages:surface:escape-arm`. */
+    armEscape: (armed: boolean) => Promise<unknown>;
+    /** Escape was pressed while armed; the page closes its own consumer. IPC: event `pages:surface:escape`. */
+    onEscape: (callback: () => void) => () => void;
+  };
   todos: {
     /** List todos. IPC: invoke `pages:todos:list`. */
     list: () => Promise<unknown>;
@@ -349,6 +365,22 @@ export interface TodosPagesAPI {
     toggle: (id: unknown) => Promise<unknown>;
     /** Remove finished todos. IPC: invoke `pages:todos:clear-done`. */
     clearDone: () => Promise<unknown>;
+  };
+}
+
+/** window.bowserPages on gupta://calculator/ */
+export interface CalculatorPagesAPI {
+  surface: {
+    /** Close the utility sheet hosting this page. IPC: invoke `pages:surface:close`. */
+    close: () => Promise<unknown>;
+    /** Tell main that the next Escape belongs to an in-page consumer (an open picker) before the sheet dismisses. IPC: invoke `pages:surface:escape-arm`. */
+    armEscape: (armed: boolean) => Promise<unknown>;
+    /** Escape was pressed while armed; the page closes its own consumer. IPC: event `pages:surface:escape`. */
+    onEscape: (callback: () => void) => () => void;
+  };
+  calculator: {
+    /** Open the configured scientific calculator URL in a normal tab. IPC: invoke `pages:calculator:open-scientific-url`. */
+    openScientificUrl: (url: string) => Promise<boolean>;
   };
 }
 
@@ -368,9 +400,57 @@ export interface AlarmsPagesAPI {
 
 /** window.bowserPages on gupta://weather/ */
 export interface WeatherPagesAPI {
+  surface: {
+    /** Close the utility sheet hosting this page. IPC: invoke `pages:surface:close`. */
+    close: () => Promise<unknown>;
+    /** Tell main that the next Escape belongs to an in-page consumer (an open picker) before the sheet dismisses. IPC: invoke `pages:surface:escape-arm`. */
+    armEscape: (armed: boolean) => Promise<unknown>;
+    /** Escape was pressed while armed; the page closes its own consumer. IPC: event `pages:surface:escape`. */
+    onEscape: (callback: () => void) => () => void;
+  };
   weather: {
     /** Look up current weather for a city via Open-Meteo. IPC: invoke `pages:weather:lookup`. */
     lookup: (city: unknown) => Promise<unknown>;
+  };
+}
+
+/** window.bowserPages on gupta://reminders/ */
+export interface RemindersPagesAPI {
+  surface: {
+    /** Close the utility sheet hosting this page. IPC: invoke `pages:surface:close`. */
+    close: () => Promise<unknown>;
+    /** Tell main that the next Escape belongs to an in-page consumer (an open picker) before the sheet dismisses. IPC: invoke `pages:surface:escape-arm`. */
+    armEscape: (armed: boolean) => Promise<unknown>;
+    /** Escape was pressed while armed; the page closes its own consumer. IPC: event `pages:surface:escape`. */
+    onEscape: (callback: () => void) => () => void;
+  };
+  reminders: {
+    /** List saved reminders. IPC: invoke `pages:reminders:list`. */
+    list: () => Promise<unknown>;
+    /** Add a reminder with a deadline. IPC: invoke `pages:reminders:add`. */
+    add: (input: unknown) => Promise<unknown>;
+    /** Delete a reminder. IPC: invoke `pages:reminders:remove`. */
+    remove: (id: unknown) => Promise<unknown>;
+    /** Mark a reminder done. IPC: invoke `pages:reminders:mark-done`. */
+    markDone: (id: unknown) => Promise<unknown>;
+    /** Remove finished reminders. IPC: invoke `pages:reminders:clear-done`. */
+    clearDone: () => Promise<unknown>;
+  };
+}
+
+/** window.bowserPages on gupta://qr/ */
+export interface QrPagesAPI {
+  surface: {
+    /** Close the utility sheet hosting this page. IPC: invoke `pages:surface:close`. */
+    close: () => Promise<unknown>;
+    /** Tell main that the next Escape belongs to an in-page consumer (an open picker) before the sheet dismisses. IPC: invoke `pages:surface:escape-arm`. */
+    armEscape: (armed: boolean) => Promise<unknown>;
+    /** Escape was pressed while armed; the page closes its own consumer. IPC: event `pages:surface:escape`. */
+    onEscape: (callback: () => void) => () => void;
+  };
+  qr: {
+    /** Encode a URL as a QR code. IPC: invoke `pages:qr:encode`. */
+    encode: (url: unknown) => Promise<unknown>;
   };
 }
 

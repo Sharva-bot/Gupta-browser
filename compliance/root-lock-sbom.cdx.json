@@ -7542,7 +7542,7 @@
       "bom-ref": "pkg:npm/core-util-is@1.0.3",
       "name": "core-util-is",
       "version": "1.0.3",
-      "scope": "optional",
+      "scope": "required",
       "hashes": [
         {
           "alg": "SHA-512",
@@ -7560,7 +7560,7 @@
       "properties": [
         {
           "name": "blanc:development",
-          "value": "true"
+          "value": "false"
         },
         {
           "name": "blanc:lockPath",
@@ -8524,6 +8524,51 @@
         {
           "type": "distribution",
           "url": "https://registry.npmjs.org/electron-builder/-/electron-builder-26.17.0.tgz"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/electron-chrome-extensions@4.10.0",
+      "name": "electron-chrome-extensions",
+      "version": "4.10.0",
+      "scope": "required",
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "c86386a83377f179fc84fd631925943684094a6819bc396d667f19545a3c19c4100f50c8e0db40fc5bff073633521a5ebd7f02fb86992372c2fe5ab337efd115"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "purl": "pkg:npm/electron-chrome-extensions@4.10.0",
+      "properties": [
+        {
+          "name": "blanc:development",
+          "value": "false"
+        },
+        {
+          "name": "blanc:lockPath",
+          "value": "node_modules/electron-chrome-extensions"
+        },
+        {
+          "name": "blanc:optional",
+          "value": "false"
+        },
+        {
+          "name": "blanc:workspace",
+          "value": "root"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/electron-chrome-extensions/-/electron-chrome-extensions-4.10.0.tgz"
         }
       ]
     },
@@ -12039,6 +12084,51 @@
     },
     {
       "type": "library",
+      "bom-ref": "pkg:npm/immediate@3.0.6",
+      "name": "immediate",
+      "version": "3.0.6",
+      "scope": "required",
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "5d7385b72a838cd0c043155f631b85ee0f4897f21b5a69a5420d8c60a387f04c484f5aa0eb1738cf24b71da10401382cd5bb5fcf1ab5e5c894898ee08d25d119"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "purl": "pkg:npm/immediate@3.0.6",
+      "properties": [
+        {
+          "name": "blanc:development",
+          "value": "false"
+        },
+        {
+          "name": "blanc:lockPath",
+          "value": "node_modules/immediate"
+        },
+        {
+          "name": "blanc:optional",
+          "value": "false"
+        },
+        {
+          "name": "blanc:workspace",
+          "value": "root"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/immediate/-/immediate-3.0.6.tgz"
+        }
+      ]
+    },
+    {
+      "type": "library",
       "bom-ref": "pkg:npm/imurmurhash@0.1.4",
       "name": "imurmurhash",
       "version": "0.1.4",
@@ -12222,7 +12312,7 @@
       "bom-ref": "pkg:npm/inherits@2.0.4",
       "name": "inherits",
       "version": "2.0.4",
-      "scope": "optional",
+      "scope": "required",
       "hashes": [
         {
           "alg": "SHA-512",
@@ -12240,7 +12330,7 @@
       "properties": [
         {
           "name": "blanc:development",
-          "value": "true"
+          "value": "false"
         },
         {
           "name": "blanc:lockPath",
@@ -12582,7 +12672,7 @@
       "bom-ref": "pkg:npm/isarray@1.0.0",
       "name": "isarray",
       "version": "1.0.0",
-      "scope": "optional",
+      "scope": "required",
       "hashes": [
         {
           "alg": "SHA-512",
@@ -12600,7 +12690,7 @@
       "properties": [
         {
           "name": "blanc:development",
-          "value": "true"
+          "value": "false"
         },
         {
           "name": "blanc:lockPath",
@@ -13389,6 +13479,55 @@
     },
     {
       "type": "library",
+      "bom-ref": "pkg:npm/jszip@3.10.2",
+      "name": "jszip",
+      "version": "3.10.2",
+      "scope": "required",
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "de5fab6f5e48396b54854d07e4c16a112fd3e8a87b69b6308e8b017b2fef0fa843b7cce811f7e4482e56b39486b60570de0071d8d11b8537925b5fa45a4a724d"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "purl": "pkg:npm/jszip@3.10.2",
+      "properties": [
+        {
+          "name": "blanc:development",
+          "value": "false"
+        },
+        {
+          "name": "blanc:licenseOverride",
+          "value": "JSZip is explicitly dual licensed MIT OR GPLv3; Gupta exercises the MIT option through unzip-crx-3, and the package ships the choice in LICENSE.markdown."
+        },
+        {
+          "name": "blanc:lockPath",
+          "value": "node_modules/jszip"
+        },
+        {
+          "name": "blanc:optional",
+          "value": "false"
+        },
+        {
+          "name": "blanc:workspace",
+          "value": "root"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/jszip/-/jszip-3.10.2.tgz"
+        }
+      ]
+    },
+    {
+      "type": "library",
       "bom-ref": "pkg:npm/keyv@4.5.4",
       "name": "keyv",
       "version": "4.5.4",
@@ -13609,6 +13748,51 @@
         {
           "type": "distribution",
           "url": "https://registry.npmjs.org/levn/-/levn-0.4.1.tgz"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/lie@3.3.0",
+      "name": "lie",
+      "version": "3.3.0",
+      "scope": "required",
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "51a88c27379646512e8f302ec392e8918d4be5e70d41864a7e6c99f4bef00c76ffa797ad29ac5786884172bc341186f2f86fcd039daf452378377f5dc47008c1"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "purl": "pkg:npm/lie@3.3.0",
+      "properties": [
+        {
+          "name": "blanc:development",
+          "value": "false"
+        },
+        {
+          "name": "blanc:lockPath",
+          "value": "node_modules/lie"
+        },
+        {
+          "name": "blanc:optional",
+          "value": "false"
+        },
+        {
+          "name": "blanc:workspace",
+          "value": "root"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/lie/-/lie-3.3.0.tgz"
         }
       ]
     },
@@ -14652,7 +14836,7 @@
       "bom-ref": "pkg:npm/minimist@1.2.8",
       "name": "minimist",
       "version": "1.2.8",
-      "scope": "optional",
+      "scope": "required",
       "hashes": [
         {
           "alg": "SHA-512",
@@ -14670,7 +14854,7 @@
       "properties": [
         {
           "name": "blanc:development",
-          "value": "true"
+          "value": "false"
         },
         {
           "name": "blanc:lockPath",
@@ -14787,7 +14971,7 @@
       "bom-ref": "pkg:npm/mkdirp@0.5.6",
       "name": "mkdirp",
       "version": "0.5.6",
-      "scope": "optional",
+      "scope": "required",
       "hashes": [
         {
           "alg": "SHA-512",
@@ -14805,7 +14989,7 @@
       "properties": [
         {
           "name": "blanc:development",
-          "value": "true"
+          "value": "false"
         },
         {
           "name": "blanc:lockPath",
@@ -15549,6 +15733,49 @@
     },
     {
       "type": "library",
+      "bom-ref": "pkg:npm/pako@1.0.11",
+      "name": "pako",
+      "version": "1.0.11",
+      "scope": "required",
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "e212c1f0fcb8cd971ee6ce3277d5f3a29ab056fff218d855d4197c353982ab5efadc778adbe130553bfe95e19e2f5dc39e1db07dbaa8c153d70883b4cf8b5a63"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "(MIT AND Zlib)"
+        }
+      ],
+      "purl": "pkg:npm/pako@1.0.11",
+      "properties": [
+        {
+          "name": "blanc:development",
+          "value": "false"
+        },
+        {
+          "name": "blanc:lockPath",
+          "value": "node_modules/pako"
+        },
+        {
+          "name": "blanc:optional",
+          "value": "false"
+        },
+        {
+          "name": "blanc:workspace",
+          "value": "root"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/pako/-/pako-1.0.11.tgz"
+        }
+      ]
+    },
+    {
+      "type": "library",
       "bom-ref": "pkg:npm/parse-json@8.3.0",
       "name": "parse-json",
       "version": "8.3.0",
@@ -16227,7 +16454,7 @@
       "bom-ref": "pkg:npm/process-nextick-args@2.0.1",
       "name": "process-nextick-args",
       "version": "2.0.1",
-      "scope": "optional",
+      "scope": "required",
       "hashes": [
         {
           "alg": "SHA-512",
@@ -16245,7 +16472,7 @@
       "properties": [
         {
           "name": "blanc:development",
-          "value": "true"
+          "value": "false"
         },
         {
           "name": "blanc:lockPath",
@@ -16902,7 +17129,7 @@
       "bom-ref": "pkg:npm/readable-stream@2.3.8",
       "name": "readable-stream",
       "version": "2.3.8",
-      "scope": "optional",
+      "scope": "required",
       "hashes": [
         {
           "alg": "SHA-512",
@@ -16920,7 +17147,7 @@
       "properties": [
         {
           "name": "blanc:development",
-          "value": "true"
+          "value": "false"
         },
         {
           "name": "blanc:lockPath",
@@ -17442,7 +17669,7 @@
       "bom-ref": "pkg:npm/safe-buffer@5.1.2",
       "name": "safe-buffer",
       "version": "5.1.2",
-      "scope": "optional",
+      "scope": "required",
       "hashes": [
         {
           "alg": "SHA-512",
@@ -17460,7 +17687,7 @@
       "properties": [
         {
           "name": "blanc:development",
-          "value": "true"
+          "value": "false"
         },
         {
           "name": "blanc:lockPath",
@@ -17882,6 +18109,51 @@
         {
           "type": "distribution",
           "url": "https://registry.npmjs.org/serialize-error/-/serialize-error-7.0.1.tgz"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/setimmediate@1.0.5",
+      "name": "setimmediate",
+      "version": "1.0.5",
+      "scope": "required",
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "3004c9759a7cb0ba8397febc2df4266cff3328f2d0355e81219a0882bb1c14343e46cbcafc1c5e0d03a0cb128aa21d32ffc87706a5459c2a90fe077eade8885c"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "purl": "pkg:npm/setimmediate@1.0.5",
+      "properties": [
+        {
+          "name": "blanc:development",
+          "value": "false"
+        },
+        {
+          "name": "blanc:lockPath",
+          "value": "node_modules/setimmediate"
+        },
+        {
+          "name": "blanc:optional",
+          "value": "false"
+        },
+        {
+          "name": "blanc:workspace",
+          "value": "root"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/setimmediate/-/setimmediate-1.0.5.tgz"
         }
       ]
     },
@@ -18520,7 +18792,7 @@
       "bom-ref": "pkg:npm/string_decoder@1.1.1",
       "name": "string_decoder",
       "version": "1.1.1",
-      "scope": "optional",
+      "scope": "required",
       "hashes": [
         {
           "alg": "SHA-512",
@@ -18538,7 +18810,7 @@
       "properties": [
         {
           "name": "blanc:development",
-          "value": "true"
+          "value": "false"
         },
         {
           "name": "blanc:lockPath",
@@ -19994,6 +20266,51 @@
     },
     {
       "type": "library",
+      "bom-ref": "pkg:npm/unzip-crx-3@0.2.0",
+      "name": "unzip-crx-3",
+      "version": "0.2.0",
+      "scope": "required",
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "d3e26252aff3edf689ea889f541e674b0b79f3dbf528276ea8826ea4d543a1649766d5839a30c63b744010ebf0274ef0f746a85e83f87a72ac47b79c32b26d59"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "purl": "pkg:npm/unzip-crx-3@0.2.0",
+      "properties": [
+        {
+          "name": "blanc:development",
+          "value": "false"
+        },
+        {
+          "name": "blanc:lockPath",
+          "value": "node_modules/unzip-crx-3"
+        },
+        {
+          "name": "blanc:optional",
+          "value": "false"
+        },
+        {
+          "name": "blanc:workspace",
+          "value": "root"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/unzip-crx-3/-/unzip-crx-3-0.2.0.tgz"
+        }
+      ]
+    },
+    {
+      "type": "library",
       "bom-ref": "pkg:npm/unzipper@0.12.5",
       "name": "unzipper",
       "version": "0.12.5",
@@ -20175,7 +20492,7 @@
       "bom-ref": "pkg:npm/util-deprecate@1.0.2",
       "name": "util-deprecate",
       "version": "1.0.2",
-      "scope": "optional",
+      "scope": "required",
       "hashes": [
         {
           "alg": "SHA-512",
@@ -20193,7 +20510,7 @@
       "properties": [
         {
           "name": "blanc:development",
-          "value": "true"
+          "value": "false"
         },
         {
           "name": "blanc:lockPath",
@@ -20667,6 +20984,51 @@
     },
     {
       "type": "library",
+      "bom-ref": "pkg:npm/yaku@0.16.7",
+      "name": "yaku",
+      "version": "0.16.7",
+      "scope": "required",
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "4b2bb7201deb66f2af624ef24e2ca5d5ba3f8e210569a4adae0bf55764c8253a983d2b5231054ef0442383fcfe0d1ccbabfe0b20885aacd4f7887d61ca510847"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "purl": "pkg:npm/yaku@0.16.7",
+      "properties": [
+        {
+          "name": "blanc:development",
+          "value": "false"
+        },
+        {
+          "name": "blanc:lockPath",
+          "value": "node_modules/yaku"
+        },
+        {
+          "name": "blanc:optional",
+          "value": "false"
+        },
+        {
+          "name": "blanc:workspace",
+          "value": "root"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/yaku/-/yaku-0.16.7.tgz"
+        }
+      ]
+    },
+    {
+      "type": "library",
       "bom-ref": "pkg:npm/yallist@4.0.0",
       "name": "yallist",
       "version": "4.0.0",
@@ -20992,13 +21354,15 @@
         "pkg:npm/%40ghostery/adblocker-electron@2.18.2",
         "pkg:npm/%40ghostery/adblocker@2.18.2",
         "pkg:npm/electron-builder@26.17.0",
+        "pkg:npm/electron-chrome-extensions@4.10.0",
         "pkg:npm/electron-updater@6.8.9",
         "pkg:npm/electron@44.5.1",
         "pkg:npm/eslint@10.12.0",
         "pkg:npm/globals@17.13.0",
         "pkg:npm/playwright@1.63.0",
         "pkg:npm/qrcode-generator@2.0.4",
-        "pkg:npm/sharp@0.35.5"
+        "pkg:npm/sharp@0.35.5",
+        "pkg:npm/unzip-crx-3@0.2.0"
       ]
     },
     {
@@ -22162,6 +22526,12 @@
       ]
     },
     {
+      "ref": "pkg:npm/electron-chrome-extensions@4.10.0",
+      "dependsOn": [
+        "pkg:npm/debug@4.4.3"
+      ]
+    },
+    {
       "ref": "pkg:npm/electron-publish@26.16.0",
       "dependsOn": [
         "pkg:npm/%40types/fs-extra@9.0.13",
@@ -22679,6 +23049,10 @@
       "dependsOn": []
     },
     {
+      "ref": "pkg:npm/immediate@3.0.6",
+      "dependsOn": []
+    },
+    {
       "ref": "pkg:npm/imurmurhash@0.1.4",
       "dependsOn": []
     },
@@ -22818,6 +23192,15 @@
       ]
     },
     {
+      "ref": "pkg:npm/jszip@3.10.2",
+      "dependsOn": [
+        "pkg:npm/lie@3.3.0",
+        "pkg:npm/pako@1.0.11",
+        "pkg:npm/readable-stream@2.3.8",
+        "pkg:npm/setimmediate@1.0.5"
+      ]
+    },
+    {
       "ref": "pkg:npm/keyv@4.5.4",
       "dependsOn": [
         "pkg:npm/json-buffer@3.0.1"
@@ -22844,6 +23227,12 @@
       "dependsOn": [
         "pkg:npm/prelude-ls@1.2.1",
         "pkg:npm/type-check@0.4.0"
+      ]
+    },
+    {
+      "ref": "pkg:npm/lie@3.3.0",
+      "dependsOn": [
+        "pkg:npm/immediate@3.0.6"
       ]
     },
     {
@@ -23073,6 +23462,10 @@
       "dependsOn": [
         "pkg:npm/repeat-string@1.6.1"
       ]
+    },
+    {
+      "ref": "pkg:npm/pako@1.0.11",
+      "dependsOn": []
     },
     {
       "ref": "pkg:npm/parse-json@8.3.0",
@@ -23358,6 +23751,10 @@
       ]
     },
     {
+      "ref": "pkg:npm/setimmediate@1.0.5",
+      "dependsOn": []
+    },
+    {
       "ref": "pkg:npm/sharp@0.35.5",
       "dependsOn": [
         "pkg:npm/%40img/colour@1.1.0",
@@ -23627,6 +24024,14 @@
       "dependsOn": []
     },
     {
+      "ref": "pkg:npm/unzip-crx-3@0.2.0",
+      "dependsOn": [
+        "pkg:npm/jszip@3.10.2",
+        "pkg:npm/mkdirp@0.5.6",
+        "pkg:npm/yaku@0.16.7"
+      ]
+    },
+    {
       "ref": "pkg:npm/unzipper@0.12.5",
       "dependsOn": [
         "pkg:npm/bluebird@3.7.2",
@@ -23711,6 +24116,10 @@
     },
     {
       "ref": "pkg:npm/y18n@5.0.8",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:npm/yaku@0.16.7",
       "dependsOn": []
     },
     {

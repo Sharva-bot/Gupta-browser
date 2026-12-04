@@ -102,7 +102,7 @@ function packageComponent({ workspace, lockPath, entry, license, override }) {
 }
 
 function auditedLicense({ lockFile, name, entry, override }) {
-  const license = entry.license || override?.license;
+  const license = override?.license || entry.license;
   if (!license) throw new Error(`${lockFile}: ${name}@${entry.version} has no audited license metadata`);
   if (override) {
     const evidence = path.join(ROOT, override.evidence || '');
@@ -313,10 +313,12 @@ function runtimeSbom(model, policy) {
   const refsByName = new Map();
   const dependencies = new Map();
   for (const lockPath of closure.paths) {
-    const { component, entry } = model.byPath.get(lockPath);
-    const license = entry.license;
-    if (!policy.runtimeAllowedLicenseExpressions.includes(license)) {
-      throw new Error(`${component.name}@${component.version}: unaudited runtime license ${license}`);
+    const { component } = model.byPath.get(lockPath);
+    const licenses = component.licenses.map((choice) => choice.expression || choice.license?.id);
+    for (const license of licenses) {
+      if (!policy.runtimeAllowedLicenseExpressions.includes(license)) {
+        throw new Error(`${component.name}@${component.version}: unaudited runtime license ${license}`);
+      }
     }
     components.push(component);
     if (!refsByName.has(component.name)) refsByName.set(component.name, component['bom-ref']);

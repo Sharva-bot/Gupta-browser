@@ -13,6 +13,7 @@ const KEYS = {
   angle: 'gupta.calculator.angle',
   view: 'gupta.calculator.view',
   sci: 'gupta.calculator.scientific',
+  sciUrl: 'gupta.calculator.scientificUrl',
   converter: 'gupta.calculator.converter',
 };
 
@@ -43,6 +44,8 @@ const angleBadge = document.getElementById('angleBadge');
 const angleToggle = document.getElementById('angleToggle');
 const sciToggle = document.getElementById('sciToggle');
 const sciPad = document.getElementById('sciPad');
+const sciUrlInput = document.getElementById('sciUrl');
+const sciUrlSave = document.getElementById('sciUrlSave');
 const historyList = document.getElementById('historyList');
 const historyEmpty = document.getElementById('historyEmpty');
 const clearHistory = document.getElementById('clearHistory');
@@ -218,6 +221,15 @@ function setAngle(mode) {
   state.angleMode = mode === 'rad' ? 'rad' : 'deg';
   writeStorage(KEYS.angle, state.angleMode);
   render();
+}
+
+function validScientificUrl(value) {
+  try {
+    const parsed = new URL(String(value || '').trim());
+    return parsed.protocol === 'https:' || parsed.protocol === 'http:' ? parsed.href : '';
+  } catch {
+    return '';
+  }
 }
 
 function setScientific(on) {
@@ -401,7 +413,24 @@ for (const tab of viewTabs) {
   tab.addEventListener('click', () => setView(tab.dataset.view));
 }
 
-sciToggle.addEventListener('click', () => setScientific(!state.sci));
+sciToggle.addEventListener('click', () => {
+  const url = validScientificUrl(sciUrlInput?.value);
+  if (url) {
+    window.bowserPages?.calculator?.openScientificUrl?.(url);
+    return;
+  }
+  setScientific(!state.sci);
+});
+sciUrlSave?.addEventListener('click', () => {
+  const url = validScientificUrl(sciUrlInput?.value);
+  if (!url) {
+    sciUrlInput.title = 'Enter an http(s) URL, or leave empty to toggle the scientific keypad.';
+    return;
+  }
+  writeStorage(KEYS.sciUrl, url);
+  sciUrlInput.value = url;
+  sciUrlInput.title = 'Scientific URL saved';
+});
 angleToggle.addEventListener('click', () => setAngle(state.angleMode === 'deg' ? 'rad' : 'deg'));
 clearHistory.addEventListener('click', () => {
   state.history = [];
@@ -434,6 +463,7 @@ convSwap.addEventListener('click', () => {
 // ---------- Boot ----------
 
 convValue.value = conv.value;
+if (sciUrlInput) sciUrlInput.value = readStorage(KEYS.sciUrl) || '';
 setView(state.view);
 setScientific(state.sci);
 setAngle(state.angleMode);

@@ -16,8 +16,11 @@
       "tab-import",
       "tab-handoff",
       "todos",
+      "calculator",
       "alarms",
-      "weather"
+      "weather",
+      "reminders",
+      "qr"
     ],
     "unexposedHosts": [],
     "signals": [
@@ -43,7 +46,12 @@
           "downloads",
           "shortcuts",
           "tab-import",
-          "settings"
+          "settings",
+          "reminders",
+          "qr",
+          "todos",
+          "weather",
+          "calculator"
         ],
         "params": [],
         "returns": "unknown",
@@ -60,7 +68,12 @@
           "downloads",
           "shortcuts",
           "tab-import",
-          "settings"
+          "settings",
+          "reminders",
+          "qr",
+          "todos",
+          "weather",
+          "calculator"
         ],
         "params": [
           {
@@ -85,7 +98,12 @@
           "downloads",
           "shortcuts",
           "tab-import",
-          "settings"
+          "settings",
+          "reminders",
+          "qr",
+          "todos",
+          "weather",
+          "calculator"
         ],
         "payload": null,
         "doc": "Escape was pressed while armed; the page closes its own consumer.",
@@ -755,6 +773,44 @@
         "params": [],
         "returns": "unknown",
         "doc": "Remove finished downloads from the list; files stay on disk."
+      },
+      {
+        "name": "uploads.list",
+        "kind": "invoke",
+        "channel": "pages:uploads:list",
+        "hosts": [
+          "downloads"
+        ],
+        "params": [],
+        "returns": "unknown",
+        "doc": "List observed file uploads for the active profile."
+      },
+      {
+        "name": "uploads.clear",
+        "kind": "invoke",
+        "channel": "pages:uploads:clear",
+        "hosts": [
+          "downloads"
+        ],
+        "params": [],
+        "returns": "unknown",
+        "doc": "Clear finished upload records."
+      },
+      {
+        "name": "calculator.openScientificUrl",
+        "kind": "invoke",
+        "channel": "pages:calculator:open-scientific-url",
+        "hosts": [
+          "calculator"
+        ],
+        "params": [
+          {
+            "name": "url",
+            "type": "string"
+          }
+        ],
+        "returns": "boolean",
+        "doc": "Open the configured scientific calculator URL in a normal tab."
       },
       {
         "name": "shortcuts.list",
@@ -1608,6 +1664,92 @@
         "doc": "Look up current weather for a city via Open-Meteo."
       },
       {
+        "name": "reminders.list",
+        "kind": "invoke",
+        "channel": "pages:reminders:list",
+        "hosts": [
+          "reminders"
+        ],
+        "params": [],
+        "returns": "unknown",
+        "doc": "List saved reminders."
+      },
+      {
+        "name": "reminders.add",
+        "kind": "invoke",
+        "channel": "pages:reminders:add",
+        "hosts": [
+          "reminders"
+        ],
+        "params": [
+          {
+            "name": "input",
+            "type": "unknown"
+          }
+        ],
+        "returns": "unknown",
+        "doc": "Add a reminder with a deadline."
+      },
+      {
+        "name": "reminders.remove",
+        "kind": "invoke",
+        "channel": "pages:reminders:remove",
+        "hosts": [
+          "reminders"
+        ],
+        "params": [
+          {
+            "name": "id",
+            "type": "unknown"
+          }
+        ],
+        "returns": "unknown",
+        "doc": "Delete a reminder."
+      },
+      {
+        "name": "reminders.markDone",
+        "kind": "invoke",
+        "channel": "pages:reminders:mark-done",
+        "hosts": [
+          "reminders"
+        ],
+        "params": [
+          {
+            "name": "id",
+            "type": "unknown"
+          }
+        ],
+        "returns": "unknown",
+        "doc": "Mark a reminder done."
+      },
+      {
+        "name": "reminders.clearDone",
+        "kind": "invoke",
+        "channel": "pages:reminders:clear-done",
+        "hosts": [
+          "reminders"
+        ],
+        "params": [],
+        "returns": "unknown",
+        "doc": "Remove finished reminders."
+      },
+      {
+        "name": "qr.encode",
+        "kind": "invoke",
+        "channel": "pages:qr:encode",
+        "hosts": [
+          "qr"
+        ],
+        "params": [
+          {
+            "name": "url",
+            "type": "unknown"
+          }
+        ],
+        "returns": "unknown",
+        "doc": "Encode a URL as a QR code."
+      },
+      {
         "name": "settings.mcpStatus",
         "kind": "invoke",
         "channel": "pages:mcp:status",
@@ -1617,6 +1759,17 @@
         "params": [],
         "returns": "unknown",
         "doc": "Return the local MCP server status and connected AI clients."
+      },
+      {
+        "name": "settings.analyzeSite",
+        "kind": "invoke",
+        "channel": "pages:site:analyze",
+        "hosts": [
+          "settings"
+        ],
+        "params": [],
+        "returns": "unknown",
+        "doc": "Analyze the active website's design language and return a copyable recreation prompt."
       },
       {
         "name": "settings.mcpRevoke",

@@ -115,3 +115,15 @@
 .todo-delete:hover { background: var(--surface-raised); color: var(--text); }
 .todo-empty { color: var(--text-dim); font-size: 13px; padding: 22px 4px; }
 .todo-empty[hidden] { display: none; }
+
+/* Popup card presentation: the same Warm surface, but compact enough to sit
+   over the website without turning into a full-page app. */
+.todo-sheet .todo-header {
+  padding: 14px 20px;
+  background: transparent;
+  border-bottom: 1px solid var(--border);
+}
+.todo-sheet .todo-main { padding: 14px 20px 20px; }
+.todo-sheet .page-nav { padding-inline: 20px; }
+.todo-sheet .todo-list { max-height: 46vh; overflow-y: auto; }
+.todo-sheet .todo-form input[type="text"] { flex-basis: 100%; }

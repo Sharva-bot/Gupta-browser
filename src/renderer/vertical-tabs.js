@@ -4,9 +4,10 @@
 (() => {
   'use strict';
 
-  const TAB_LAYOUTS = new Set(['island', 'vertical', 'flyout', 'drawer', 'cards']);
+  const TAB_LAYOUTS = new Set(['island', 'vertical', 'flyout', 'drawer', 'cards', 'horizontal']);
   const api = window.browserAPI;
   const rail = document.getElementById('verticalTabsRail');
+  const isFloatingRail = !!document.getElementById('railPreview');
   const list = document.getElementById('verticalTabsList');
   const useIslandButton = document.getElementById('verticalTabsUseIsland');
   const newTabButton = document.getElementById('verticalTabsNew');
@@ -17,14 +18,30 @@
   // be clicked while the rail is asleep. It mirrors main's payload; the rail
   // module owns its interaction because it owns every other rail affordance.
   const autoHideChip = document.getElementById('railAutoHide');
-  if (!api || !rail || !list || !useIslandButton || !newTabButton || !resizeHandle) return;
+  if (!api) return;
+
+  // The chrome strip keeps layout tokens but no rail markup; the visible rail
+  // lives in its own floating view. Keep the strip centering in sync without
+  // wiring any rail controls in this document.
+  if (!rail || !list || !useIslandButton || !newTabButton || !resizeHandle) {
+    api.onTabsUpdated((payload) => {
+      document.documentElement.dataset.tabLayout = payload?.tabLayout || 'island';
+    });
+    api.onVerticalTabsWidth((metrics) => {
+      const width = Number(metrics?.verticalTabsPreferredWidth);
+      if (Number.isFinite(width) && width > 0) {
+        document.documentElement.style.setProperty('--vertical-tabs-w', `${Math.round(width)}px`);
+      }
+    });
+    return;
+  }
 
   const ICONS = {
-    close: '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.75 4.75l6.5 6.5M11.25 4.75l-6.5 6.5"/></svg>',
-    pin: '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="m5.2 2.75 5.6 5.6M9.9 3.65l2.45 2.45-2.1 2.1.35 2.25-1.05 1.05-2.3-2.3-3.5 3.5-.45-.45 3.5-3.5-2.3-2.3 1.05-1.05 2.25.35z"/></svg>',
-    audible: '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6.25h2L8 3.5v9L5 9.75H3zM10.25 6a3 3 0 0 1 0 4M11.75 4.5a5 5 0 0 1 0 7"/></svg>',
-    muted: '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6.25h2L8 3.5v9L5 9.75H3zM10.25 6.25l3.5 3.5M13.75 6.25l-3.5 3.5"/></svg>',
-    caret: '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3.75 4 4.25-4 4.25"/></svg>',
+    close: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>',
+    pin: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 17v5"/><path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"/></svg>',
+    audible: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>',
+    muted: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="m22 9-6 6"/><path d="m16 9 6 6"/></svg>',
+    caret: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>',
   };
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
@@ -36,6 +53,9 @@
   let resizeState = null;
   let resizePreviewFrame = 0;
   let queuedPreviewWidth = null;
+  let lastCollapsed = null;
+  let revealTimer = 0;
+  let concealCommitTimer = 0;
   let widthMetrics = {
     width: 248,
     preferredWidth: 248,
@@ -116,6 +136,12 @@
       maxWidth: Number.isFinite(maxWidth) ? maxWidth : 360,
       defaultWidth: Number.isFinite(defaultWidth) ? defaultWidth : 248,
     };
+    if (lastCollapsed === true && !collapsed) {
+      rail.dataset.revealing = 'true';
+      clearTimeout(revealTimer);
+      revealTimer = setTimeout(() => { delete rail.dataset.revealing; }, 260);
+    }
+    lastCollapsed = collapsed;
     rail.dataset.collapsed = collapsed ? 'true' : 'false';
     rail.tabIndex = collapsed ? 0 : -1;
     document.documentElement.style.setProperty('--vertical-tabs-w', `${liveWidth}px`);
@@ -539,6 +565,7 @@
   // the website pane on every transition, so a reveal is a real layout change,
   // not a CSS-only overlay.
   const CONCEAL_DELAY_MS = 380;
+  const CONCEAL_ANIMATION_MS = 180;
   let concealTimer = 0;
 
   function railIsCollapsed() {
@@ -546,9 +573,11 @@
   }
 
   function cancelConceal() {
-    if (!concealTimer) return;
-    clearTimeout(concealTimer);
+    if (concealTimer) clearTimeout(concealTimer);
+    if (concealCommitTimer) clearTimeout(concealCommitTimer);
     concealTimer = 0;
+    concealCommitTimer = 0;
+    delete rail.dataset.concealing;
   }
 
   function revealRail() {
@@ -558,17 +587,22 @@
   }
 
   function concealRail() {
-    if (railIsCollapsed()) return;
+    if (railIsCollapsed() || concealCommitTimer) return;
     // A rail that still holds focus or an in-flight tab drag stays open; the
     // pointer leaving mid-gesture must not yank the surface away.
     if (rail.contains(document.activeElement)) return;
     if (drag.isActive()) return;
-    invoke('conceal rail', () => api.setRailRevealed(false));
+    rail.dataset.concealing = 'true';
+    concealCommitTimer = setTimeout(() => {
+      concealCommitTimer = 0;
+      delete rail.dataset.concealing;
+      invoke('conceal rail', () => api.setRailRevealed(false));
+    }, CONCEAL_ANIMATION_MS);
   }
 
   function scheduleConceal() {
     cancelConceal();
-    if (railIsCollapsed()) return;
+    if (railIsCollapsed() || rail.dataset.revealing === 'true') return;
     concealTimer = setTimeout(() => {
       concealTimer = 0;
       concealRail();
@@ -604,10 +638,14 @@
       return;
     }
     document.documentElement.dataset.tabLayout = layout;
-    rail.hidden = layout === 'island';
+    // The chrome document still computes layout tokens, but the visible rail
+    // lives in its own floating view. Showing this copy would duplicate every
+    // rail icon beside the real one. The horizontal tab strip hosts tabs in the
+    // strip itself (rail hidden), same ownership model as the resting Island.
+    rail.hidden = !isFloatingRail || layout === 'island' || layout === 'horizontal';
     rail.dataset.activeTabId = payload.activeTabId || '';
     renderAutoHideChip(payload);
-    if (layout === 'island') {
+    if (layout === 'island' || layout === 'horizontal') {
       lastSignature = null;
       return;
     }

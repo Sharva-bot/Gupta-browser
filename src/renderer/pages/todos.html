@@ -11,38 +11,45 @@
     <link rel="stylesheet" href="todos.css" />
     <title data-i18n="todos.title">Todo list</title>
   </head>
-  <body class="todo-body">
-    <header class="todo-header">
-      <div class="todo-brand">
-        <span class="todo-mark" aria-hidden="true">&#10003;</span>
-        <h1 data-i18n="todos.title">Todo list</h1>
-      </div>
-      <div id="todoSummary" class="todo-summary" role="status" aria-live="polite"></div>
-    </header>
-
-    <main class="todo-main">
-      <form id="addForm" class="todo-form" autocomplete="off">
-        <input id="text" type="text" maxlength="280" data-i18n-placeholder="todos.placeholder" placeholder="What needs doing?" />
-        <label class="todo-when">
-          <span data-i18n="todos.deadline">Deadline</span>
-          <input id="when" type="datetime-local" />
-        </label>
-        <button type="submit" data-i18n="todos.add">Add todo</button>
-      </form>
-
-      <div class="todo-toolbar">
-        <div class="todo-filters" role="group">
-          <button type="button" data-filter="all" class="is-active" data-i18n="todos.all">All</button>
-          <button type="button" data-filter="pending" data-i18n="todos.pending">Pending</button>
-          <button type="button" data-filter="finished" data-i18n="todos.finished">Finished</button>
+  <body class="sheet popup-sheet todo-sheet">
+    <div class="page">
+      <nav class="page-nav">
+        <a href="gupta://settings/" data-i18n="pagesNav.settings">Settings</a>
+        <a href="gupta://history/" data-i18n="pagesNav.history">History</a>
+        <a href="gupta://reminders/" class="current" data-i18n="pagesNav.reminders">Reminders</a>
+      </nav>
+      <header class="todo-header">
+        <div class="todo-brand">
+          <span class="todo-mark" aria-hidden="true">&#10003;</span>
+          <h1 data-i18n="todos.title">Todo list</h1>
         </div>
-        <button type="button" id="clearDone" data-i18n="reminders.clearDone">Clear finished</button>
-      </div>
+        <div id="todoSummary" class="todo-summary" role="status" aria-live="polite"></div>
+      </header>
 
-      <ul id="list" class="todo-list"></ul>
-      <p id="empty" class="todo-empty" data-i18n="todos.empty">No todos yet.</p>
-    </main>
+      <main class="todo-main">
+        <form id="addForm" class="todo-form" autocomplete="off">
+          <input id="text" type="text" maxlength="280" data-i18n-placeholder="todos.placeholder" placeholder="What needs doing?" />
+          <label class="todo-when">
+            <span data-i18n="todos.deadline">Deadline</span>
+            <input id="when" type="datetime-local" />
+          </label>
+          <button type="submit" data-i18n="todos.add">Add todo</button>
+        </form>
 
+        <div class="todo-toolbar">
+          <div class="todo-filters" role="group">
+            <button type="button" data-filter="all" class="is-active" data-i18n="todos.all">All</button>
+            <button type="button" data-filter="pending" data-i18n="todos.pending">Pending</button>
+            <button type="button" data-filter="finished" data-i18n="todos.finished">Finished</button>
+          </div>
+          <button type="button" id="clearDone" data-i18n="reminders.clearDone">Clear finished</button>
+        </div>
+
+        <ul id="list" class="todo-list"></ul>
+        <p id="empty" class="todo-empty" data-i18n="todos.empty">No todos yet.</p>
+      </main>
+    </div>
+    <script src="sheet.js"></script>
     <script src="todos.js"></script>
   </body>
 </html>

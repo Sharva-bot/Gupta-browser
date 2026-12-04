@@ -1,6 +1,342 @@
 {
   "sourceLanguage": "en",
   "strings": {
+    "settings.siteAnalysis.button": {
+      "comment": "Settings: analyze the active website and build a recreation prompt.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scan current site"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aktuelle Website scannen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Analizar sitio actual"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Analyser le site actuel"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Analizza il sito attuale"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Analisar site atual"
+          }
+        }
+      }
+    },
+    "settings.siteAnalysis.copy": {
+      "comment": "Settings: copy the generated website recreation prompt.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copy design prompt"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Design-Prompt kopieren"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copiar prompt de diseño"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copier le prompt de conception"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copia il prompt di design"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copiar prompt de design"
+          }
+        }
+      }
+    },
+    "settings.siteAnalysis.scanning": {
+      "comment": "Settings: status while a site is being analyzed.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scanning the current site…"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Website wird gescannt…"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Analizando el sitio actual…"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Analyse du site en cours…"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Analisi del sito in corso…"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Analisando o site atual…"
+          }
+        }
+      }
+    },
+    "settings.siteAnalysis.ready": {
+      "comment": "Settings: status after a site analysis succeeds.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Design prompt ready."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Design-Prompt bereit."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prompt de diseño listo."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prompt de conception prêt."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prompt di design pronto."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prompt de design pronto."
+          }
+        }
+      }
+    },
+    "settings.siteAnalysis.noSite": {
+      "comment": "Settings: status when no website tab is available to analyze.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open an http(s) website tab first."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zuerst eine http(s)-Website öffnen."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abre primero una pestaña http(s)."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ouvrez d’abord un site http(s)."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apri prima una scheda http(s)."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abra primeiro uma aba http(s)."
+          }
+        }
+      }
+    },
+    "settings.siteAnalysis.failed": {
+      "comment": "Settings: status when site analysis fails.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "That page could not be analyzed."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Diese Seite konnte nicht analysiert werden."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se pudo analizar esa página."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cette page n’a pas pu être analysée."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Non è stato possibile analizzare quella pagina."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Não foi possível analisar essa página."
+          }
+        }
+      }
+    },
+    "pdf.openError": {
+      "comment": "Settings: shown when opening a local PDF fails.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gupta could not open that PDF. Make sure it is a valid PDF under 64 MB."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gupta konnte dieses PDF nicht öffnen. Stellen Sie sicher, dass es ein gültiges PDF unter 64 MB ist."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gupta no pudo abrir ese PDF. Asegúrate de que sea un PDF válido de menos de 64 MB."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gupta n’a pas pu ouvrir ce PDF. Vérifiez qu’il s’agit d’un PDF valide de moins de 64 Mo."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gupta non è riuscito ad aprire quel PDF. Verifica che sia un PDF valido sotto i 64 MB."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O Gupta não conseguiu abrir esse PDF. Verifique se é um PDF válido com menos de 64 MB."
+          }
+        }
+      }
+    },
+    "pill.extensions": {
+      "comment": "Island pill: opens the Gupta-styled extensions panel.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Extensions"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Erweiterungen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Extensiones"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Modules complémentaires"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Estensioni"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Extensões"
+          }
+        }
+      }
+    },
     "media.title": {
       "comment": "Now-playing card: heading.",
       "extractionState": "manual",
@@ -44,43 +380,43 @@
       }
     },
     "media.empty": {
-      "comment": "Now-playing card: shown when the active tab has no media element.",
+      "comment": "Now-playing card: shown when no open tab has a media element.",
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Nothing is playing in this tab"
+            "value": "Nothing is playing in any tab"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "In diesem Tab wird nichts abgespielt"
+            "value": "In keinem Tab wird etwas abgespielt"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "No se está reproduciendo nada en esta pestaña"
+            "value": "No se está reproduciendo nada en ninguna pestaña"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Aucune lecture dans cet onglet"
+            "value": "Aucune lecture en cours dans les onglets"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Nessuna riproduzione in questa scheda"
+            "value": "Nessuna riproduzione in nessuna scheda"
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Nada está sendo reproduzido nesta aba"
+            "value": "Nada está sendo reproduzido em nenhuma aba"
           }
         }
       }
@@ -35528,7 +35864,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Choose where tabs live: in the Island pill, a left rail, or one of the three floating popups; search and commands always stay in the Island"
+            "value": "Choose where tabs live: in the horizontal tab strip, the Island pill, a left rail, or one of the floating popups; search and commands always stay in the Island"
           }
         },
         "de": {
@@ -35769,6 +36105,48 @@
           "stringUnit": {
             "state": "translated",
             "value": "Barra de cart�es"
+          }
+        }
+      }
+    },
+    "settings.general.tabLayout.horizontal": {
+      "comment": "Settings General: choice in a dropdown.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Horizontal tabs"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Horizontale Tabs"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pestañas horizontales"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Onglets horizontaux"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tabs orizzontali"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abas horizontais"
           }
         }
       }
@@ -79231,6 +79609,48 @@
         }
       }
     },
+    "menu.layoutHorizontal": {
+      "comment": "Tab Layout choice: tabs in a horizontal strip pinned at the top.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Horizontal Tabs"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Horizontale Tabs"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pestañas horizontales"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Onglets horizontaux"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tabs orizzontali"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abas horizontais"
+          }
+        }
+      }
+    },
     "settings.general.chromeAppearance.label": {
       "comment": "Settings → General: glass/chrome appearance setting.",
       "extractionState": "manual",
@@ -84435,6 +84855,90 @@
           "stringUnit": {
             "state": "translated",
             "value": "Salvar chave"
+          }
+        }
+      }
+    },
+    "settings.mcp.copyPrompt": {
+      "comment": "Settings: button that copies a ready-to-paste MCP connection prompt.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copy setup prompt"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Setup-Anweisung kopieren"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copiar instrucciones de configuración"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copier les instructions de configuration"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copia le istruzioni di configurazione"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copiar instruções de configuração"
+          }
+        }
+      }
+    },
+    "settings.mcp.promptCopied": {
+      "comment": "Settings: status text after copying the MCP connection prompt.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Setup prompt copied."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Setup-Anweisung kopiert."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Instrucciones copiadas."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Instructions copiées."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Istruzioni copiate."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Instruções copiadas."
           }
         }
       }

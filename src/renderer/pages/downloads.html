@@ -9,6 +9,7 @@
   <title data-i18n="pagesNav.downloads">Downloads</title>
   <link rel="icon" type="image/png" href="icon-sunrise.png" />
   <link rel="stylesheet" href="pages.css" />
+  <link rel="stylesheet" href="transfer-analytics.css" />
 </head>
 <body class="sheet">
   <div class="page">
@@ -22,11 +23,16 @@
     <div class="page-head">
       <h1 data-i18n="pagesNav.downloads">Downloads</h1>
       <button id="clearFinished" data-i18n="downloads.clearFinished">Clear finished</button>
+      <button id="clearUploads" hidden></button>
     </div>
+    <div id="transferNav" class="transfer-nav"></div>
+    <div id="transferAnalytics" class="transfer-analytics"></div>
     <div id="list" class="row-list aligned"></div>
+    <div id="uploadList" class="row-list aligned" hidden></div>
   </div>
   <script src="sheet.js"></script>
   <script src="downloads-row-model.js"></script>
+  <script src="transfer-analytics.js"></script>
   <script src="downloads.js"></script>
 </body>
 </html>

@@ -38,6 +38,7 @@ installMacOSQuitVisibilityGate({ app, BrowserWindow });
 const {
   setupAdBlocker,
   installRequestCoordinator,
+  setRequestObserver,
   attachAdBlockerToSession,
   setAdBlockEnabled,
   onRequestBlocked,
@@ -103,6 +104,10 @@ const {
   CHROME_MINDFUL_URL,
   setupChromeProtocol,
 } = require('./chrome-protocol');
+// The floating rail is a trusted chrome document served by the same strict
+// host allowlist as the strip and the overlay.
+const CHROME_RAIL_URL = `${CHROME_INDEX_URL}vertical-tabs.html`;
+const RAIL_PREVIEW_INTERVAL_MS = 700;
 const mindfulPause = require('./mindful-pause');
 const { evaluateAdmission, evaluateDocumentVisible } = require('./display-capture-admission');
 const { parseDisplayMediaOptions } = require('./display-capture-constraints');
@@ -271,6 +276,9 @@ const {
 } = require('./app-icon');
 const { createSearchSuggestionService } = require('./search-suggestions');
 const { createAdblockStartupController } = require('./adblock-startup');
+const { createExtensionsManager } = require('./extensions');
+const { createUploadsManager } = require('./uploads');
+const { ANALYZE_SCRIPT, normalizeAnalysis, buildDesignPrompt } = require('./site-design-analysis');
 const {
   normalizeTabLayout,
   TAB_LAYOUTS,
@@ -413,6 +421,8 @@ let profileSessionRegistry = null;
 let blockingProviders = null;
 let adblockStartupState = { phase: 'idle', attempt: 0, error: null };
 let adblockStartupController = null;
+let extensionsManager = null;
+let uploadsManager = null;
 const ublockAuxiliaryTabs = new Map();
 const ublockPopups = new Map();
 function closeUblockPopup(runtimeId, { restoreFocus = false } = {}) {
@@ -1586,6 +1596,19 @@ const dayOneSignals = createDayOneSignals({
     && launchPingSent,
   isDefaultBrowser: () => defaultBrowserStatus().isDefault,
 });
+// Non-critical boot work must never sit in the window's first-paint path.
+// These tasks are network/telemetry/updater setup and have no bearing on the
+// first page; deferring them keeps Windows launches feeling immediate.
+function afterFirstPaint(task) {
+  setImmediate(() => {
+    try {
+      task();
+    } catch (error) {
+      console.warn('[startup] deferred task failed:', error?.message || error);
+    }
+  });
+}
+
 function maybeSendLaunchPing() {
   if (
     launchPingSent ||
@@ -1593,8 +1616,10 @@ function maybeSendLaunchPing() {
     !settings.getSettings().usagePing
   ) return;
   launchPingSent = true;
-  sendLaunchPing();
-  dayOneSignals.start();
+  afterFirstPaint(() => {
+    sendLaunchPing();
+    dayOneSignals.start();
+  });
 }
 
 function maybeSendProductUsage(wc, report) {
@@ -2867,7 +2892,7 @@ let railAutoHideApplied = initialPresentationSettings.railAutoHide === true;
 
 function currentChromeLayout() {
   const { width, height } = rt().window.getContentBounds();
-  return calculateChromeLayout({
+  const layout = calculateChromeLayout({
     width,
     height,
     chromeHeight: rt().chromeHeight,
@@ -2875,6 +2900,19 @@ function currentChromeLayout() {
     verticalTabsWidth: verticalTabsPreferredWidth,
     railCollapsed: railCollapsedNow(),
   });
+  if (layout.tabLayout !== 'vertical') return layout;
+  // The rail is a transparent child view floating over the page. The website
+  // keeps the complete window width — no reflow when the rail is toggled — and
+  // the glass samples that full pane through rail:preview.
+  return {
+    ...layout,
+    pageBounds: {
+      x: 0,
+      y: layout.pageBounds.y,
+      width: width,
+      height: layout.pageBounds.height,
+    },
+  };
 }
 
 function railAutoHideEnabled() {
@@ -3090,6 +3128,17 @@ function overlayBounds() {
     // area and the renderer draws its own dimming scrim behind the card grid.
     const bounds = rt().window.getContentBounds();
     return { x: 0, y: 0, width: bounds.width, height: bounds.height };
+  }
+  if (rt().overlayMode === 'extensions') {
+    const win = rt().window.getContentBounds();
+    const width = Math.min(430, win.width - 24);
+    const height = Math.min(620, win.height - rt().chromeHeight - 24);
+    return {
+      x: win.width - width - 12,
+      y: rt().chromeHeight + 8,
+      width,
+      height,
+    };
   }
   if (rt().overlayMode === 'assistant') {
     // Top-right quick-ask card, just below the strip. Bounded so short
@@ -3505,6 +3554,126 @@ function restackFillStatusView() {
   if (rt().fillStatusViewAttached && rt().fillStatusView && hasLiveWindow()) {
     rt().window.contentView.addChildView(rt().fillStatusView);
   }
+}
+
+/** Create the rail's own transparent view. Its document is the same rail
+ * markup the strip used to host, now free to float above the website pane. */
+function ensureRailView() {
+  if (rt().railView && !rt().railView.webContents.isDestroyed()) return rt().railView;
+  const owner = rt();
+  const view = new WebContentsView({
+    webPreferences: {
+      partition: CHROME_PARTITION,
+      preload: path.join(__dirname, 'preload.js'),
+      contextIsolation: true,
+      nodeIntegration: false,
+      sandbox: true,
+    },
+  });
+  rt().railView = view;
+  windowRuntimes.registerChromeSurface(owner, view.webContents.id);
+  view.setBackgroundColor('#00000000');
+  lockPrivilegedNavigation(view.webContents, CHROME_RAIL_URL);
+  installChromeShortcuts(view.webContents);
+  view.webContents.on('render-process-gone', bindWindowRuntime(owner, (_event, details) => {
+    diagnostics.recordRendererCrash('vertical rail', details);
+  }));
+  view.webContents.once('destroyed', bindWindowRuntime(owner, () => {
+    windowRuntimes.unregisterChromeSurface(view.webContents.id);
+    if (rt().railView === view) rt().railView = null;
+    rt().railAttached = false;
+  }));
+  view.webContents.once('did-finish-load', bindWindowRuntime(owner, () => {
+    if (rt().railView !== view || rt().window?.isDestroyed()) return;
+    view.webContents.send('tabs:updated', currentTabsPayload());
+    view.webContents.send('chrome:vertical-tabs-width', verticalTabsMetrics());
+  }));
+  view.webContents.loadURL(CHROME_RAIL_URL);
+  return view;
+}
+
+/** Raise the rail above a freshly attached tab view, but below the island
+ * overlay and permission prompts (which re-stack after this call). */
+function restackRailView() {
+  if (rt().railAttached && rt().railView && hasLiveWindow()) {
+    rt().window.contentView.addChildView(rt().railView);
+  }
+}
+
+function stopRailPreviewLoop() {
+  const runtime = rt();
+  if (runtime.railPreviewTimer) {
+    clearTimeout(runtime.railPreviewTimer);
+    runtime.railPreviewTimer = null;
+  }
+}
+
+/** A small, blurred sample of the page under the rail. Blur/tint live in CSS;
+ * main only supplies a bounded JPEG so the glass shows the website instead of
+ * the chrome document's flat background. */
+async function captureRailPreview() {
+  const runtime = rt();
+  if (
+    !hasLiveWindow() || tabLayout !== 'vertical' || railCollapsedNow() || !runtime.railAttached ||
+    !runtime.window.isFocused() || runtime.railPreviewBusy ||
+    !runtime.railView || runtime.railView.webContents.isDestroyed()
+  ) return;
+  const tab = runtime.activeTabId ? tabs.get(runtime.activeTabId) : null;
+  const contents = tab && liveContents(tab);
+  if (!contents) return;
+  runtime.railPreviewBusy = true;
+  try {
+    const image = await contents.capturePage();
+    if (image.isEmpty()) return;
+    const small = image.resize({ width: 320, quality: 'good' });
+    const url = `data:image/jpeg;base64,${small.toJPEG(45).toString('base64')}`;
+    if (
+      hasLiveWindow() && tabLayout === 'vertical' && runtime.railAttached &&
+      runtime.railView === rt().railView && windowRuntimes.runtimeForTab(tab.id) === runtime
+    ) {
+      runtime.railView.webContents.send('rail:preview', url);
+    }
+  } catch {
+    // A page navigating or a renderer going quiet mid-capture simply skips a frame.
+  } finally {
+    runtime.railPreviewBusy = false;
+  }
+}
+
+function scheduleRailPreviewLoop() {
+  const runtime = rt();
+  if (runtime.railPreviewTimer) return;
+  runtime.railPreviewTimer = setTimeout(() => {
+    runtime.railPreviewTimer = null;
+    void captureRailPreview();
+    if (hasLiveWindow() && runtime.railAttached && tabLayout === 'vertical') {
+      scheduleRailPreviewLoop();
+    }
+  }, RAIL_PREVIEW_INTERVAL_MS);
+}
+
+/** Attach, size, and (when needed) start sampling the floating rail. The page
+ * view itself is never resized: only this transparent child view is. */
+function syncRailView(layout) {
+  if (tabLayout !== 'vertical' || !hasLiveWindow()) {
+    if (rt().railAttached && rt().railView) {
+      hideOverlayView(rt().window, rt().railView);
+      rt().railView.webContents.send('rail:preview', '');
+      rt().railAttached = false;
+      stopRailPreviewLoop();
+    }
+    return;
+  }
+  const view = ensureRailView();
+  if (!rt().railAttached) {
+    // On Linux a hidden view stays window-owned; showOverlayView makes it
+    // visible again without a fragile detach/attach cycle.
+    showOverlayView(rt().window, view);
+    rt().railAttached = true;
+  }
+  view.setBounds(layout.railBounds);
+  view.webContents.send('chrome:vertical-tabs-width', verticalTabsMetrics(layout));
+  scheduleRailPreviewLoop();
 }
 
 function attachFillStatusView() {
@@ -5022,6 +5191,7 @@ function broadcastTabs() {
   const payload = currentTabsPayload();
   rt().window.webContents.send('tabs:updated', payload);
   runtime.overlayView?.webContents.send('tabs:updated', payload);
+  if (runtime.railAttached) runtime.railView?.webContents.send('tabs:updated', payload);
 }
 
 /** Timestamp used for screenshot filenames: YYYY-MM-DD-HHmmss. */
@@ -5096,6 +5266,44 @@ function broadcastDownloadsActivity() {
   }, { liveOnly: true });
 }
 
+function installUploadObserver(targetSession, profileId) {
+  setRequestObserver(targetSession, (event, details) => {
+    const wcId = details.webContentsId;
+    if (wcId) {
+      let parsed;
+      try { parsed = new URL(details.url); } catch {}
+      if (parsed && /^https?:$/.test(parsed.protocol)) {
+        const entries = mcpNetworkLog.get(wcId) ?? [];
+        if (event === 'onBeforeRequest') {
+          entries.push({
+            id: details.id,
+            method: String(details.method || 'GET'),
+            url: `${parsed.origin}${parsed.pathname}`,
+            resourceType: details.resourceType,
+            status: null,
+            startedAt: details.timestamp || Date.now(),
+          });
+        } else if (event === 'onCompleted' || event === 'onErrorOccurred') {
+          const entry = entries.find((item) => item.id === details.id);
+          if (entry) {
+            entry.status = event === 'onCompleted' ? details.statusCode : 'error';
+            entry.durationMs = (details.timestamp || Date.now()) - entry.startedAt;
+          }
+        }
+        if (entries.length > MCP_LOG_CAP) entries.shift();
+        mcpNetworkLog.set(wcId, entries);
+      }
+    }
+    if (!uploadsManager) return;
+    const tabId = wcId ? tabIdByWebContentsId.get(wcId) : null;
+    const tab = tabId ? tabs.get(tabId) : null;
+    if (tab?.private) return;
+    const runtime = tabId ? windowRuntimes.runtimeForTab(tabId) : null;
+    if (runtime && runtime.profileId !== profileId) return;
+    uploadsManager.note(event, details, profileId);
+  });
+}
+
 // The blocked-request counter can tick many times a second during a page
 // load; coalesce those into at most ~10 broadcasts/s.
 function scheduleBroadcastTabs() {
@@ -5114,6 +5322,7 @@ function resizeActiveView() {
   const glance = glanceTab ? glanceGeometry(layout) : null;
   if (liveContents(tab)) tab.view.setBounds(glance?.primary ?? layout.pageBounds);
   if (liveContents(glanceTab) && glance) glanceTab.view.setBounds(glance.glance);
+  syncRailView(layout);
   if (rt().overlayMode && rt().overlayView) rt().overlayView.setBounds(overlayBounds());
   syncShieldAnchor();
   if (rt().permissionViewAttached && rt().permissionView) {
@@ -5195,11 +5404,12 @@ const LAYOUT_MENU_KEYS = {
   flyout: 'menu.layoutFlyout',
   drawer: 'menu.layoutDrawer',
   cards: 'menu.layoutCards',
+  horizontal: 'menu.layoutHorizontal',
 };
 
 // User decision: Vertical tabs is the stable layout; every other tab surface
 // is still experimental, so the picker marks it Beta instead of hiding it.
-const BETA_TAB_LAYOUTS = new Set(['island', 'flyout', 'drawer', 'cards']);
+const BETA_TAB_LAYOUTS = new Set(['island', 'flyout', 'drawer', 'cards', 'horizontal']);
 
 function applyTabLayout(nextLayout) {
   const next = normalizeTabLayout(nextLayout);
@@ -6318,6 +6528,7 @@ function applyWorkspaceToWindow(runtime, workspace) {
       localFiles: workspace.localFiles,
       activeIndex: workspace.activeIndex,
     }, (url, _index, localFile) => isUtilityUrl(url)
+      || /^gupta:\/\/pdf\//i.test(url)
       || (isForbiddenTopLevelUrl(url) && !(localFile && restorableLocalHtmlUrl(url))));
 
     // 7. Tabs are born quiet; only the selected one wakes (setActiveTab's
@@ -6770,6 +6981,26 @@ function createTab(url = newTabUrl(), { private: isPrivate = false, groupId = nu
   // Adoption: the caller (reopenEntry) already removed the held firewall's
   // recorded listeners; wireTabView below re-installs the tab set.
   wireTabView(tab, view, { owner, adopted });
+  wc.on('console-message', (_event, level, message, line, sourceId) => {
+    const entries = mcpConsoleLogs.get(wc.id) ?? [];
+    entries.push({
+      level,
+      message: String(message).slice(0, 1000),
+      line,
+      source: String(sourceId || '').slice(0, 300),
+      at: Date.now(),
+    });
+    if (entries.length > MCP_LOG_CAP) entries.shift();
+    mcpConsoleLogs.set(wc.id, entries);
+  });
+  wc.once('destroyed', () => {
+    mcpConsoleLogs.delete(wc.id);
+    mcpNetworkLog.delete(wc.id);
+  });
+  if (!isPrivate && !isUtilityUrl(url) && owner.window && !owner.window.isDestroyed()) {
+    void extensionsManager?.restore(owner.profileId).catch(() => {});
+    extensionsManager?.registerTab(wc, owner.window);
+  }
   rootManagedExtensionView(tab);
   watchUblockPopupOutsideContents(tab);
   if (openerTabId) noteUblockCreatedTarget(liveContents(tabs.get(openerTabId))?.id, wc.id, url);
@@ -7000,6 +7231,7 @@ function setActiveTab(id, {
   }
 
   rt().activeTabId = id;
+  extensionsManager?.selectTab(liveContents(next));
   fillHintScheduler?.noteActivated(next);
   if (prevId && prevId !== id) rt().tabsWantingAddressBarFocus.delete(prevId);
   const shouldFocusAddress = focusAddress && !focusContent;
@@ -7017,9 +7249,10 @@ function setActiveTab(id, {
     setTabViewVisible(glanceTab, true);
     attachTabViewToWindow(glanceTab);
   }
-  // The freshly attached tab view must not stack above an open overlay —
-  // nor above the sheet (defensive: §5 means they shouldn't coexist here,
-  // but a race must never paint a tab over either floating layer).
+  // The freshly attached tab view must not stack above the floating rail,
+  // an open overlay, or the sheet (defensive: §5 means they shouldn't coexist
+  // here, but a race must never paint a tab over either floating layer).
+  restackRailView();
   const sheet = rt().utilitySheetUrl ? liveUtilitySheet() : null;
   if (sheet) rt().window.contentView.addChildView(sheet.view);
   restackFillStatusView(); // below the overlay and permission prompt
@@ -7082,6 +7315,7 @@ async function setGlanceTab(id) {
   setTabViewVisible(tab, true);
   attachTabViewToWindow(tab);
   // Floating trusted surfaces must stay above both page panes.
+  restackRailView();
   const sheet = rt().utilitySheetUrl ? liveUtilitySheet() : null;
   if (sheet) rt().window.contentView.addChildView(sheet.view);
   restackFillStatusView(); // below the overlay and permission prompt
@@ -7314,6 +7548,7 @@ function closeTab(id) {
   const tab = tabs.get(id);
   if (tab) fillHintScheduler?.clearTab(tab);
   if (!tab || windowRuntimes.runtimeForTab(id) !== rt()) return;
+  extensionsManager?.unregisterTab(liveContents(tab));
   const wasActive = id === rt().activeTabId;
   const wasGlance = id === rt().glanceTabId;
   // Invalidate pending blank-tab focus before parking or native teardown.
@@ -7729,7 +7964,16 @@ async function openPdfFromDialog() {
     parent: hasLiveWindow() ? rt().window : undefined,
     title: mainI18n.t('menu.openPdf'),
   });
-  if (picked.cancelled || !picked.ok) return;
+  if (picked.cancelled) return;
+  if (!picked.ok) {
+    dialog.showMessageBox({
+      type: 'error',
+      buttons: [mainI18n.t('dialog.ok')],
+      message: mainI18n.t('menu.openPdf'),
+      detail: mainI18n.t('pdf.openError'),
+    }).catch(() => {});
+    return;
+  }
   openInternalPage(`gupta://pdf/?id=${encodeURIComponent(picked.id)}`);
 }
 
@@ -7983,6 +8227,9 @@ function isTrustedChromeSender(event) {
       : null,
     rt().mindfulView && !rt().mindfulView.webContents.isDestroyed()
       ? { webContents: rt().mindfulView.webContents, url: CHROME_MINDFUL_URL }
+      : null,
+    rt().railView && !rt().railView.webContents.isDestroyed()
+      ? { webContents: rt().railView.webContents, url: CHROME_RAIL_URL }
       : null,
   ]);
 }
@@ -8424,31 +8671,71 @@ function registerIpcHandlers() {
     showOverlay('assistant');
   });
   chromeHandle('assistant:ask', async (_e, question) => assistant.answerQuestion(question));
+  // Media belongs to the window, not to one tab: probe every live tab (and
+  // every window) so the now-playing card can show and control any track.
+  async function probeAllTabsMedia() {
+    const states = await Promise.all([...tabs.values()].map(async (tab) => {
+      const contents = liveContents(tab);
+      if (!contents) return null;
+      try {
+        return mediaControls.normalizeMediaState(
+          await contents.executeJavaScript(mediaControls.MEDIA_PROBE, true)
+        );
+      } catch {
+        return null;
+      }
+    }));
+    return mediaControls.mergeMediaStates(states);
+  }
+  async function controlAllTabsMedia(action, seconds) {
+    const effective = action === 'toggle'
+      ? (await probeAllTabsMedia()).paused ? 'play' : 'pause'
+      : action;
+    const expression = mediaControls.controlExpression(effective, seconds);
+    if (expression === 'false') return false;
+    const results = await Promise.all([...tabs.values()].map(async (tab) => {
+      const contents = liveContents(tab);
+      if (!contents) return false;
+      try {
+        return !!(await contents.executeJavaScript(expression, true));
+      } catch {
+        return false;
+      }
+    }));
+    return results.some(Boolean);
+  }
   chromeOn('chrome:open-media', () => {
     if (rt().overlayMode === 'media') return hideOverlay({ refocusContent: false });
     showOverlay('media');
   });
   chromeOn('chrome:open-image', () => { void openImageFromDialog(); });
-  chromeHandle('media:state', async () => {
-    const tab = tabs.get(rt().activeTabId);
-    const contents = tab && liveContents(tab);
-    if (!contents) return { ...mediaControls.EMPTY_MEDIA_STATE };
-    try {
-      const raw = await contents.executeJavaScript(mediaControls.MEDIA_PROBE, true);
-      return mediaControls.normalizeMediaState(raw);
-    } catch {
-      return { ...mediaControls.EMPTY_MEDIA_STATE };
-    }
+  chromeOn('chrome:open-pdf', () => { void openPdfFromDialog(); });
+  chromeHandle('media:state', async () => probeAllTabsMedia());
+  chromeHandle('media:control', async (_e, action, seconds) => controlAllTabsMedia(action, seconds));
+  chromeOn('chrome:open-extensions', () => {
+    if (rt().overlayMode === 'extensions') return hideOverlay({ refocusContent: false });
+    showOverlay('extensions');
   });
-  chromeHandle('media:control', async (_e, action, seconds) => {
-    const tab = tabs.get(rt().activeTabId);
-    const contents = tab && liveContents(tab);
-    if (!contents) return false;
-    try {
-      return !!(await contents.executeJavaScript(mediaControls.controlExpression(action, seconds), true));
-    } catch {
-      return false;
-    }
+  chromeHandle('gupta-extensions:list', () => extensionsManager?.list(rt().profileId) ?? { items: [], partition: '' });
+  chromeHandle('gupta-extensions:actions', () => ({
+    ...(extensionsManager?.actions(rt().profileId) ?? { partition: '' }),
+    origin: rt().overlayView?.getBounds() ?? { x: 0, y: 0 },
+  }));
+  chromeHandle('gupta-extensions:load-unpacked', () => extensionsManager?.chooseUnpacked(rt().profileId) ?? { ok: false });
+  chromeHandle('gupta-extensions:load-crx', () => extensionsManager?.chooseCrx(rt().profileId) ?? { ok: false });
+  chromeHandle('gupta-extensions:load-store', (_e, input) => extensionsManager?.loadFromStore(rt().profileId, input) ?? { ok: false });
+  chromeHandle('gupta-extensions:set-enabled', (_e, id, enabled) => extensionsManager?.setEnabled(rt().profileId, id, enabled === true) ?? { ok: false });
+  chromeHandle('gupta-extensions:remove', (_e, id) => extensionsManager?.remove(id) ?? { ok: false });
+  chromeHandle('gupta-extensions:safe-mode', () => extensionsManager?.safeMode() ?? { ok: false });
+  chromeHandle('gupta-extensions:open-options', (_e, id) => {
+    const entry = extensionsManager?.list(rt().profileId).items.find((item) => item.id === id);
+    if (!entry?.optionsUrl) return false;
+    const url = entry.optionsUrl.startsWith('chrome-extension://')
+      ? entry.optionsUrl
+      : `chrome-extension://${entry.id}/${entry.optionsUrl.replace(/^\//, '')}`;
+    const tabId = createTab(url, { managedExtension: true });
+    if (tabId) setActiveTab(tabId);
+    return !!tabId;
   });
   chromeOn('chrome:open-external', (_e, url) => {
     if (typeof url !== 'string') return;
@@ -9073,7 +9360,6 @@ function buildMenuForRuntime(runtime) {
         { label: t('menu.calculator'), click: bound(() => openInternalPage('gupta://calculator/')) },
     { label: t('menu.todos'), click: bound(() => openInternalPage('gupta://todos/')) },
     { label: t('menu.alarms'), click: bound(() => openInternalPage('gupta://alarms/')) },
-    { label: t('menu.worldClock'), click: bound(() => openInternalPage('gupta://worldclock/')) },
     { label: t('menu.weather'), click: bound(() => openInternalPage('gupta://weather/')) },
         {
           ...command('reopen-tab'),
@@ -9505,6 +9791,11 @@ function createMainWindowForRuntime(runtime, { ensureStartTab = false } = {}) {
     // The macOS primary runtime survives close for Dock reopen; the drag flag
     // must not outlive the window it was set in.
     resetOverlayDragState(runtime);
+    if (runtime.railPreviewTimer) {
+      clearTimeout(runtime.railPreviewTimer);
+      runtime.railPreviewTimer = null;
+    }
+    runtime.railAttached = false;
     runtime.pageTintController?.dispose();
     runtime.pageTintController = null;
     // macOS retains detached start pages for Dock reopen. Notify them after
@@ -9514,6 +9805,7 @@ function createMainWindowForRuntime(runtime, { ensureStartTab = false } = {}) {
     forgetTabImportForRuntime(runtime.id, 'runtime-destroyed');
     // Destroy the views the window owned — detachWindow only forgets them.
     liveViewContents(runtime.overlayView)?.close();
+    liveViewContents(runtime.railView)?.close();
     liveViewContents(runtime.utilitySheetView)?.close();
     liveViewContents(runtime.permissionView)?.close();
     // A pending fill decision must not survive its window invisibly and
@@ -10274,6 +10566,9 @@ let displayCaptureRegistry = null;
 let displayCaptureBroker = null;
 let displayCapturePicker = null;
 let mcpService = null;
+const mcpConsoleLogs = new Map();
+const mcpNetworkLog = new Map();
+const MCP_LOG_CAP = 200;
 let displayCaptureHelperWindow = null; // hidden BrowserWindow; released on the last visible close
 
 app.whenReady().then(bindWindowRuntime(primaryRuntime, async () => {
@@ -10317,6 +10612,10 @@ app.whenReady().then(bindWindowRuntime(primaryRuntime, async () => {
       const image = await contents.capturePage();
       return image.toPNG().toString('base64');
     },
+    getConsoleLogs: (id, limit) => (mcpConsoleLogs.get(liveContents(tabs.get(id))?.id) ?? []).slice(-limit),
+    getNetworkLog: (id, limit) => (mcpNetworkLog.get(liveContents(tabs.get(id))?.id) ?? []).slice(-limit),
+    openDevTools: (id) => liveContents(tabs.get(id))?.openDevTools({ mode: 'detach' }),
+    closeDevTools: (id) => liveContents(tabs.get(id))?.closeDevTools(),
   });
   mcpService.apply(settings.getSettings());
   // Reminders restore their due-time timer from reminders.json; anything that
@@ -10425,6 +10724,64 @@ app.whenReady().then(bindWindowRuntime(primaryRuntime, async () => {
     certificateObserver.observe(browsingSession);
   }
   const chromeSes = session.fromPartition(CHROME_PARTITION);
+  uploadsManager = createUploadsManager({
+    onChanged: () => broadcastDownloadsActivity(),
+  });
+  extensionsManager = createExtensionsManager({
+    chromeSession: chromeSes,
+    sessionForProfile: (profileId) => profileSessionRegistry?.normal(profileId) ?? session.defaultSession,
+    hooks: {
+      createTab: async (details) => withWindowRuntime(rt(), () => {
+        const id = createTab(typeof details.url === 'string' ? details.url : NEW_TAB_URL, {
+          managedExtension: /^chrome-extension:/i.test(details.url || ''),
+        });
+        if (!id) return null;
+        if (details.active !== false) setActiveTab(id);
+        const tab = tabs.get(id);
+        const contents = tab && liveContents(tab);
+        if (!contents || !rt().window || rt().window.isDestroyed()) return null;
+        return [contents, rt().window];
+      }),
+      selectTab: async (webContents) => {
+        const id = tabIdByWebContentsId.get(webContents?.id);
+        if (!id) return;
+        const owner = windowRuntimes.runtimeForTab(id);
+        if (owner) withWindowRuntime(owner, () => setActiveTab(id));
+      },
+      removeTab: async (webContents) => {
+        const id = tabIdByWebContentsId.get(webContents?.id);
+        if (!id) return;
+        const owner = windowRuntimes.runtimeForTab(id);
+        if (owner) withWindowRuntime(owner, () => closeTab(id));
+      },
+      createWindow: async (details) => {
+        const profileId = DEFAULT_PROFILE_ID;
+        openNewWindow({ profileId, url: typeof details.url === 'string' ? details.url : null });
+        return windowRuntimes.all().filter((runtime) => runtime.profileId === profileId).at(-1)?.window ?? null;
+      },
+      removeWindow: async (browserWindow) => {
+        browserWindow?.close();
+        return browserWindow;
+      },
+    },
+    onPopup: (popup) => {
+      popup.browserWindow?.setBackgroundColor('#f7f2e8');
+      popup.browserWindow?.show();
+    },
+    onError: ({ name, reason }) => {
+      forEachWindowRuntime((runtime) => {
+        runtime.window?.webContents.send('gupta-extensions:error', { name, reason });
+        runtime.overlayView?.webContents.send('gupta-extensions:error', { name, reason });
+      }, { liveOnly: true });
+    },
+    onChanged: () => {
+      forEachWindowRuntime(() => broadcastTabs(), { liveOnly: true });
+    },
+  });
+  void extensionsManager.restore(DEFAULT_PROFILE_ID).catch((error) => {
+    console.warn('[extensions] restore failed:', error?.message || error);
+  });
+  installUploadObserver(profileSessionRegistry.normal(DEFAULT_PROFILE_ID), DEFAULT_PROFILE_ID);
   const developmentBrandMarkPath = developmentPreviewPath('BLANC_DEV_BRAND_MARK_PREVIEW');
   const developmentDockIconPath = developmentPreviewPath('BLANC_DEV_DOCK_ICON_PREVIEW');
   const developmentDarkDockIconPath = developmentPreviewPath('BLANC_DEV_DOCK_ICON_DARK_PREVIEW');
@@ -11008,6 +11365,29 @@ app.whenReady().then(bindWindowRuntime(primaryRuntime, async () => {
       open: (tool) => openUblockTool(tool),
     },
     sessions: browsingSessions,
+    uploads: {
+      list: () => uploadsManager?.list() ?? [],
+      clear: () => uploadsManager?.clearFinished(),
+    },
+    openScientificUrl: (url) => {
+      const id = createTab(url);
+      if (id) setActiveTab(id);
+      return !!id;
+    },
+    analyzeSite: async () => {
+      const tab = tabs.get(rt().activeTabId);
+      const contents = tab && liveContents(tab);
+      if (!contents || !/^https?:/i.test(tab.url || contents.getURL())) {
+        return { error: 'no-site', prompt: '' };
+      }
+      try {
+        const raw = await contents.executeJavaScript(ANALYZE_SCRIPT, true);
+        const analysis = normalizeAnalysis(raw);
+        return { error: analysis ? '' : 'failed', prompt: buildDesignPrompt(analysis) };
+      } catch {
+        return { error: 'failed', prompt: '' };
+      }
+    },
     pdfDocuments,
     imageDocuments,
     developmentBrandMarkPath,
@@ -11053,7 +11433,7 @@ app.whenReady().then(bindWindowRuntime(primaryRuntime, async () => {
         return withWindowRuntime(runtime, () => {
           if (UTILITY_PAGES.has(host)) return liveUtilitySheet()?.wc === wc;
           if (host !== 'newtab' && host !== 'mahjong' && host !== 'error'
-              && host !== 'todos' && host !== 'alarms' && host !== 'weather') return false;
+              && host !== 'alarms') return false;
           const tabId = tabIdByWebContentsId.get(wc.id);
           return !!tabId && windowRuntimes.runtimeForTab(tabId) === runtime;
         });
@@ -11230,6 +11610,7 @@ app.whenReady().then(bindWindowRuntime(primaryRuntime, async () => {
       installRequestCoordinator(targetSession);
       certificateObserver.observe(targetSession);
     }
+    installUploadObserver(owned.normal, owned.profileId);
     pagesRegistration.addSessions(targetSessions);
     installSessionPreloads(targetSessions);
     installClientHintFallback(targetSessions);
@@ -11759,6 +12140,7 @@ app.whenReady().then(bindWindowRuntime(primaryRuntime, async () => {
     const cleaned = filterRestoredSession(
       saved,
       (url, _index, localFile) => isUtilityUrl(url)
+        || /^gupta:\/\/pdf\//i.test(url)
         || (isForbiddenTopLevelUrl(url) && !(localFile && restorableLocalHtmlUrl(url)))
     );
     return {
@@ -12151,7 +12533,7 @@ app.whenReady().then(bindWindowRuntime(primaryRuntime, async () => {
     });
   }
 
-  setupAutoUpdater({ t: mainI18n.t });
+  afterFirstPaint(() => setupAutoUpdater({ t: mainI18n.t }));
 
   app.on('activate', () => {
     if (isQuitting) return;

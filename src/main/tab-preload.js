@@ -115,6 +115,13 @@ if (window.location.protocol === 'gupta:') {
         },
       },
     };
+  } else if (host === 'calculator') {
+    api = {
+      surface,
+      calculator: {
+        openScientificUrl: (url) => invoke('pages:calculator:open-scientific-url', url),
+      },
+    };
   } else if (host === 'mahjong') {
     api = {
       mahjong: { played: () => invoke('pages:mahjong:played') },
@@ -170,6 +177,10 @@ if (window.location.protocol === 'gupta:') {
         show: (id) => invoke('pages:downloads:show', id),
         clearFinished: () => invoke('pages:downloads:clear-finished'),
       },
+      uploads: {
+        list: () => invoke('pages:uploads:list'),
+        clear: () => invoke('pages:uploads:clear'),
+      },
     };
   } else if (host === 'shortcuts') {
     api = {
@@ -189,6 +200,7 @@ if (window.location.protocol === 'gupta:') {
     };
   } else if (host === 'todos') {
     api = {
+      surface,
       todos: {
         list: () => invoke('pages:todos:list'),
         summary: () => invoke('pages:todos:summary'),
@@ -200,6 +212,7 @@ if (window.location.protocol === 'gupta:') {
     };
   } else if (host === 'weather') {
     api = {
+      surface,
       weather: { lookup: (city) => invoke('pages:weather:lookup', city) },
     };
   } else if (host === 'alarms') {
@@ -253,6 +266,7 @@ if (window.location.protocol === 'gupta:') {
         checkForUpdates: () => invoke('pages:settings:check-for-updates'),
         mcpStatus: () => invoke('pages:mcp:status'),
         mcpRevoke: () => invoke('pages:mcp:revoke'),
+        analyzeSite: () => invoke('pages:site:analyze'),
         set: (partial) => invoke('pages:settings:set', partial),
         language: (code, restart) => invoke('pages:settings:language', code, restart),
         onAppearance: (callback) => {

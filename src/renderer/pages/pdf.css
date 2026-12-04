@@ -4,7 +4,7 @@
   flex-direction: column;
   overflow: hidden;
   background: var(--bg, #fff);
-  color: var(--text-h, #111);
+  color: var(--text, #29251e);
   font-family: var(--font-ui, system-ui, sans-serif);
 }
 
@@ -15,7 +15,7 @@
   gap: 6px;
   padding: 10px 14px;
   border-bottom: 1px solid var(--border, #ddd);
-  background: var(--social-bg, var(--bg, #fff));
+  background: var(--surface, var(--bg, #fffdf8));
 }
 
 .pdf-toolbar-row {
@@ -54,14 +54,14 @@
   border: 1px solid var(--border, #ddd);
   border-radius: 8px;
   background: transparent;
-  color: var(--text-h, #111);
+  color: var(--text, #29251e);
   font: inherit;
   font-size: 12px;
   padding: 5px 10px;
   cursor: pointer;
 }
 
-.pdf-btn:hover, .pdf-tool:hover { background: var(--accent-bg, rgba(0,0,0,.05)); }
+.pdf-btn:hover, .pdf-tool:hover { background: var(--accent-dim, rgba(154,107,63,.12)); }
 .pdf-btn:disabled { opacity: .4; cursor: default; }
 .pdf-btn:focus-visible, .pdf-tool:focus-visible, .pdf-color:focus-visible { outline: 2px solid var(--accent, #7c3aed); outline-offset: 2px; }
 
@@ -80,7 +80,7 @@
   padding: 0;
 }
 
-.pdf-color.is-active { border-color: var(--text-h, #111); box-shadow: 0 0 0 2px var(--bg, #fff) inset; }
+.pdf-color.is-active { border-color: var(--text, #29251e); box-shadow: 0 0 0 2px var(--bg, #fff) inset; }
 .pdf-danger:hover { color: #dc2626; }
 
 .pdf-status { font-size: 11px; color: var(--text, #666); }
@@ -172,7 +172,7 @@
 .pdf-panel {
   flex: 0 0 220px;
   border-left: 1px solid var(--border, #ddd);
-  background: var(--social-bg, var(--bg, #fff));
+  background: var(--surface, var(--bg, #fffdf8));
   overflow: auto;
   padding: 12px;
 }
@@ -214,6 +214,23 @@
 }
 
 .pdf-error { padding: 40px 16px; text-align: center; font-size: 14px; }
+
+@media (prefers-color-scheme: dark) {
+  .pdf-body { background: #171613; color: #f5f0e6; }
+  .pdf-toolbar, .pdf-panel { background: #201e1a; }
+  .pdf-stage { background: #0f0e0d; }
+  .pdf-btn, .pdf-tool { color: #f5f0e6; }
+  .pdf-btn:hover, .pdf-tool:hover { background: rgba(216,162,74,.14); }
+  .pdf-panel-item { background: #26231e; }
+  .pdf-footer { color: #bdb4a5; }
+}
+:root[data-theme="private"] .pdf-body {
+  background: #181620;
+  color: #f6f1ff;
+}
+:root[data-theme="private"] .pdf-toolbar,
+:root[data-theme="private"] .pdf-panel { background: #211d2e; }
+:root[data-theme="private"] .pdf-stage { background: #100e17; }
 
 @media (max-width: 800px) {
   .pdf-panel { display: none; }

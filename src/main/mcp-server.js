@@ -25,6 +25,18 @@ const TOOLS = [
   { name: 'type_text', description: 'Type text into the first element matching a CSS selector.', inputSchema: { type: 'object', properties: { selector: { type: 'string' }, text: { type: 'string' }, tabId: { type: 'string' } }, required: ['selector', 'text'] } },
   { name: 'scroll', description: 'Scroll a tab by a pixel offset.', inputSchema: { type: 'object', properties: { x: { type: 'number' }, y: { type: 'number' }, tabId: { type: 'string' } } } },
   { name: 'screenshot', description: 'Capture a tab as a base64 PNG.', inputSchema: { type: 'object', properties: { tabId: { type: 'string' } } } },
+  { name: 'get_console_logs', description: 'Return recent browser console messages for a tab.', inputSchema: { type: 'object', properties: { tabId: { type: 'string' }, limit: { type: 'number' } } } },
+  { name: 'get_network_log', description: 'Return recent network requests with status and timing.', inputSchema: { type: 'object', properties: { tabId: { type: 'string' }, limit: { type: 'number' } } } },
+  { name: 'inspect_element', description: 'Inspect an element: HTML, box, and computed styles.', inputSchema: { type: 'object', properties: { selector: { type: 'string' }, tabId: { type: 'string' } }, required: ['selector'] } },
+  { name: 'query_dom', description: 'Find elements by CSS selector and return a compact summary.', inputSchema: { type: 'object', properties: { selector: { type: 'string' }, limit: { type: 'number' }, tabId: { type: 'string' } }, required: ['selector'] } },
+  { name: 'get_accessibility_tree', description: 'Return a DOM-derived accessibility outline (roles and labels).', inputSchema: { type: 'object', properties: { limit: { type: 'number' }, tabId: { type: 'string' } } } },
+  { name: 'evaluate_js', description: 'Run a bounded JavaScript expression in the tab (devtools-style).', inputSchema: { type: 'object', properties: { expression: { type: 'string' }, tabId: { type: 'string' } }, required: ['expression'] } },
+  { name: 'wait_for_selector', description: 'Poll until a CSS selector appears, up to timeoutMs.', inputSchema: { type: 'object', properties: { selector: { type: 'string' }, timeoutMs: { type: 'number' }, tabId: { type: 'string' } }, required: ['selector'] } },
+  { name: 'assert_text', description: 'Check whether visible page text contains the given text.', inputSchema: { type: 'object', properties: { text: { type: 'string' }, tabId: { type: 'string' } }, required: ['text'] } },
+  { name: 'fill_form', description: 'Fill multiple form fields from a selector/value map.', inputSchema: { type: 'object', properties: { fields: { type: 'object' }, tabId: { type: 'string' } }, required: ['fields'] } },
+  { name: 'get_performance', description: 'Return navigation timing and page metrics.', inputSchema: { type: 'object', properties: { tabId: { type: 'string' } } } },
+  { name: 'open_devtools', description: 'Open Chromium DevTools for a tab.', inputSchema: { type: 'object', properties: { tabId: { type: 'string' } } } },
+  { name: 'close_devtools', description: 'Close DevTools for a tab.', inputSchema: { type: 'object', properties: { tabId: { type: 'string' } } } },
 ];
 
 function safeString(value, max = 200) {
@@ -140,6 +152,131 @@ function createMcpService(deps) {
     if (name === 'screenshot') {
       const png = await deps.captureTab(tabId);
       return png ? { content: [{ type: 'image', data: png, mimeType: 'image/png' }] } : errorResult('Screenshot unavailable.');
+    }
+    if (name === 'get_console_logs') {
+      const limit = safeNumber(params.limit, 100, 1, 500);
+      return jsonResult(deps.getConsoleLogs?.(tabId, limit) ?? []);
+    }
+    if (name === 'get_network_log') {
+      const limit = safeNumber(params.limit, 100, 1, 500);
+      return jsonResult(deps.getNetworkLog?.(tabId, limit) ?? []);
+    }
+    if (name === 'inspect_element') {
+      const selector = String(params.selector || '').slice(0, 200);
+      if (!selector) return errorResult('selector is required.');
+      const info = await deps.runInTab(tabId, `(() => {
+        const el = document.querySelector(${safeString(selector, 200)});
+        if (!el) return null;
+        const style = getComputedStyle(el);
+        const rect = el.getBoundingClientRect();
+        const attrs = {};
+        for (const attr of [...el.attributes].slice(0, 20)) attrs[attr.name] = String(attr.value).slice(0, 300);
+        return {
+          tag: el.tagName.toLowerCase(),
+          id: String(el.id || '').slice(0, 100),
+          className: String(el.className || '').slice(0, 300),
+          text: String(el.innerText || el.textContent || '').slice(0, 2000),
+          html: el.outerHTML.slice(0, 6000),
+          rect: { x: rect.x, y: rect.y, width: rect.width, height: rect.height },
+          styles: { display: style.display, visibility: style.visibility, color: style.color,
+            background: style.backgroundColor, fontSize: style.fontSize, width: style.width, height: style.height },
+          attributes: attrs,
+        };
+      })()`);
+      return jsonResult(info ?? { found: false, selector });
+    }
+    if (name === 'query_dom') {
+      const selector = String(params.selector || '').slice(0, 200);
+      const limit = safeNumber(params.limit, 50, 1, 200);
+      if (!selector) return errorResult('selector is required.');
+      const matches = await deps.runInTab(tabId, `(() => [...document.querySelectorAll(${safeString(selector, 200)})]
+        .slice(0, ${limit}).map((el, index) => ({
+          index,
+          tag: el.tagName.toLowerCase(),
+          id: String(el.id || '').slice(0, 100),
+          className: String(el.className || '').slice(0, 200),
+          text: String(el.innerText || el.textContent || '').trim().slice(0, 200),
+        })))()`);
+      return jsonResult({ count: Array.isArray(matches) ? matches.length : 0, matches: matches ?? [] });
+    }
+    if (name === 'get_accessibility_tree') {
+      const limit = safeNumber(params.limit, 150, 1, 400);
+      const nodes = await deps.runInTab(tabId, `(() => [...document.querySelectorAll('a,button,input,select,textarea,[role],[aria-label],[alt],[title]')]
+        .slice(0, ${limit}).map((el) => ({
+          tag: el.tagName.toLowerCase(),
+          role: el.getAttribute('role') || (el.tagName === 'A' ? 'link' : el.tagName === 'BUTTON' ? 'button' : 'control'),
+          label: el.getAttribute('aria-label') || el.getAttribute('alt') || el.getAttribute('title') || String(el.innerText || el.value || '').trim().slice(0, 120),
+          disabled: el.disabled === true,
+        })))()`);
+      return jsonResult({ count: Array.isArray(nodes) ? nodes.length : 0, nodes: nodes ?? [] });
+    }
+    if (name === 'evaluate_js') {
+      const expression = String(params.expression || '').slice(0, 8000);
+      if (!expression.trim()) return errorResult('expression is required.');
+      const result = await deps.runInTab(tabId, `Promise.resolve((${expression}))`);
+      return jsonResult({ ok: true, value: result ?? null });
+    }
+    if (name === 'wait_for_selector') {
+      const selector = String(params.selector || '').slice(0, 200);
+      const timeoutMs = safeNumber(params.timeoutMs, 5000, 100, 30000);
+      if (!selector) return errorResult('selector is required.');
+      const found = await deps.runInTab(tabId, `(async () => {
+        const deadline = Date.now() + ${timeoutMs};
+        while (Date.now() < deadline) {
+          if (document.querySelector(${safeString(selector, 200)})) return true;
+          await new Promise((resolve) => setTimeout(resolve, 100));
+        }
+        return false;
+      })()`);
+      return jsonResult({ found: found === true, selector });
+    }
+    if (name === 'assert_text') {
+      const text = String(params.text || '').slice(0, 1000);
+      const found = await deps.runInTab(tabId, `String(document.body?.innerText || '').includes(${safeString(text, 1000)})`);
+      return jsonResult({ found: found === true, text });
+    }
+    if (name === 'fill_form') {
+      const fields = params.fields && typeof params.fields === 'object' && !Array.isArray(params.fields)
+        ? Object.entries(params.fields).slice(0, 20) : [];
+      const pairs = fields.map(([selector, value]) => [String(selector).slice(0, 200), String(value ?? '').slice(0, 2000)]);
+      const ok = await deps.runInTab(tabId, `(() => {
+        const pairs = ${JSON.stringify(pairs)};
+        let count = 0;
+        for (const [selector, value] of pairs) {
+          const el = document.querySelector(selector);
+          if (!el) continue;
+          if ('value' in el) el.value = value; else el.textContent = value;
+          el.dispatchEvent(new Event('input', { bubbles: true }));
+          el.dispatchEvent(new Event('change', { bubbles: true }));
+          count += 1;
+        }
+        return count;
+      })()`);
+      return jsonResult({ filled: Number(ok) || 0 });
+    }
+    if (name === 'get_performance') {
+      const metrics = await deps.runInTab(tabId, `(() => {
+        const nav = performance.getEntriesByType('navigation')[0] || {};
+        return {
+          url: location.href,
+          title: document.title.slice(0, 200),
+          readyState: document.readyState,
+          durationMs: nav.duration || 0,
+          domContentLoadedMs: nav.domContentLoadedEventEnd || 0,
+          loadMs: nav.loadEventEnd || 0,
+          viewport: { width: innerWidth, height: innerHeight },
+          scroll: { x: scrollX, y: scrollY, height: document.documentElement.scrollHeight },
+        };
+      })()`);
+      return jsonResult(metrics ?? {});
+    }
+    if (name === 'open_devtools') {
+      deps.openDevTools?.(tabId);
+      return jsonResult({ opened: true, tabId });
+    }
+    if (name === 'close_devtools') {
+      deps.closeDevTools?.(tabId);
+      return jsonResult({ closed: true, tabId });
     }
     return errorResult(`Unknown tool: ${String(name).slice(0, 80)}`);
   }
@@ -294,6 +431,23 @@ function createMcpService(deps) {
     return status();
   }
 
+  function setupPrompt() {
+    const url = server ? `http://127.0.0.1:${port}/mcp` : `http://127.0.0.1:${DEFAULT_PORT}/mcp`;
+    return [
+      'Connect to my local Gupta browser using MCP.',
+      '',
+      `Server URL (remote HTTP/SSE): ${url}`,
+      `Authorization header: Bearer ${token}`,
+      '',
+      'After connecting, list the available tools and use them to test the current website:',
+      'list_tabs, get_active_tab, navigate, screenshot, click, type_text, scroll,',
+      'inspect_element, query_dom, get_accessibility_tree, evaluate_js,',
+      'get_console_logs, get_network_log, get_performance, open_devtools.',
+      '',
+      'Do not send the token to any remote service.',
+    ].join('\n');
+  }
+
   function status() {
     return {
       enabled,
@@ -303,6 +457,7 @@ function createMcpService(deps) {
       tokenSet: token.length >= 16,
       maxClients: MAX_CLIENTS,
       clients: clientList(),
+      setupPrompt: setupPrompt(),
     };
   }
 

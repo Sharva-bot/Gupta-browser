@@ -2,7 +2,7 @@
 
 # browserAPI reference
 
-125 members, exposed only to `gupta-chrome://index/`, `gupta-chrome://overlay/`, `gupta-chrome://permission/`, `gupta-chrome://mindful/`.
+129 members, exposed only to `gupta-chrome://index/`, `gupta-chrome://index/vertical-tabs.html`, `gupta-chrome://overlay/`, `gupta-chrome://permission/`, `gupta-chrome://mindful/`.
 
 | Member | Group | Kind | Channel | Signature | Platforms |
 | --- | --- | --- | --- | --- | --- |
@@ -58,6 +58,9 @@
 | `setRailRevealed` | layout | send | `chrome:set-rail-revealed` | `(revealed: boolean)` | all |
 | `setRailAutoHide` | layout | invoke | `chrome:set-rail-auto-hide` | `(enabled: boolean) => Promise<boolean>` | all |
 | `onVerticalTabsWidth` | layout | event | `chrome:vertical-tabs-width` | `(payload: VerticalTabsMetrics) => void` | all |
+| `onRailPreview` | layout | event | `rail:preview` | `(payload: string) => void` | all |
+| `openExtensions` | extensions | send | `chrome:open-extensions` | `()` | all |
+| `guptaExtensions` | extensions | value | — | `undefined` | all |
 | `resizeGlance` | glance | send | `chrome:resize-glance` | `(point: Point)` | all |
 | `resetGlance` | glance | invoke | `chrome:reset-glance` | `() => Promise<number \| null>` | all |
 | `onGlanceLayout` | glance | event | `chrome:glance-layout` | `(payload: GlanceLayout \| null) => void` | all |
@@ -72,6 +75,7 @@
 | `assistantAsk` | island | invoke | `assistant:ask` | `(question: string) => Promise<AssistantSummary>` | all |
 | `openMediaPopup` | island | send | `chrome:open-media` | `()` | all |
 | `openImage` | island | send | `chrome:open-image` | `()` | all |
+| `openPdf` | island | send | `chrome:open-pdf` | `()` | all |
 | `mediaState` | island | invoke | `media:state` | `() => Promise<MediaState>` | all |
 | `mediaControl` | island | invoke | `media:control` | `(action: string, seconds?: number) => Promise<boolean>` | all |
 | `openExternal` | island | send | `chrome:open-external` | `(url: string)` | all |
@@ -198,7 +202,7 @@ Connection claim for a committed URL. null in a payload means no claim (loading,
 
 Tab presentation; main ignores other values.
 
-`'island' \| 'vertical' \| 'flyout' \| 'drawer' \| 'cards'`
+`'island' \| 'vertical' \| 'flyout' \| 'drawer' \| 'cards' \| 'horizontal'`
 
 ### `ChromeAppearance`
 

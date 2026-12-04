@@ -6,9 +6,9 @@ Exposed by `src/main/tab-preload.js` to the top-level `gupta://` page on each ho
 
 | Member | Kind | Channel | Hosts | Description |
 | --- | --- | --- | --- | --- |
-| `surface.close` | invoke | `pages:surface:close` | tab-handoff, bookmarks, history, downloads, shortcuts, tab-import, settings | Close the utility sheet hosting this page. |
-| `surface.armEscape` | invoke | `pages:surface:escape-arm` | tab-handoff, bookmarks, history, downloads, shortcuts, tab-import, settings | Tell main that the next Escape belongs to an in-page consumer (an open picker) before the sheet dismisses. |
-| `surface.onEscape` | event | `pages:surface:escape` | tab-handoff, bookmarks, history, downloads, shortcuts, tab-import, settings | Escape was pressed while armed; the page closes its own consumer. |
+| `surface.close` | invoke | `pages:surface:close` | tab-handoff, bookmarks, history, downloads, shortcuts, tab-import, settings, reminders, qr, todos, weather, calculator | Close the utility sheet hosting this page. |
+| `surface.armEscape` | invoke | `pages:surface:escape-arm` | tab-handoff, bookmarks, history, downloads, shortcuts, tab-import, settings, reminders, qr, todos, weather, calculator | Tell main that the next Escape belongs to an in-page consumer (an open picker) before the sheet dismisses. |
+| `surface.onEscape` | event | `pages:surface:escape` | tab-handoff, bookmarks, history, downloads, shortcuts, tab-import, settings, reminders, qr, todos, weather, calculator | Escape was pressed while armed; the page closes its own consumer. |
 | `appVersion` | invoke | `pages:app-version` | newtab | The running app version string. |
 | `bookmarks.list` | invoke | `pages:bookmarks:list` | newtab, bookmarks | List Favorites (internal name: bookmarks). |
 | `bookmarks.clearFavicon` | invoke | `pages:bookmarks:clear-favicon` | newtab, bookmarks | Drop a Favorite's cached favicon after it failed to load. |
@@ -56,6 +56,9 @@ Exposed by `src/main/tab-preload.js` to the top-level `gupta://` page on each ho
 | `downloads.open` | invoke | `pages:downloads:open` | downloads | Open a finished download. |
 | `downloads.show` | invoke | `pages:downloads:show` | downloads | Reveal a download in the file manager. |
 | `downloads.clearFinished` | invoke | `pages:downloads:clear-finished` | downloads | Remove finished downloads from the list; files stay on disk. |
+| `uploads.list` | invoke | `pages:uploads:list` | downloads | List observed file uploads for the active profile. |
+| `uploads.clear` | invoke | `pages:uploads:clear` | downloads | Clear finished upload records. |
+| `calculator.openScientificUrl` | invoke | `pages:calculator:open-scientific-url` | calculator | Open the configured scientific calculator URL in a normal tab. |
 | `shortcuts.list` | invoke | `pages:shortcuts:list` | shortcuts | Keyboard shortcuts for the current platform. |
 | `tabImport.sources` | invoke | `pages:tab-import:sources` | tab-import | Browsers whose open tabs can be brought in. |
 | `tabImport.openSource` | invoke | `pages:tab-import:open-source` | tab-import | Read one browser's open tabs into an import session. |
@@ -116,7 +119,14 @@ Exposed by `src/main/tab-preload.js` to the top-level `gupta://` page on each ho
 | `alarms.remove` | invoke | `pages:alarms:remove` | alarms | Delete an alarm. |
 | `alarms.toggle` | invoke | `pages:alarms:toggle` | alarms | Enable or disable an alarm. |
 | `weather.lookup` | invoke | `pages:weather:lookup` | weather | Look up current weather for a city via Open-Meteo. |
+| `reminders.list` | invoke | `pages:reminders:list` | reminders | List saved reminders. |
+| `reminders.add` | invoke | `pages:reminders:add` | reminders | Add a reminder with a deadline. |
+| `reminders.remove` | invoke | `pages:reminders:remove` | reminders | Delete a reminder. |
+| `reminders.markDone` | invoke | `pages:reminders:mark-done` | reminders | Mark a reminder done. |
+| `reminders.clearDone` | invoke | `pages:reminders:clear-done` | reminders | Remove finished reminders. |
+| `qr.encode` | invoke | `pages:qr:encode` | qr | Encode a URL as a QR code. |
 | `settings.mcpStatus` | invoke | `pages:mcp:status` | settings | Return the local MCP server status and connected AI clients. |
+| `settings.analyzeSite` | invoke | `pages:site:analyze` | settings | Analyze the active website's design language and return a copyable recreation prompt. |
 | `settings.mcpRevoke` | invoke | `pages:mcp:revoke` | settings | Disconnect every AI client from the local MCP server. |
 
 ## Signals

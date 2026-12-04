@@ -204,7 +204,7 @@ const affineUnit = (id, symbol, name, toBase, fromBase) => Object.freeze({ id, s
 
 export const UNIT_CATEGORIES = Object.freeze([
   {
-    id: 'length', name: 'Length', defaultFrom: 'm', defaultTo: 'cm',
+    id: 'length', name: 'Length / height', defaultFrom: 'm', defaultTo: 'cm',
     units: [
       factorUnit('m', 'm', 'Meter', 1),
       factorUnit('km', 'km', 'Kilometer', 1000),
@@ -222,7 +222,7 @@ export const UNIT_CATEGORIES = Object.freeze([
     ],
   },
   {
-    id: 'mass', name: 'Mass', defaultFrom: 'kg', defaultTo: 'g',
+    id: 'mass', name: 'Weight / mass', defaultFrom: 'kg', defaultTo: 'g',
     units: [
       factorUnit('kg', 'kg', 'Kilogram', 1),
       factorUnit('g', 'g', 'Gram', 0.001),
@@ -232,6 +232,12 @@ export const UNIT_CATEGORIES = Object.freeze([
       factorUnit('oz', 'oz', 'Ounce', 0.028349523125),
       factorUnit('st', 'st', 'Stone', 6.35029318),
       factorUnit('gr', 'gr', 'Grain', 6.479891e-5),
+      factorUnit('ug', 'µg', 'Microgram', 1e-9),
+      factorUnit('ct', 'ct', 'Carat', 0.0002),
+      factorUnit('ston', 'ton US', 'Short ton', 907.18474),
+      factorUnit('lton', 'ton UK', 'Long ton', 1016.0469088),
+      factorUnit('ozt', 'oz t', 'Troy ounce', 0.0311034768),
+      factorUnit('dwt', 'dwt', 'Pennyweight', 0.00155517384),
     ],
   },
   {
@@ -381,6 +387,122 @@ export const UNIT_CATEGORIES = Object.freeze([
       factorUnit('khz', 'kHz', 'Kilohertz', 1000),
       factorUnit('mhz', 'MHz', 'Megahertz', 1e6),
       factorUnit('ghz', 'GHz', 'Gigahertz', 1e9),
+    ],
+  },
+  {
+    id: 'fuel', name: 'Fuel economy', defaultFrom: 'mpg', defaultTo: 'l100km',
+    units: [
+      // Base unit is km per litre; inverse units use affine hooks.
+      affineUnit('kml', 'km/L', 'Kilometer per liter', (v) => v, (v) => v),
+      affineUnit('l100km', 'L/100km', 'Liters per 100 km', (v) => 100 / v, (v) => 100 / v),
+      affineUnit('mpg', 'MPG US', 'Miles per US gallon', (v) => v * 1.609344 / 3.785411784, (v) => v * 3.785411784 / 1.609344),
+      affineUnit('mpguk', 'MPG UK', 'Miles per imperial gallon', (v) => v * 1.609344 / 4.54609, (v) => v * 4.54609 / 1.609344),
+      affineUnit('mil', 'mi/L', 'Miles per liter', (v) => v * 1.609344, (v) => v / 1.609344),
+    ],
+  },
+  {
+    id: 'torque', name: 'Torque', defaultFrom: 'nm', defaultTo: 'lbft',
+    units: [
+      factorUnit('nm', 'N·m', 'Newton meter', 1),
+      factorUnit('knm', 'kN·m', 'Kilonewton meter', 1000),
+      factorUnit('kgfm', 'kgf·m', 'Kilogram-force meter', 9.80665),
+      factorUnit('lbft', 'lbf·ft', 'Pound-force foot', 1.3558179483314),
+      factorUnit('lbin', 'lbf·in', 'Pound-force inch', 0.11298482902762),
+      factorUnit('ozin', 'ozf·in', 'Ounce-force inch', 0.007061551833),
+    ],
+  },
+  {
+    id: 'flow', name: 'Volume flow', defaultFrom: 'lmin', defaultTo: 'gpm',
+    units: [
+      // Base unit is litres per second.
+      factorUnit('ls', 'L/s', 'Liter per second', 1),
+      factorUnit('lmin', 'L/min', 'Liter per minute', 1 / 60),
+      factorUnit('lh', 'L/h', 'Liter per hour', 1 / 3600),
+      factorUnit('m3s', 'm³/s', 'Cubic meter per second', 1000),
+      factorUnit('m3h', 'm³/h', 'Cubic meter per hour', 1000 / 3600),
+      factorUnit('gpm', 'gal/min', 'US gallon per minute', 3.785411784 / 60),
+      factorUnit('gph', 'gal/h', 'US gallon per hour', 3.785411784 / 3600),
+      factorUnit('cfm', 'ft³/min', 'Cubic foot per minute', 28.316846592 / 60),
+    ],
+  },
+  {
+    id: 'datarate', name: 'Data rate', defaultFrom: 'mbps', defaultTo: 'mbps',
+    units: [
+      factorUnit('bps', 'bit/s', 'Bit per second', 1),
+      factorUnit('kbps', 'kbit/s', 'Kilobit per second', 1000),
+      factorUnit('mbps', 'Mbit/s', 'Megabit per second', 1e6),
+      factorUnit('gbps', 'Gbit/s', 'Gigabit per second', 1e9),
+      factorUnit('tbps', 'Tbit/s', 'Terabit per second', 1e12),
+      factorUnit('Bs', 'B/s', 'Byte per second', 8),
+      factorUnit('KBs', 'KB/s', 'Kilobyte per second', 8000),
+      factorUnit('MBs', 'MB/s', 'Megabyte per second', 8e6),
+      factorUnit('GBs', 'GB/s', 'Gigabyte per second', 8e9),
+      factorUnit('MiBs', 'MiB/s', 'Mebibyte per second', 8 * 1048576),
+    ],
+  },
+  {
+    id: 'radiation', name: 'Radiation', defaultFrom: 'msv', defaultTo: 'sv',
+    units: [
+      factorUnit('bq', 'Bq', 'Becquerel', 1),
+      factorUnit('kbq', 'kBq', 'Kilobecquerel', 1000),
+      factorUnit('mbq', 'MBq', 'Megabecquerel', 1e6),
+      factorUnit('gy', 'Gy', 'Gray', 1),
+      factorUnit('mgy', 'mGy', 'Milligray', 0.001),
+      factorUnit('sv', 'Sv', 'Sievert', 1),
+      factorUnit('msv', 'mSv', 'Millisievert', 0.001),
+      factorUnit('usv', 'µSv', 'Microsievert', 1e-6),
+    ],
+  },
+  {
+    id: 'concentration', name: 'Concentration', defaultFrom: 'mgl', defaultTo: 'moll',
+    units: [
+      // Approximate: mg/L ≈ ppm for water; mol/L uses glucose-like 180 g/mol.
+      factorUnit('mgl', 'mg/L', 'Milligram per liter', 1),
+      factorUnit('gl', 'g/L', 'Gram per liter', 1000),
+      factorUnit('ugl', 'µg/L', 'Microgram per liter', 0.001),
+      factorUnit('ppm', 'ppm', 'Parts per million (water)', 1),
+      factorUnit('ppb', 'ppb', 'Parts per billion (water)', 0.001),
+      factorUnit('moll', 'mol/L', 'Mole per liter (approx)', 180000),
+      factorUnit('mmol', 'mmol/L', 'Millimole per liter (approx)', 180),
+      factorUnit('pct', '%', 'Percent (mass/volume)', 10000),
+    ],
+  },
+  {
+    id: 'current', name: 'Electric current', defaultFrom: 'a', defaultTo: 'ma',
+    units: [
+      factorUnit('a', 'A', 'Ampere', 1),
+      factorUnit('ma', 'mA', 'Milliampere', 0.001),
+      factorUnit('ua', 'µA', 'Microampere', 1e-6),
+      factorUnit('ka', 'kA', 'Kiloampere', 1000),
+    ],
+  },
+  {
+    id: 'voltage', name: 'Voltage', defaultFrom: 'v', defaultTo: 'mv',
+    units: [
+      factorUnit('v', 'V', 'Volt', 1),
+      factorUnit('mv', 'mV', 'Millivolt', 0.001),
+      factorUnit('uv', 'µV', 'Microvolt', 1e-6),
+      factorUnit('kv', 'kV', 'Kilovolt', 1000),
+      factorUnit('mv2', 'MV', 'Megavolt', 1e6),
+    ],
+  },
+  {
+    id: 'resistance', name: 'Resistance', defaultFrom: 'ohm', defaultTo: 'kohm',
+    units: [
+      factorUnit('ohm', 'Ω', 'Ohm', 1),
+      factorUnit('mohm', 'mΩ', 'Milliohm', 0.001),
+      factorUnit('kohm', 'kΩ', 'Kiloohm', 1000),
+      factorUnit('mohm2', 'MΩ', 'Megaohm', 1e6),
+    ],
+  },
+  {
+    id: 'capacitance', name: 'Capacitance', defaultFrom: 'f', defaultTo: 'uf',
+    units: [
+      factorUnit('f', 'F', 'Farad', 1),
+      factorUnit('mf', 'mF', 'Millifarad', 0.001),
+      factorUnit('uf', 'µF', 'Microfarad', 1e-6),
+      factorUnit('nf', 'nF', 'Nanofarad', 1e-9),
+      factorUnit('pf', 'pF', 'Picofarad', 1e-12),
     ],
   },
 ]);

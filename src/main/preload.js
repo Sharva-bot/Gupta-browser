@@ -13,6 +13,7 @@ const ONE_PASSWORD_AVAILABLE = ['darwin', 'win32', 'linux'].includes(process.pla
 // a future accidental reuse of this preload must fail closed.
 const TRUSTED_CHROME_DOCUMENTS = new Set([
   'gupta-chrome://index/',
+  'gupta-chrome://index/vertical-tabs.html',
   'gupta-chrome://overlay/',
   'gupta-chrome://permission/',
   'gupta-chrome://mindful/',
@@ -100,6 +101,41 @@ if (TRUSTED_CHROME_DOCUMENTS.has(window.location.href)) {
     ipcRenderer.on('chrome:vertical-tabs-width', listener);
     return () => ipcRenderer.removeListener('chrome:vertical-tabs-width', listener);
   },
+  onRailPreview: (callback) => {
+    const listener = (_event, dataUrl) => callback(dataUrl);
+    ipcRenderer.on('rail:preview', listener);
+    return () => ipcRenderer.removeListener('rail:preview', listener);
+  },
+  openExtensions: () => ipcRenderer.send('chrome:open-extensions'),
+  guptaExtensions: {
+    list: () => ipcRenderer.invoke('gupta-extensions:list'),
+    actions: () => ipcRenderer.invoke('gupta-extensions:actions'),
+    loadUnpacked: () => ipcRenderer.invoke('gupta-extensions:load-unpacked'),
+    loadCrx: () => ipcRenderer.invoke('gupta-extensions:load-crx'),
+    loadStore: (input) => ipcRenderer.invoke('gupta-extensions:load-store', input),
+    setEnabled: (id, enabled) => ipcRenderer.invoke('gupta-extensions:set-enabled', id, enabled),
+    remove: (id) => ipcRenderer.invoke('gupta-extensions:remove', id),
+    safeMode: () => ipcRenderer.invoke('gupta-extensions:safe-mode'),
+    openOptions: (id) => ipcRenderer.invoke('gupta-extensions:open-options', id),
+    getActions: (partition) => ipcRenderer.invoke('crx-msg-remote', partition, 'browserAction.getState'),
+    activateAction: (partition, id, anchorRect) => ipcRenderer.invoke(
+      'crx-msg-remote',
+      partition,
+      'browserAction.activate',
+      {
+        eventType: 'click',
+        extensionId: id,
+        tabId: -1,
+        alignment: 'bottom left',
+        anchorRect,
+      }
+    ),
+    onError: (callback) => {
+      const listener = (_event, payload) => callback(payload);
+      ipcRenderer.on('gupta-extensions:error', listener);
+      return () => ipcRenderer.removeListener('gupta-extensions:error', listener);
+    },
+  },
   resizeGlance: (point) => ipcRenderer.send('chrome:resize-glance', point),
   resetGlance: () => ipcRenderer.invoke('chrome:reset-glance'),
   onGlanceLayout: (callback) => {
@@ -123,6 +159,7 @@ if (TRUSTED_CHROME_DOCUMENTS.has(window.location.href)) {
   assistantAsk: (question) => ipcRenderer.invoke('assistant:ask', question),
   openMediaPopup: () => ipcRenderer.send('chrome:open-media'),
   openImage: () => ipcRenderer.send('chrome:open-image'),
+  openPdf: () => ipcRenderer.send('chrome:open-pdf'),
   mediaState: () => ipcRenderer.invoke('media:state'),
   mediaControl: (action, seconds) => ipcRenderer.invoke('media:control', action, seconds),
   openExternal: (url) => ipcRenderer.send('chrome:open-external', url),

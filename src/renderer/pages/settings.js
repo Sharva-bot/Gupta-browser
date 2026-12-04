@@ -32,11 +32,19 @@
     const statusEl = document.getElementById('mcpStatus');
     const clientsEl = document.getElementById('mcpClients');
     const revokeBtn = document.getElementById('mcpRevoke');
+    const copyPromptBtn = document.getElementById('mcpCopyPrompt');
+    const analyzeSiteBtn = document.getElementById('mcpAnalyzeSite');
+    const copySitePromptBtn = document.getElementById('mcpCopySitePrompt');
+    const sitePromptEl = document.getElementById('siteAnalysisPrompt');
+    const siteStatusEl = document.getElementById('siteAnalysisStatus');
+    let sitePrompt = '';
     let clientSignature = null;
+    let mcpSetupPrompt = '';
 
     async function refreshMcp() {
       const status = await window.bowserPages.settings.mcpStatus?.();
       if (!status) return;
+      mcpSetupPrompt = typeof status.setupPrompt === 'string' ? status.setupPrompt : '';
       statusEl.textContent = status.running
         ? `${t('settings.mcp.status.on')} — ${status.url}`
         : t('settings.mcp.status.off');
@@ -85,9 +93,64 @@
       await window.bowserPages.settings.mcpRevoke();
       refreshMcp();
     });
+    copyPromptBtn?.addEventListener('click', async () => {
+      if (!mcpSetupPrompt) return;
+      let copied = false;
+      try {
+        await navigator.clipboard.writeText(mcpSetupPrompt);
+        copied = true;
+      } catch {}
+      if (!copied) {
+        const field = document.createElement('textarea');
+        field.value = mcpSetupPrompt;
+        field.setAttribute('readonly', '');
+        field.style.position = 'fixed';
+        field.style.opacity = '0';
+        document.body.append(field);
+        field.select();
+        copied = document.execCommand('copy');
+        field.remove();
+      }
+      if (copied) statusEl.textContent = t('settings.mcp.promptCopied');
+    });
+    analyzeSiteBtn?.addEventListener('click', async () => {
+      if (!siteStatusEl) return;
+      siteStatusEl.textContent = t('settings.siteAnalysis.scanning');
+      const result = await window.bowserPages.settings.analyzeSite?.().catch(() => ({ error: 'failed' }));
+      if (!result || result.error) {
+        siteStatusEl.textContent = result?.error === 'no-site'
+          ? t('settings.siteAnalysis.noSite')
+          : t('settings.siteAnalysis.failed');
+        return;
+      }
+      sitePrompt = String(result.prompt || '');
+      if (sitePromptEl) {
+        sitePromptEl.value = sitePrompt;
+        sitePromptEl.hidden = false;
+      }
+      if (copySitePromptBtn) copySitePromptBtn.hidden = false;
+      siteStatusEl.textContent = t('settings.siteAnalysis.ready');
+    });
+    copySitePromptBtn?.addEventListener('click', async () => {
+      if (!sitePrompt) return;
+      let copied = false;
+      try {
+        await navigator.clipboard.writeText(sitePrompt);
+        copied = true;
+      } catch {}
+      if (!copied) {
+        const field = sitePromptEl || document.createElement('textarea');
+        field.value = sitePrompt;
+        if (!field.isConnected) document.body.append(field);
+        field.select();
+        copied = document.execCommand('copy');
+        if (!field.isConnected) field.remove();
+      }
+      if (copied && siteStatusEl) siteStatusEl.textContent = t('settings.mcp.promptCopied');
+    });
     setInterval(() => {
       if (!document.hidden) refreshMcp();
-    }, 1000);
+    }, 2000);
     refreshMcp();
   }
 
@@ -273,6 +336,12 @@
 
   // --- Core: theme / search engine / adblock (always supported) ---
   const theme = document.getElementById('theme');
+  const themeSwitch = document.getElementById('themeSwitchCheckbox');
+  const systemDarkQuery = window.matchMedia('(prefers-color-scheme: dark)');
+  const syncThemeSwitch = (value) => {
+    if (!themeSwitch) return;
+    themeSwitch.checked = value === 'dark' || (value === 'system' && systemDarkQuery.matches);
+  };
   const newtabLayout = document.getElementById('newtabLayout');
   const showWelcomeTour = document.getElementById('showWelcomeTour');
   const searchEngine = document.getElementById('searchEngine');
@@ -385,12 +454,23 @@
     });
   }
   theme.value = settings.theme ?? 'system';
+  syncThemeSwitch(theme.value);
   newtabLayout.value = settings.newtabLayout ?? 'billboard';
   searchSuggestions.checked = settings.searchSuggestions ?? false;
   adblockEnabled.checked = settings.adblockEnabled;
 
-  theme.addEventListener('change', () =>
-    window.bowserPages.settings.set({ theme: theme.value }));
+  theme.addEventListener('change', () => {
+    syncThemeSwitch(theme.value);
+    return window.bowserPages.settings.set({ theme: theme.value });
+  });
+  themeSwitch?.addEventListener('change', () => {
+    const next = themeSwitch.checked ? 'dark' : 'light';
+    theme.value = next;
+    window.bowserPages.settings.set({ theme: next });
+  });
+  systemDarkQuery.addEventListener?.('change', () => {
+    if (theme.value === 'system') syncThemeSwitch('system');
+  });
   newtabLayout.addEventListener('change', () =>
     window.bowserPages.settings.set({ newtabLayout: newtabLayout.value }));
   // The tour opens as a real tab in the sheet's window — main creates and
@@ -571,7 +651,7 @@
   // --- Tab presentation (desktop-only, device-local) ---
   // Every layout is selectable. Vertical tabs is the stable one; the others
   // carry the Beta badge in their option labels, matching the Island picker.
-  const BETA_TAB_LAYOUTS = new Set(['island', 'flyout', 'drawer', 'cards']);
+  const BETA_TAB_LAYOUTS = new Set(['island', 'flyout', 'drawer', 'cards', 'horizontal']);
   const markBetaTabLayoutOptions = (select) => {
     const badge = t('settings.general.betaBadge');
     for (const option of select.options) {

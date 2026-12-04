@@ -24,7 +24,11 @@
 
   async function refresh() {
     const generation = ++refreshGeneration;
-    const items = await window.bowserPages.downloads.list();
+    const [items, uploads] = await Promise.all([
+      window.bowserPages.downloads.list(),
+      window.bowserPages.uploads.list().catch(() => []),
+    ]);
+    window.blancTransferAnalytics?.update(items, uploads);
     if (generation !== refreshGeneration) return;
     const signature = JSON.stringify(items);
     if (signature === lastSignature) return;

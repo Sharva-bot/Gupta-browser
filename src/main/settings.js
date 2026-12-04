@@ -62,7 +62,7 @@ function normalizeAccentColor(value) {
 }
 
 const THEMES = ['system', 'light', 'dark'];
-const TAB_LAYOUTS = ['island', 'vertical', 'flyout', 'drawer', 'cards'];
+const TAB_LAYOUTS = ['island', 'vertical', 'flyout', 'drawer', 'cards', 'horizontal'];
 // Tab-chrome glass material: 'frosted' — the soft translucent blur material —
 // is the only choice. Device-local (deliberately not in SYNCED_KEYS). The
 // retired 'plain' and 'liquid' values no longer sanitize, so a profile still

@@ -394,6 +394,14 @@ function setupPages(hooks = {}) {
   handle('pages:downloads:open', 'downloads', (id) => downloads.openDownload(id));
   handle('pages:downloads:show', 'downloads', (id) => downloads.showDownloadInFolder(id));
   handle('pages:downloads:clear-finished', 'downloads', () => downloads.clearFinishedDownloads());
+  handle('pages:uploads:list', 'downloads', () => hooks.uploads?.list() ?? []);
+  handle('pages:uploads:clear', 'downloads', () => hooks.uploads?.clearFinished());
+  handle('pages:calculator:open-scientific-url', 'calculator', (value) => {
+    let parsed;
+    try { parsed = new URL(String(value || '')); } catch { return false; }
+    if (parsed.protocol !== 'https:' && parsed.protocol !== 'http:') return false;
+    return !!hooks.openScientificUrl?.(parsed.href);
+  });
 
   handle('pages:reminders:list', 'reminders', () => reminders.list());
   handle('pages:reminders:add', 'reminders', (input) => reminders.add(input));
@@ -461,6 +469,7 @@ function setupPages(hooks = {}) {
   }));
   handle('pages:settings:check-for-updates', 'settings', () => hooks.checkForUpdates());
   handle('pages:mcp:status', 'settings', () => hooks.mcp?.status() ?? null);
+  handle('pages:site:analyze', 'settings', () => hooks.analyzeSite?.() ?? { error: 'failed', prompt: '' });
   handle('pages:mcp:revoke', 'settings', () => {
     hooks.mcp?.revokeClients();
     return hooks.mcp?.status() ?? null;

@@ -17,6 +17,8 @@ test('isUtilityUrl: utility hosts match, with paths and queries', () => {
   assert.equal(isUtilityUrl('gupta://reminders/'), true);
   assert.equal(isUtilityUrl('gupta://qr/?url=https%3A%2F%2Fexample.com%2F'), true);
   assert.equal(isUtilityUrl('gupta://settings/?section=sync'), true);
+  assert.equal(isUtilityUrl('gupta://todos/'), true);
+  assert.equal(isUtilityUrl('gupta://weather/'), true);
 });
 
 test('isUtilityUrl: non-utility internal pages and other schemes do not match', () => {
@@ -27,7 +29,7 @@ test('isUtilityUrl: non-utility internal pages and other schemes do not match', 
   assert.equal(KNOWN_PAGES.has('image'), true);
   assert.equal(isUtilityUrl('gupta://image/?id=abc'), false);
   assert.equal(KNOWN_PAGES.has('calculator'), true);
-  assert.equal(isUtilityUrl('gupta://calculator/'), false);
+  assert.equal(isUtilityUrl('gupta://calculator/'), true);
   assert.equal(isUtilityUrl('gupta://error/?url=x'), false);
   assert.equal(KNOWN_PAGES.has('auth'), false);
   assert.equal(isUtilityUrl('gupta://auth/'), false);
@@ -38,13 +40,21 @@ test('isUtilityUrl: non-utility internal pages and other schemes do not match', 
   assert.equal(isUtilityUrl(undefined), false);
 });
 
-test('UTILITY_PAGES is exactly the nine sheet pages', () => {
+test('UTILITY_PAGES are exactly the popup sheet pages', () => {
   assert.deepEqual([...UTILITY_PAGES].sort(),
-    ['bookmarks', 'downloads', 'history', 'qr', 'reminders', 'settings', 'shortcuts', 'tab-handoff', 'tab-import']);
+    ['bookmarks', 'calculator', 'downloads', 'history', 'qr', 'reminders', 'settings', 'shortcuts', 'tab-handoff', 'tab-import', 'todos', 'weather']);
 });
 
-test('alarms, world clock and weather are managed tabs, never utility sheets', () => {
-  for (const page of ['alarms', 'worldclock', 'weather']) {
+test('todos and weather open as popup cards, not tabs', () => {
+  for (const page of ['todos', 'weather']) {
+    assert.ok(KNOWN_PAGES.has(page), page);
+    assert.equal(UTILITY_PAGES.has(page), true, page);
+    assert.equal(isUtilityUrl(`gupta://${page}/`), true, page);
+  }
+});
+
+test('alarms and world clock remain managed tabs', () => {
+  for (const page of ['alarms', 'worldclock']) {
     assert.ok(KNOWN_PAGES.has(page), page);
     assert.equal(UTILITY_PAGES.has(page), false, page);
     assert.equal(isUtilityUrl(`gupta://${page}/`), false, page);

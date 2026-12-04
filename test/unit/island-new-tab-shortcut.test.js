@@ -13,7 +13,7 @@ const styles = fs.readFileSync(path.join(ROOT, 'src/renderer/styles.css'), 'utf8
 test('resting Island places a matching Plus beside the slash shortcut', () => {
   assert.match(
     renderer,
-    /plus: '<svg viewBox="0 0 16 16"><path d="M8 3v10M3 8h10"\/><\/svg>'/
+    /plus: '<svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"\/><\/svg>'/
   );
   assert.match(
     renderer,
@@ -59,7 +59,7 @@ test('Plus uses the quiet slash-keycap treatment and hides with vertical tabs', 
   assert.match(styles, /\.pill-slash::before,\s*\.pill-shortcut::before\s*\{[^}]*width: calc\(18px \/ var\(--pill-zoom\)\);[^}]*height: calc\(17px \/ var\(--pill-zoom\)\);[^}]*border: 1px solid var\(--border\);[^}]*border-radius: calc\(5px \/ var\(--pill-zoom\)\);/s);
   assert.match(styles, /\.pill-slash:hover::before,\s*\.pill-shortcut:hover::before \{ border-color: var\(--accent\); \}/);
   assert.doesNotMatch(styles, /#pillNewTab\s*\{[^}]*background:/s, 'Plus must not become a resting CTA');
-  assert.match(styles, /\.pill-btn svg\s*\{[^}]*stroke-width: 1\.4;/s);
+  assert.match(styles, /\.pill-btn svg\s*\{[^}]*stroke-width: 2\.1;/s);
   assert.match(styles, /\.pill-shortcut svg\s*\{[^}]*width: calc\(11px \/ var\(--pill-zoom\)\);[^}]*height: calc\(11px \/ var\(--pill-zoom\)\);[^}]*stroke-width: 1\.5;/s);
   assert.doesNotMatch(styles, /\.pill-btns\s*\{[^}]*background:/s, 'action cluster must not gain a shared wrapper');
 });

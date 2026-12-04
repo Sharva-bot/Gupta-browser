@@ -5,7 +5,7 @@
 // route into a tab checks it. The rest (newtab, error, mahjong)
 // open as ordinary tab pages.
 const KNOWN_PAGES = new Set(['newtab', 'bookmarks', 'history', 'downloads', 'settings', 'error', 'shortcuts', 'mahjong', 'tab-import', 'tab-handoff', 'reminders', 'qr', 'pdf', 'image', 'calculator', 'todos', 'alarms', 'worldclock', 'weather']);
-const UTILITY_PAGES = new Set(['bookmarks', 'history', 'downloads', 'settings', 'shortcuts', 'tab-import', 'tab-handoff', 'reminders', 'qr']);
+const UTILITY_PAGES = new Set(['bookmarks', 'history', 'downloads', 'settings', 'shortcuts', 'tab-import', 'tab-handoff', 'reminders', 'qr', 'todos', 'weather', 'calculator']);
 
 /** Exact-host gupta:// match: true only for utility sheet pages. */
 function isUtilityUrl(url) {

@@ -6,7 +6,23 @@ const ctx = canvas.getContext('2d');
 
 const MAX_LOAD_DIMENSION = 4096;
 const MAX_HISTORY = 20;
-const NEUTRAL = { brightness: 100, contrast: 100, saturation: 100 };
+const NEUTRAL = {
+  exposure: 100,
+  brightness: 100,
+  contrast: 100,
+  saturation: 100,
+  warmth: 0,
+  tint: 0,
+  vignette: 0,
+};
+// One-click atmosphere recipes. Every key matches a slider id so the existing
+// neutral/reset machinery keeps working without a second state model.
+const RECIPES = {
+  morning: { exposure: 104, brightness: 102, contrast: 96, saturation: 104, warmth: 24, tint: -4, vignette: 12 },
+  golden: { exposure: 106, brightness: 100, contrast: 108, saturation: 118, warmth: 58, tint: 6, vignette: 20 },
+  charcoal: { exposure: 100, brightness: 102, contrast: 112, saturation: 0, warmth: 0, tint: 0, vignette: 18 },
+  haze: { exposure: 112, brightness: 100, contrast: 88, saturation: 92, warmth: 12, tint: -2, vignette: 8 },
+};
 
 const state = {
   name: 'image',
@@ -16,6 +32,7 @@ const state = {
   crop: null,
   drawing: false,
   preset: '',
+  comparing: false,
 };
 
 const byId = (id) => document.getElementById(id);
@@ -25,19 +42,50 @@ function setStatus(text) {
 }
 
 function filterString() {
+  const exposure = Number(byId('exposure').value);
   const brightness = Number(byId('brightness').value);
   const contrast = Number(byId('contrast').value);
   const saturation = Number(byId('saturation').value);
+  const warmth = Number(byId('warmth').value);
+  const tint = Number(byId('tint').value);
   const parts = [];
-  if (brightness !== NEUTRAL.brightness) parts.push(`brightness(${brightness}%)`);
+  const light = exposure * brightness / 100;
+  if (light !== 100) parts.push(`brightness(${light.toFixed(1)}%)`);
   if (contrast !== NEUTRAL.contrast) parts.push(`contrast(${contrast}%)`);
   if (saturation !== NEUTRAL.saturation) parts.push(`saturate(${saturation}%)`);
+  if (warmth) {
+    parts.push(`sepia(${Math.min(Math.abs(warmth) / 100, 0.7).toFixed(3)})`);
+    if (warmth < 0) parts.push('hue-rotate(180deg)');
+  }
+  if (tint) parts.push(`hue-rotate(${tint}deg)`);
   if (state.preset) parts.push(state.preset);
   return parts.length ? parts.join(' ') : 'none';
 }
 
 function refreshPreview() {
-  canvas.style.filter = filterString();
+  canvas.style.filter = state.comparing ? 'none' : filterString();
+  const vignette = state.comparing ? 0 : Number(byId('vignette').value);
+  const overlay = document.querySelector('.img-vignette');
+  if (overlay) overlay.style.opacity = String(vignette / 100 * 0.85);
+  for (const slider of document.querySelectorAll('.img-slider')) {
+    const input = slider.querySelector('input');
+    const output = slider.querySelector('output');
+    if (input && output) output.textContent = input.value;
+  }
+}
+
+function bakeVignette(target, width, height) {
+  const amount = Number(byId('vignette').value);
+  if (!amount) return;
+  const radius = Math.max(width, height) * 0.78;
+  const gradient = target.createRadialGradient(
+    width / 2, height / 2, radius * 0.28,
+    width / 2, height / 2, radius
+  );
+  gradient.addColorStop(0, 'rgba(0,0,0,0)');
+  gradient.addColorStop(1, `rgba(0,0,0,${(amount / 100 * 0.72).toFixed(3)})`);
+  target.fillStyle = gradient;
+  target.fillRect(0, 0, width, height);
 }
 
 function snapshot() {
@@ -219,7 +267,9 @@ function wireOverlay(wrap) {
 function renderCanvas() {
   const wrap = document.createElement('div');
   wrap.className = 'img-wrap';
-  wrap.append(canvas);
+  const vignette = document.createElement('div');
+  vignette.className = 'img-vignette';
+  wrap.append(canvas, vignette);
   stage.replaceChildren(wrap);
   wireOverlay(wrap);
   refreshPreview();
@@ -249,10 +299,12 @@ function bakeAdjustments() {
   replaceCanvas(width, height, (target) => {
     target.filter = filter;
     target.drawImage(canvas, 0, 0);
+    target.filter = 'none';
+    bakeVignette(target, width, height);
   });
   for (const key of Object.keys(NEUTRAL)) byId(key).value = String(NEUTRAL[key]);
   state.preset = '';
-  for (const button of document.querySelectorAll('[data-preset]')) button.classList.remove('is-active');
+  for (const button of document.querySelectorAll('[data-recipe]')) button.classList.remove('is-active');
   refreshPreview();
   setStatus('Adjustments applied');
 }
@@ -260,8 +312,9 @@ function bakeAdjustments() {
 function resetAdjustments() {
   for (const key of Object.keys(NEUTRAL)) byId(key).value = String(NEUTRAL[key]);
   state.preset = '';
-  for (const button of document.querySelectorAll('[data-preset]')) button.classList.remove('is-active');
+  for (const button of document.querySelectorAll('[data-recipe]')) button.classList.remove('is-active');
   refreshPreview();
+  setStatus('Adjustments reset');
 }
 
 function rotate(direction) {
@@ -315,6 +368,8 @@ function save(format) {
   }
   target.filter = filter;
   target.drawImage(canvas, 0, 0);
+  target.filter = 'none';
+  bakeVignette(target, exportCanvas.width, exportCanvas.height);
   exportCanvas.toBlob((blob) => {
     if (!blob) {
       setStatus('Could not export this image.');
@@ -342,21 +397,47 @@ function wireControls() {
   byId('resetAdjust').addEventListener('click', resetAdjustments);
   byId('resize').addEventListener('click', resize);
   byId('savePng').addEventListener('click', () => save('png'));
+  byId('savePngPanel')?.addEventListener('click', () => save('png'));
   byId('saveJpeg').addEventListener('click', () => save('jpeg'));
 
   for (const key of Object.keys(NEUTRAL)) byId(key).addEventListener('input', refreshPreview);
   for (const button of document.querySelectorAll('[data-tool]')) {
     button.addEventListener('click', () => setTool(button.dataset.tool));
   }
-  for (const button of document.querySelectorAll('[data-preset]')) {
+  for (const button of document.querySelectorAll('[data-recipe]')) {
     button.addEventListener('click', () => {
-      const value = button.dataset.preset;
-      const active = state.preset !== value;
-      state.preset = active ? value : '';
-      for (const candidate of document.querySelectorAll('[data-preset]')) candidate.classList.remove('is-active');
-      if (active) button.classList.add('is-active');
+      const recipe = RECIPES[button.dataset.recipe];
+      if (!recipe) return;
+      for (const [key, value] of Object.entries(recipe)) byId(key).value = String(value);
+      for (const candidate of document.querySelectorAll('[data-recipe]')) candidate.classList.remove('is-active');
+      button.classList.add('is-active');
+      setStatus(`${button.querySelector('span')?.textContent || 'Recipe'} applied`);
       refreshPreview();
     });
+  }
+  for (const button of document.querySelectorAll('.img-tab')) {
+    button.addEventListener('click', () => {
+      for (const tab of document.querySelectorAll('.img-tab')) {
+        const active = tab === button;
+        tab.classList.toggle('is-active', active);
+        tab.setAttribute('aria-selected', String(active));
+      }
+      for (const section of document.querySelectorAll('.img-section')) {
+        section.classList.toggle('is-active', section.classList.contains(`img-panel-${button.dataset.panel}`));
+      }
+    });
+  }
+  const compare = byId('compare');
+  if (compare) {
+    const setComparing = (active) => {
+      state.comparing = active;
+      compare.textContent = active ? 'Editing' : 'Compare';
+      refreshPreview();
+    };
+    compare.addEventListener('pointerdown', () => setComparing(true));
+    for (const event of ['pointerup', 'pointerleave', 'pointercancel']) {
+      compare.addEventListener(event, () => setComparing(false));
+    }
   }
 
   document.addEventListener('keydown', (event) => {

@@ -20,7 +20,7 @@ const CHROME_HEIGHT = 68;
 
 test('invalid or missing layout values preserve Island as the default', () => {
   assert.equal(normalizeTabLayout(), 'island');
-  assert.equal(normalizeTabLayout('horizontal'), 'island');
+  assert.equal(normalizeTabLayout('horizontal'), 'horizontal');
   assert.equal(normalizeTabLayout('vertical'), 'vertical');
 });
 
@@ -38,6 +38,20 @@ test('floating layouts normalize and keep full-width Island geometry', () => {
     assert.equal(floating.railWidth, 0, `${layout} must not reserve Chromium pane width`);
     assert.deepEqual(floating.pageBounds, { x: 0, y: CHROME_HEIGHT, width: 1280, height: 732 });
   }
+});
+
+test('horizontal layout keeps a full-width strip and no reserved rail', () => {
+  const layout = calculateChromeLayout({
+    width: 1280,
+    height: 800,
+    chromeHeight: CHROME_HEIGHT,
+    tabLayout: 'horizontal',
+    verticalTabsWidth: 248,
+  });
+
+  assert.equal(layout.tabLayout, 'horizontal');
+  assert.equal(layout.railWidth, 0);
+  assert.deepEqual(layout.pageBounds, { x: 0, y: CHROME_HEIGHT, width: 1280, height: 732 });
 });
 
 test('vertical width normalizes to the supported persisted range', () => {
@@ -257,7 +271,7 @@ test('a collapsed auto-hide rail reserves only the reveal strip', () => {
   assert.equal(collapsed.verticalTabsPreferredWidth, 320);
 
   // Collapsing is vertical-only: every other layout ignores it entirely.
-  for (const layout of ['island', 'flyout', 'drawer', 'cards']) {
+  for (const layout of ['island', 'flyout', 'drawer', 'cards', 'horizontal']) {
     const floating = calculateChromeLayout({
       width: 1280,
       height: 800,

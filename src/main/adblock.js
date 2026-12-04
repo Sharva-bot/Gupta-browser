@@ -129,6 +129,11 @@ function installRequestCoordinator(session) {
   coordinator.ensure(session);
 }
 
+function setRequestObserver(session, observer) {
+  if (!session) return;
+  coordinator.setRequestObserver(session, observer);
+}
+
 /**
  * Loads (or builds + caches) the blocking engine, then attaches it to a
  * session so every request made through that session — from any tab —
@@ -242,6 +247,7 @@ module.exports = {
   detachAdBlockerFromSession,
   setupAdBlocker,
   installRequestCoordinator,
+  setRequestObserver,
   attachAdBlockerToSession,
   setAdBlockEnabled,
   getBlocker,

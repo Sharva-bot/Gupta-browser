@@ -42,7 +42,7 @@ test('tab layout and rail width default, validate, persist, and stay out of Prof
   t.after(() => fs.rmSync(userData, { recursive: true, force: true }));
 
   let settings = loadSettings(userData);
-  assert.deepEqual(settings.TAB_LAYOUTS, ['island', 'vertical', 'flyout', 'drawer', 'cards']);
+  assert.deepEqual(settings.TAB_LAYOUTS, ['island', 'vertical', 'flyout', 'drawer', 'cards', 'horizontal']);
   assert.deepEqual(settingsSchema.tabLayouts, settings.TAB_LAYOUTS);
   assert.equal(settingsSchema.internalDefaults.includes('tabLayout'), true);
   assert.equal(settingsSchema.internalDefaults.includes('verticalTabsWidth'), true);
@@ -132,7 +132,7 @@ test('settings page presents the two tab layouts as an Appearance choice', () =>
   assert.match(html, /<option value="vertical">Vertical tabs<\/option>/);
   assert.match(html, /search and commands always stay in the Island/);
   assert.doesNotMatch(html, /id="betaTabLayouts"/);
-  assert.match(renderer, /const BETA_TAB_LAYOUTS = new Set\(\['island', 'flyout', 'drawer', 'cards'\]\)/);
+  assert.match(renderer, /const BETA_TAB_LAYOUTS = new Set\(\['island', 'flyout', 'drawer', 'cards', 'horizontal'\]\)/);
   assert.match(renderer, /markBetaTabLayoutOptions\(tabLayout\)/);
   assert.doesNotMatch(renderer, /tabLayout\.disabled/);
   assert.match(renderer, /settings\.set\(\{ tabLayout: tabLayout\.value \}\)/);
@@ -161,7 +161,7 @@ test('expanded Island exposes an accessible canonical tab-layout toggle', () => 
 
 test('vertical rail top chrome is reduced to an accessible sidebar toggle', () => {
   const html = fs.readFileSync(
-    path.join(__dirname, '../../src/renderer/index.html'),
+    path.join(__dirname, '../../src/renderer/vertical-tabs.html'),
     'utf8'
   );
   const styles = fs.readFileSync(
@@ -231,7 +231,7 @@ test('vertical rail depth fade is inset, theme-aware, and cannot intercept page 
 
 test('vertical rail exposes a constrained, accessible, persisted resize handle', () => {
   const html = fs.readFileSync(
-    path.join(__dirname, '../../src/renderer/index.html'),
+    path.join(__dirname, '../../src/renderer/vertical-tabs.html'),
     'utf8'
   );
   const styles = fs.readFileSync(
@@ -293,7 +293,7 @@ test('vertical rail scrolls only measured-overflow titles on direct hover', () =
 
 test('auto-hide chip and rail reveal stay wired across strip, preload, main, and rail', () => {
   const html = fs.readFileSync(
-    path.join(__dirname, '../../src/renderer/index.html'),
+    path.join(__dirname, '../../src/renderer/vertical-tabs.html'),
     'utf8'
   );
   const styles = fs.readFileSync(
@@ -345,7 +345,7 @@ test('layout picker keeps every layout reachable and marks non-Vertical as Beta'
 
   // Regression guard: no layout is gated, and the picker labels every
   // experimental surface Beta while leaving Vertical tabs unmarked.
-  assert.match(main, /const BETA_TAB_LAYOUTS = new Set\(\['island', 'flyout', 'drawer', 'cards'\]\)/);
+  assert.match(main, /const BETA_TAB_LAYOUTS = new Set\(\['island', 'flyout', 'drawer', 'cards', 'horizontal'\]\)/);
   assert.match(main, /BETA_TAB_LAYOUTS\.has\(layout\) \? ` \(\$\{beta\}\)` : ''/);
   assert.doesNotMatch(main, /if \(!settings\.getSettings\(\)\.betaTabLayouts\) next = 'island'/);
   assert.doesNotMatch(main, /betaTabLayouts: true, tabLayout/);

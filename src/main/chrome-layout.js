@@ -29,10 +29,12 @@ const SHIELD_POPOVER_WIDTH = 404;
 const SHIELD_POPOVER_HEIGHT = 580;
 const SHIELD_POPOVER_MARGIN = 12;
 
-// Gupta's desktop tab layouts. 'vertical' is a true left pane that reserves
-// its width; 'flyout', 'drawer', and 'cards' float over the website pane without
-// shifting it, so they keep Island geometry. 'island' is the resting pill.
-const TAB_LAYOUTS = new Set(['island', 'vertical', 'flyout', 'drawer', 'cards']);
+// Gupta's desktop tab layouts. 'horizontal' is the classic full-width
+// horizontal tab strip pinned at the top of the window; 'vertical' is a true
+// left pane that reserves its width; 'flyout', 'drawer', and 'cards' float over
+// the website pane without shifting it, so they keep Island geometry. 'island'
+// is the resting pill.
+const TAB_LAYOUTS = new Set(['island', 'vertical', 'flyout', 'drawer', 'cards', 'horizontal']);
 
 function normalizeTabLayout(value) {
   return TAB_LAYOUTS.has(value) ? value : 'island';

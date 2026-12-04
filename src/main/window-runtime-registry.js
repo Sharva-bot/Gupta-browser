@@ -61,6 +61,13 @@ function createRuntime({ id = null, profileId = DEFAULT_PROFILE_ID } = {}) {
     // showing.
     /** @type {WebContentsView | null} */
     overlayView: null,
+    /** The floating vertical rail: a transparent view above the page pane so
+     * the website keeps its full width and can be sampled through the glass.
+     * Attached only while the vertical layout is active. */
+    railView: null,
+    railAttached: false,
+    railPreviewTimer: null,
+    railPreviewBusy: false,
     /** @type {null | 'panel' | 'palette' | 'find' | 'shield' | 'capture' | 'spaces'} */
     overlayMode: null,
     /** Footer workspace popover is open in the overlay — Escape must cancel

@@ -85,60 +85,64 @@
   const darkSchemeQuery = window.matchMedia('(prefers-color-scheme: dark)');
 
   const ICONS = {
-    close: '<svg viewBox="0 0 16 16"><path d="M4.75 4.75l6.5 6.5M11.25 4.75l-6.5 6.5"/></svg>',
-    minimize: '<svg viewBox="0 0 16 16"><path d="M3.5 8h9"/></svg>',
-    maximize: '<svg viewBox="0 0 16 16"><rect x="3.5" y="3.5" width="9" height="9" rx="1"/></svg>',
+    close: '<svg viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>',
+    minimize: '<svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg>',
+    maximize: '<svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/></svg>',
     // Top-right favorites shortcut: opens the favorites page.
-    heart: '<svg viewBox="0 0 16 16"><path d="M8 13.25C4.6 11 2.75 8.9 2.75 6.6a2.85 2.85 0 0 1 5.25-1.54A2.85 2.85 0 0 1 13.25 6.6c0 2.3-1.85 4.4-5.25 6.65z"/></svg>',
+    heart: '<svg viewBox="0 0 24 24"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>',
     // Quick-ask bot: a robot head with eyes and an antenna.
-    bot: '<svg viewBox="0 0 16 16"><rect x="3" y="5.75" width="10" height="7" rx="2"/><path d="M8 3.2v2.55"/><circle cx="8" cy="2.5" r="1.1"/><circle class="bot-eye" cx="6.1" cy="9.25" r="0.9"/><circle class="bot-eye" cx="9.9" cy="9.25" r="0.9"/></svg>',
+    bot: '<svg viewBox="0 0 24 24"><path d="M12 8V4H8"/><rect x="4" y="8" width="16" height="12" rx="2"/><path d="M2 14h2"/><path d="M20 14h2"/><path d="M15 13v2"/><path d="M9 13v2"/></svg>',
   };
 
   // Shared by the downloads button's own glyph and its submerged copy in the
   // cistern, which must be the same drawing at a different size.
-  const DOWNLOAD_D = 'M8 2.5v6.5M5.3 6.3 8 9l2.7-2.7M3.5 12.5h9';
+  const DOWNLOAD_D = 'M12 3.75v9.75M7.95 9.45 12 13.5l4.05-4.05M5.25 18.75h13.5';
   const SVG_NS = 'http://www.w3.org/2000/svg';
   const PILL_ICONS = {
-    back: '<svg viewBox="0 0 16 16"><path d="M9.75 3.5 5.25 8l4.5 4.5"/></svg>',
-    forward: '<svg viewBox="0 0 16 16"><path d="M6.25 3.5 10.75 8l-4.5 4.5"/></svg>',
-    plus: '<svg viewBox="0 0 16 16"><path d="M8 3v10M3 8h10"/></svg>',
-    reload: '<svg viewBox="0 0 16 16"><path d="M12.42 10.35a5 5 0 1 1-4.42-7.35c1.4 0 2.74.56 3.74 1.53L13 5.78"/><path d="M13 3v2.78h-2.78"/></svg>',
+    back: '<svg viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg>',
+    forward: '<svg viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg>',
+    plus: '<svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>',
+    reload: '<svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/></svg>',
     // Deliberately NOT an ✕ (which is what most browsers use for stop): the
     // pill's trailing cluster already ends in the close-tab ✕, so a loading
     // tab drew a second, near-identical ✕ two buttons away from it. The ring
-    // is the reload arc's own r=5, so the glyph doesn't change size when the
-    // two swap; the filled square inside reads as an action rather than
+    // matches the reload arc's radius so the glyph doesn't change size when
+    // the two swap; the filled square inside reads as an action rather than
     // progress, which the favicon slot's spinner (.favicon.loading) already
     // carries a centimetre to the left.
-    stop: '<svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="5"/><rect class="stop-mark" x="6.05" y="6.05" width="3.9" height="3.9" rx="0.8"/></svg>',
-    heart: '<svg viewBox="0 0 16 16"><path d="M8 13.25C4.6 11 2.75 8.9 2.75 6.6a2.85 2.85 0 0 1 5.25-1.54A2.85 2.85 0 0 1 13.25 6.6c0 2.3-1.85 4.4-5.25 6.65z"/></svg>',
-    download: `<svg viewBox="0 0 16 16"><path d="${DOWNLOAD_D}"/></svg>`,
+    stop: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><rect class="stop-mark" x="8.5" y="8.5" width="7" height="7" rx="1.4"/></svg>',
+    heart: '<svg viewBox="0 0 24 24"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>',
+    download: `<svg viewBox="0 0 24 24"><path d="${DOWNLOAD_D}"/></svg>`,
     // Same cut as the panel row's close (overlay.js ICONS.close) — both mean
     // "close tab". The only ✕ in the pill; see `stop` above.
-    close: '<svg viewBox="0 0 16 16"><path d="M4.75 4.75l6.5 6.5M11.25 4.75l-6.5 6.5"/></svg>',
+    close: '<svg viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>',
     // Tab-layout picker: a framed pane with a divider — the shape reads as
     // "how tabs are arranged" without committing to one of the five layouts.
-    layout: '<svg viewBox="0 0 16 16"><rect x="2.5" y="3" width="11" height="10" rx="1.5"/><path d="M6.75 3v10"/></svg>',
+    layout: '<svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18"/></svg>',
     // Eyedropper: sampling a pixel from the page below it.
-    eyedropper: '<svg viewBox="0 0 16 16"><path d="M9.6 3.9l2.5 2.5M4.4 11.6l-1 2 2-1 6.1-6.1a1.8 1.8 0 0 0-2.5-2.5L4.4 11.6z"/></svg>',
-    // Letter A: the type-inspection glyph, matching the panel's text controls.
-    font: '<svg viewBox="0 0 16 16"><path d="M4.5 12.5 8 3.5l3.5 9M5.9 9.5h4.2"/></svg>',
+    eyedropper: '<svg viewBox="0 0 24 24"><path d="m2 22 1-1h3l9-9"/><path d="M3 21v-3l9-9"/><path d="m15 6 3.4-3.4a2.1 2.1 0 1 1 3 3L18 9l.4.4a2.1 2.1 0 1 1-3 3l-3.8-3.8a2.1 2.1 0 1 1 3-3l.4.4Z"/></svg>',
+    // Type: the type-inspection glyph, matching the panel's text controls.
+    font: '<svg viewBox="0 0 24 24"><path d="M4 7V4h16v3"/><path d="M9 20h6"/><path d="M12 4v16"/></svg>',
     // Three finder squares and a short module run: the QR sheet's own mark.
-    qr: '<svg viewBox="0 0 16 16"><rect x="2.5" y="2.5" width="3.6" height="3.6" rx="0.6"/><rect x="9.9" y="2.5" width="3.6" height="3.6" rx="0.6"/><rect x="2.5" y="9.9" width="3.6" height="3.6" rx="0.6"/><path d="M9.9 9.9h1.6v1.6H9.9zM12.4 12.4h1.1M9.9 13.5h1.6M13.5 9.9v1.6"/></svg>',
+    qr: '<svg viewBox="0 0 24 24"><rect x="3" y="3" width="5" height="5" rx="1"/><rect x="16" y="3" width="5" height="5" rx="1"/><rect x="3" y="16" width="5" height="5" rx="1"/><path d="M21 16h-3a2 2 0 0 0-2 2v3"/><path d="M21 21v.01"/><path d="M12 7v3a2 2 0 0 1-2 2H7"/><path d="M3 12h.01"/><path d="M12 3h.01"/><path d="M12 16v.01"/><path d="M16 12h1"/><path d="M21 12v.01"/><path d="M12 21v-1"/></svg>',
     // A small calculator: display strip over a two-by-two keypad.
-    calculator: '<svg viewBox="0 0 16 16"><rect x="3.2" y="1.9" width="9.6" height="12.2" rx="1.6"/><path d="M5.2 4.7h5.6M5.4 8h1.2M9.4 8h1.2M5.4 11.2h1.2M9.4 11.2h1.2"/></svg>',
+    calculator: '<svg viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8"/><path d="M16 14v4"/><path d="M16 10h.01"/><path d="M12 10h.01"/><path d="M8 10h.01"/><path d="M12 14h.01"/><path d="M8 14h.01"/><path d="M12 18h.01"/><path d="M8 18h.01"/></svg>',
     // A play triangle in a ring: the now-playing card's own mark.
-    media: '<svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="5.6"/><path d="M6.8 5.5 11 8l-4.2 2.5z"/></svg>',
+    media: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m10 8 6 4-6 4z"/></svg>',
     // A checklist page: the todo list's own mark.
-    todos: '<svg viewBox="0 0 16 16"><rect x="3" y="2.5" width="10" height="11" rx="1.6"/><path d="m5.4 6.2 1 1 1.8-1.9M9.7 6.2h1.8M5.5 10.4h5.8"/></svg>',
+    todos: '<svg viewBox="0 0 24 24"><rect x="3" y="5" width="6" height="6" rx="1"/><path d="m3 17 2 2 4-4"/><path d="M13 6h8"/><path d="M13 12h8"/><path d="M13 18h8"/></svg>',
     // A framed picture with a sun and hills: the local image editor's mark.
-    image: '<svg viewBox="0 0 16 16"><rect x="2.4" y="3" width="11.2" height="10" rx="1.6"/><circle cx="6" cy="6.4" r="1.1"/><path d="m3.2 11.6 3-3 2.2 2.2 2.1-2.1 2.4 2.4"/></svg>',
+    image: '<svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.09-3.09a2 2 0 0 0-2.82 0L6 21"/></svg>',
     // A clock face: the alarm mark.
-    alarm: '<svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="5.6"/><path d="M8 4.6V8l2.1 1.4"/></svg>',
-    // A globe: the world clock's mark.
-    globe: '<svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="5.6"/><path d="M2.5 8h11M8 2.4c1.8 2 1.8 9.2 0 11.2M8 2.4c-1.8 2-1.8 9.2 0 11.2"/></svg>',
+    alarm: '<svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2"/><path d="M5 3 2 6"/><path d="m22 6-3-3"/></svg>',
     // Sun behind a cloud: the weather mark.
-    weather: '<svg viewBox="0 0 16 16"><circle cx="5.8" cy="5.8" r="2.4"/><path d="M3.2 12.2h8a2 2 0 0 0 .2-4 3 3 0 0 0-5.6-1"/></svg>',
+    weather: '<svg viewBox="0 0 24 24"><path d="M12 2v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="M20 12h2"/><path d="m19.07 4.93-1.41 1.41"/><path d="M15.95 12.65a4 4 0 0 0-5.93-4.13"/><path d="M13 22H7a5 5 0 1 1 4.9-6H13a3 3 0 0 1 0 6Z"/></svg>',
+    // Sliders: the island-shortcut editor.
+    customize: '<svg viewBox="0 0 24 24"><path d="M21 4h-7M10 4H3M21 12h-9M8 12H3M21 20h-5M12 20H3"/><path d="M14 2v4M8 10v4M16 18v4"/></svg>',
+    // Puzzle piece: the extensions panel.
+    extensions: '<svg viewBox="0 0 24 24"><path d="M19.44 7.85c-.05.32.06.65.29.88l1.57 1.57c.47.47.71 1.09.71 1.7s-.24 1.23-.71 1.7l-1.61 1.61a.98.98 0 0 1-.84.28c-.47-.07-.8-.48-.97-.93a2.5 2.5 0 1 0-3.21 3.21c.45.17.86.5.93.97a.98.98 0 0 1-.28.84l-1.61 1.61a2.4 2.4 0 0 1-1.7.71 2.4 2.4 0 0 1-1.7-.71l-1.57-1.57a1.03 1.03 0 0 0-.88-.29c-.49.07-.84.5-1.02.97a2.5 2.5 0 1 1-3.24-3.24c.46-.18.89-.53.97-1.02a1.03 1.03 0 0 0-.29-.88L2.71 13.7A2.4 2.4 0 0 1 2 12c0-.62.24-1.23.71-1.7L4.23 8.77c.24-.24.58-.35.92-.3.51.08.88.53 1.07 1.01a2.5 2.5 0 1 0 3.26-3.26c-.48-.2-.93-.56-1.01-1.07-.05-.34.06-.68.3-.92l1.53-1.53A2.4 2.4 0 0 1 12 2c.62 0 1.23.24 1.7.71l1.57 1.57c.23.23.56.34.88.29.49-.07.84-.5 1.02-.97a2.5 2.5 0 1 1 3.24 3.24c-.46.18-.89.53-.97 1.02Z"/></svg>',
+    // Document: the in-app PDF viewer.
+    pdf: '<svg viewBox="0 0 24 24"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg>',
   };
 
   /** A quiet icon button for the pill. stopPropagation keeps a click on the
@@ -207,13 +211,141 @@
   todosBtn.id = 'pillTodos';
   const imageBtn = pillButton('image', blancI18n.t('menu.openImage'), () => window.browserAPI.openImage());
   imageBtn.id = 'pillImage';
+  const pdfBtn = pillButton('pdf', blancI18n.t('menu.openPdf'), () => window.browserAPI.openPdf());
+  pdfBtn.id = 'pillPdf';
   const alarmBtn = pillButton('alarm', blancI18n.t('pill.alarms'), () => window.browserAPI.openPage('alarms'));
   alarmBtn.id = 'pillAlarms';
-  const worldBtn = pillButton('globe', blancI18n.t('pill.worldClock'), () => window.browserAPI.openPage('worldclock'));
-  worldBtn.id = 'pillWorldClock';
   const weatherBtn = pillButton('weather', blancI18n.t('pill.weather'), () => window.browserAPI.openPage('weather'));
   weatherBtn.id = 'pillWeather';
-  pillActions.append(pickColorBtn, identifyFontBtn, qrBtn, calculatorBtn, mediaBtn, todosBtn, imageBtn, alarmBtn, worldBtn, weatherBtn, layoutBtn, reloadBtn, favoriteBtn, closeBtn);
+  const extensionsBtn = pillButton('extensions', blancI18n.t('pill.extensions'), () => window.browserAPI.openExtensions());
+  extensionsBtn.id = 'pillExtensions';
+  pillActions.append(pickColorBtn, identifyFontBtn, qrBtn, calculatorBtn, mediaBtn, todosBtn, imageBtn, pdfBtn, alarmBtn, weatherBtn, extensionsBtn, layoutBtn, reloadBtn, favoriteBtn, closeBtn);
+
+  const shortcutKey = 'gupta.island.shortcuts';
+  const shortcutOrderKey = 'gupta.island.shortcuts.order';
+  let shortcutPrefs = {};
+  let shortcutOrder = [];
+  try { shortcutPrefs = JSON.parse(localStorage.getItem(shortcutKey) || '{}') || {}; } catch {}
+  try {
+    const saved = JSON.parse(localStorage.getItem(shortcutOrderKey) || '[]');
+    if (Array.isArray(saved)) shortcutOrder = saved;
+  } catch {}
+  const shortcuts = [
+    { id: 'media', label: blancI18n.t('media.title'), button: mediaBtn },
+    { id: 'todos', label: blancI18n.t('pill.todos'), button: todosBtn },
+    { id: 'weather', label: blancI18n.t('pill.weather'), button: weatherBtn },
+    { id: 'extensions', label: blancI18n.t('pill.extensions'), button: extensionsBtn },
+    { id: 'image', label: blancI18n.t('menu.openImage'), button: imageBtn },
+    { id: 'pdf', label: blancI18n.t('menu.openPdf'), button: pdfBtn },
+    { id: 'alarms', label: blancI18n.t('pill.alarms'), button: alarmBtn },
+    { id: 'calculator', label: blancI18n.t('pill.calculator'), button: calculatorBtn },
+    { id: 'qr', label: blancI18n.t('pill.qr'), button: qrBtn },
+  ];
+  const orderedShortcuts = () => [
+    ...shortcutOrder.map((id) => shortcuts.find((shortcut) => shortcut.id === id)).filter(Boolean),
+    ...shortcuts.filter((shortcut) => !shortcutOrder.includes(shortcut.id)),
+  ];
+  const applyShortcutPrefs = () => {
+    const order = orderedShortcuts();
+    for (const shortcut of order) shortcut.button.hidden = shortcutPrefs[shortcut.id] === false;
+    pillActions.append(
+      pickColorBtn,
+      identifyFontBtn,
+      ...order.map((shortcut) => shortcut.button),
+      layoutBtn,
+      reloadBtn,
+      favoriteBtn,
+      closeBtn
+    );
+  };
+  applyShortcutPrefs();
+
+  const customizeBtn = pillButton('customize', blancI18n.t('settings.customize.title'), () => toggleShortcutMenu());
+  customizeBtn.id = 'pillCustomize';
+  customizeBtn.setAttribute('aria-expanded', 'false');
+  document.getElementById('pillShortcuts')?.after(customizeBtn);
+  const shortcutMenu = document.createElement('div');
+  shortcutMenu.className = 'island-shortcut-menu';
+  shortcutMenu.setAttribute('role', 'dialog');
+  shortcutMenu.setAttribute('aria-label', blancI18n.t('settings.customize.title'));
+  shortcutMenu.hidden = true;
+  const shortcutTitle = document.createElement('div');
+  shortcutTitle.className = 'island-shortcut-title';
+  shortcutTitle.textContent = blancI18n.t('settings.customize.title');
+  shortcutMenu.append(shortcutTitle);
+  const shortcutRows = document.createElement('div');
+  shortcutRows.className = 'island-shortcut-rows';
+  shortcutMenu.append(shortcutRows);
+  const moveShortcut = (index, delta) => {
+    const order = orderedShortcuts().map((shortcut) => shortcut.id);
+    const target = index + delta;
+    if (target < 0 || target >= order.length) return;
+    [order[index], order[target]] = [order[target], order[index]];
+    shortcutOrder = order;
+    try { localStorage.setItem(shortcutOrderKey, JSON.stringify(shortcutOrder)); } catch {}
+    applyShortcutPrefs();
+    renderShortcutRows();
+  };
+  function renderShortcutRows() {
+    shortcutRows.replaceChildren();
+    orderedShortcuts().forEach((shortcut, index) => {
+      const row = document.createElement('div');
+      row.className = 'island-shortcut-row';
+      const box = document.createElement('input');
+      box.type = 'checkbox';
+      box.checked = shortcutPrefs[shortcut.id] !== false;
+      box.setAttribute('aria-label', shortcut.label);
+      box.addEventListener('change', () => {
+        shortcutPrefs[shortcut.id] = box.checked;
+        try { localStorage.setItem(shortcutKey, JSON.stringify(shortcutPrefs)); } catch {}
+        applyShortcutPrefs();
+      });
+      const text = document.createElement('span');
+      text.textContent = shortcut.label;
+      const up = document.createElement('button');
+      up.type = 'button';
+      up.className = 'island-shortcut-move';
+      up.textContent = '↑';
+      up.setAttribute('aria-label', `${shortcut.label} ↑`);
+      up.disabled = index === 0;
+      up.addEventListener('click', () => moveShortcut(index, -1));
+      const down = document.createElement('button');
+      down.type = 'button';
+      down.className = 'island-shortcut-move';
+      down.textContent = '↓';
+      down.setAttribute('aria-label', `${shortcut.label} ↓`);
+      down.disabled = index === shortcuts.length - 1;
+      down.addEventListener('click', () => moveShortcut(index, 1));
+      row.append(box, text, up, down);
+      shortcutRows.append(row);
+    });
+  }
+  renderShortcutRows();
+  document.getElementById('chrome').append(shortcutMenu);
+  function toggleShortcutMenu(force) {
+    const show = typeof force === 'boolean' ? force : shortcutMenu.hidden;
+    shortcutMenu.hidden = !show;
+    customizeBtn.setAttribute('aria-expanded', String(show));
+    if (!show) return;
+    const rect = customizeBtn.getBoundingClientRect();
+    shortcutMenu.style.top = `${Math.round(rect.bottom + 8)}px`;
+    shortcutMenu.style.left = `${Math.max(8, Math.round(rect.right - 236))}px`;
+    shortcutMenu.querySelector('input')?.focus();
+  }
+  document.addEventListener('pointerdown', (event) => {
+    if (shortcutMenu.hidden) return;
+    if (shortcutMenu.contains(event.target) || customizeBtn.contains(event.target)) return;
+    toggleShortcutMenu(false);
+  });
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && !shortcutMenu.hidden) {
+      event.stopPropagation();
+      toggleShortcutMenu(false);
+      customizeBtn.focus();
+    }
+  });
+
+  pillActions.append(layoutBtn, reloadBtn, favoriteBtn, closeBtn);
 
   let downloadState = { active: 0, hasRecent: false, receivedBytes: 0, totalBytes: 0 };
   const downloadsBtn = pillButton('download', blancI18n.t('pill.downloads'), () => {
@@ -258,7 +390,7 @@
   const vessel = span('dl-vessel');
   vessel.append(fluid);
   const under = span('dl-under');
-  const underGlyph = svgEl('svg', { viewBox: '0 0 16 16', 'aria-hidden': 'true' });
+  const underGlyph = svgEl('svg', { viewBox: '0 0 24 24', 'aria-hidden': 'true' });
   underGlyph.append(svgEl('path', { d: DOWNLOAD_D }));
   under.append(underGlyph);
   downloadsBtn.append(span('dl-glass'), vessel, under);
@@ -680,6 +812,7 @@
     });
   }
   let lastDotsSig = null;
+  let lastAppliedTabLayout = null;
 
   function tabDot(t) {
     const dot = document.createElement('button');
@@ -862,6 +995,7 @@
     flyout: 'menu.layoutFlyout',
     drawer: 'menu.layoutDrawer',
     cards: 'menu.layoutCards',
+    horizontal: 'menu.layoutHorizontal',
   };
 
   function renderLayoutButton() {
@@ -873,12 +1007,24 @@
     layoutBtn.setAttribute('aria-label', title);
   }
 
+  function scrollActiveTabIntoView() {
+    if (document.documentElement.dataset.tabLayout !== 'horizontal') return;
+    if (state.activeTabId == null) return;
+    const activeDot = pillDots.querySelector(`.island-dot[data-tab-id="${CSS.escape(String(state.activeTabId))}"]`);
+    activeDot?.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'smooth' });
+  }
+
   function render() {
     requestAnimationFrame(() => reportIslandRect());
     // The rail is a presentation of this same trusted payload, not another
     // tab store. Its module also applies the layout attribute/width used to
     // center the resting Island over the remaining website pane.
     window.blancVerticalTabs?.render(state);
+    const appliedTabLayout = document.documentElement.dataset.tabLayout;
+    if (appliedTabLayout !== lastAppliedTabLayout) {
+      lastAppliedTabLayout = appliedTabLayout;
+      scrollActiveTabIntoView();
+    }
     renderLayoutButton();
 
     const tab = activeTab();
@@ -915,6 +1061,7 @@
     if (dotsSig !== lastDotsSig) {
       lastDotsSig = dotsSig;
       pillDots.replaceChildren(...islandDots());
+      scrollActiveTabIntoView();
     }
 
     setFavicon(pillFavicon, tab);

@@ -4,6 +4,7 @@
   "surfaces": {
     "trusted": [
       "gupta-chrome://index/",
+      "gupta-chrome://index/vertical-tabs.html",
       "gupta-chrome://overlay/",
       "gupta-chrome://permission/",
       "gupta-chrome://mindful/"
@@ -1835,6 +1836,21 @@
               ]
             }
           ]
+        },
+        {
+          "label": "layout = \"horizontal\"",
+          "args": [
+            "horizontal"
+          ],
+          "sends": [
+            {
+              "kind": "invoke",
+              "channel": "chrome:set-tab-layout",
+              "args": [
+                "horizontal"
+              ]
+            }
+          ]
         }
       ],
       "replies": [
@@ -1842,7 +1858,8 @@
         "vertical",
         "flyout",
         "drawer",
-        "cards"
+        "cards",
+        "horizontal"
       ]
     },
     "openLayoutMenu": {
@@ -2058,6 +2075,62 @@
           ]
         }
       ]
+    },
+    "onRailPreview": {
+      "kind": "event",
+      "platforms": [
+        "darwin",
+        "win32",
+        "linux"
+      ],
+      "channel": "rail:preview",
+      "deliveries": [
+        {
+          "emit": [
+            "example"
+          ],
+          "callbacks": [
+            [
+              "example"
+            ]
+          ]
+        }
+      ]
+    },
+    "openExtensions": {
+      "kind": "send",
+      "platforms": [
+        "darwin",
+        "win32",
+        "linux"
+      ],
+      "channel": "chrome:open-extensions",
+      "calls": [
+        {
+          "label": "typical",
+          "args": [],
+          "sends": [
+            {
+              "kind": "send",
+              "channel": "chrome:open-extensions",
+              "args": []
+            }
+          ]
+        }
+      ]
+    },
+    "guptaExtensions": {
+      "kind": "value",
+      "platforms": [
+        "darwin",
+        "win32",
+        "linux"
+      ],
+      "values": {
+        "darwin": {},
+        "win32": {},
+        "linux": {}
+      }
     },
     "resizeGlance": {
       "kind": "send",
@@ -2478,6 +2551,28 @@
             {
               "kind": "send",
               "channel": "chrome:open-image",
+              "args": []
+            }
+          ]
+        }
+      ]
+    },
+    "openPdf": {
+      "kind": "send",
+      "platforms": [
+        "darwin",
+        "win32",
+        "linux"
+      ],
+      "channel": "chrome:open-pdf",
+      "calls": [
+        {
+          "label": "typical",
+          "args": [],
+          "sends": [
+            {
+              "kind": "send",
+              "channel": "chrome:open-pdf",
               "args": []
             }
           ]

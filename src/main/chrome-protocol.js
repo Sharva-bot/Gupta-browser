@@ -35,6 +35,7 @@ const ENGLISH_STRINGS_PATH = path.join(RENDERER_DIR, 'pages', 'strings.en.js');
 // directories, and future files all fail closed until explicitly reviewed.
 const SHARED_ASSETS = new Set([
   '/styles.css',
+  '/chrome-appearance.js',
   '/panel-left.svg',
   '/pages/sunrise-favicon-mark.png',
   '/pages/inter-latin.woff2',
@@ -51,6 +52,10 @@ const HOST_ASSETS = new Map([
     ['/', 'index.html'],
     ['/renderer.js', 'renderer.js'],
     ['/vertical-tabs.js', 'vertical-tabs.js'],
+    // The vertical rail is its own transparent WebContentsView so it can float
+    // over a full-width website pane without resizing it.
+    ['/vertical-tabs.html', 'vertical-tabs.html'],
+    ['/rail-host.js', 'rail-host.js'],
     // Pure drag-to-reorder controller shared by the rail and the island so the
     // two surfaces cannot disagree. No IPC of its own and no application data.
     ['/tab-drag.js', 'tab-drag.js'],
@@ -61,6 +66,8 @@ const HOST_ASSETS = new Map([
   ['overlay', new Map([
     ['/', 'overlay.html'],
     ['/overlay.js', 'overlay.js'],
+    ['/extensions-panel.js', 'extensions-panel.js'],
+    ['/extensions-panel.css', 'extensions-panel.css'],
     ['/workspace-ui.js', 'workspace-ui.js'],
     ['/tab-drag.js', 'tab-drag.js'],
     // Pure Blanc Spaces identity (presets, symbols, readability guard). No IPC

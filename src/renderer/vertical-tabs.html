@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; font-src 'self'; img-src 'self' data: gupta-chrome:;" />
+  <script src="strings.js"></script>
+  <script src="i18n.js"></script>
+  <link rel="stylesheet" href="styles.css" />
+  <title data-i18n="rail.label">Vertical tabs</title>
+</head>
+<body class="rail-surface">
+  <aside id="verticalTabsRail" class="vertical-tabs-rail no-drag" aria-label="Vertical tabs" data-i18n-aria-label="rail.label" hidden>
+    <div id="railPreview" class="rail-preview" aria-hidden="true"></div>
+    <div class="vertical-tabs-toolbar">
+      <button
+        id="railAutoHide"
+        class="vertical-tabs-layout-button"
+        type="button"
+        aria-pressed="false"
+        title="Hide the vertical tabs rail and bring it back when you point at the left edge"
+        aria-label="Auto-hide"
+        data-i18n-title="rail.autoHideHint"
+        data-i18n-aria-label="rail.autoHide"
+        data-focus-key="layout:auto-hide"
+      >
+        <svg class="rail-auto-hide-icon" viewBox="0 0 16 16" aria-hidden="true">
+          <rect x="3" y="3.5" width="10" height="9" rx="2"></rect>
+          <path d="M6.5 3.5v9"></path>
+        </svg>
+      </button>
+      <button
+        id="verticalTabsUseIsland"
+        class="vertical-tabs-layout-button"
+        type="button"
+        title="Turn vertical tabs off"
+        aria-label="Turn vertical tabs off"
+        data-i18n-title="rail.islandLayout"
+        data-i18n-aria-label="rail.islandLayout"
+        data-focus-key="layout:island"
+      >
+        <span class="vertical-tabs-layout-icon" aria-hidden="true"></span>
+      </button>
+    </div>
+    <div id="verticalTabsList" class="vertical-tabs-list" role="list" aria-label="Open tabs" data-i18n-aria-label="rail.list" data-drag-root></div>
+    <div class="vertical-tabs-footer">
+      <button
+        id="verticalTabsNew"
+        class="vertical-tabs-new"
+        type="button"
+        aria-label="New tab"
+        data-i18n-aria-label="tab.new"
+        data-focus-key="action:new-tab"
+      >
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10"></path></svg>
+        <span data-i18n="tab.new">New tab</span>
+        <kbd id="verticalTabsNewShortcut" data-i18n-ignore></kbd>
+      </button>
+    </div>
+    <div
+      id="verticalTabsResizeHandle"
+      class="vertical-tabs-resize-handle"
+      role="separator"
+      aria-label="Resize vertical tabs"
+      data-i18n-aria-label="rail.resize"
+      aria-orientation="vertical"
+      aria-valuemin="200"
+      aria-valuemax="360"
+      aria-valuenow="248"
+      tabindex="0"
+      title="Drag to resize; double-click to reset"
+      data-i18n-title="resize.hint"
+    ></div>
+    <div id="verticalTabsAnnouncer" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+  </aside>
+  <script src="chrome-appearance.js"></script>
+  <script src="tab-drag.js"></script>
+  <script src="vertical-tabs.js"></script>
+  <script src="rail-host.js"></script>
+</body>
+</html>

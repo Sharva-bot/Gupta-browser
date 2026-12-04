@@ -1,0 +1,89 @@
+.transfer-nav {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 14px;
+}
+.transfer-nav button {
+  padding: 6px 12px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-size: 12px;
+  cursor: var(--cursor-pointer, pointer);
+}
+.transfer-nav button.is-active {
+  background: var(--accent-dim);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.transfer-analytics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 14px;
+  margin-bottom: 18px;
+}
+.transfer-summary, .chart-section, .transfer-sites, .transfer-hours {
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface);
+}
+.transfer-summary { display: flex; gap: 10px; grid-column: 1 / -1; }
+.summary-card {
+  flex: 1 1 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.summary-value { font-size: 18px; font-weight: 650; }
+.summary-label { font-size: 10px; color: var(--text-dim); text-transform: uppercase; letter-spacing: 0.08em; }
+.transfer-analytics h2 {
+  margin: 0 0 10px;
+  font-size: 11px;
+  font-weight: 650;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+}
+.chart-row { display: flex; align-items: center; gap: 16px; }
+.donut {
+  flex: none;
+  width: 104px;
+  height: 104px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  position: relative;
+}
+.donut::after {
+  content: "";
+  position: absolute;
+  inset: 18px;
+  border-radius: 50%;
+  background: var(--surface);
+}
+.donut-label { position: relative; z-index: 1; font-size: 18px; font-weight: 650; }
+.donut-legend { display: flex; flex-direction: column; gap: 5px; flex: 1 1 auto; min-width: 0; }
+.legend-row { display: flex; align-items: center; gap: 7px; font-size: 11px; }
+.legend-dot { width: 8px; height: 8px; border-radius: 50%; flex: none; }
+.legend-name { flex: 1 1 auto; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.legend-pct { color: var(--text-dim); }
+.site-row, .hour-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 5px 0;
+  font-size: 11px;
+}
+.site-row span:first-child { flex: 1 1 auto; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.hour-row span:first-child { width: 72px; }
+.hour-bar {
+  flex: 1 1 auto;
+  height: 7px;
+  border-radius: 6px;
+  background: var(--accent);
+  min-width: 2px;
+}
+.transfer-empty { margin: 0; font-size: 11px; color: var(--text-dim); }

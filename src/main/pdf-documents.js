@@ -9,13 +9,16 @@ const crypto = require('node:crypto');
 const MAX_PDF_BYTES = 64 * 1024 * 1024;
 const MAX_DOCUMENTS = 8;
 const documents = new Map();
+let touchClock = 0;
 
 function validatePdf({ name, data }) {
   if (typeof name !== 'string' || !/\.pdf$/i.test(name)) return { error: 'not-pdf' };
   if (!Buffer.isBuffer(data) && !(data instanceof Uint8Array)) return { error: 'invalid' };
   if (!data.length) return { error: 'empty' };
   if (data.length > MAX_PDF_BYTES) return { error: 'too-large' };
-  if (Buffer.from(data.subarray(0, 5)).toString('latin1') !== '%PDF-') return { error: 'not-pdf' };
+  // Some producers prepend a UTF-8 BOM or whitespace before the header.
+  const header = Buffer.from(data.subarray(0, Math.min(1024, data.length))).toString('latin1');
+  if (!header.includes('%PDF-')) return { error: 'not-pdf' };
   return { ok: true };
 }
 
@@ -30,7 +33,7 @@ function register({ name, data }) {
   documents.set(id, {
     data: Buffer.from(data),
     name: path.basename(name),
-    touched: Date.now(),
+    touched: ++touchClock,
   });
   return { ok: true, id };
 }
@@ -39,7 +42,7 @@ function read(id) {
   if (typeof id !== 'string' || !/^[\w-]{1,64}$/.test(id)) return null;
   const document = documents.get(id);
   if (!document) return null;
-  document.touched = Date.now();
+  document.touched = ++touchClock;
   return { data: document.data, name: document.name };
 }
 

@@ -19,6 +19,11 @@ test('MCP tool surface covers browsing and full-control actions', () => {
   for (const name of ['list_tabs', 'get_page_text', 'navigate', 'new_tab', 'close_tab', 'click', 'type_text', 'scroll', 'screenshot']) {
     assert.ok(names.includes(name), name);
   }
+  for (const name of ['get_console_logs', 'get_network_log', 'inspect_element', 'query_dom',
+    'get_accessibility_tree', 'evaluate_js', 'wait_for_selector', 'assert_text', 'fill_form',
+    'get_performance', 'open_devtools', 'close_devtools']) {
+    assert.ok(names.includes(name), name);
+  }
   assert.equal(MAX_CLIENTS, 10);
 });
 

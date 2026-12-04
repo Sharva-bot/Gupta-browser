@@ -6,12 +6,20 @@
     "CC-BY-SA-3.0-or-later",
     "ISC",
     "MIT",
+    "MIT AND Zlib",
+    "(MIT AND Zlib)",
     "MPL-2.0",
     "MPL-2.0 AND CC-BY-SA-3.0-or-later",
     "OFL-1.1",
     "Python-2.0"
   ],
-  "metadataOverrides": {},
+  "metadataOverrides": {
+    "root:jszip@3.10.2": {
+      "license": "MIT",
+      "evidence": "compliance/evidence/jszip-3.10.2-LICENSE.txt",
+      "reason": "JSZip is explicitly dual licensed MIT OR GPLv3; Gupta exercises the MIT option through unzip-crx-3, and the package ships the choice in LICENSE.markdown."
+    }
+  },
   "runtimeAssetLicenseExceptions": {
     "ublock-origin": "GPL-3.0-or-later"
   },
@@ -35,6 +43,11 @@
       "license": "MIT",
       "evidence": "compliance/evidence/qrcode-generator-2.0.4-LICENSE.txt",
       "reason": "qrcode-generator 2.0.4 declares MIT in package.json and its bundled source header, but the npm tarball ships no license file."
+    },
+    "isarray@1.0.0": {
+      "license": "MIT",
+      "evidence": "compliance/evidence/isarray-1.0.0-LICENSE.txt",
+      "reason": "isarray 1.0.0 declares MIT in package.json and its upstream README but the npm tarball ships no license file."
     }
   },
   "assets": [

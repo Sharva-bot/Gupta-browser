@@ -19,6 +19,49 @@
   font-family: var(--font-ui, system-ui, sans-serif);
 }
 
+body.sheet.calc-sheet {
+  align-items: flex-start;
+  justify-content: flex-end;
+  padding: 72px max(24px, 4vw) 24px;
+}
+body.sheet.calc-sheet .page {
+  max-width: 460px;
+  max-height: calc(100vh - 96px);
+  padding: 0 0 12px;
+}
+body.sheet.calc-sheet .page-nav { padding-inline: 16px; }
+body.sheet.calc-sheet .calc-header { padding: 12px 16px; }
+body.sheet.calc-sheet .calc-main { padding: 12px 16px; }
+.calc-url-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-top: 8px;
+  font-size: 11px;
+}
+.calc-url-row input {
+  flex: 1 1 200px;
+  min-width: 0;
+  padding: 6px 8px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--text);
+  font: inherit;
+  font-size: 11px;
+}
+.calc-url-row button {
+  padding: 6px 10px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--accent-dim);
+  color: var(--accent);
+  font: inherit;
+  font-size: 11px;
+  cursor: var(--cursor-pointer, pointer);
+}
+
 .calc-header {
   flex: none;
   display: flex;
@@ -431,11 +474,35 @@
   font-weight: 600;
 }
 
-.conv-select {
+.conv-select-wrap {
+  position: relative;
   flex: 0 1 auto;
-  max-width: 140px;
+  display: inline-flex;
+  min-width: 0;
+}
+.conv-select {
+  flex: 1 1 auto;
+  max-width: 160px;
+  min-width: 110px;
   font-size: 13px;
   cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
+  padding-right: 30px;
+  border-color: color-mix(in srgb, var(--border) 80%, var(--accent) 20%);
+}
+.conv-select-chevron {
+  position: absolute;
+  right: 11px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--accent);
+  font-size: 11px;
+  pointer-events: none;
+}
+.conv-select option {
+  background: var(--surface);
+  color: var(--text);
 }
 
 .conv-result {

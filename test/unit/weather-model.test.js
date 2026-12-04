@@ -23,12 +23,24 @@ test('forecast URL is built only from numeric coordinates', () => {
   assert.match(url, /latitude=40\.7128/);
   assert.match(url, /longitude=-74\.006/);
   assert.match(url, /current=temperature_2m/);
+  assert.match(url, /hourly=temperature_2m/);
+  assert.match(url, /forecast_days=1/);
 });
 
 test('weather response is bounded to display fields', () => {
   const result = normalizeWeather(
     { results: [{ name: 'Berlin', country: 'Germany', latitude: 52.5, longitude: 13.4 }] },
-    { current: { temperature_2m: 18.26, relative_humidity_2m: 61, weather_code: 2, wind_speed_10m: 11.4, time: '2026-11-27T12:15' } }
+    {
+      current: { temperature_2m: 18.26, relative_humidity_2m: 61, weather_code: 2,
+        wind_speed_10m: 11.4, time: '2026-11-27T12:15', apparent_temperature: 17.4,
+        is_day: 1, precipitation: 0.2, surface_pressure: 1013.2, wind_direction_10m: 240 },
+      hourly: {
+        time: ['2026-11-27T12:00', '2026-11-27T13:00', '2026-11-27T14:00'],
+        temperature_2m: [18, 19, 20],
+        weather_code: [2, 1, 0],
+        precipitation_probability: [10, 20, 5],
+      },
+    }
   );
   assert.equal(result.city, 'Berlin');
   assert.equal(result.country, 'Germany');
@@ -37,5 +49,10 @@ test('weather response is bounded to display fields', () => {
   assert.equal(result.wind, 11);
   assert.equal(result.code, 2);
   assert.equal(result.time, '2026-11-27T12:15');
+  assert.equal(result.feelsLike, 17.4);
+  assert.equal(result.isDay, true);
+  assert.equal(result.pressure, 1013);
+  assert.equal(result.hourly.length, 3);
+  assert.equal(result.hourly[0].time, '12:00');
   assert.equal(normalizeWeather({}, {}), null);
 });
