@@ -3,6 +3,12 @@
    dashed borders + a "private" chip, not by a color cast. The theme follows
    Electron's nativeTheme (Settings → Appearance), which drives
    prefers-color-scheme here. */
+@property --island-k {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 0;
+}
+
 @font-face {
   font-family: "Inter";
   src: url("pages/inter-latin.woff2") format("woff2");
@@ -63,20 +69,22 @@
      them from the tabs:updated payload. They live before the consumers so a
      document without JS still lays out. */
    --glass-strength: 1;
-  --glass-opacity: 1;
-  --glass-glow: 1;
-  --chrome-radius: 17px;
+   --glass-blur: calc(12px * var(--glass-strength));
+   --glass-opacity: 1;
+   --glass-glow: 1;
+   --chrome-radius: 16px;
   --chrome-density: 1;
   /* Frosted glass faces are theme-aware: a light glass in light theme, a dark
      translucent face in dark theme, so light text never sits on a brightened
      white blur (the white-text-on-white problem). Consumers use the tokens
      instead of raw rgba values. */
-  --glass-face: rgba(255, 255, 255, calc(0.12 * var(--glass-opacity)));
-  --glass-face-strong: rgba(255, 255, 255, calc(0.2 * var(--glass-opacity)));
-  --glass-edge: rgba(255, 255, 255, 0.35);
-  --glass-edge-strong: rgba(255, 255, 255, 0.5);
+  --glass-face: rgba(255, 255, 255, calc(0.2 * var(--glass-opacity)));
+  --glass-face-strong: rgba(255, 255, 255, calc(0.28 * var(--glass-opacity)));
+  --glass-edge: rgba(255, 255, 255, 0.4);
+  --glass-edge-strong: rgba(255, 255, 255, 0.55);
   --island-resting-height: calc(44px * var(--chrome-density));
   --island-resting-radius: var(--chrome-radius);
+  --tab-strip-h: calc(44px * var(--chrome-density));
   --island-panel-radius: 18px;
   --strip-h: calc(68px * var(--chrome-density));
   --radius: 6px;
@@ -161,8 +169,8 @@
        page behind it, but the face no longer whitens under dark-mode text. */
     --glass-face: rgba(24, 24, 28, calc(0.42 * var(--glass-opacity)));
     --glass-face-strong: rgba(38, 38, 44, calc(0.5 * var(--glass-opacity)));
-    --glass-edge: rgba(255, 255, 255, 0.18);
-    --glass-edge-strong: rgba(255, 255, 255, 0.3);
+    --glass-edge: rgba(255, 255, 255, 0.4);
+    --glass-edge-strong: rgba(255, 255, 255, 0.55);
     --sunrise-bg: #17130f;
     --sunrise-surface: #2d251d;
     --sunrise-surface-raised: #221d17;
@@ -192,8 +200,8 @@
   --on-accent: #121212;
   --glass-face: rgba(24, 24, 28, calc(0.42 * var(--glass-opacity)));
   --glass-face-strong: rgba(38, 38, 44, calc(0.5 * var(--glass-opacity)));
-  --glass-edge: rgba(255, 255, 255, 0.18);
-  --glass-edge-strong: rgba(255, 255, 255, 0.3);
+  --glass-edge: rgba(255, 255, 255, 0.4);
+  --glass-edge-strong: rgba(255, 255, 255, 0.55);
   --sunrise-bg: #100d0b;
   --sunrise-surface: #251d17;
   --sunrise-surface-raised: #1a1511;
@@ -304,6 +312,213 @@ button svg {
 #strip.glance-open #islandPill {
   max-width: calc((var(--glance-primary-width) - 24px) / var(--pill-zoom));
 }
+
+/* ---------- Horizontal tab strip (sits above the Island) ----------
+   A set of warm paper slips: hairline borders, soft geometry and one quiet
+   active marker. Container queries let the strip reflow when the rail or
+   Glance narrows the pane, not only when the window resizes. */
+#tabStrip {
+  -webkit-app-region: no-drag;
+  display: none;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+  height: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+  scroll-behavior: smooth;
+}
+#tabStrip::-webkit-scrollbar { display: none; }
+
+.tab {
+  -webkit-app-region: no-drag;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex: 0 0 auto;
+  max-width: 210px;
+  height: 30px;
+  padding: 0 10px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--sunrise-text-dim);
+  font-family: var(--font-ui);
+  font-size: 12.5px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  cursor: var(--cursor-pointer);
+  white-space: nowrap;
+  animation: tab-in 160ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  transition: background-color 150ms ease, color 150ms ease,
+    box-shadow 150ms ease;
+}
+
+@keyframes tab-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.tab .favicon {
+  width: 16px;
+  height: 16px;
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--sunrise-border) 55%, transparent);
+}
+
+.tab .tab-title {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+  flex: 0 1 auto;
+}
+
+.tab .tab-close {
+  -webkit-app-region: no-drag;
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 0;
+  background: transparent;
+  color: var(--sunrise-text-dim);
+  opacity: 0;
+  cursor: var(--cursor-pointer);
+  font-size: 14px;
+  line-height: 1;
+  padding: 0;
+  transition: opacity 140ms ease, background-color 140ms ease, color 140ms ease;
+}
+
+.tab:hover:not(.active) {
+  background: color-mix(in srgb, var(--sunrise-text) 7%, transparent);
+  color: var(--sunrise-text);
+}
+.tab:hover:not(.active) .tab-close,
+.tab:focus-within .tab-close,
+.tab.active .tab-close { opacity: 1; }
+.tab .tab-close:hover {
+  background: color-mix(in srgb, var(--sunrise-text) 12%, transparent);
+  color: var(--sunrise-text);
+}
+
+.tab.active {
+  background: var(--sunrise-surface-raised);
+  color: var(--sunrise-text);
+  font-weight: 600;
+  box-shadow: 0 1px 2px color-mix(in srgb, var(--sunrise-text) 16%, transparent),
+    0 1px 1px color-mix(in srgb, var(--sunrise-text) 8%, transparent);
+}
+.tab.active .tab-close { color: var(--sunrise-text-dim); }
+
+.tab:focus-visible { outline: 2px solid var(--sunrise-accent); outline-offset: 1px; }
+.tab .tab-close:focus-visible { outline: 2px solid var(--sunrise-accent); outline-offset: 1px; }
+
+/* The compact "+" that ends the tab row, mirroring the mock's add button. */
+.tab-new {
+  -webkit-app-region: no-drag;
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  color: var(--sunrise-text-dim);
+  cursor: var(--cursor-pointer);
+  transition: background-color 140ms ease, color 140ms ease;
+}
+.tab-new svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.8; }
+.tab-new:hover { background: color-mix(in srgb, var(--sunrise-text) 8%, transparent); color: var(--sunrise-text); }
+.tab-new:focus-visible { outline: 2px solid var(--sunrise-accent); outline-offset: 1px; }
+
+@media (pointer: coarse) {
+  .tab .tab-close { opacity: 1; width: 20px; height: 20px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tab { animation: none; transition: none; }
+  .tab .tab-close, .tab-new { transition: none; }
+  #tabStrip { scroll-behavior: auto; }
+}
+
+/* Mirror the Settings → General header background on the tab strip too, so a
+   chosen white/black/custom header stays one continuous Sunrise surface. */
+/* Horizontal layout merges the tab row into the strip: one translucent
+   Sunrise header holding tabs (left), the Island (centre) and window controls
+   (right), instead of two stacked bands. */
+:root[data-tab-layout="horizontal"] #strip {
+  align-items: center;
+  justify-content: flex-start;
+  gap: 10px;
+  height: calc(52px * var(--chrome-density));
+  padding: 0 148px 0 52px;
+  background: color-mix(in srgb, var(--sunrise-surface) 84%, transparent);
+  backdrop-filter: blur(var(--glass-blur));
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+  border-bottom: 1px solid var(--sunrise-border);
+}
+:root[data-tab-layout="horizontal"] #tabStrip {
+  display: flex;
+  flex: 0 1 auto;
+  max-width: 46%;
+}
+/* macOS traffic lights sit wider than the Windows menu button. */
+:root[data-platform="darwin"][data-tab-layout="horizontal"] #strip {
+  padding-left: 88px;
+}
+:root[data-tab-layout="horizontal"] #islandPill {
+  margin: 0 auto;
+  margin-top: 0;
+}
+/* The tab row already names every tab; the in-pill dots and "new tab" would
+   duplicate the tab pills and their "+". */
+:root[data-tab-layout="horizontal"] #pillDots { display: none; }
+:root[data-tab-layout="horizontal"] #pillNewTab { display: none; }
+
+/* Smart collapse: at rest the merged Island keeps navigation, the address, the
+   "/" command key and live status chips. Its secondary action row tucks away
+   and returns on hover, focus, cursor approach, or while a popover is open, so
+   the header stays quiet without hiding function. */
+:root[data-tab-layout="horizontal"] #islandPill.island-compact:not(:hover):not(:focus-within):not(.proximity-active):not(.shield-open):not(.spaces-open) .pill-optional,
+:root[data-tab-layout="horizontal"] #islandPill.island-compact:not(:hover):not(:focus-within):not(.proximity-active):not(.shield-open):not(.spaces-open) .pill-sep {
+  display: none;
+}
+/* Hold a stable, address-like width at rest and let the domain fill it. */
+:root[data-tab-layout="horizontal"] #islandPill.island-compact:not(:hover):not(:focus-within):not(.proximity-active) {
+  min-width: 240px;
+  max-width: min(360px, calc((100vw - 170px) / var(--pill-zoom)));
+}
+:root[data-tab-layout="horizontal"] #islandPill.island-compact:not(:hover):not(:focus-within):not(.proximity-active) #pillDomain {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* The header background choice still owns the merged row's surface. */
+:root[data-header-bg="white"] #strip { background: var(--sunrise-surface); }
+:root[data-header-bg="black"] #strip { background: var(--sunrise-bg); }
+:root[data-header-bg="custom"] #strip {
+  background-color: var(--sunrise-bg);
+  background-image: var(--header-bg-image, none);
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+}
+:root[data-header-bg="black"] #tabStrip .tab,
+:root[data-header-bg="custom"] #tabStrip .tab { color: var(--sunrise-text-dim); }
+:root[data-header-bg="black"] #tabStrip .tab.active,
+:root[data-header-bg="custom"] #tabStrip .tab.active {
+  background: var(--sunrise-surface-raised);
+  color: var(--sunrise-text);
+}
+
+/* Island and Vertical modes own their tab affordances elsewhere (the pill's
+   dots; the left rail), so the horizontal tab row stays hidden there. */
 
 .glance-header {
   position: fixed;
@@ -481,6 +696,38 @@ button svg {
   color: #f5f5f5;
 }
 
+/* Header background (Settings → General): paint the strip behind the Island
+   with a plain colour or a user-supplied GIF. These rules outrank the sampled
+   page tint, so the chosen background is stable while browsing. */
+:root[data-header-bg="white"] #strip { background: var(--sunrise-surface); }
+:root[data-header-bg="black"] #strip { background: var(--sunrise-bg); }
+:root[data-header-bg="custom"] #strip {
+  background-color: var(--sunrise-bg);
+  background-image: var(--header-bg-image, none);
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+}
+:root[data-header-bg="white"] #windowControls button,
+:root[data-header-bg="white"] #mainMenuButton { color: var(--sunrise-text-dim); }
+:root[data-header-bg="white"] #windowControls button:hover,
+:root[data-header-bg="white"] #mainMenuButton:hover,
+:root[data-header-bg="white"] #mainMenuButton:focus-visible,
+:root[data-header-bg="white"] #mainMenuButton[aria-expanded="true"] {
+  background: color-mix(in srgb, var(--sunrise-text) 8%, transparent);
+  color: var(--sunrise-text);
+}
+:root[data-header-bg="black"] #windowControls button,
+:root[data-header-bg="black"] #mainMenuButton { color: var(--sunrise-text-dim); }
+:root[data-header-bg="black"] #windowControls button:hover,
+:root[data-header-bg="black"] #mainMenuButton:hover,
+:root[data-header-bg="black"] #mainMenuButton:focus-visible,
+:root[data-header-bg="black"] #mainMenuButton[aria-expanded="true"] {
+  background: color-mix(in srgb, var(--sunrise-text) 14%, transparent);
+  color: var(--sunrise-text);
+}
+
+
 /* ---------- Vertical tabs: optional trusted-chrome rail ----------
    The rail starts below the strip and reserves space only from page-scoped
    surfaces. With the rail now owning the full left edge, the remaining website
@@ -529,9 +776,11 @@ button svg {
 }
 
 /* The slab itself: width animates between reveal strip and full rail. Drag
-   resizing disables the transition so the rail tracks the pointer exactly. */
+   resizing disables the transition so the rail tracks the pointer exactly.
+   Kept short and decelerating so the rail feels like it snaps open on hover
+   instead of easing out slowly. */
 .vertical-tabs-rail {
-  transition: width 150ms cubic-bezier(0.22, 1, 0.36, 1);
+  transition: width 110ms cubic-bezier(0.2, 0.9, 0.2, 1);
 }
 :root[data-vertical-tabs-resizing="true"] .vertical-tabs-rail {
   transition: none;
@@ -569,7 +818,7 @@ button svg {
   background: var(--text-dim);
   opacity: 0;
   transform: translateY(-50%) scaleY(0.35);
-  transition: opacity 140ms ease, transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
+  transition: opacity 110ms ease, transform 160ms cubic-bezier(0.2, 0.9, 0.2, 1);
   pointer-events: none;
 }
 .vertical-tabs-rail[data-collapsed="true"]::before {
@@ -578,39 +827,42 @@ button svg {
 }
 .vertical-tabs-rail[data-collapsed="true"]:hover::before { opacity: 0.85; }
 
-/* Reveal/sleep are composited fades and slides. Main still owns the native
-   view bounds; these animations only soften the content transition. */
+/* Reveal/sleep are composited fades. Main still owns the native view bounds;
+   these animations only soften the content transition. The slab width does the
+   sliding, so the whole-rail keyframes stay to opacity only (no transform,
+   which fought the width animation) and the content gets a short, snappy
+   fade-and-nudge instead of a long 260ms drift. */
 .vertical-tabs-rail[data-revealing="true"] {
-  animation: rail-in 260ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: rail-in 170ms cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 .vertical-tabs-rail[data-revealing="true"] .vertical-tabs-toolbar,
 .vertical-tabs-rail[data-revealing="true"] .vertical-tabs-list,
 .vertical-tabs-rail[data-revealing="true"] .vertical-tabs-footer {
-  animation: rail-content-in 260ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: rail-content-in 140ms cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 .vertical-tabs-rail[data-concealing="true"] {
-  animation: rail-out 180ms ease-in both;
+  animation: rail-out 130ms ease-in both;
 }
 .vertical-tabs-rail[data-concealing="true"] .vertical-tabs-toolbar,
 .vertical-tabs-rail[data-concealing="true"] .vertical-tabs-list,
 .vertical-tabs-rail[data-concealing="true"] .vertical-tabs-footer {
-  animation: rail-content-out 180ms ease-in both;
+  animation: rail-content-out 130ms ease-in both;
 }
 @keyframes rail-in {
-  from { opacity: 0.4; transform: translateX(-10px); }
-  to { opacity: 1; transform: none; }
+  from { opacity: 0.55; }
+  to { opacity: 1; }
 }
 @keyframes rail-out {
-  from { opacity: 1; transform: none; }
-  to { opacity: 0.4; transform: translateX(-10px); }
+  from { opacity: 1; }
+  to { opacity: 0.5; }
 }
 @keyframes rail-content-in {
-  from { opacity: 0; transform: translateX(-16px); }
+  from { opacity: 0; transform: translateX(-8px); }
   to { opacity: 1; transform: none; }
 }
 @keyframes rail-content-out {
   from { opacity: 1; transform: none; }
-  to { opacity: 0; transform: translateX(-16px); }
+  to { opacity: 0; transform: translateX(-8px); }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -739,18 +991,6 @@ button svg {
   overflow: hidden;
 }
 
-:root[data-tab-layout="horizontal"] #strip {
-  justify-content: flex-start;
-}
-
-:root[data-tab-layout="horizontal"] #pillDots {
-  flex: 0 1 auto;
-  min-width: 0;
-  overflow-x: auto;
-  overflow-y: hidden;
-  scrollbar-width: thin;
-}
-
 /* Floating surfaces carry no resize affordance. */
 :root[data-tab-layout="flyout"] .vertical-tabs-rail::after,
 :root[data-tab-layout="drawer"] .vertical-tabs-rail::after,
@@ -867,8 +1107,8 @@ button svg {
 .vertical-tabs-rail {
   background: var(--glass-face);
   border: 1px solid var(--glass-edge);
-  backdrop-filter: blur(calc(20px * var(--glass-strength))) saturate(1.3) brightness(1.05);
-  -webkit-backdrop-filter: blur(calc(20px * var(--glass-strength))) saturate(1.3) brightness(1.05);
+  backdrop-filter: blur(var(--glass-blur));
+  -webkit-backdrop-filter: blur(var(--glass-blur));
   box-shadow:
     inset 0 0 0 1px rgba(255, 255, 255, calc(0.2 * var(--glass-glow))),
     inset 0 0 14px rgba(255, 255, 255, calc(0.3 * var(--glass-glow))),
@@ -896,8 +1136,8 @@ button svg {
 
 body[data-mode="switcher"] #backdrop {
   background: rgba(10, 10, 12, 0.45);
-  backdrop-filter: blur(14px) saturate(1.2);
-  -webkit-backdrop-filter: blur(14px) saturate(1.2);
+  backdrop-filter: blur(var(--glass-blur));
+  -webkit-backdrop-filter: blur(var(--glass-blur));
   animation: backdrop-in 140ms ease;
 }
 
@@ -967,8 +1207,8 @@ body[data-mode="switcher"] #backdrop {
      cards really blur the page behind them — translucent face, strong clean
      blur, subtle light edge, soft white inner glow, one gentle shadow. */
   background: var(--glass-face);
-  backdrop-filter: blur(calc(20px * var(--glass-strength))) saturate(1.3) brightness(1.05);
-  -webkit-backdrop-filter: blur(calc(20px * var(--glass-strength))) saturate(1.3) brightness(1.05);
+  backdrop-filter: blur(var(--glass-blur));
+  -webkit-backdrop-filter: blur(var(--glass-blur));
   box-shadow:
     inset 0 0 0 1px rgba(255, 255, 255, calc(0.2 * var(--glass-glow))),
     inset 0 0 14px rgba(255, 255, 255, calc(0.3 * var(--glass-glow))),
@@ -1021,8 +1261,8 @@ body[data-mode="switcher"] #backdrop {
   overflow: hidden;
   pointer-events: auto;
   background: var(--glass-face);
-  backdrop-filter: blur(calc(20px * var(--glass-strength))) saturate(1.3) brightness(1.05);
-  -webkit-backdrop-filter: blur(calc(20px * var(--glass-strength))) saturate(1.3) brightness(1.05);
+  backdrop-filter: blur(var(--glass-blur));
+  -webkit-backdrop-filter: blur(var(--glass-blur));
   box-shadow:
     inset 0 0 0 1px rgba(255, 255, 255, calc(0.2 * var(--glass-glow))),
     inset 0 0 14px rgba(255, 255, 255, calc(0.3 * var(--glass-glow))),
@@ -1069,8 +1309,8 @@ body[data-mode="switcher"] #backdrop {
   overflow: hidden;
   pointer-events: auto;
   background: var(--glass-face);
-  backdrop-filter: blur(calc(20px * var(--glass-strength))) saturate(1.3) brightness(1.05);
-  -webkit-backdrop-filter: blur(calc(20px * var(--glass-strength))) saturate(1.3) brightness(1.05);
+  backdrop-filter: blur(var(--glass-blur));
+  -webkit-backdrop-filter: blur(var(--glass-blur));
   box-shadow:
     inset 0 0 0 1px rgba(255, 255, 255, calc(0.2 * var(--glass-glow))),
     inset 0 0 14px rgba(255, 255, 255, calc(0.3 * var(--glass-glow))),
@@ -1091,10 +1331,10 @@ body[data-mode="switcher"] #backdrop {
   background-color: var(--bg);
   background-size: cover;
   background-position: left center;
-  filter: blur(26px) saturate(1.35) brightness(0.82);
+  filter: blur(12px) saturate(1.2) brightness(0.82);
   transform: scale(1.25);
   opacity: 0;
-  transition: opacity 240ms ease;
+  transition: opacity 180ms ease;
 }
 html[data-rail-preview="true"] .rail-preview { opacity: 1; }
 html[data-rail-preview="true"] .vertical-tabs-rail {
@@ -1640,13 +1880,12 @@ body.mac .vertical-tabs-toolbar {
   -webkit-user-drag: none;
 }
 
-/* Spring layer. One authored ease: an overshooting settle for everything
-   moved by drag physics (gap collapse, FLIP flight) plus a lighter follow-up
-   curve for continuous quantities (ghost lean, indicator snap). */
+/* Drag motion uses one decelerating curve. No overshoot, nothing over 200ms:
+   a reorder should read as a settled result, not a spring toy. */
 [data-drag-root] {
-  --drag-spring: cubic-bezier(0.22, 1.4, 0.4, 1);
-  --drag-spring-ms: 430ms;
-  --drag-follow: cubic-bezier(0.3, 0.7, 0.4, 1);
+  --drag-spring: cubic-bezier(0.16, 1, 0.3, 1);
+  --drag-spring-ms: 180ms;
+  --drag-follow: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 [data-drag-root][data-tab-dragging] {
@@ -1662,13 +1901,14 @@ body.mac .vertical-tabs-toolbar {
 .tab-drag-gap {
   transform: translateY(var(--gap-shift, 0px));
   transition: transform var(--drag-spring-ms) var(--drag-spring);
-  will-change: transform;
 }
+[data-tab-dragging] .tab-drag-gap { will-change: transform; }
 
 /* The lifted copy is a clone of a row, so it carries row classes such as
    .island-row.active (transparent background). The attribute + element
    qualifiers keep this rule above any two-class row rule. */
 body > .tab-drag-ghost[aria-hidden="true"] {
+  will-change: transform;
   position: fixed;
   z-index: 50;
   top: var(--drag-y);
@@ -1706,15 +1946,14 @@ body > .tab-drag-ghost[aria-hidden="true"] {
   background: var(--accent);
   box-shadow: 0 0 0 0.5px color-mix(in srgb, var(--accent) 40%, transparent);
   pointer-events: none;
-  /* Slots sit ~34px apart; a short ease makes slot-to-slot jumps snap with
-     intention instead of teleporting, without lagging the pointer. */
-  transition: top 110ms var(--drag-follow), left 110ms var(--drag-follow);
+  /* Slots sit ~34px apart. The pointer owns top/left directly: easing them
+     added 110ms of lag to every drag. Only the rotation is animated. */
 }
 
 /* A row that just flew to its landing spot pulses once — brightness only, so
    it never fights the FLIP's inline transform flight. */
 .tab-drag-landed {
-  animation: drag-land-pop 420ms ease-out;
+  animation: drag-land-pop 180ms ease-out;
 }
 
 @keyframes drag-land-pop {
@@ -1881,8 +2120,8 @@ body > .tab-drag-ghost[aria-hidden="true"] {
   background: var(--island-resting-surface);
   border: 1px solid var(--border);
   border-radius: inherit;
-  -webkit-backdrop-filter: blur(16px);
-  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+  backdrop-filter: blur(var(--glass-blur));
   box-shadow: var(--shadow-island-resting);
 }
 
@@ -1893,14 +2132,14 @@ body > .tab-drag-ghost[aria-hidden="true"] {
    neutral (100) the computed values are the approved materials exactly. ---------- */
 
 :root[data-appearance="frosted"] #islandPill::after {
-  /* Semi-transparent frosted glass: a soft translucent face, a strong clean
+  /* Semi-transparent frosted glass: a soft milky face, a strong clean
      background blur, a subtle light border along the edge, a diffuse soft
-     white inner glow, and one gentle drop shadow below. Theme-aware through
-     the --glass-face / --glass-edge tokens. */
-  background: var(--glass-face);
+     white inner glow, and one gentle drop shadow below. The face stays opaque
+     enough to keep the URL legible over any page while the blur keeps it glassy. */
+  background: rgba(255, 255, 255, calc(0.82 * var(--glass-opacity)));
   border: 1px solid var(--glass-edge);
-  backdrop-filter: blur(calc(20px * var(--glass-strength))) saturate(1.3) brightness(1.05);
-  -webkit-backdrop-filter: blur(calc(20px * var(--glass-strength))) saturate(1.3) brightness(1.05);
+  backdrop-filter: blur(var(--glass-blur));
+  -webkit-backdrop-filter: blur(var(--glass-blur));
   box-shadow:
     inset 0 0 0 1px rgba(255, 255, 255, calc(0.2 * var(--glass-glow))),
     inset 0 0 14px rgba(255, 255, 255, calc(0.3 * var(--glass-glow))),
@@ -1948,8 +2187,8 @@ body > .tab-drag-ghost[aria-hidden="true"] {
   border: 1px solid var(--glass-edge);
   border-radius: var(--chrome-radius);
   background: var(--glass-face);
-  backdrop-filter: blur(calc(20px * var(--glass-strength))) saturate(1.3);
-  -webkit-backdrop-filter: blur(calc(20px * var(--glass-strength))) saturate(1.3);
+  backdrop-filter: blur(var(--glass-blur));
+  -webkit-backdrop-filter: blur(var(--glass-blur));
   box-shadow: 0 18px 48px rgba(0, 0, 0, 0.24);
   color: var(--text);
   font-family: var(--font-ui);
@@ -2027,7 +2266,7 @@ body > .tab-drag-ghost[aria-hidden="true"] {
 .pill-download.active { color: var(--accent); }
 .dl-glass { position: absolute; inset: 4.5px; border-radius: 50%; border: 1px solid var(--border); pointer-events: none; }
 .dl-vessel { position: absolute; inset: 4.5px; border-radius: 50%; overflow: hidden; pointer-events: none; }
-.dl-fluid { position: absolute; left: 0; right: 0; bottom: 0; height: calc(var(--dl-progress, 0) * 100%); background: var(--accent); transition: height 300ms cubic-bezier(0.4, 0, 0.2, 1); }
+.dl-fluid { position: absolute; left: 0; right: 0; bottom: 0; height: 100%; background: var(--accent); transform: scaleY(var(--dl-progress, 0)); transform-origin: bottom; transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1); }
 /* Scoped under .pill-download, and explicit about stroke, purely to outrank
    `.pill-btn svg` — which sizes and strokes every icon in the cluster and
    would otherwise render each wave as a 14px stroked shape. The DS has no
@@ -2048,7 +2287,7 @@ body > .tab-drag-ghost[aria-hidden="true"] {
 .pill-download.dl-done .dl-wave.w2 {
   animation-play-state: paused;
   opacity: 0;
-  transition: opacity 400ms ease;
+  transition: opacity 180ms ease;
 }
 .dl-done-disc {
   position: absolute; inset: 4.5px; border-radius: 50%;
@@ -2056,7 +2295,7 @@ body > .tab-drag-ghost[aria-hidden="true"] {
   display: none; align-items: center; justify-content: center;
   color: var(--surface-raised);
   pointer-events: none;
-  animation: dl-pop 240ms cubic-bezier(0.2, 0.9, 0.3, 1.4);
+  animation: dl-pop 180ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 .pill-download.dl-check .dl-done-disc { display: flex; }
 /* Scoped and explicit for the same reason the waves are: `.pill-btn svg` sizes
@@ -2070,7 +2309,7 @@ body > .tab-drag-ghost[aria-hidden="true"] {
   0% { transform: scale(0.6); opacity: 0; }
   100% { transform: scale(1); opacity: 1; }
 }
-.dl-under { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; color: var(--surface-raised); clip-path: inset(calc(100% - var(--dl-progress, 0) * 100% + 1.2px) 0 0 0); transition: clip-path 300ms cubic-bezier(0.4, 0, 0.2, 1); pointer-events: none; }
+.dl-under { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; color: var(--surface-raised); clip-path: inset(calc(100% - var(--dl-progress, 0) * 100% + 1.2px) 0 0 0); transition: clip-path 180ms cubic-bezier(0.16, 1, 0.3, 1); pointer-events: none; }
 @keyframes dl-drift { to { transform: translateX(-16.6667%); } }
 
 .island-dot {
@@ -2679,7 +2918,7 @@ button.insecure-badge {
   box-shadow: var(--shadow-pill);
   opacity: 0;
   transform: translate(-50%, -50%) scale(0.25);
-  transition: opacity 120ms ease, transform 140ms cubic-bezier(0.2, 0.8, 0.2, 1.3);
+  transition: opacity 120ms ease, transform 140ms cubic-bezier(0.16, 1, 0.3, 1);
   pointer-events: none; /* the dot itself owns the click */
   z-index: 6;
 }
@@ -2814,7 +3053,7 @@ body.overlay-body { background: transparent; }
    opening felt abrupt even once the panel's shape was right. */
 body[data-mode="palette"] #backdrop {
   background: rgba(14, 14, 14, 0.18);
-  animation: backdrop-in 300ms cubic-bezier(0.4, 0, 0.2, 1);
+  animation: backdrop-in 180ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 @keyframes backdrop-in { from { background: rgba(14, 14, 14, 0); } }
 
@@ -2856,18 +3095,38 @@ body[data-mode="palette"] #backdrop {
    material, so the bar reads as the same surface at rest and while addressing.
    Both materials ride the Settings → Customize factors. */
 :root[data-appearance="frosted"] #islandPanel {
-  /* Same frosted recipe as the resting pill: translucent face, strong
-     background blur, light edge, soft white inner glow, gentle shadow.
-     Theme-aware through --glass-face / --glass-edge. */
-  background: var(--glass-face);
+  /* Same frosted recipe as the resting pill: a milky face, strong
+     background blur, light edge, soft white inner glow, gentle shadow. The face
+     matches the pill so the bar reads the same at rest and while addressing. */
+  background: rgba(255, 255, 255, calc(0.82 * var(--glass-opacity)));
   border: 1px solid var(--glass-edge);
-  backdrop-filter: blur(calc(20px * var(--glass-strength))) saturate(1.3) brightness(1.05);
-  -webkit-backdrop-filter: blur(calc(20px * var(--glass-strength))) saturate(1.3) brightness(1.05);
+  backdrop-filter: blur(var(--glass-blur));
+  -webkit-backdrop-filter: blur(var(--glass-blur));
   box-shadow:
     inset 0 0 0 1px rgba(255, 255, 255, calc(0.2 * var(--glass-glow))),
     inset 0 0 14px rgba(255, 255, 255, calc(0.3 * var(--glass-glow))),
     0 calc(6px * var(--glass-glow)) calc(34px * var(--glass-glow)) rgba(0, 0, 0, calc(0.16 * var(--glass-glow)));
 }
+
+/* Dark and private chrome: a bright page behind a translucent light face left
+   the island's light text washed out (white on white). Darken the blur and keep
+   a darker face so the URL island stays legible over any page. */
+@media (prefers-color-scheme: dark) {
+  :root[data-appearance="frosted"] #islandPill::after,
+  :root[data-appearance="frosted"] #islandPanel {
+    background: rgba(26, 26, 30, calc(0.82 * var(--glass-opacity)));
+    backdrop-filter: blur(var(--glass-blur));
+    -webkit-backdrop-filter: blur(var(--glass-blur));
+  }
+}
+
+:root[data-theme="private"][data-appearance="frosted"] #islandPill::after,
+:root[data-theme="private"][data-appearance="frosted"] #islandPanel {
+  background: rgba(20, 20, 24, calc(0.84 * var(--glass-opacity)));
+  backdrop-filter: blur(var(--glass-blur));
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+}
+
 /* Opening: the panel grows out of the resting pill rather than appearing.
    The two are separate views, so overlay.js is handed the pill's box and steps
    the panel's width, height, corner and offset from it to full size, one
@@ -3913,10 +4172,10 @@ body[data-glance-purpose="change"] .glance-picker {
 }
 #shieldPopToggle .knob, #shieldPopDarkToggle .knob {
   position: absolute; top: 2px; left: 2px; width: 14px; height: 14px;
-  border-radius: 50%; background: var(--text-dim); transition: left 120ms ease, background 120ms ease;
+  border-radius: 50%; background: var(--text-dim); transition: transform 120ms ease-out, background 120ms ease;
 }
 #shieldPopToggle.on, #shieldPopDarkToggle.on { background: var(--accent); border-color: var(--accent); }
-#shieldPopToggle.on .knob, #shieldPopDarkToggle.on .knob { left: 16px; background: var(--bg); }
+#shieldPopToggle.on .knob, #shieldPopDarkToggle.on .knob { transform: translateX(14px); background: var(--bg); }
 .shield-pop-dark { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--border); }
 #shieldPopDarkOnOff { font-weight: 600; }
 #shieldPop[data-step="chooser"] .shield-pop-header {
@@ -4009,23 +4268,55 @@ body.permission-surface { background: transparent; }
 }
 #permissionBar {
   max-width: calc(100vw - 24px);
-  margin-bottom: 12px;
+  margin: 0 auto 12px;
   display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 4px 5px 4px 10px;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 9px;
-  max-height: 64px;
+  flex-direction: column;
+  gap: 12px;
+  padding: 14px 14px 12px;
+  background: color-mix(in srgb, var(--sunrise-surface) 90%, transparent);
+  border: 1px solid var(--glass-edge);
+  border-radius: 16px;
+  backdrop-filter: blur(var(--glass-blur));
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+  box-shadow: 0 8px 24px -12px color-mix(in srgb, var(--sunrise-text) 30%, transparent);
+  animation: permission-in 180ms cubic-bezier(.16, 1, .3, 1) both;
 }
-#permissionGlyphs { display: inline-flex; gap: 4px; align-items: center; color: var(--text-dim); }
-#permissionGlyphs[hidden] { display: none; }
-#permissionGlyphs svg {
-  width: 16px; height: 16px; fill: none; stroke: currentColor;
-  stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round;
+@keyframes permission-in {
+  from { opacity: 0; transform: scale(.95) translateY(4px); }
+  to { opacity: 1; transform: none; }
 }
-#permissionGlyphs svg[hidden] { display: none; }
+
+.permission-card-main { display: flex; align-items: flex-start; gap: 12px; min-width: 0; }
+.permission-glyph-disc {
+  flex: 0 0 auto;
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--sunrise-accent-dim);
+  color: var(--sunrise-accent);
+}
+.permission-glyph-disc[hidden] { display: none; }
+.permission-glyph-disc svg {
+  width: 20px; height: 20px; fill: none; stroke: currentColor;
+  stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round;
+}
+.permission-glyph-disc svg[hidden] { display: none; }
+
+.permission-card-copy { display: flex; flex-direction: column; gap: 3px; min-width: 0; flex: 1 1 auto; }
+.permission-site {
+  color: var(--sunrise-accent);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: .04em;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.permission-note { color: var(--sunrise-text-dim); font-size: 11px; line-height: 1.35; }
+
+.permission-actions { display: flex; justify-content: flex-end; gap: 8px; }
 
 /* --- Capture popover (overlay 'capture' mode) --- */
 /* Same card treatment as #shieldPop: the overlay view is transparent, so the
@@ -4186,9 +4477,10 @@ body.permission-surface { background: transparent; }
 
 #permissionText {
   min-width: 0;
-  color: var(--text);
-  font-size: 12.5px;
-  line-height: 1.3;
+  color: var(--sunrise-text);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.35;
   overflow: hidden;
   display: -webkit-box;
   -webkit-box-orient: vertical;
@@ -4196,16 +4488,31 @@ body.permission-surface { background: transparent; }
   overflow-wrap: anywhere;
 }
 
-#permissionBar button {
-  height: 26px;
-  padding: 0 14px;
-  border-radius: 7px;
+#permissionBar .permission-btn {
+  height: 32px;
+  padding: 0 16px;
+  border-radius: 999px;
   font-size: 12px;
+  font-weight: 600;
   flex: 0 0 auto;
+  transition: transform 120ms ease-out, background-color 120ms ease-out,
+    border-color 120ms ease-out, color 120ms ease-out;
 }
-#permAllowBtn { background: var(--accent); color: var(--bg); }
-#permBlockBtn { border: 1px solid var(--border); color: var(--text-dim); }
-#permBlockBtn:hover { color: var(--text); background: var(--surface); }
+#permissionBar .permission-btn:hover { transform: scale(1.03); }
+#permissionBar .permission-btn:active { transform: scale(.97); transition-duration: 80ms; }
+#permAllowBtn { background: var(--sunrise-accent); color: var(--sunrise-bg); }
+#permBlockBtn { border: 1px solid var(--sunrise-border); color: var(--sunrise-text-dim); }
+#permBlockBtn:hover { color: var(--sunrise-text); background: var(--sunrise-surface-raised); }
+#permissionBar .permission-btn:focus-visible {
+  outline: 2px solid var(--sunrise-accent);
+  outline-offset: 2px;
+}
+@media (prefers-reduced-motion: reduce) {
+  #permissionBar { animation: none; }
+  #permissionBar .permission-btn,
+  #permissionBar .permission-btn:hover,
+  #permissionBar .permission-btn:active { transform: none; transition: none; }
+}
 
 /* --- 1Password fill capsule (fill-status.html, fourth chrome document) ---
    Same bottom-center bar family as #permissionBar: the view is transparent
@@ -4351,7 +4658,7 @@ body.fill-status-surface { background: transparent; }
   box-shadow: var(--shadow-popover);
   pointer-events: auto;
   transform-origin: var(--ws-origin, 85% 100%);
-  transition: opacity 140ms ease, transform 340ms cubic-bezier(.2, .9, .25, 1), display 340ms allow-discrete;
+  transition: opacity 140ms ease, transform 180ms cubic-bezier(.16, 1, .3, 1), display 180ms allow-discrete;
 }
 #workspaceSwitcher.ws-switcher[hidden] { display: none; opacity: 0; transform: scale(.92) translateY(6px); pointer-events: none; }
 @starting-style {
@@ -4374,7 +4681,9 @@ body:is([data-mode="spaces"], [data-closing="spaces"]) #workspaceSwitcher.ws-swi
 @starting-style {
   body[data-mode="spaces"] #workspaceSwitcher.ws-switcher:not([hidden]) { opacity: 0; transform: scale(.92) translateY(-6px); }
 }
-#workspaceSwitcher.morphing { height: var(--ws-height); transition: height 320ms cubic-bezier(.2, .9, .25, 1); }
+/* Main owns this view's native bounds; the CSS only follows its height.
+   Kept short so a level change reads as a snap, not a 320ms reflow. */
+#workspaceSwitcher.morphing { height: var(--ws-height); transition: height 180ms cubic-bezier(.16, 1, .3, 1); }
 #workspaceSwitcherList {
   min-height: 0;
   overflow-y: auto;
@@ -4400,7 +4709,7 @@ body:is([data-mode="spaces"], [data-closing="spaces"]) #workspaceSwitcher.ws-swi
   place-items: center;
   color: var(--space-on);
   background: var(--space-fill);
-  transition: color 350ms ease, background-color 350ms ease;
+  transition: color 180ms ease, background-color 180ms ease;
 }
 .ws-tile[data-edge="true"],
 .ws-editor[data-edge="true"] .ws-symbol-button[aria-checked="true"] { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--text) 18%, transparent); }
@@ -4587,7 +4896,7 @@ body:is([data-mode="spaces"], [data-closing="spaces"]) #workspaceSwitcher.ws-swi
   background: transparent;
   font: 550 11px/1 var(--font-ui);
   cursor: var(--cursor-pointer);
-  transition: color 350ms ease, background-color 350ms ease, box-shadow 200ms ease;
+  transition: color 180ms ease, background-color 180ms ease, box-shadow 180ms ease;
 }
 .space-mark[hidden] { display: none; }
 .space-mark:active { transform: scale(.96); transition: transform 100ms ease-out; }
@@ -4605,7 +4914,7 @@ body:is([data-mode="spaces"], [data-closing="spaces"]) #workspaceSwitcher.ws-swi
   border-radius: 5px;
   color: var(--space-on);
   background: var(--space-fill);
-  transition: color 350ms ease, background-color 350ms ease;
+  transition: color 180ms ease, background-color 180ms ease;
 }
 .space-mark[data-state="space"] .space-mark-symbol svg { width: 11px; height: 11px; }
 /* A colour this close to the Island (white on light, black on dark) gets a
@@ -4730,4 +5039,60 @@ body:is([data-mode="spaces"], [data-closing="spaces"]) #workspaceSwitcher.ws-swi
   margin-inline-start: -2px;
   border-radius: 999px;
   background: currentColor;
+}
+
+/* ---------- Performance + motion contract ----------
+   Frosted glass is one bounded 12px blur per surface, never stacked. All
+   feedback is transform/opacity and under 200ms. Off-screen lists skip work. */
+.vertical-tabs-list, #mruList {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 420px;
+}
+
+/* One soft shadow on a raised tab, not a stack. */
+.tab.active {
+  box-shadow: 0 6px 18px -10px color-mix(in srgb, var(--sunrise-text) 32%, transparent);
+}
+
+#mainMenuButton, #windowControls button, .pill-btn,
+.img-tab, .img-tool, .img-ghost, .img-export, .img-recipe,
+.pdf-btn, .pdf-tool, .wx-search button, .wx-clock-form button {
+  transition: transform 120ms ease-out, background-color 120ms ease-out,
+    border-color 120ms ease-out, color 120ms ease-out;
+}
+@media (hover: hover) {
+  #mainMenuButton:hover:not(:disabled),
+  #windowControls button:hover:not(:disabled),
+  .pill-btn:hover:not(:disabled),
+  .img-tab:hover:not(:disabled), .img-tool:hover:not(:disabled),
+  .img-ghost:hover:not(:disabled), .img-export:hover:not(:disabled),
+  .img-recipe:hover:not(:disabled),
+  .pdf-btn:hover:not(:disabled), .pdf-tool:hover:not(:disabled),
+  .wx-search button:hover:not(:disabled) { transform: scale(1.03); }
+}
+#mainMenuButton:active:not(:disabled),
+#windowControls button:active:not(:disabled),
+.pill-btn:active:not(:disabled),
+.img-tab:active:not(:disabled), .img-tool:active:not(:disabled),
+.img-ghost:active:not(:disabled), .img-export:active:not(:disabled),
+.img-recipe:active:not(:disabled),
+.pdf-btn:active:not(:disabled), .pdf-tool:active:not(:disabled),
+.wx-search button:active:not(:disabled) {
+  transform: scale(0.97);
+  transition-duration: 80ms;
+}
+@media (prefers-reduced-motion: reduce) {
+  #mainMenuButton:hover:not(:disabled), #mainMenuButton:active:not(:disabled),
+  #windowControls button:hover:not(:disabled), #windowControls button:active:not(:disabled),
+  .pill-btn:hover:not(:disabled), .pill-btn:active:not(:disabled),
+  .img-tab:hover:not(:disabled), .img-tab:active:not(:disabled),
+  .img-tool:hover:not(:disabled), .img-tool:active:not(:disabled),
+  .img-ghost:hover:not(:disabled), .img-ghost:active:not(:disabled),
+  .img-export:hover:not(:disabled), .img-export:active:not(:disabled),
+  .img-recipe:hover:not(:disabled), .img-recipe:active:not(:disabled),
+  .pdf-btn:hover:not(:disabled), .pdf-btn:active:not(:disabled),
+  .pdf-tool:hover:not(:disabled), .pdf-tool:active:not(:disabled),
+  .wx-search button:hover:not(:disabled), .wx-search button:active:not(:disabled) {
+    transform: none;
+  }
 }
