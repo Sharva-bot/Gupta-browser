@@ -84,6 +84,18 @@ Page reading: `get_page_text`, `inspect_element`, `query_dom`,
 `get_accessibility_tree`, `get_performance`, `get_console_logs`,
 `get_network_log`, `screenshot`, `assert_text`.
 
+Theme/design inspection: `get_theme` (color-scheme preference, meta
+theme-color, `:root`/body colors and fonts, and the CSS custom properties
+`--*` the page defines), `get_color_palette` (most-used foreground/background
+colors sampled from visible elements, with counts), and `get_fonts`
+(Font Loading API list plus families actually used, with counts, and
+body/heading/code font stacks). `inspect_element` also returns the element's
+ancestor path, expanded computed styles (font family/weight, line height,
+opacity, background image, …), and the CSS custom properties in scope for
+that element resolved to their computed values. `query_dom` matches now
+include link `href`, `aria-label`, and visibility; the accessibility tree
+includes headings (with `level`), links, and `checked` state.
+
 Page driving: `click`, `type_text`, `fill_form`, `scroll`, `wait_for_selector`,
 `evaluate_js` (devtools-style expression; top-level `await` is supported).
 

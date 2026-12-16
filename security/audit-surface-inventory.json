@@ -416,7 +416,7 @@
     },
     {
       "file": "src/main/mcp-server.js",
-      "sha256": "f49e029c889ffed6340ce0bd949bd1cbfdc7e58f797cb08e82bd1fdc2cd02ab1",
+      "sha256": "73c55dac9a623502b00f46ad53ea596f84acf38ee26c52bc49b5ffa1ba791dc7",
       "literalChannels": [],
       "role": "privileged implementation or service"
     },

@@ -41,10 +41,40 @@ const TOOLS = [
   { name: 'get_performance', description: 'Return navigation timing and page metrics.', inputSchema: { type: 'object', properties: { tabId: { type: 'string' } } } },
   { name: 'open_devtools', description: 'Open Chromium DevTools for a tab.', inputSchema: { type: 'object', properties: { tabId: { type: 'string' } } } },
   { name: 'close_devtools', description: 'Close DevTools for a tab.', inputSchema: { type: 'object', properties: { tabId: { type: 'string' } } } },
+  { name: 'get_theme', description: 'Audit a page theme: color-scheme preference, meta theme-color, root/body colors and fonts, and CSS custom properties (--*) defined on :root and body.', inputSchema: { type: 'object', properties: { tabId: { type: 'string' } } } },
+  { name: 'get_color_palette', description: 'Return the most-used foreground and background colors on a page (sampled from up to 600 visible elements, with counts).', inputSchema: { type: 'object', properties: { limit: { type: 'number' }, tabId: { type: 'string' } } } },
+  { name: 'get_fonts', description: 'Return fonts loaded via the Font Loading API plus the font families actually used on the page (with counts) and body/heading/code font stacks.', inputSchema: { type: 'object', properties: { tabId: { type: 'string' } } } },
 ];
 
 // Clients must not send arguments the tool never declared.
 for (const tool of TOOLS) tool.inputSchema.additionalProperties = false;
+
+// Page-side sampler shared by the theme tools: walks visible elements with a
+// TreeWalker (bounded) and counts computed foreground/background colors and
+// first font families. Keep it free of backticks and ${} — it is interpolated
+// into larger template-literal scripts below.
+const COLLECT_USED_STYLES = `
+  function collectUsedStyles(limit) {
+    const fg = {}, bg = {}, fonts = {};
+    const bump = (map, key) => { if (key) map[key] = (map[key] || 0) + 1; };
+    const top = (map, n) => Object.entries(map)
+      .map(([value, count]) => ({ value, count }))
+      .sort((a, b) => b.count - a.count)
+      .slice(0, n);
+    let seen = 0;
+    const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_ELEMENT);
+    let node;
+    while ((node = walker.nextNode()) && seen < limit) {
+      seen += 1;
+      const cs = getComputedStyle(node);
+      if (cs.display === 'none' || cs.visibility === 'hidden') continue;
+      if (cs.color && cs.color !== 'transparent') bump(fg, cs.color);
+      if (cs.backgroundColor && cs.backgroundColor !== 'transparent' && cs.backgroundColor !== 'rgba(0, 0, 0, 0)') bump(bg, cs.backgroundColor);
+      const fam = (cs.fontFamily || '').split(',')[0].replace(/["']/g, '').trim();
+      if (fam) bump(fonts, fam);
+    }
+    return { foreground: top(fg, 40), background: top(bg, 40), fonts: top(fonts, 40) };
+  }`;
 
 function safeString(value, max = 200) {
   return JSON.stringify(String(value ?? '').slice(0, max));
@@ -186,8 +216,47 @@ function createMcpService(deps) {
           text: String(el.innerText || el.textContent || '').slice(0, 2000),
           html: el.outerHTML.slice(0, 6000),
           rect: { x: rect.x, y: rect.y, width: rect.width, height: rect.height },
+          path: (() => {
+            const parts = [];
+            let node = el;
+            while (node && parts.length < 6) {
+              parts.unshift(node.tagName.toLowerCase() + (node.id ? '#' + String(node.id).slice(0, 40) : ''));
+              node = node.parentElement;
+            }
+            return parts.join(' > ');
+          })(),
           styles: { display: style.display, visibility: style.visibility, color: style.color,
-            background: style.backgroundColor, fontSize: style.fontSize, width: style.width, height: style.height },
+            background: style.backgroundColor, fontSize: style.fontSize, width: style.width, height: style.height,
+            fontFamily: style.fontFamily, fontWeight: style.fontWeight, lineHeight: style.lineHeight,
+            letterSpacing: style.letterSpacing, textAlign: style.textAlign, opacity: style.opacity,
+            backgroundImage: String(style.backgroundImage || '').slice(0, 200), borderRadius: style.borderRadius },
+          // CSS custom properties in scope for this element (declared on
+          // :root, body, or the element itself), resolved to their computed
+          // values — the theme tokens actually driving this element.
+          cssVariables: (() => {
+            const names = new Set();
+            const grab = (cs) => {
+              if (!cs) return;
+              for (let i = 0; i < cs.length; i += 1) {
+                const name = cs[i];
+                if (name.startsWith('--')) names.add(name);
+              }
+            };
+            grab(getComputedStyle(document.documentElement));
+            grab(document.body ? getComputedStyle(document.body) : null);
+            if (el.style) {
+              for (let i = 0; i < el.style.length; i += 1) {
+                const name = el.style[i];
+                if (name.startsWith('--')) names.add(name);
+              }
+            }
+            const out = {};
+            for (const name of [...names].slice(0, 50)) {
+              const value = style.getPropertyValue(name).trim();
+              if (value) out[name] = value.slice(0, 120);
+            }
+            return out;
+          })(),
           attributes: attrs,
         };
       })()`);
@@ -198,22 +267,35 @@ function createMcpService(deps) {
       const limit = safeNumber(params.limit, 50, 1, 200);
       if (!selector) return errorResult('selector is required.');
       const matches = await deps.runInTab(tabId, `(() => [...document.querySelectorAll(${safeString(selector, 200)})]
-        .slice(0, ${limit}).map((el, index) => ({
-          index,
-          tag: el.tagName.toLowerCase(),
-          id: String(el.id || '').slice(0, 100),
-          className: String(el.className || '').slice(0, 200),
-          text: String(el.innerText || el.textContent || '').trim().slice(0, 200),
-        })))()`);
+        .slice(0, ${limit}).map((el, index) => {
+          const rect = el.getBoundingClientRect();
+          const cs = getComputedStyle(el);
+          return {
+            index,
+            tag: el.tagName.toLowerCase(),
+            id: String(el.id || '').slice(0, 100),
+            className: String(el.className || '').slice(0, 200),
+            text: String(el.innerText || el.textContent || '').trim().slice(0, 200),
+            href: el.href ? String(el.href).slice(0, 200) : null,
+            ariaLabel: el.getAttribute('aria-label') ? String(el.getAttribute('aria-label')).slice(0, 120) : null,
+            visible: cs.display !== 'none' && cs.visibility !== 'hidden' && rect.width > 0 && rect.height > 0,
+          };
+        }))()`);
       return jsonResult({ count: Array.isArray(matches) ? matches.length : 0, matches: matches ?? [] });
     }
     if (name === 'get_accessibility_tree') {
       const limit = safeNumber(params.limit, 150, 1, 400);
-      const nodes = await deps.runInTab(tabId, `(() => [...document.querySelectorAll('a,button,input,select,textarea,[role],[aria-label],[alt],[title]')]
+      const nodes = await deps.runInTab(tabId, `(() => [...document.querySelectorAll('a,button,input,select,textarea,[role],[aria-label],[alt],[title],h1,h2,h3,h4,h5,h6')]
         .slice(0, ${limit}).map((el) => ({
           tag: el.tagName.toLowerCase(),
-          role: el.getAttribute('role') || (el.tagName === 'A' ? 'link' : el.tagName === 'BUTTON' ? 'button' : 'control'),
+          role: el.getAttribute('role') || (el.tagName === 'A' ? 'link' : el.tagName === 'BUTTON' ? 'button'
+            : /^H[1-6]$/.test(el.tagName) ? 'heading' : 'control'),
+          level: /^H[1-6]$/.test(el.tagName) ? Number(el.tagName.charAt(1)) : null,
           label: el.getAttribute('aria-label') || el.getAttribute('alt') || el.getAttribute('title') || String(el.innerText || el.value || '').trim().slice(0, 120),
+          href: el.href ? String(el.href).slice(0, 200) : null,
+          checked: typeof el.checked === 'boolean' ? el.checked
+            : (el.getAttribute('aria-checked') === 'true' ? true
+              : (el.getAttribute('aria-checked') === 'false' ? false : null)),
           disabled: el.disabled === true,
         })))()`);
       return jsonResult({ count: Array.isArray(nodes) ? nodes.length : 0, nodes: nodes ?? [] });
@@ -290,6 +372,82 @@ function createMcpService(deps) {
     if (name === 'close_devtools') {
       deps.closeDevTools?.(tabId);
       return jsonResult({ closed: true, tabId });
+    }
+    if (name === 'get_theme') {
+      const theme = await deps.runInTab(tabId, `(() => {
+        const rootStyle = getComputedStyle(document.documentElement);
+        const bodyStyle = document.body ? getComputedStyle(document.body) : null;
+        const vars = {};
+        const collect = (cs) => {
+          if (!cs) return;
+          for (let i = 0; i < cs.length; i += 1) {
+            const name = cs[i];
+            if (name.startsWith('--')) vars[name] = cs.getPropertyValue(name).trim().slice(0, 120);
+          }
+        };
+        collect(rootStyle);
+        collect(bodyStyle);
+        const names = Object.keys(vars).sort();
+        const limited = {};
+        for (const name of names.slice(0, 120)) limited[name] = vars[name];
+        const meta = document.querySelector('meta[name="theme-color"]');
+        return {
+          url: location.href,
+          title: document.title.slice(0, 200),
+          colorScheme: {
+            prefersDark: matchMedia('(prefers-color-scheme: dark)').matches,
+            prefersLight: matchMedia('(prefers-color-scheme: light)').matches,
+            declared: rootStyle.colorScheme || null,
+          },
+          themeColorMeta: meta ? String(meta.getAttribute('content') || '').slice(0, 80) : null,
+          root: { color: rootStyle.color, backgroundColor: rootStyle.backgroundColor, fontFamily: rootStyle.fontFamily, fontSize: rootStyle.fontSize },
+          body: bodyStyle ? { color: bodyStyle.color, backgroundColor: bodyStyle.backgroundColor, fontFamily: bodyStyle.fontFamily, fontSize: bodyStyle.fontSize } : null,
+          cssVariables: limited,
+          cssVariableCount: names.length,
+        };
+      })()`);
+      return jsonResult(theme ?? {});
+    }
+    if (name === 'get_color_palette') {
+      const limit = safeNumber(params.limit, 15, 1, 40);
+      const palette = await deps.runInTab(tabId, `(() => {
+        ${COLLECT_USED_STYLES}
+        const used = collectUsedStyles(600);
+        return {
+          foreground: used.foreground.slice(0, ${limit}),
+          background: used.background.slice(0, ${limit}),
+        };
+      })()`);
+      return jsonResult(palette ?? { foreground: [], background: [] });
+    }
+    if (name === 'get_fonts') {
+      const fonts = await deps.runInTab(tabId, `(() => {
+        ${COLLECT_USED_STYLES}
+        const used = collectUsedStyles(600);
+        let loaded = [];
+        try {
+          loaded = [...document.fonts].map((f) => ({
+            family: String(f.family || '').replace(/["']/g, ''),
+            style: f.style,
+            weight: String(f.weight),
+            status: f.status,
+          })).slice(0, 100);
+        } catch (e) { loaded = []; }
+        const stackOf = (selector) => {
+          const el = document.querySelector(selector);
+          return el ? getComputedStyle(el).fontFamily : null;
+        };
+        return {
+          loaded,
+          used: used.fonts,
+          stacks: {
+            body: stackOf('body'),
+            heading: stackOf('h1') || stackOf('h2') || stackOf('h3'),
+            code: stackOf('code') || stackOf('pre'),
+          },
+        };
+      })()`);
+      return jsonResult(fonts ?? { loaded: [], used: [] });
     }
     return errorResult(`Unknown tool: ${String(name).slice(0, 80)}`);
   }
@@ -505,6 +663,7 @@ function createMcpService(deps) {
       'After connecting, list the available tools and use them to test the current website:',
       'list_tabs, get_active_tab, navigate, screenshot, click, type_text, scroll,',
       'inspect_element, query_dom, get_accessibility_tree, evaluate_js,',
+      'get_theme, get_color_palette, get_fonts (theme/design inspection),',
       'get_console_logs, get_network_log, get_performance, open_devtools.',
       '',
       'Do not send the token to any remote service.',

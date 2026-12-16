@@ -10,6 +10,7 @@ const {
 
 const deps = {
   version: '9.9.9',
+  lastScript: '',
   listTabs: () => [],
   activeTabId: () => null,
   getTab: () => null,
@@ -17,7 +18,13 @@ const deps = {
   createTab: () => 'tab-new',
   closeTab: () => false,
   navigateTab: () => null,
-  runInTab: async () => null,
+  runInTab: async (id, script) => {
+    deps.lastScript = script;
+    if (script.includes('used.foreground.slice')) return { foreground: [], background: [] };
+    if (script.includes('document.fonts')) return { loaded: [], used: [], stacks: {} };
+    if (script.includes('collectUsedStyles')) return { foreground: [], background: [], fonts: [] };
+    return null;
+  },
   captureTab: async () => null,
 };
 
@@ -58,7 +65,7 @@ test('MCP tool surface covers browsing and full-control actions', () => {
   }
   for (const name of ['get_console_logs', 'get_network_log', 'inspect_element', 'query_dom',
     'get_accessibility_tree', 'evaluate_js', 'wait_for_selector', 'assert_text', 'fill_form',
-    'get_performance', 'open_devtools', 'close_devtools']) {
+    'get_performance', 'open_devtools', 'close_devtools', 'get_theme', 'get_color_palette', 'get_fonts']) {
     assert.ok(names.includes(name), name);
   }
   assert.equal(MAX_CLIENTS, 10);
@@ -159,6 +166,35 @@ test('MCP HTTP lifecycle: auth, initialize gating, notifications, tools, session
   assert.equal(noUrl.result.isError, true);
   const badUrl = (await post(rpc('tools/call', { name: 'navigate', arguments: { url: 'file:///etc/passwd' } }), session)).json;
   assert.equal(badUrl.result.isError, true);
+
+  // Theme inspection tools: each builds a valid page script and answers
+  // (the stub page returns null/empty samples, which must not error).
+  const vm = require('node:vm');
+  const themeCall = (name, args = {}) => post(rpc('tools/call', { name, arguments: args }), session);
+  for (const name of ['get_theme', 'get_color_palette', 'get_fonts']) {
+    const res = await themeCall(name);
+    assert.equal(res.status, 200, name);
+    assert.notEqual(res.json.result.isError, true, name);
+    assert.doesNotThrow(() => new vm.Script(deps.lastScript), `${name} page script must parse`);
+  }
+  const palette = (await themeCall('get_color_palette', { limit: 5 })).json;
+  assert.deepEqual(JSON.parse(palette.result.content[0].text), { foreground: [], background: [] });
+  assert.ok(deps.lastScript.includes('collectUsedStyles'), 'palette samples computed styles');
+
+  // inspect_element now carries theme context (in-scope CSS variables, path).
+  await themeCall('inspect_element', { selector: 'h1' });
+  assert.ok(deps.lastScript.includes('cssVariables'), 'inspect_element returns in-scope custom properties');
+  assert.ok(deps.lastScript.includes('getPropertyValue'), 'inspect_element resolves variable values');
+  assert.doesNotThrow(() => new vm.Script(deps.lastScript));
+
+  // query_dom and the accessibility tree carry the richer fields too.
+  await themeCall('query_dom', { selector: 'a' });
+  assert.ok(deps.lastScript.includes('visible') && deps.lastScript.includes('href'), 'query_dom adds href/visibility');
+  assert.doesNotThrow(() => new vm.Script(deps.lastScript));
+  await themeCall('get_accessibility_tree');
+  assert.ok(deps.lastScript.includes('level') && deps.lastScript.includes('checked'), 'a11y tree adds heading level / checked');
+  assert.ok(deps.lastScript.includes('h1,h2'), 'a11y tree includes headings');
+  assert.doesNotThrow(() => new vm.Script(deps.lastScript));
 
   // No GET stream is offered.
   const get = await request(url, { method: 'GET', headers: session });
