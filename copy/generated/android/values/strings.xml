@@ -102,6 +102,7 @@
     <string name="tab_new">New tab</string>
     <string name="tab_untitled">New Tab</string>
     <string name="tab_untitled_private">Private Tab</string>
+    <string name="tab_close">Close tab</string>
     <string name="tab_private_label">Private tab</string>
     <string name="glance_eyebrow">GLANCE</string>
     <string name="glance_promote">Make Glance the main page</string>
@@ -2104,8 +2105,10 @@ You can retry with “%2$s”, or reinstall from gupta.day.</string>
     <string name="settings_mcp_enabled_label">Enable MCP server</string>
     <string name="settings_mcp_enabled_hint">Starts a localhost endpoint for AI clients. Only clients with your key can connect.</string>
     <string name="settings_mcp_token_label">Your key (BYOK)</string>
-    <string name="settings_mcp_token_hint">Choose a secret of at least 16 characters and give it to your AI clients as a bearer token. It is stored only on this device.</string>
+    <string name="settings_mcp_token_hint">Choose a secret of at least 16 characters, or generate a strong one, and give it to your AI clients as a bearer token. It is stored only on this device and is never shown again after you leave this page.</string>
     <string name="settings_mcp_token_save">Save key</string>
+    <string name="settings_mcp_token_generate">Generate key</string>
+    <string name="settings_mcp_token_generated">New key saved on this device. Copy your setup prompt now — the key is not shown again.</string>
     <string name="settings_mcp_copy_prompt">Copy setup prompt</string>
     <string name="settings_mcp_prompt_copied">Setup prompt copied.</string>
     <string name="settings_mcp_clients">Connected AI clients</string>

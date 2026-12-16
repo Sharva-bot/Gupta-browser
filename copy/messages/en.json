@@ -391,6 +391,10 @@
     "message": "Private Tab",
     "note": "Fallback title of a private tab that has none yet."
   },
+  "tab.close": {
+    "message": "Close tab",
+    "note": "ARIA label for a tab's close button in the tab strip."
+  },
   "tab.privateLabel": {
     "message": "Private tab",
     "note": "Glance header label for a private tab that has no title yet."
@@ -7895,7 +7899,7 @@
     "source": ""
   },
   "settings.mcp.token.hint": {
-    "message": "Choose a secret of at least 16 characters and give it to your AI clients as a bearer token. It is stored only on this device.",
+    "message": "Choose a secret of at least 16 characters, or generate a strong one, and give it to your AI clients as a bearer token. It is stored only on this device and is never shown again after you leave this page.",
     "note": "Settings: hint for the BYOK MCP token.",
     "source": ""
   },
@@ -7903,6 +7907,14 @@
     "message": "Save key",
     "note": "Settings: button that saves the MCP key.",
     "source": ""
+  },
+  "settings.mcp.token.generate": {
+    "message": "Generate key",
+    "note": "Settings → Privacy & Security → Gupta MCP: button that generates a strong random key on this device."
+  },
+  "settings.mcp.token.generated": {
+    "message": "New key saved on this device. Copy your setup prompt now — the key is not shown again.",
+    "note": "Settings → Privacy & Security → Gupta MCP: status after a generated key was saved."
   },
   "settings.mcp.copyPrompt": {
     "message": "Copy setup prompt",

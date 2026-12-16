@@ -10,6 +10,7 @@
     "src/main/capture-preload-playout.js",
     "src/main/capture-preload.js",
     "src/main/chrome-compat-preload.js",
+    "src/main/color-picker-preload.js",
     "src/main/dark-websites-preload.js",
     "src/main/display-capture-helper-preload.js",
     "src/main/fill-status-preload.js",
@@ -146,6 +147,12 @@
       "role": "privileged implementation or service"
     },
     {
+      "file": "src/main/color-picker-preload.js",
+      "sha256": "b260089b0a466387473e925f74a23ca58faff8e80f9f2d89e1379e5c91b50860",
+      "literalChannels": [],
+      "role": "preload"
+    },
+    {
       "file": "src/main/credential-fill-controller.js",
       "sha256": "3fab86f88647bb6be4a04fd725f71095a25f6b43510b4997a9a9126f82092999",
       "literalChannels": [],
@@ -220,7 +227,7 @@
     },
     {
       "file": "src/main/main.js",
-      "sha256": "8b7641c401158f153067a665b7e3ef068123d72a8758717d84ac459d00ef0b13",
+      "sha256": "8f3144d70d100721bf6e4570da67ae87b6d0882a8e17c3543bda0f4c8e17a21a",
       "literalChannels": [
         "activate",
         "assistant:ask",
@@ -405,6 +412,12 @@
         "window:maximize",
         "window:minimize"
       ],
+      "role": "privileged implementation or service"
+    },
+    {
+      "file": "src/main/mcp-server.js",
+      "sha256": "f49e029c889ffed6340ce0bd949bd1cbfdc7e58f797cb08e82bd1fdc2cd02ab1",
+      "literalChannels": [],
       "role": "privileged implementation or service"
     },
     {
@@ -953,7 +966,7 @@
     },
     {
       "file": "src/main/tab-view.js",
-      "sha256": "1932d10cbbe4f81654723fde94d6aefce26e28e32a154c0da7c746c7b8b01889",
+      "sha256": "3b50f311394e2849f61dd374f1dccfeff1af2e1289039372c119776d52002519",
       "literalChannels": [
         "audio-state-changed",
         "before-input-event",

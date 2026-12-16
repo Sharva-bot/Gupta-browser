@@ -10677,6 +10677,7 @@ app.whenReady().then(bindWindowRuntime(primaryRuntime, async () => {
   if (!ownsInstanceLock) return;
   mainI18n.init();
   mcpService = createMcpService({
+    version: app.getVersion(),
     listTabs: () => serializeTabs().map(({ id, title, url }) => ({ id, title, url })),
     activeTabId: () => rt().activeTabId,
     getTab: (id) => {

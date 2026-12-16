@@ -4153,6 +4153,48 @@
         }
       }
     },
+    "tab.close": {
+      "comment": "ARIA label for a tab's close button in the tab strip.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Close tab"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tab schließen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cerrar pestaña"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fermer l’onglet"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chiudi scheda"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fechar guia"
+          }
+        }
+      }
+    },
     "tab.privateLabel": {
       "comment": "Glance header label for a private tab that has no title yet.",
       "extractionState": "manual",
@@ -85790,37 +85832,37 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Choose a secret of at least 16 characters and give it to your AI clients as a bearer token. It is stored only on this device."
+            "value": "Choose a secret of at least 16 characters, or generate a strong one, and give it to your AI clients as a bearer token. It is stored only on this device and is never shown again after you leave this page."
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Wählen Sie ein Geheimnis mit mindestens 16 Zeichen und geben Sie es Ihren KI-Clients als Bearer-Token. Es wird nur auf diesem Gerät gespeichert."
+            "value": "Wähle ein Geheimnis mit mindestens 16 Zeichen oder generiere eines und gib es deinen KI-Clients als Bearer-Token. Es wird nur auf diesem Gerät gespeichert und nach Verlassen dieser Seite nicht mehr angezeigt."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Elige un secreto de al menos 16 caracteres y dáselo a tus clientes de IA como token Bearer. Se guarda solo en este dispositivo."
+            "value": "Elige un secreto de al menos 16 caracteres, o genera uno seguro, y entrégaselo a tus clientes de IA como token bearer. Se almacena solo en este dispositivo y no se vuelve a mostrar al salir de esta página."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Choisissez un secret d'au moins 16 caractères et donnez-le à vos clients IA comme jeton Bearer. Il n'est stocké que sur cet appareil."
+            "value": "Choisissez un secret d’au moins 16 caractères, ou générez-en un fort, et donnez-le à vos clients IA comme jeton bearer. Il n’est stocké que sur cet appareil et ne sera plus affiché après avoir quitté cette page."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Scegli un segreto di almeno 16 caratteri e dagli ai client IA come token Bearer. È salvato solo su questo dispositivo."
+            "value": "Scegli un segreto di almeno 16 caratteri, o generane uno sicuro, e consegnalo ai tuoi client AI come token bearer. Viene salvato solo su questo dispositivo e non verrà più mostrato dopo aver lasciato questa pagina."
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Escolha um segredo de pelo menos 16 caracteres e dê-o aos seus clientes de IA como token Bearer. Ele fica apenas neste dispositivo."
+            "value": "Escolha um segredo de pelo menos 16 caracteres, ou gere um forte, e entregue-o aos seus clientes de IA como token bearer. Ele é armazenado apenas neste dispositivo e não será mais mostrado depois que você sair desta página."
           }
         }
       }
@@ -85863,6 +85905,90 @@
           "stringUnit": {
             "state": "translated",
             "value": "Salvar chave"
+          }
+        }
+      }
+    },
+    "settings.mcp.token.generate": {
+      "comment": "Settings → Privacy & Security → Gupta MCP: button that generates a strong random key on this device.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Generate key"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Schlüssel generieren"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Generar clave"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Générer une clé"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Genera chiave"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gerar chave"
+          }
+        }
+      }
+    },
+    "settings.mcp.token.generated": {
+      "comment": "Settings → Privacy & Security → Gupta MCP: status after a generated key was saved.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "New key saved on this device. Copy your setup prompt now — the key is not shown again."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Neuer Schlüssel auf diesem Gerät gespeichert. Kopiere jetzt deinen Einrichtungs-Prompt — der Schlüssel wird nicht erneut angezeigt."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nueva clave guardada en este dispositivo. Copia ahora tu prompt de configuración: la clave no se volverá a mostrar."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nouvelle clé enregistrée sur cet appareil. Copiez dès maintenant votre invite de configuration — la clé ne sera plus affichée."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nuova chiave salvata su questo dispositivo. Copia ora il prompt di configurazione: la chiave non verrà più mostrata."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nova chave salva neste dispositivo. Copie agora seu prompt de configuração — a chave não será mais exibida."
           }
         }
       }
@@ -86510,31 +86636,31 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "<0>%1$@</0> wants to play sound through your speakers"
+            "value": "<0>%1$@</0> möchte Ton über deine Lautsprecher abspielen"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "<0>%1$@</0> wants to play sound through your speakers"
+            "value": "<0>%1$@</0> quiere reproducir sonido a través de tus altavoces"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "<0>%1$@</0> wants to play sound through your speakers"
+            "value": "<0>%1$@</0> veut émettre du son via vos haut-parleurs"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "<0>%1$@</0> wants to play sound through your speakers"
+            "value": "<0>%1$@</0> vuole riprodurre audio tramite i tuoi altoparlanti"
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "<0>%1$@</0> wants to play sound through your speakers"
+            "value": "<0>%1$@</0> quer reproduzir som pelos seus alto-falantes"
           }
         }
       }
@@ -86552,31 +86678,31 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "<0>%1$@</0> wants to open an application on this device"
+            "value": "<0>%1$@</0> möchte eine Anwendung auf diesem Gerät öffnen"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "<0>%1$@</0> wants to open an application on this device"
+            "value": "<0>%1$@</0> quiere abrir una aplicación en este dispositivo"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "<0>%1$@</0> wants to open an application on this device"
+            "value": "<0>%1$@</0> veut ouvrir une application sur cet appareil"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "<0>%1$@</0> wants to open an application on this device"
+            "value": "<0>%1$@</0> vuole aprire un’applicazione su questo dispositivo"
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "<0>%1$@</0> wants to open an application on this device"
+            "value": "<0>%1$@</0> quer abrir um aplicativo neste dispositivo"
           }
         }
       }
@@ -86594,31 +86720,31 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "You can change this later in Settings, under Site permissions."
+            "value": "Du kannst dies später in den Einstellungen unter Website-Berechtigungen ändern."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "You can change this later in Settings, under Site permissions."
+            "value": "Puedes cambiar esto más tarde en Ajustes, en Permisos de los sitios."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "You can change this later in Settings, under Site permissions."
+            "value": "Vous pouvez modifier cela plus tard dans Réglages, sous Autorisations des sites."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "You can change this later in Settings, under Site permissions."
+            "value": "Puoi modificare questa scelta in seguito in Impostazioni, sotto Autorizzazioni dei siti."
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "You can change this later in Settings, under Site permissions."
+            "value": "Você pode alterar isso depois em Configurações, em Permissões dos sites."
           }
         }
       }

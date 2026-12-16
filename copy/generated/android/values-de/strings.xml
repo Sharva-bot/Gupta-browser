@@ -102,6 +102,7 @@
     <string name="tab_new">Neuer Tab</string>
     <string name="tab_untitled">Neuer Tab</string>
     <string name="tab_untitled_private">Privater Tab</string>
+    <string name="tab_close">Tab schließen</string>
     <string name="tab_private_label">Privater Tab</string>
     <string name="glance_eyebrow">GLANCE</string>
     <string name="glance_promote">Glance zur Hauptseite machen</string>
@@ -2104,8 +2105,10 @@ Versuche es erneut mit „%2$s“ oder installiere Gupta neu von gupta.day.</str
     <string name="settings_mcp_enabled_label">MCP-Server aktivieren</string>
     <string name="settings_mcp_enabled_hint">Startet einen lokalen Endpunkt für KI-Clients. Nur Clients mit Ihrem Schlüssel können sich verbinden.</string>
     <string name="settings_mcp_token_label">Ihr Schlüssel (BYOK)</string>
-    <string name="settings_mcp_token_hint">Wählen Sie ein Geheimnis mit mindestens 16 Zeichen und geben Sie es Ihren KI-Clients als Bearer-Token. Es wird nur auf diesem Gerät gespeichert.</string>
+    <string name="settings_mcp_token_hint">Wähle ein Geheimnis mit mindestens 16 Zeichen oder generiere eines und gib es deinen KI-Clients als Bearer-Token. Es wird nur auf diesem Gerät gespeichert und nach Verlassen dieser Seite nicht mehr angezeigt.</string>
     <string name="settings_mcp_token_save">Schlüssel speichern</string>
+    <string name="settings_mcp_token_generate">Schlüssel generieren</string>
+    <string name="settings_mcp_token_generated">Neuer Schlüssel auf diesem Gerät gespeichert. Kopiere jetzt deinen Einrichtungs-Prompt — der Schlüssel wird nicht erneut angezeigt.</string>
     <string name="settings_mcp_copy_prompt">Setup-Anweisung kopieren</string>
     <string name="settings_mcp_prompt_copied">Setup-Anweisung kopiert.</string>
     <string name="settings_mcp_clients">Verbundene KI-Clients</string>
@@ -2121,7 +2124,7 @@ Versuche es erneut mit „%2$s“ oder installiere Gupta neu von gupta.day.</str
     <string name="qr_canvas_label">QR-Code für diese Seite</string>
     <string name="qr_copy">Link kopieren</string>
     <string name="qr_copied">Kopiert</string>
-    <string name="permission_prompt_speaker">&lt;0&gt;%1$s&lt;/0&gt; wants to play sound through your speakers</string>
-    <string name="permission_prompt_open_external">&lt;0&gt;%1$s&lt;/0&gt; wants to open an application on this device</string>
-    <string name="permission_window_note">You can change this later in Settings, under Site permissions.</string>
+    <string name="permission_prompt_speaker">&lt;0&gt;%1$s&lt;/0&gt; möchte Ton über deine Lautsprecher abspielen</string>
+    <string name="permission_prompt_open_external">&lt;0&gt;%1$s&lt;/0&gt; möchte eine Anwendung auf diesem Gerät öffnen</string>
+    <string name="permission_window_note">Du kannst dies später in den Einstellungen unter Website-Berechtigungen ändern.</string>
 </resources>

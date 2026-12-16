@@ -380,6 +380,10 @@
     "message": "Aba privada",
     "source": "sha256:176df5ebc787cf547d35204ac2c469b19c7554613c5ae0ac1ab5f56d87e839cb"
   },
+  "tab.close": {
+    "message": "Fechar guia",
+    "source": "sha256:55294b6d0be5b1db439b41d24aee659b3d4e534ae985a1bef5bc0369bd0b3e7d"
+  },
   "tab.privateLabel": {
     "message": "Aba privada",
     "source": "sha256:326c3c3c82150c829bded6df1cd2a31d3bf49ed4aead548e373dc32543075ac0"
@@ -7696,14 +7700,22 @@
     "source": "sha256:b1881b16f98cd65566bc3429e283b20c4c558697ec316027407fd7bf0b125a39"
   },
   "settings.mcp.token.hint": {
-    "message": "Escolha um segredo de pelo menos 16 caracteres e dê-o aos seus clientes de IA como token Bearer. Ele fica apenas neste dispositivo.",
+    "message": "Escolha um segredo de pelo menos 16 caracteres, ou gere um forte, e entregue-o aos seus clientes de IA como token bearer. Ele é armazenado apenas neste dispositivo e não será mais mostrado depois que você sair desta página.",
     "note": "Settings: hint for the BYOK MCP token.",
-    "source": "sha256:01a45580d15c5ba419b91d2b53e887601dc771713eb419e5fc63ba2b61c1a906"
+    "source": "sha256:8dd99af36f40917d3d2e1d03b2e6986b2cb69a3d0a199c70704f481823b20eff"
   },
   "settings.mcp.token.save": {
     "message": "Salvar chave",
     "note": "Settings: button that saves the MCP key.",
     "source": "sha256:3aba05936590a5f227003e7c67716d2c73370305afe94c06002461f96c5e7cf0"
+  },
+  "settings.mcp.token.generate": {
+    "message": "Gerar chave",
+    "source": "sha256:95d3715d888dac32b55aa7939593f4f40551cbcc3c18faa7fa2cc9705bb8ffa6"
+  },
+  "settings.mcp.token.generated": {
+    "message": "Nova chave salva neste dispositivo. Copie agora seu prompt de configuração — a chave não será mais exibida.",
+    "source": "sha256:71719bf8453d1d5696b09da838a1b42d839f95ad51422ad8bad25131ceaf6373"
   },
   "settings.mcp.copyPrompt": {
     "message": "Copiar instruções de configuração",
@@ -7775,17 +7787,17 @@
     "source": "sha256:0f2458321bb72a8a49ddd22ff47432012550584473d156552b15579b17f812fd"
   },
   "permission.prompt.speaker": {
-    "message": "<0>{host}</0> wants to play sound through your speakers",
+    "message": "<0>{host}</0> quer reproduzir som pelos seus alto-falantes",
     "note": "Permission prompt; <0>{host}</0> is the requesting site host.",
     "source": "sha256:c1b5c9f50b3d8943e16f9b1cf32d90a21f30e4889cde0c1c10efc54bc25f82fb"
   },
   "permission.prompt.openExternal": {
-    "message": "<0>{host}</0> wants to open an application on this device",
+    "message": "<0>{host}</0> quer abrir um aplicativo neste dispositivo",
     "note": "Permission prompt; <0>{host}</0> is the requesting site host.",
     "source": "sha256:d2bd280b1b45b096a17a18965d48a532656b8b34b975af37aac0f50863a0a4b3"
   },
   "permission.window.note": {
-    "message": "You can change this later in Settings, under Site permissions.",
+    "message": "Você pode alterar isso depois em Configurações, em Permissões dos sites.",
     "note": "Note shown under the permission request card.",
     "source": "sha256:e5450851dd1f534bd72a41e143c619b40fc5e28842ab5b28c2932f6f9226412f"
   }

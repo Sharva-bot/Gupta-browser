@@ -1,16 +1,20 @@
 'use strict';
 
-// Built-in MCP bridge (main process). A localhost-only JSON-RPC/HTTP server
-// lets MCP-capable AI clients control this browser. Every request needs the
-// user-supplied BYOK bearer token; no request reaches a remote service.
+// Gupta MCP bridge (main process). A localhost-only Streamable HTTP MCP
+// server lets MCP-capable AI clients control this browser. Off by default:
+// the user enables it in Settings and supplies (or generates) a BYOK bearer
+// token. Every request needs that token, a loopback Host header, and a
+// session that completed the MCP initialize handshake. No request reaches a
+// remote service. See docs/gupta-mcp.md.
 
 const http = require('node:http');
-const { randomUUID } = require('node:crypto');
+const { randomUUID, timingSafeEqual } = require('node:crypto');
 
 const DEFAULT_PORT = 4317;
 const PORT_TRIES = 10;
 const MAX_CLIENTS = 10;
 const MAX_BODY_BYTES = 1024 * 1024;
+const MIN_TOKEN_LENGTH = 16;
 const PROTOCOL_VERSION = '2025-06-18';
 
 const TOOLS = [
@@ -38,6 +42,9 @@ const TOOLS = [
   { name: 'open_devtools', description: 'Open Chromium DevTools for a tab.', inputSchema: { type: 'object', properties: { tabId: { type: 'string' } } } },
   { name: 'close_devtools', description: 'Close DevTools for a tab.', inputSchema: { type: 'object', properties: { tabId: { type: 'string' } } } },
 ];
+
+// Clients must not send arguments the tool never declared.
+for (const tool of TOOLS) tool.inputSchema.additionalProperties = false;
 
 function safeString(value, max = 200) {
   return JSON.stringify(String(value ?? '').slice(0, max));
@@ -73,7 +80,11 @@ function createMcpService(deps) {
   let token = '';
   let enabled = false;
   const clients = new Map();
-  const streams = new Set();
+  // Sessions that completed `initialize`. Tools are refused for any other
+  // session (MCP lifecycle rule; error -32002), so a stolen header alone —
+  // without the handshake — buys nothing, and Disconnect all in Settings
+  // really disconnects: its sessions stop being initialized.
+  const initializedSessions = new Set();
 
   function clientList() {
     return [...clients.values()].map(({ id, name, version, connectedAt }) => ({ id, name, version, connectedAt }));
@@ -93,12 +104,6 @@ function createMcpService(deps) {
       notifyClients();
       return sessionId;
     }
-    const known = [...clients.values()].find((client) => client.name === name && client.version === version);
-    if (known) {
-      clients.set(sessionId, known);
-      notifyClients();
-      return sessionId;
-    }
     if (clients.size >= MAX_CLIENTS) return null;
     const id = randomUUID();
     clients.set(sessionId, { id, name, version, connectedAt: Date.now() });
@@ -115,6 +120,9 @@ function createMcpService(deps) {
       return jsonResult(await deps.runInTab(tabId, 'document.body ? document.body.innerText.slice(0, 20000) : ""'));
     }
     if (name === 'navigate' || name === 'new_tab') {
+      const hasUrl = typeof params.url === 'string' && params.url.trim() !== '';
+      if (name === 'navigate' && !hasUrl) return errorResult('url is required.');
+      if (!hasUrl) return jsonResult({ tabId: deps.createTab(), url: null });
       const url = safeUrl(params.url);
       if (!url) return errorResult('Only http(s) URLs are allowed.');
       const id = name === 'new_tab' ? deps.createTab(url) : deps.navigateTab(tabId, url);
@@ -213,8 +221,13 @@ function createMcpService(deps) {
     if (name === 'evaluate_js') {
       const expression = String(params.expression || '').slice(0, 8000);
       if (!expression.trim()) return errorResult('expression is required.');
-      const result = await deps.runInTab(tabId, `Promise.resolve((${expression}))`);
-      return jsonResult({ ok: true, value: result ?? null });
+      // Async wrapper so a top-level `await` in the expression works:
+      // `(await fetch(...).then(r => r.text()))` is valid inside an async
+      // arrow, but not as the bare script Promise.resolve((await …)) was.
+      const result = await deps.runInTab(tabId, `(async () => { return (${expression}); })()`);
+      const payload = JSON.stringify({ ok: true, value: result ?? null });
+      const text = payload.length > 100000 ? `${payload.slice(0, 100000)}…(truncated)` : payload;
+      return { content: [{ type: 'text', text }] };
     }
     if (name === 'wait_for_selector') {
       const selector = String(params.selector || '').slice(0, 200);
@@ -290,15 +303,21 @@ function createMcpService(deps) {
       if (!registered) {
         return { jsonrpc: '2.0', id, error: { code: -32000, message: 'Maximum of 10 AI clients reached.' } };
       }
+      initializedSessions.add(sessionId);
       return {
         jsonrpc: '2.0',
         id,
         result: {
           protocolVersion: PROTOCOL_VERSION,
           capabilities: { tools: { listChanged: false } },
-          serverInfo: { name: 'gupta-browser', version: '1.34.0' },
+          serverInfo: { name: 'gupta-browser', version: String(deps.version || '1.34.0') },
         },
       };
+    }
+    if (method === 'tools/list' || method === 'tools/call') {
+      if (!initializedSessions.has(sessionId)) {
+        return { jsonrpc: '2.0', id, error: { code: -32002, message: 'Server not initialized. Send initialize first.' } };
+      }
     }
     if (method === 'tools/list') return { jsonrpc: '2.0', id, result: { tools: TOOLS } };
     if (method === 'tools/call') {
@@ -313,11 +332,28 @@ function createMcpService(deps) {
   }
 
   function authorized(req) {
-    if (!token || token.length < 16) return false;
-    return req.headers.authorization === `Bearer ${token}`;
+    if (!token || token.length < MIN_TOKEN_LENGTH) return false;
+    const header = req.headers.authorization;
+    if (typeof header !== 'string') return false;
+    const expected = Buffer.from(`Bearer ${token}`);
+    const actual = Buffer.from(header);
+    return actual.length === expected.length && timingSafeEqual(actual, expected);
+  }
+
+  // DNS-rebinding guard: this server is reached by IP literal, so a request
+  // whose Host is any other name came from a redirected browser page, not
+  // from a local MCP client. (The bearer token is the real credential; this
+  // keeps web pages from even probing the endpoint.)
+  function hostAllowed(req) {
+    return /^(127\.0\.0\.1|localhost|\[::1\])(:\d+)?$/i.test(String(req.headers.host || ''));
   }
 
   async function onRequest(req, res) {
+    if (!hostAllowed(req)) {
+      res.writeHead(403);
+      res.end('Forbidden host');
+      return;
+    }
     if (!authorized(req)) {
       res.writeHead(401, { 'WWW-Authenticate': 'Bearer' });
       res.end('Unauthorized');
@@ -330,24 +366,21 @@ function createMcpService(deps) {
       return;
     }
     if (req.method === 'GET') {
-      res.writeHead(200, {
-        'Content-Type': 'text/event-stream',
-        'Cache-Control': 'no-cache',
-        Connection: 'keep-alive',
-      });
-      streams.add(res);
-      const keepAlive = setInterval(() => {
-        if (!res.writableEnded) res.write(': keep-alive\n\n');
-      }, 15000);
-      req.on('close', () => {
-        clearInterval(keepAlive);
-        streams.delete(res);
-      });
+      // This server sends no server-initiated stream, so a GET SSE stream is
+      // not offered — clients must use POST (Streamable HTTP allows 405).
+      res.writeHead(405, { Allow: 'POST, DELETE' });
+      res.end('Method Not Allowed');
       return;
     }
     if (req.method === 'DELETE') {
       const sessionId = String(req.headers['mcp-session-id'] || '');
-      if (sessionId && clients.delete(sessionId)) notifyClients();
+      if (!sessionId || !clients.delete(sessionId)) {
+        res.writeHead(404);
+        res.end();
+        return;
+      }
+      initializedSessions.delete(sessionId);
+      notifyClients();
       res.writeHead(204);
       res.end();
       return;
@@ -376,39 +409,69 @@ function createMcpService(deps) {
       res.end(JSON.stringify({ jsonrpc: '2.0', id: null, error: { code: -32700, message: 'Parse error.' } }));
       return;
     }
+    if (!message || typeof message !== 'object' || Array.isArray(message) || typeof message.method !== 'string') {
+      res.writeHead(400, { 'Content-Type': 'application/json' });
+      res.end(JSON.stringify({ jsonrpc: '2.0', id: null, error: { code: -32600, message: 'Invalid Request.' } }));
+      return;
+    }
     const sessionId = String(req.headers['mcp-session-id'] || randomUUID());
     const response = await handleMessage(message, sessionId);
+    if (!response) {
+      // Notification (e.g. notifications/initialized): accepted, no body.
+      res.writeHead(202, { 'Mcp-Session-Id': sessionId });
+      res.end();
+      return;
+    }
     res.writeHead(200, {
       'Content-Type': 'application/json',
       'Mcp-Session-Id': sessionId,
     });
-    res.end(response ? JSON.stringify(response) : '');
+    res.end(JSON.stringify(response));
   }
 
   function stop() {
+    initializedSessions.clear();
+    let closed = Promise.resolve();
     if (server) {
-      for (const stream of streams) stream.end();
-      streams.clear();
-      server.close();
+      const closing = server;
       server = null;
       port = 0;
+      // Close idle keep-alive sockets (MCP clients pool them) and let any
+      // in-flight request finish. The returned promise resolves once the
+      // listener is fully closed; dispose() hands it to callers (tests, app
+      // quit) so process exit cannot race libuv handle teardown — exiting
+      // with a close still pending aborts on Windows.
+      closing.closeIdleConnections?.();
+      closed = new Promise((resolve) => closing.close(() => resolve()));
     }
     clients.clear();
     notifyClients();
+    return closed;
   }
 
   function apply(settings) {
     const nextEnabled = settings?.mcpEnabled === true;
     const nextToken = typeof settings?.mcpToken === 'string' ? settings.mcpToken : '';
+    const tokenChanged = nextToken !== '' && nextToken !== token;
     if (nextToken) token = nextToken;
-    const ready = nextEnabled && token.length >= 16;
+    const ready = nextEnabled && token.length >= MIN_TOKEN_LENGTH;
     if (!ready) {
       if (server) stop();
       enabled = false;
       return status();
     }
     enabled = true;
-    if (server) return status();
+    if (server) {
+      // Rotating the key while running disconnects every session: the old
+      // bearer stops working immediately, and its initialized sessions must
+      // not carry over to the new credential.
+      if (tokenChanged) {
+        initializedSessions.clear();
+        clients.clear();
+        notifyClients();
+      }
+      return status();
+    }
     const start = (attempt) => {
       const candidate = DEFAULT_PORT + attempt;
       const candidateServer = http.createServer((req, res) => {
@@ -454,7 +517,7 @@ function createMcpService(deps) {
       running: !!server,
       url: server ? `http://127.0.0.1:${port}/mcp` : '',
       port,
-      tokenSet: token.length >= 16,
+      tokenSet: token.length >= MIN_TOKEN_LENGTH,
       maxClients: MAX_CLIENTS,
       clients: clientList(),
       setupPrompt: setupPrompt(),
@@ -463,14 +526,15 @@ function createMcpService(deps) {
 
   function revokeClients() {
     clients.clear();
+    initializedSessions.clear();
     notifyClients();
   }
 
   function dispose() {
-    stop();
+    return stop();
   }
 
   return { apply, status, revokeClients, dispose };
 }
 
-module.exports = { createMcpService, MAX_CLIENTS, TOOLS };
+module.exports = { createMcpService, DEFAULT_PORT, MAX_CLIENTS, MIN_TOKEN_LENGTH, PROTOCOL_VERSION, TOOLS };

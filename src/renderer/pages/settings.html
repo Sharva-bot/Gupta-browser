@@ -746,11 +746,12 @@
             <div class="setting">
               <div class="label">
                 <span id="mcpTokenLabel" data-i18n="settings.mcp.token.label">Your key (BYOK)</span>
-                <span class="hint" data-i18n="settings.mcp.token.hint">Choose a secret of at least 16 characters and give it to your AI clients as a bearer token. It is stored only on this device.</span>
+                <span class="hint" data-i18n="settings.mcp.token.hint">Choose a secret of at least 16 characters, or generate a strong one, and give it to your AI clients as a bearer token. It is stored only on this device and is never shown again after you leave this page.</span>
               </div>
               <div class="toolbar-row">
                 <input id="mcpToken" type="password" minlength="16" maxlength="512" autocomplete="off" spellcheck="false" aria-labelledby="mcpTokenLabel" />
                 <button id="mcpTokenSave" type="button" data-i18n="settings.mcp.token.save">Save key</button>
+                <button id="mcpTokenGenerate" type="button" data-i18n="settings.mcp.token.generate">Generate key</button>
               </div>
             </div>
             <p class="section-hint"><span id="mcpStatus" role="status"></span></p>

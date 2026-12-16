@@ -105,6 +105,7 @@
     <string name="tab_new">Nuova scheda</string>
     <string name="tab_untitled">Nuova scheda</string>
     <string name="tab_untitled_private">Scheda privata</string>
+    <string name="tab_close">Chiudi scheda</string>
     <string name="tab_private_label">Scheda privata</string>
     <string name="glance_eyebrow">GLANCE</string>
     <string name="glance_promote">Rendi Glance la pagina principale</string>
@@ -2172,8 +2173,10 @@ Puoi riprovare con «%2$s» o reinstallare Gupta da gupta.day.</string>
     <string name="settings_mcp_enabled_label">Attiva server MCP</string>
     <string name="settings_mcp_enabled_hint">Avvia un endpoint locale per i client IA. Solo i client con la tua chiave possono connettersi.</string>
     <string name="settings_mcp_token_label">La tua chiave (BYOK)</string>
-    <string name="settings_mcp_token_hint">Scegli un segreto di almeno 16 caratteri e dagli ai client IA come token Bearer. È salvato solo su questo dispositivo.</string>
+    <string name="settings_mcp_token_hint">Scegli un segreto di almeno 16 caratteri, o generane uno sicuro, e consegnalo ai tuoi client AI come token bearer. Viene salvato solo su questo dispositivo e non verrà più mostrato dopo aver lasciato questa pagina.</string>
     <string name="settings_mcp_token_save">Salva chiave</string>
+    <string name="settings_mcp_token_generate">Genera chiave</string>
+    <string name="settings_mcp_token_generated">Nuova chiave salvata su questo dispositivo. Copia ora il prompt di configurazione: la chiave non verrà più mostrata.</string>
     <string name="settings_mcp_copy_prompt">Copia le istruzioni di configurazione</string>
     <string name="settings_mcp_prompt_copied">Istruzioni copiate.</string>
     <string name="settings_mcp_clients">Client IA connessi</string>
@@ -2189,7 +2192,7 @@ Puoi riprovare con «%2$s» o reinstallare Gupta da gupta.day.</string>
     <string name="qr_canvas_label">Codice QR di questa pagina</string>
     <string name="qr_copy">Copia link</string>
     <string name="qr_copied">Copiato</string>
-    <string name="permission_prompt_speaker">&lt;0&gt;%1$s&lt;/0&gt; wants to play sound through your speakers</string>
-    <string name="permission_prompt_open_external">&lt;0&gt;%1$s&lt;/0&gt; wants to open an application on this device</string>
-    <string name="permission_window_note">You can change this later in Settings, under Site permissions.</string>
+    <string name="permission_prompt_speaker">&lt;0&gt;%1$s&lt;/0&gt; vuole riprodurre audio tramite i tuoi altoparlanti</string>
+    <string name="permission_prompt_open_external">&lt;0&gt;%1$s&lt;/0&gt; vuole aprire un’applicazione su questo dispositivo</string>
+    <string name="permission_window_note">Puoi modificare questa scelta in seguito in Impostazioni, sotto Autorizzazioni dei siti.</string>
 </resources>

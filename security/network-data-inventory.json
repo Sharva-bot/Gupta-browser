@@ -179,6 +179,17 @@
       "data": ["email address", "request/confirmation time", "opaque confirmation and unsubscribe material", "edge address for short-lived rate limiting"],
       "retentionByBlanc": "pending request up to 24 hours; honeypot quarantine up to 30 days; confirmed record until one-click unsubscribe or deletion",
       "code": ["site/src/components/NewsletterForm.astro", "cloudflare/newsletter-worker/src/index.js"]
+    },
+    {
+      "id": "gupta-mcp-local-server",
+      "surface": "desktop",
+      "trigger": "user enables Gupta MCP in Settings and a local MCP client connects",
+      "default": "off",
+      "recipient": "the local MCP client the user chose (127.0.0.1 only, bearer-key authenticated)",
+      "data": ["titles and URLs of open tabs", "visible page text and DOM inspection results the client requests", "screenshots of requested tabs", "console and network logs for requested tabs"],
+      "retentionByBlanc": "console and network logs in memory only (last 200 per tab); the bearer key lives in local settings, is device-local, and is never synced",
+      "code": ["src/main/mcp-server.js", "src/main/main.js", "src/main/pages.js"],
+      "channels": ["pages:mcp:status", "pages:mcp:revoke"]
     }
   ]
 }

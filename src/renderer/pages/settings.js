@@ -29,6 +29,7 @@
   if (mcpToggle) {
     const tokenInput = document.getElementById('mcpToken');
     const tokenSave = document.getElementById('mcpTokenSave');
+    const tokenGenerate = document.getElementById('mcpTokenGenerate');
     const statusEl = document.getElementById('mcpStatus');
     const clientsEl = document.getElementById('mcpClients');
     const revokeBtn = document.getElementById('mcpRevoke');
@@ -40,6 +41,9 @@
     let sitePrompt = '';
     let clientSignature = null;
     let mcpSetupPrompt = '';
+    // The toggle must reflect the saved setting when Settings opens; the
+    // change listener below only fires on user input.
+    mcpToggle.checked = settings.mcpEnabled === true;
 
     async function refreshMcp() {
       const status = await window.bowserPages.settings.mcpStatus?.();
@@ -88,6 +92,17 @@
       await window.bowserPages.settings.set({ mcpToken: value });
       tokenInput.value = '';
       refreshMcp();
+    });
+    tokenGenerate?.addEventListener('click', async () => {
+      // 32 random bytes as hex (64 chars): comfortably over the 16-char
+      // minimum, generated on-device, saved through the same settings path
+      // as a typed key, and never echoed back to the renderer.
+      const bytes = new Uint8Array(32);
+      crypto.getRandomValues(bytes);
+      const value = [...bytes].map((b) => b.toString(16).padStart(2, '0')).join('');
+      await window.bowserPages.settings.set({ mcpToken: value });
+      await refreshMcp();
+      statusEl.textContent = t('settings.mcp.token.generated');
     });
     revokeBtn.addEventListener('click', async () => {
       await window.bowserPages.settings.mcpRevoke();

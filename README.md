@@ -109,6 +109,16 @@ release. Details in [TERMS.md](TERMS.md),
 [TRADEMARKS.md](TRADEMARKS.md), [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md),
 and [ASSET-LICENSE.md](ASSET-LICENSE.md).
 
+## Gupta MCP (optional)
+
+Gupta ships an off-by-default, localhost-only MCP server so an MCP-capable AI
+client can inspect and drive your open pages (tabs, clicks, typing, form
+fills, JavaScript evaluation, screenshots, console/network logs). It starts
+only when you enable it in Settings → Privacy & Security → Gupta MCP and set
+a bearer key (generate one there); without the key, no client can connect.
+Full setup, client config, tools, and security model:
+[docs/gupta-mcp.md](docs/gupta-mcp.md).
+
 Published macOS releases are signed and notarized, and published Windows
 releases carry timestamped Authenticode signatures. The release process signs
 the complete checksum manifest with Sigstore, while Windows and Linux CI

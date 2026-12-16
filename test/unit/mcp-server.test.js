@@ -1,18 +1,55 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const { createMcpService, MAX_CLIENTS, TOOLS } = require('../../src/main/mcp-server');
+const http = require('node:http');
+const {
+  createMcpService,
+  MAX_CLIENTS,
+  MIN_TOKEN_LENGTH,
+  TOOLS,
+} = require('../../src/main/mcp-server');
 
 const deps = {
+  version: '9.9.9',
   listTabs: () => [],
   activeTabId: () => null,
   getTab: () => null,
   activateTab: () => false,
-  createTab: () => null,
+  createTab: () => 'tab-new',
   closeTab: () => false,
   navigateTab: () => null,
   runInTab: async () => null,
   captureTab: async () => null,
 };
+
+// Deliberately not global fetch: its pooled keep-alive agent leaves closing
+// libuv handles behind, and `node --test --force-exit` then aborts on
+// Windows (UV_HANDLE_CLOSING assertion). agent:false + Connection: close
+// leaves nothing pooled on either side.
+function request(url, { method = 'POST', headers = {}, body } = {}) {
+  return new Promise((resolve, reject) => {
+    const target = new URL(url);
+    const req = http.request({
+      hostname: target.hostname,
+      port: target.port,
+      path: target.pathname,
+      method,
+      agent: false,
+      headers: { 'Content-Type': 'application/json', Accept: 'application/json, text/event-stream', Connection: 'close', ...headers },
+    }, (res) => {
+      const chunks = [];
+      res.on('data', (chunk) => chunks.push(chunk));
+      res.on('end', () => {
+        const text = Buffer.concat(chunks).toString('utf8');
+        let json = null;
+        try { json = text ? JSON.parse(text) : null; } catch { /* plain-text bodies (401/405) */ }
+        resolve({ status: res.statusCode, headers: res.headers, text, json });
+      });
+    });
+    req.on('error', reject);
+    if (body !== undefined) req.write(typeof body === 'string' ? body : JSON.stringify(body));
+    req.end();
+  });
+}
 
 test('MCP tool surface covers browsing and full-control actions', () => {
   const names = TOOLS.map((tool) => tool.name);
@@ -25,9 +62,15 @@ test('MCP tool surface covers browsing and full-control actions', () => {
     assert.ok(names.includes(name), name);
   }
   assert.equal(MAX_CLIENTS, 10);
+  assert.equal(MIN_TOKEN_LENGTH, 16);
+  for (const tool of TOOLS) {
+    assert.equal(tool.inputSchema.additionalProperties, false, `${tool.name} must reject undeclared arguments`);
+  }
+  const newTab = TOOLS.find((tool) => tool.name === 'new_tab');
+  assert.deepEqual(newTab.inputSchema.required ?? [], [], 'new_tab url is optional');
 });
 
-test('MCP server stays stopped until a long enough BYOK key is set', () => {
+test('MCP server stays stopped until a long enough BYOK key is set', async () => {
   const service = createMcpService(deps);
   const initial = service.status();
   assert.equal(initial.running, false);
@@ -39,5 +82,128 @@ test('MCP server stays stopped until a long enough BYOK key is set', () => {
   assert.equal(disabled.running, false);
   assert.equal(disabled.tokenSet, true);
   assert.deepEqual(disabled.clients, []);
-  service.dispose();
+  await service.dispose();
+});
+
+async function waitForRunning(service) {
+  for (let attempt = 0; attempt < 200; attempt += 1) {
+    if (service.status().running) return service.status();
+    await new Promise((resolve) => setTimeout(resolve, 10));
+  }
+  throw new Error('MCP server did not start');
+}
+
+test('MCP HTTP lifecycle: auth, initialize gating, notifications, tools, session end', async (t) => {
+  const service = createMcpService(deps);
+  t.after(() => service.dispose());
+  service.apply({ mcpEnabled: true, mcpToken: 'test-token-at-least-16-chars' });
+  const { url } = await waitForRunning(service);
+  assert.match(url, /^http:\/\/127\.0\.0\.1:\d+\/mcp$/);
+
+  const auth = { Authorization: 'Bearer test-token-at-least-16-chars' };
+  const post = (body, headers = {}) => request(url, { headers, body });
+  const rpc = (method, params = {}) => ({ jsonrpc: '2.0', id: 1, method, params });
+
+  // Bad or missing credentials never reach the protocol layer.
+  assert.equal((await post(rpc('ping'))).status, 401);
+  assert.equal((await post(rpc('ping'), { Authorization: 'Bearer wrong-token-at-least-16' })).status, 401);
+
+  // Tools before initialize: refused with -32002 (MCP lifecycle rule).
+  const tooEarly = (await post(rpc('tools/list'), auth)).json;
+  assert.equal(tooEarly.error.code, -32002);
+
+  // Initialize registers the session and reports this build's version.
+  const initRes = await post(rpc('initialize', {
+    protocolVersion: '2025-06-18',
+    capabilities: {},
+    clientInfo: { name: 'unit-test', version: '1.0' },
+  }), auth);
+  assert.equal(initRes.status, 200);
+  const sessionId = initRes.headers['mcp-session-id'];
+  assert.ok(sessionId, 'initialize must return an Mcp-Session-Id');
+  assert.equal(initRes.json.result.serverInfo.name, 'gupta-browser');
+  assert.equal(initRes.json.result.serverInfo.version, '9.9.9');
+  assert.equal(service.status().clients.length, 1);
+  assert.equal(service.status().clients[0].name, 'unit-test');
+
+  const session = { ...auth, 'Mcp-Session-Id': sessionId };
+
+  // Notifications are accepted with 202 and no body.
+  const notif = await post({ jsonrpc: '2.0', method: 'notifications/initialized' }, session);
+  assert.equal(notif.status, 202);
+  assert.equal(notif.text, '');
+
+  // Batch/array JSON-RPC is an invalid request, not a crash.
+  const bad = await request(url, { headers: session, body: JSON.stringify([rpc('tools/list')]) });
+  assert.equal(bad.status, 400);
+  assert.equal(bad.json.error.code, -32600);
+
+  // Unparseable bodies are a JSON-RPC parse error.
+  const garbled = await request(url, { headers: session, body: '{nope' });
+  assert.equal(garbled.status, 400);
+  assert.equal(garbled.json.error.code, -32700);
+
+  // tools/list and tools/call work on the initialized session.
+  const list = (await post(rpc('tools/list'), session)).json;
+  assert.ok(list.result.tools.some((tool) => tool.name === 'list_tabs'));
+
+  const tabs = (await post(rpc('tools/call', { name: 'list_tabs', arguments: {} }), session)).json;
+  assert.equal(tabs.result.content[0].text, '[]');
+
+  // new_tab without a url opens a blank tab instead of erroring.
+  const created = (await post(rpc('tools/call', { name: 'new_tab', arguments: {} }), session)).json;
+  assert.deepEqual(JSON.parse(created.result.content[0].text), { tabId: 'tab-new', url: null });
+
+  // navigate still requires a valid http(s) url.
+  const noUrl = (await post(rpc('tools/call', { name: 'navigate', arguments: {} }), session)).json;
+  assert.equal(noUrl.result.isError, true);
+  const badUrl = (await post(rpc('tools/call', { name: 'navigate', arguments: { url: 'file:///etc/passwd' } }), session)).json;
+  assert.equal(badUrl.result.isError, true);
+
+  // No GET stream is offered.
+  const get = await request(url, { method: 'GET', headers: session });
+  assert.equal(get.status, 405);
+
+  // DELETE ends the session; later calls on it are refused again.
+  const del = await request(url, { method: 'DELETE', headers: session });
+  assert.equal(del.status, 204);
+  const afterDelete = (await post(rpc('tools/list'), session)).json;
+  assert.equal(afterDelete.error.code, -32002);
+  assert.deepEqual(service.status().clients, []);
+
+  // Disconnect-all also de-initializes: a fresh initialize is required.
+  service.revokeClients();
+  assert.deepEqual(service.status().clients, []);
+});
+
+test('rotating the token while running disconnects initialized sessions', async (t) => {
+  const service = createMcpService(deps);
+  t.after(() => service.dispose());
+  service.apply({ mcpEnabled: true, mcpToken: 'first-token-at-least-16-chars' });
+  const { url } = await waitForRunning(service);
+  const post = (body, headers = {}) => request(url, { headers, body });
+  const first = { Authorization: 'Bearer first-token-at-least-16-chars' };
+  const initRes = await post(
+    { jsonrpc: '2.0', id: 1, method: 'initialize', params: { clientInfo: { name: 'rotate-test', version: '1' } } },
+    first,
+  );
+  const sessionId = initRes.headers['mcp-session-id'];
+  assert.ok(sessionId);
+  assert.equal(service.status().clients.length, 1);
+
+  service.apply({ mcpEnabled: true, mcpToken: 'second-token-at-least-16-chars' });
+  assert.deepEqual(service.status().clients, [], 'token rotation drops connected clients');
+
+  const oldAuth = await post({ jsonrpc: '2.0', id: 2, method: 'ping' }, { ...first, 'Mcp-Session-Id': sessionId });
+  assert.equal(oldAuth.status, 401, 'old token stops working immediately');
+  const newAuth = await post(
+    { jsonrpc: '2.0', id: 3, method: 'ping' },
+    { Authorization: 'Bearer second-token-at-least-16-chars', 'Mcp-Session-Id': sessionId },
+  );
+  assert.equal(newAuth.status, 200);
+  const tools = (await post(
+    { jsonrpc: '2.0', id: 4, method: 'tools/list' },
+    { Authorization: 'Bearer second-token-at-least-16-chars', 'Mcp-Session-Id': sessionId },
+  )).json;
+  assert.equal(tools.error.code, -32002, 'old session must re-initialize');
 });

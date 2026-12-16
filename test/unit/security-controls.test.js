@@ -41,6 +41,7 @@ test('network/data inventory is complete enough to act as a release drift guard'
   assert.ok(localImport.channels.includes('pages:tab-import:suggest-source-groups'));
   assert.ok(!localImport.channels.includes('pages:tab-import:select-folder'));
   assert.equal(inventory.flows.find((flow) => flow.id === 'onepassword-login-fill')?.default, 'off');
+  assert.equal(inventory.flows.find((flow) => flow.id === 'gupta-mcp-local-server')?.default, 'off');
   assert.match(
     inventory.flows.find((flow) => flow.id === 'search-suggestions')?.default ?? '',
     /presented on/

@@ -1,7 +1,8 @@
 'use strict';
 
-// Privacy & Security reads as five titled cards instead of one card with five
-// sub-sections (spec 2026-09-26 §5.5). Every id settings.js reads survives.
+// Privacy & Security reads as titled cards instead of one card with
+// sub-sections (spec 2026-09-26 §5.5; the Gupta MCP card joined later).
+// Every id settings.js reads survives.
 const assert = require('node:assert/strict');
 const { withoutInterfaceKeys } = require('../support/without-interface-keys');
 const fs = require('node:fs');
@@ -11,10 +12,10 @@ const test = require('node:test');
 const html = withoutInterfaceKeys(fs.readFileSync(path.join(__dirname, '../../src/renderer/pages/settings.html'), 'utf8'));
 const privacy = html.match(/<section class="settings-group" id="group-privacy">([\s\S]*?)<\/section>/)[1];
 
-test('Privacy & Security is five titled cards, in order', () => {
+test('Privacy & Security is six titled cards, in order', () => {
   const titles = [...privacy.matchAll(/<h3 class="card-title">([^<]+)<\/h3>/g)].map((m) => m[1]);
-  assert.deepEqual(titles, ['Blocking', 'Calls and connections', '1Password', 'Site permissions', 'Usage and data']);
-  assert.equal((privacy.match(/class="settings-card(?: [^"]+)?"/g) || []).length, 5);
+  assert.deepEqual(titles, ['Blocking', 'Calls and connections', '1Password', 'Gupta MCP', 'Site permissions', 'Usage and data']);
+  assert.equal((privacy.match(/class="settings-card(?: [^"]+)?"/g) || []).length, 6);
   assert.doesNotMatch(privacy, /class="group-subsection"/);
 });
 
@@ -22,7 +23,10 @@ test('every control id the page script uses is still present', () => {
   for (const id of ['adblockEnabled', 'exceptionInput', 'exceptionAdd', 'exceptionList', 'webrtcPolicy',
     'webrtcAudioBuffer', 'secureDns', 'secureDnsCustomRow', 'secureDnsTemplate', 'secureDnsError',
     'onePasswordSettings', 'onePasswordAppHint', 'onePasswordOpenApp', 'onePasswordEnabled',
-    'onePasswordAccount', 'onePasswordVerify', 'onePasswordVerifyState', 'permissionList', 'usagePing',
+    'onePasswordAccount', 'onePasswordVerify', 'onePasswordVerifyState',
+    'mcpSettings', 'mcpEnabled', 'mcpToken', 'mcpTokenSave', 'mcpTokenGenerate',
+    'mcpStatus', 'mcpCopyPrompt', 'mcpAnalyzeSite', 'mcpCopySitePrompt', 'siteAnalysisPrompt',
+    'siteAnalysisStatus', 'mcpRevoke', 'mcpClients', 'permissionList', 'usagePing',
     'resetInstallId', 'resetInstallIdStatus', 'clearBrowsingData', 'clearBrowsingDataStatus']) {
     assert.match(privacy, new RegExp(`id="${id}"`), id);
   }
