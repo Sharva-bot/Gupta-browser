@@ -42,7 +42,7 @@ test('tab layout and rail width default, validate, persist, and stay out of Prof
   t.after(() => fs.rmSync(userData, { recursive: true, force: true }));
 
   let settings = loadSettings(userData);
-  assert.deepEqual(settings.TAB_LAYOUTS, ['island', 'vertical', 'flyout', 'drawer', 'cards', 'horizontal']);
+  assert.deepEqual(settings.TAB_LAYOUTS, ['island', 'vertical', 'horizontal']);
   assert.deepEqual(settingsSchema.tabLayouts, settings.TAB_LAYOUTS);
   assert.equal(settingsSchema.internalDefaults.includes('tabLayout'), true);
   assert.equal(settingsSchema.internalDefaults.includes('verticalTabsWidth'), true);
@@ -50,7 +50,10 @@ test('tab layout and rail width default, validate, persist, and stay out of Prof
   assert.equal(settings.getSettings().verticalTabsWidth, 248);
   assert.equal(settings.getSettings().railAutoHide, false);
 
-  // Every layout is honored; only the picker marks the experimental ones Beta.
+  // Every supported layout is honored; retired floating layouts fall back to Island.
+  assert.equal(settings.setSettings({ tabLayout: 'flyout' }).tabLayout, 'island');
+  assert.equal(settings.setSettings({ tabLayout: 'drawer' }).tabLayout, 'island');
+  assert.equal(settings.setSettings({ tabLayout: 'cards' }).tabLayout, 'island');
   let current = settings.setSettings({ tabLayout: 'vertical', verticalTabsWidth: 319.6 });
   assert.equal(current.tabLayout, 'vertical');
   assert.equal(current.verticalTabsWidth, 320);
@@ -117,7 +120,7 @@ test('tab layout and rail width default, validate, persist, and stay out of Prof
   assert.equal(settings.getSettings().tabLayout, 'vertical');
 });
 
-test('settings page presents the two tab layouts as an Appearance choice', () => {
+test('settings page presents the three tab layouts as an Appearance choice', () => {
   const html = withoutInterfaceKeys(fs.readFileSync(
     path.join(__dirname, '../../src/renderer/pages/settings.html'),
     'utf8'
@@ -130,10 +133,11 @@ test('settings page presents the two tab layouts as an Appearance choice', () =>
   assert.match(html, /<span>Tab layout<\/span>/);
   assert.match(html, /<option value="island">Island<\/option>/);
   assert.match(html, /<option value="vertical">Vertical tabs<\/option>/);
+  assert.match(html, /<option value="horizontal">Horizontal tabs<\/option>/);
+  assert.doesNotMatch(html, /value="flyout"|value="drawer"|value="cards"/);
   assert.match(html, /search and commands always stay in the Island/);
   assert.doesNotMatch(html, /id="betaTabLayouts"/);
-  assert.match(renderer, /const BETA_TAB_LAYOUTS = new Set\(\['island', 'flyout', 'drawer', 'cards', 'horizontal'\]\)/);
-  assert.match(renderer, /markBetaTabLayoutOptions\(tabLayout\)/);
+  assert.doesNotMatch(renderer, /BETA_TAB_LAYOUTS|markBetaTabLayoutOptions/);
   assert.doesNotMatch(renderer, /tabLayout\.disabled/);
   assert.match(renderer, /settings\.set\(\{ tabLayout: tabLayout\.value \}\)/);
 });
@@ -224,9 +228,9 @@ test('vertical rail depth fade is inset, theme-aware, and cannot intercept page 
   assert.match(styles, /\.vertical-tabs-rail\s*\{[^}]*border-right: none;/s);
   assert.match(styles, /\.vertical-tabs-rail::after\s*\{[^}]*width: 20px;/s);
   assert.match(styles, /\.vertical-tabs-rail::after\s*\{[^}]*pointer-events: none;/s);
-  assert.match(styles, /rgba\(0, 0, 0, 0\.058\) 100%/);
-  assert.match(styles, /prefers-color-scheme: dark[\s\S]*rgba\(0, 0, 0, 0\.22\) 100%/);
-  assert.match(styles, /data-theme="private"[\s\S]*rgba\(0, 0, 0, 0\.28\) 100%/);
+  assert.match(styles, /rgba\(18, 16, 11, 0\.058\) 100%/);
+  assert.match(styles, /prefers-color-scheme: dark[\s\S]*rgba\(10, 8, 6, 0\.22\) 100%/);
+  assert.match(styles, /data-theme="private"[\s\S]*rgba\(10, 8, 6, 0\.28\) 100%/);
 });
 
 test('vertical rail exposes a constrained, accessible, persisted resize handle', () => {
@@ -291,7 +295,7 @@ test('vertical rail scrolls only measured-overflow titles on direct hover', () =
   assert.match(styles, /prefers-reduced-motion: reduce[\s\S]*\.vertical-tab-title\.scrolling \.vertical-tab-title-text[\s\S]*text-overflow: ellipsis;[\s\S]*transition: none;/);
 });
 
-test('auto-hide chip and rail reveal stay wired across strip, preload, main, and rail', () => {
+test('vertical rail auto-hides permanently: reveal wiring stays, chip is gone', () => {
   const html = fs.readFileSync(
     path.join(__dirname, '../../src/renderer/vertical-tabs.html'),
     'utf8'
@@ -304,53 +308,35 @@ test('auto-hide chip and rail reveal stay wired across strip, preload, main, and
     path.join(__dirname, '../../src/renderer/vertical-tabs.js'),
     'utf8'
   );
-  const preload = fs.readFileSync(
-    path.join(__dirname, '../../src/main/preload.js'),
-    'utf8'
-  );
   const main = fs.readFileSync(
     path.join(__dirname, '../../src/main/main.js'),
     'utf8'
   );
 
-  // The toggle is a rail-toolbar control, so it is reachable exactly while the
-  // rail is awake (hover/focus reveals a sleeping rail first).
-  assert.match(
-    html,
-    /class="vertical-tabs-toolbar"[\s\S]*id="railAutoHide"[\s\S]*aria-pressed="false"[\s\S]*data-i18n-title="rail\.autoHideHint"[\s\S]*data-i18n-aria-label="rail\.autoHide"/
-  );
+  // The manual Auto-hide chip is retired; hiding is now unconditional.
+  assert.doesNotMatch(html, /id="railAutoHide"/);
+  assert.doesNotMatch(renderer, /setRailAutoHide|renderAutoHideChip/);
   // Collapsed content leaves the tab order entirely rather than fading.
   assert.match(
     styles,
     /\.vertical-tabs-rail\[data-collapsed="true"\] \.vertical-tabs-list,[\s\S]*display: none;/
   );
-  assert.match(styles, /#railAutoHide\[aria-pressed="true"\][\s\S]*color: var\(--accent-user, var\(--accent\)\)/);
   assert.match(styles, /@media \(prefers-reduced-motion: reduce\) \{[\s\S]*\.vertical-tabs-rail,[\s\S]*transition: none;/);
   assert.match(renderer, /api\.setRailRevealed\(true\)/);
   assert.match(renderer, /api\.setRailRevealed\(false\)/);
-  assert.match(renderer, /api\.setRailAutoHide\(next\)/);
   assert.match(renderer, /rail\.dataset\.collapsed = collapsed \? 'true' : 'false'/);
-  assert.match(preload, /chrome:set-rail-revealed/);
-  assert.match(preload, /chrome:set-rail-auto-hide/);
-  assert.match(main, /chromeOn\('chrome:set-rail-revealed'/);
-  assert.match(main, /chromeHandle\('chrome:set-rail-auto-hide'/);
-  assert.match(main, /settings\.setSettings\(\{ railAutoHide: next \}\)/);
+  // Main forces the behavior regardless of the legacy setting.
+  assert.match(main, /function railAutoHideEnabled\(\) \{[\s\S]{0,400}return true;/);
 });
 
-test('layout picker keeps every layout reachable and marks non-Vertical as Beta', () => {
+test('layout picker offers only the three supported layouts', () => {
   const main = fs.readFileSync(
     path.join(__dirname, '../../src/main/main.js'),
     'utf8'
   );
 
-  // Regression guard: no layout is gated, and the picker labels every
-  // experimental surface Beta while leaving Vertical tabs unmarked.
-  assert.match(main, /const BETA_TAB_LAYOUTS = new Set\(\['island', 'flyout', 'drawer', 'cards', 'horizontal'\]\)/);
-  assert.match(main, /BETA_TAB_LAYOUTS\.has\(layout\) \? ` \(\$\{beta\}\)` : ''/);
+  assert.doesNotMatch(main, /BETA_TAB_LAYOUTS/);
+  assert.doesNotMatch(main, /['"](?:flyout|drawer|cards)['"]/);
+  assert.match(main, /island: 'menu\.layoutIsland',\s+vertical: 'menu\.layoutVertical',\s+horizontal: 'menu\.layoutHorizontal',/);
   assert.doesNotMatch(main, /if \(!settings\.getSettings\(\)\.betaTabLayouts\) next = 'island'/);
-  assert.doesNotMatch(main, /betaTabLayouts: true, tabLayout/);
-  assert.doesNotMatch(
-    main,
-    /function toggleTabLayout\(\) \{[\s\S]{0,320}if \(!settings\.getSettings\(\)\.betaTabLayouts\) return tabLayout;/
-  );
 });

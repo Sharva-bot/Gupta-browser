@@ -62,12 +62,16 @@ function normalizeAccentColor(value) {
 }
 
 const THEMES = ['system', 'light', 'dark'];
-const TAB_LAYOUTS = ['island', 'vertical', 'flyout', 'drawer', 'cards', 'horizontal'];
+const TAB_LAYOUTS = ['island', 'vertical', 'horizontal'];
 // Tab-chrome glass material: 'frosted' — the soft translucent blur material —
 // is the only choice. Device-local (deliberately not in SYNCED_KEYS). The
 // retired 'plain' and 'liquid' values no longer sanitize, so a profile still
 // storing either falls back to frosted glass.
 const CHROME_APPEARANCES = ['frosted'];
+// Header background behind the Island (Settings → General). 'default' keeps
+// the theme and site tint; 'white' and 'black' paint the strip; 'custom' shows
+// the image the user uploaded next to their profile. Device-local.
+const HEADER_BACKGROUNDS = ['default', 'white', 'black', 'custom'];
 // Slider ranges for Settings → Customize. Integer percentages (and a pixel
 // radius); a value outside its range clamps in, so a hand-edited settings.json
 // or a tampered sync blob can never push the chrome material out of bounds.
@@ -246,6 +250,11 @@ const DEFAULTS = {
   chromeOpacity: 100,
   chromeGlow: 100,
   chromeDensity: 100,
+  // Header background behind the Island; 'custom' pairs with the uploaded
+  // image file. headerBackgroundVersion changes when a new image is saved so
+  // the strip reloads it instead of the browser cache. Device-local.
+  headerBackground: 'default',
+  headerBackgroundVersion: 0,
   // Accent color for chrome highlights; '' follows the theme. Device-local.
   accentColor: '',
   // Browser interface typeface; 'default' keeps the shipped Inter stack.
@@ -466,6 +475,10 @@ function getSettings() {
   // Every tab layout is honored; the picker marks the experimental ones Beta.
   // betaTabLayouts stays stored for upgrade compatibility but no longer gates.
   if (!CHROME_APPEARANCES.includes(data.chromeAppearance)) data.chromeAppearance = DEFAULTS.chromeAppearance;
+  if (!HEADER_BACKGROUNDS.includes(data.headerBackground)) data.headerBackground = DEFAULTS.headerBackground;
+  if (!Number.isFinite(data.headerBackgroundVersion) || data.headerBackgroundVersion < 0) {
+    data.headerBackgroundVersion = DEFAULTS.headerBackgroundVersion;
+  }
   if (!CURSOR_STYLES.includes(data.cursorStyle)) data.cursorStyle = DEFAULTS.cursorStyle;
   for (const key of Object.keys(CHROME_CUSTOMIZATION_RANGES)) {
     const clamped = clampChromeCustomization(key, data[key]);
@@ -580,6 +593,12 @@ function sanitize(partial) {
   if (UI_FONTS.includes(partial.uiFont)) clean.uiFont = partial.uiFont;
   if (typeof partial.betaTabLayouts === 'boolean') clean.betaTabLayouts = partial.betaTabLayouts;
   if (CHROME_APPEARANCES.includes(partial.chromeAppearance)) clean.chromeAppearance = partial.chromeAppearance;
+  if (HEADER_BACKGROUNDS.includes(partial.headerBackground)) clean.headerBackground = partial.headerBackground;
+  if (Number.isFinite(partial.headerBackgroundVersion)
+      && partial.headerBackgroundVersion >= 0
+      && partial.headerBackgroundVersion <= Number.MAX_SAFE_INTEGER) {
+    clean.headerBackgroundVersion = Math.trunc(partial.headerBackgroundVersion);
+  }
   if (CURSOR_STYLES.includes(partial.cursorStyle)) clean.cursorStyle = partial.cursorStyle;
   for (const key of Object.keys(CHROME_CUSTOMIZATION_RANGES)) {
     const clamped = clampChromeCustomization(key, partial[key]);

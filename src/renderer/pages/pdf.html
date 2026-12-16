@@ -6,37 +6,61 @@
     <link rel="icon" type="image/png" href="icon-sunrise.png" />
     <script src="strings.js"></script>
     <script src="i18n.js"></script>
+    <script src="cursor.js"></script>
     <link rel="stylesheet" href="pages.css" />
     <link rel="stylesheet" href="pdf.css" />
     <title>PDF Annotator</title>
   </head>
   <body class="pdf-body">
     <header class="pdf-toolbar">
-      <div class="pdf-toolbar-row">
-        <button type="button" id="prevPage" class="pdf-btn" aria-label="Previous page">←</button>
-        <span id="pageLabel" class="pdf-page-label">Page 1 of 1</span>
-        <button type="button" id="nextPage" class="pdf-btn" aria-label="Next page">→</button>
-        <span class="pdf-divider"></span>
-        <button type="button" id="zoomOut" class="pdf-btn" aria-label="Zoom out">−</button>
-        <span id="zoomLabel" class="pdf-page-label">100%</span>
-        <button type="button" id="zoomIn" class="pdf-btn" aria-label="Zoom in">+</button>
+      <div class="pdf-toolbar-row" role="toolbar" aria-label="Page and view controls">
+        <div class="pdf-group" role="group" aria-label="Return">
+          <button type="button" id="pdfBack" class="pdf-btn" hidden title="Back to the page you were reading (Alt+←)">← Back to page</button>
+        </div>
+        <div class="pdf-group" role="group" aria-label="Page navigation">
+          <button type="button" id="prevPage" class="pdf-btn pdf-icon" aria-label="Previous page" title="Previous page (←)">←</button>
+          <label class="pdf-page-jump" for="pageInput">
+            <input type="number" id="pageInput" class="pdf-page-input" min="1" value="1" aria-label="Page number" />
+            <span class="pdf-page-total">of <span id="pageTotal">1</span></span>
+          </label>
+          <button type="button" id="nextPage" class="pdf-btn pdf-icon" aria-label="Next page" title="Next page (→)">→</button>
+        </div>
+        <div class="pdf-group" role="group" aria-label="Zoom and layout">
+          <button type="button" id="zoomOut" class="pdf-btn pdf-icon" aria-label="Zoom out" title="Zoom out (Ctrl/−)">−</button>
+          <button type="button" id="zoomLabel" class="pdf-btn pdf-zoom-label" aria-label="Reset zoom to 100%" title="Reset zoom (Ctrl+0)">100%</button>
+          <button type="button" id="zoomIn" class="pdf-btn pdf-icon" aria-label="Zoom in" title="Zoom in (Ctrl++)">+</button>
+          <button type="button" id="fitWidth" class="pdf-btn" title="Fit page to width">Fit width</button>
+          <button type="button" id="fitPage" class="pdf-btn" title="Fit whole page">Fit page</button>
+          <button type="button" id="rotateLeft" class="pdf-btn pdf-icon" aria-label="Rotate left" title="Rotate left">⟲</button>
+          <button type="button" id="rotateRight" class="pdf-btn pdf-icon" aria-label="Rotate right" title="Rotate right">⟳</button>
+        </div>
         <span class="pdf-spacer"></span>
+        <div class="pdf-group" role="group" aria-label="Document">
+          <span id="docName" class="pdf-doc-name"></span>
+          <button type="button" id="downloadPdf" class="pdf-btn" title="Save a copy of this PDF">Download</button>
+        </div>
         <span id="saveStatus" class="pdf-status" role="status" aria-live="polite"></span>
       </div>
-      <div class="pdf-toolbar-row">
-        <span class="pdf-tools-label">Annotate</span>
-        <button type="button" class="pdf-tool is-active" data-tool="select" aria-pressed="true">Select</button>
-        <button type="button" class="pdf-tool" data-tool="highlight" aria-pressed="false">Highlight</button>
-        <button type="button" class="pdf-tool" data-tool="underline" aria-pressed="false">Underline</button>
-        <button type="button" class="pdf-tool" data-tool="note" aria-pressed="false">Note</button>
-        <button type="button" class="pdf-tool" data-tool="draw" aria-pressed="false">Draw</button>
-        <span class="pdf-divider"></span>
-        <button type="button" class="pdf-color is-active" data-color="#eab308" aria-label="Yellow" title="Yellow"></button>
-        <button type="button" class="pdf-color" data-color="#22c55e" aria-label="Green" title="Green"></button>
-        <button type="button" class="pdf-color" data-color="#3b82f6" aria-label="Blue" title="Blue"></button>
-        <button type="button" class="pdf-color" data-color="#ef4444" aria-label="Red" title="Red"></button>
+      <div class="pdf-toolbar-row" role="toolbar" aria-label="Annotation tools">
+        <div class="pdf-group" role="group" aria-label="Drawing tools">
+          <span class="pdf-tools-label">Annotate</span>
+          <button type="button" class="pdf-tool is-active" data-tool="select" aria-pressed="true" title="Select text and annotations (V)">Select</button>
+          <button type="button" class="pdf-tool" data-tool="highlight" aria-pressed="false" title="Drag to highlight text (H)">Highlight</button>
+          <button type="button" class="pdf-tool" data-tool="underline" aria-pressed="false" title="Drag to underline text (U)">Underline</button>
+          <button type="button" class="pdf-tool" data-tool="note" aria-pressed="false" title="Place a note (N)">Note</button>
+          <button type="button" class="pdf-tool" data-tool="draw" aria-pressed="false" title="Draw freehand (D)">Draw</button>
+          <button type="button" class="pdf-tool" data-tool="text" aria-pressed="false" title="Place a text box (T)">Text</button>
+        </div>
+        <div class="pdf-group" role="group" aria-label="Annotation color">
+          <button type="button" class="pdf-color is-active" data-color="#eab308" aria-label="Yellow" title="Yellow"></button>
+          <button type="button" class="pdf-color" data-color="#22c55e" aria-label="Green" title="Green"></button>
+          <button type="button" class="pdf-color" data-color="#3b82f6" aria-label="Blue" title="Blue"></button>
+          <button type="button" class="pdf-color" data-color="#ef4444" aria-label="Red" title="Red"></button>
+        </div>
         <span class="pdf-spacer"></span>
-        <button type="button" id="clearAll" class="pdf-btn pdf-danger">Clear all</button>
+        <div class="pdf-group" role="group" aria-label="Clear annotations">
+          <button type="button" id="clearAll" class="pdf-btn pdf-danger">Clear all</button>
+        </div>
       </div>
     </header>
     <main class="pdf-workspace">
@@ -47,7 +71,7 @@
       </aside>
     </main>
     <footer class="pdf-footer">
-      Drag on a page to highlight, underline or draw. Notes and text boxes are placed with a click. Annotations are saved on this device.
+      Select to copy text. Drag to highlight, underline or draw; click to place a note or text box. Double-click a mark to edit it. Annotations stay on this device.
     </footer>
     <script type="module" src="pdf.js"></script>
   </body>

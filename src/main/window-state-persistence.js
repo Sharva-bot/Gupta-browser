@@ -6,6 +6,12 @@
 
 const WINDOW_STATE_NAME_PREFIX = 'blanc-window-';
 
+// A frameless window restored from a saved maximized state can come back as a
+// normal window sized to (or slightly beyond) the display's work area. Those
+// bounds overhang the Windows taskbar, so a window that is within this many
+// pixels of the work area is re-maximized instead of merely clamped.
+const WORK_AREA_MAXIMIZE_TOLERANCE = 24;
+
 function windowStateName(runtimeId) {
   const id = String(runtimeId ?? '');
   if (!/^[a-zA-Z0-9_-]{1,64}$/.test(id)) {
@@ -22,6 +28,39 @@ function windowStatePersistenceOptions(runtimeId) {
       displayMode: true,
     },
   };
+}
+
+/** Shrink and shift `bounds` until it lies inside `workArea`. Returns the
+ * adjusted rect, or null when the rect already fits (nothing to change) or the
+ * input is unusable. Kept pure so the restore policy is unit-tested without
+ * Electron or a real display. */
+function clampBoundsToWorkArea(bounds, workArea) {
+  if (!bounds || !workArea) return null;
+  if (workArea.width <= 0 || workArea.height <= 0) return null;
+  const width = Math.min(bounds.width, workArea.width);
+  const height = Math.min(bounds.height, workArea.height);
+  if (!(width > 0) || !(height > 0)) return null;
+  const x = Math.min(Math.max(bounds.x, workArea.x), workArea.x + workArea.width - width);
+  const y = Math.min(Math.max(bounds.y, workArea.y), workArea.y + workArea.height - height);
+  if (x === bounds.x && y === bounds.y && width === bounds.width && height === bounds.height) {
+    return null;
+  }
+  return { x, y, width, height };
+}
+
+/** Decide how a restored window's bounds should be corrected so it cannot cover
+ * the taskbar. Returns `{type: 'maximize'}` when the window nearly fills the
+ * work area, `{type: 'clamp', bounds}` when it only overhangs, or null when it
+ * already fits. */
+function restoredWindowAdjustment(bounds, workArea) {
+  if (!bounds || !workArea) return null;
+  if (workArea.width <= 0 || workArea.height <= 0) return null;
+  if (bounds.width >= workArea.width - WORK_AREA_MAXIMIZE_TOLERANCE
+    && bounds.height >= workArea.height - WORK_AREA_MAXIMIZE_TOLERANCE) {
+    return { type: 'maximize' };
+  }
+  const clamped = clampBoundsToWorkArea(bounds, workArea);
+  return clamped ? { type: 'clamp', bounds: clamped } : null;
 }
 
 /** What a user's close of one window does to Blanc's saved session, decided
@@ -58,6 +97,8 @@ function savesSessionEntry(runtime) {
 
 module.exports = {
   WINDOW_STATE_NAME_PREFIX,
+  clampBoundsToWorkArea,
+  restoredWindowAdjustment,
   savesSessionEntry,
   shouldClearPersistedWindowState,
   windowCloseSessionEffect,

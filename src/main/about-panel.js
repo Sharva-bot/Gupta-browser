@@ -1,8 +1,9 @@
 const path = require('node:path');
 
-const ABOUT_APPLICATION_NAME = 'Blanc';
-const ABOUT_WEBSITE = 'https://blanc.day';
-const ABOUT_COPYRIGHT = '© 2026 Bananify';
+const ABOUT_APPLICATION_NAME = 'Gupta';
+const ABOUT_WEBSITE = 'https://github.com/Sharva-bot/Gupta-browser';
+const ABOUT_COPYRIGHT = '© 2026 Sharva Gavalkar (Gupta modifications) · © 2026 Bananify Creative (original Blanc)';
+const ABOUT_AUTHORS = ['Sharva Gavalkar', 'Bananify Creative (original Blanc)'];
 
 // `t` is the interface translator; the name and copyright are fixed.
 function aboutPanelOptions({ app, iconPath, t } = {}) {
@@ -11,7 +12,7 @@ function aboutPanelOptions({ app, iconPath, t } = {}) {
     applicationVersion: app.getVersion(),
     copyright: ABOUT_COPYRIGHT,
     credits: t('about.credits'),
-    authors: ['Bananify'],
+    authors: ABOUT_AUTHORS,
     website: ABOUT_WEBSITE,
     iconPath: iconPath ?? path.join(__dirname, '../renderer/pages/icon-sunrise.png'),
   };
@@ -24,6 +25,7 @@ function showAboutPanel({ app, iconPath, t } = {}) {
 
 module.exports = {
   ABOUT_APPLICATION_NAME,
+  ABOUT_AUTHORS,
   ABOUT_COPYRIGHT,
   ABOUT_WEBSITE,
   aboutPanelOptions,

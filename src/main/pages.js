@@ -17,6 +17,7 @@ const weather = require('./weather');
 const qrCode = require('./qr-code');
 const pdfDocuments = require('./pdf-documents');
 const imageDocuments = require('./image-documents');
+const headerBackground = require('./header-background');
 const settings = require('./settings');
 const { runOnePasswordVerify } = require('./onepassword-verify-flow');
 const { createDefaultBrowserStatus } = require('./default-browser-status');
@@ -157,6 +158,25 @@ function setupPages(hooks = {}) {
           'content-length': String(image.data.length),
           'cache-control': 'no-store',
         },
+      });
+    }
+    // The Settings sheet previews the uploaded header background. The chrome
+    // strip loads the same file through gupta-chrome, but that scheme is only
+    // handled on the chrome session, so internal pages need this gupta route.
+    if (host === 'header-background') {
+      const file = headerBackground.resolve(app.getPath('userData'));
+      if (!file) return new Response('Not found', { status: 404 });
+      const ext = path.extname(file.path).slice(1).toLowerCase();
+      const mime = {
+        gif: 'image/gif',
+        png: 'image/png',
+        jpg: 'image/jpeg',
+        jpeg: 'image/jpeg',
+        webp: 'image/webp',
+        bmp: 'image/bmp',
+      }[ext] ?? 'application/octet-stream';
+      return new Response(fs.readFileSync(file.path), {
+        headers: { 'content-type': mime, 'cache-control': 'no-store' },
       });
     }
     // `gupta://bookmarks/` serves the page itself; any deeper path is a
@@ -492,6 +512,24 @@ function setupPages(hooks = {}) {
   // it, so pages:settings:set drops it like any unknown key.
   handle('pages:settings:language', 'settings', (code, restart) =>
     hooks.i18n?.changeUiLanguage(code, { restart }) ?? false);
+  handle('pages:header-background:pick', 'settings', async () => {
+    const parent = hooks.getMainWindow?.();
+    const picked = await dialog.showOpenDialog(parent ?? undefined, {
+      title: t('settings.general.headerBackground.pickTitle'),
+      filters: [{
+        name: t('settings.general.headerBackground.filter'),
+        extensions: ['gif', 'png', 'jpg', 'jpeg', 'webp', 'bmp'],
+      }],
+      properties: ['openFile'],
+    });
+    if (picked.canceled || !picked.filePaths.length) return { cancelled: true };
+    const saved = headerBackground.save(app.getPath('userData'), picked.filePaths[0]);
+    if (!saved.ok) return { error: saved.error || 'unreadable' };
+    // Custom image implies the custom header background; the version busts the
+    // strip's cache so the new file shows without a relaunch.
+    settings.setSettings({ headerBackground: 'custom', headerBackgroundVersion: Date.now() });
+    return { ok: true, settings: clientSettings() };
+  });
   handle('pages:settings:trust-receipt', 'settings', async () => {
     const current = settings.getSettings();
     const blocker = JSON.parse(fs.readFileSync(path.join(app.getAppPath(), 'adblock/sources/pinned.json'), 'utf8'));

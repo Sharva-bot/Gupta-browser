@@ -30,6 +30,7 @@ const state = {
   history: [],
   index: -1,
   crop: null,
+  cropBar: null,
   drawing: false,
   preset: '',
   comparing: false,
@@ -124,6 +125,7 @@ function syncSizeInputs() {
 }
 
 function replaceCanvas(width, height, draw) {
+  clearCrop();
   const temp = document.createElement('canvas');
   temp.width = width;
   temp.height = height;
@@ -149,7 +151,7 @@ function showImage(bitmap) {
 function clearCrop() {
   state.crop = null;
   document.querySelector('.img-crop')?.remove();
-  byId('applyCrop').disabled = true;
+  if (state.cropBar) state.cropBar.hidden = true;
 }
 
 function setTool(tool) {
@@ -190,19 +192,17 @@ function wireOverlay(wrap) {
   overlay.addEventListener('pointerdown', (event) => {
     const point = pointerPoint(event);
     if (state.tool === 'text') {
-      const answer = window.prompt('Text to draw', '');
-      if (answer) {
-        ctx.save();
-        ctx.fillStyle = byId('inkColor').value;
-        ctx.font = `${Math.max(12, Math.round(canvas.width / 40))}px sans-serif`;
-        ctx.fillText(answer.slice(0, 200), point.x, point.y);
-        ctx.restore();
-        snapshot();
-        setStatus('Text added');
-      }
+      beginTextAt(point, wrap);
+      event.preventDefault();
       return;
     }
     if (state.tool === 'select') return;
+    if (state.tool === 'crop') {
+      cropBox = null;
+      state.crop = null;
+      document.querySelector('.img-crop')?.remove();
+      if (state.cropBar) state.cropBar.hidden = true;
+    }
     start = point;
     overlay.setPointerCapture(event.pointerId);
     if (state.tool === 'draw') {
@@ -256,12 +256,74 @@ function wireOverlay(wrap) {
       setStatus('Stroke added');
     } else if (state.tool === 'crop' && cropBox?.w > 4 && cropBox?.h > 4) {
       state.crop = cropBox;
-      byId('applyCrop').disabled = false;
+      if (state.cropBar) state.cropBar.hidden = false;
     }
     start = null;
   };
   overlay.addEventListener('pointerup', finish);
   overlay.addEventListener('pointercancel', finish);
+}
+
+/** Inline text entry, drawn at the click point. Electron disables
+ *  window.prompt(), so the text tool gets its own anchored field. */
+function beginTextAt(point, wrap) {
+  document.querySelector('.img-text-entry')?.remove();
+  const input = document.createElement('input');
+  input.type = 'text';
+  input.className = 'img-text-entry';
+  input.maxLength = 200;
+  input.placeholder = 'Type, then Enter';
+  input.style.left = `${point.displayX}px`;
+  input.style.top = `${point.displayY}px`;
+  wrap.append(input);
+  input.focus();
+  let settled = false;
+  const commit = (applyIt) => {
+    if (settled) return;
+    settled = true;
+    const value = input.value.trim();
+    input.remove();
+    if (!applyIt || !value) return;
+    ctx.save();
+    ctx.fillStyle = byId('inkColor').value;
+    ctx.font = `600 ${Math.max(12, Math.round(canvas.width / 40))}px system-ui, sans-serif`;
+    ctx.textBaseline = 'top';
+    ctx.fillText(value, point.x, point.y);
+    ctx.restore();
+    snapshot();
+    setStatus('Text added');
+  };
+  input.addEventListener('keydown', (event) => {
+    if (event.key === 'Enter') {
+      event.preventDefault();
+      commit(true);
+    } else if (event.key === 'Escape') {
+      event.preventDefault();
+      commit(false);
+    }
+  });
+  input.addEventListener('blur', () => commit(true));
+}
+
+/** The floating Apply/Cancel bar for an active crop selection. Rebuilt with
+ *  the canvas wrap so it survives every stage re-render. */
+function ensureCropBar(wrap) {
+  const bar = document.createElement('div');
+  bar.className = 'img-crop-actions';
+  bar.hidden = true;
+  const apply = document.createElement('button');
+  apply.type = 'button';
+  apply.className = 'img-export';
+  apply.textContent = 'Apply crop';
+  apply.addEventListener('click', applyCrop);
+  const cancel = document.createElement('button');
+  cancel.type = 'button';
+  cancel.className = 'img-ghost';
+  cancel.textContent = 'Cancel';
+  cancel.addEventListener('click', clearCrop);
+  bar.append(apply, cancel);
+  wrap.append(bar);
+  state.cropBar = bar;
 }
 
 function renderCanvas() {
@@ -272,6 +334,7 @@ function renderCanvas() {
   wrap.append(canvas, vignette);
   stage.replaceChildren(wrap);
   wireOverlay(wrap);
+  ensureCropBar(wrap);
   refreshPreview();
 }
 
@@ -392,7 +455,6 @@ function wireControls() {
   byId('rotateRight').addEventListener('click', () => rotate(1));
   byId('flipH').addEventListener('click', () => flip(true));
   byId('flipV').addEventListener('click', () => flip(false));
-  byId('applyCrop').addEventListener('click', applyCrop);
   byId('applyAdjust').addEventListener('click', bakeAdjustments);
   byId('resetAdjust').addEventListener('click', resetAdjustments);
   byId('resize').addEventListener('click', resize);
@@ -449,6 +511,17 @@ function wireControls() {
     } else if (key === 's') {
       event.preventDefault();
       save('png');
+    }
+  });
+
+  document.addEventListener('keydown', (event) => {
+    if (!state.crop) return;
+    if (event.key === 'Enter') {
+      event.preventDefault();
+      applyCrop();
+    } else if (event.key === 'Escape') {
+      event.preventDefault();
+      clearCrop();
     }
   });
 }

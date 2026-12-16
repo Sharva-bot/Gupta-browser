@@ -183,6 +183,8 @@ export interface SettingsPagesAPI {
     get: () => Promise<unknown>;
     /** Write a partial settings update. IPC: invoke `pages:settings:set`. */
     set: (partial: unknown) => Promise<unknown>;
+    /** Open a file picker, save the chosen header background image, and switch to it. IPC: invoke `pages:header-background:pick`. */
+    pickHeaderBackground: () => Promise<unknown>;
     /** Choose the interface language; optionally relaunch to apply it. IPC: invoke `pages:settings:language`. */
     language: (code: unknown, restart: unknown) => Promise<unknown>;
     /** Blocking provider status. IPC: invoke `pages:blocking:status`. */

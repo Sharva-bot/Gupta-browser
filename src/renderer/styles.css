@@ -337,7 +337,10 @@ button svg {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  flex: 0 0 auto;
+  /* Grow to content but shrink together as tabs crowd, down to a readable
+     floor, so a full strip shows eight to ten tabs when it opens. */
+  flex: 0 1 auto;
+  min-width: 72px;
   max-width: 210px;
   height: 30px;
   padding: 0 10px;
@@ -352,8 +355,14 @@ button svg {
   cursor: var(--cursor-pointer);
   white-space: nowrap;
   animation: tab-in 160ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  /* The folded row animates each tab down to a dot and back, so width, padding
+     and border collapse together instead of popping. */
   transition: background-color 150ms ease, color 150ms ease,
-    box-shadow 150ms ease;
+    box-shadow 150ms ease, max-width 190ms cubic-bezier(0.2, 0.9, 0.2, 1),
+    min-width 190ms cubic-bezier(0.2, 0.9, 0.2, 1),
+    padding 190ms cubic-bezier(0.2, 0.9, 0.2, 1),
+    border-width 190ms cubic-bezier(0.2, 0.9, 0.2, 1),
+    opacity 140ms ease;
 }
 
 @keyframes tab-in {
@@ -464,7 +473,12 @@ button svg {
 :root[data-tab-layout="horizontal"] #tabStrip {
   display: flex;
   flex: 0 1 auto;
-  max-width: 46%;
+  min-width: 0;
+  /* Give the tab row the larger share of the merged header; it shrinks back
+     toward content when only a few tabs are open. */
+  max-width: 64%;
+  transition: gap 190ms cubic-bezier(0.2, 0.9, 0.2, 1),
+    max-width 200ms cubic-bezier(0.2, 0.9, 0.2, 1);
 }
 /* macOS traffic lights sit wider than the Windows menu button. */
 :root[data-platform="darwin"][data-tab-layout="horizontal"] #strip {
@@ -479,24 +493,49 @@ button svg {
 :root[data-tab-layout="horizontal"] #pillDots { display: none; }
 :root[data-tab-layout="horizontal"] #pillNewTab { display: none; }
 
-/* Smart collapse: at rest the merged Island keeps navigation, the address, the
-   "/" command key and live status chips. Its secondary action row tucks away
-   and returns on hover, focus, cursor approach, or while a popover is open, so
-   the header stays quiet without hiding function. */
-:root[data-tab-layout="horizontal"] #islandPill.island-compact:not(:hover):not(:focus-within):not(.proximity-active):not(.shield-open):not(.spaces-open) .pill-optional,
-:root[data-tab-layout="horizontal"] #islandPill.island-compact:not(:hover):not(:focus-within):not(.proximity-active):not(.shield-open):not(.spaces-open) .pill-sep {
+/* Merged-header Island stays a fixed, address-like chip: its secondary
+   actions live in the ⌘L panel and the menus, so hovering or approaching it
+   never grows the pill and squeezes the tab row down to a couple of tabs. */
+:root[data-tab-layout="horizontal"] #islandPill.island-compact .pill-optional,
+:root[data-tab-layout="horizontal"] #islandPill.island-compact .pill-sep {
   display: none;
 }
-/* Hold a stable, address-like width at rest and let the domain fill it. */
-:root[data-tab-layout="horizontal"] #islandPill.island-compact:not(:hover):not(:focus-within):not(.proximity-active) {
+/* Hold a stable, address-like width and let the domain fill it. */
+:root[data-tab-layout="horizontal"] #islandPill.island-compact {
   min-width: 240px;
-  max-width: min(360px, calc((100vw - 170px) / var(--pill-zoom)));
+  max-width: min(400px, calc((100vw - 170px) / var(--pill-zoom)));
+  transition: max-width 200ms cubic-bezier(0.2, 0.9, 0.2, 1);
 }
-:root[data-tab-layout="horizontal"] #islandPill.island-compact:not(:hover):not(:focus-within):not(.proximity-active) #pillDomain {
+:root[data-tab-layout="horizontal"] #islandPill.island-compact #pillDomain {
   flex: 1 1 auto;
   min-width: 0;
   overflow: hidden;
   text-overflow: ellipsis;
+}
+
+/* Self-closing tab row: folded, it keeps only the active tab (and the "+")
+   visible; approaching or focusing it slides the rest back in, and it folds
+   away again once the pointer leaves. */
+:root[data-tab-layout="horizontal"] #tabStrip.is-condensed {
+  gap: 0;
+  max-width: 240px;
+}
+:root[data-tab-layout="horizontal"] #tabStrip.is-condensed .tab:not(.active) {
+  max-width: 0;
+  min-width: 0;
+  padding-left: 0;
+  padding-right: 0;
+  border-width: 0;
+  opacity: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+/* When the row is open with a crowd, the Island yields width so the strip can
+   show eight to ten tabs without sliding under the window controls. */
+:root[data-tab-layout="horizontal"]
+  #strip:has(#tabStrip:not(.is-condensed) .tab:nth-child(8))
+  #islandPill.island-compact {
+  max-width: min(240px, calc((100vw - 170px) / var(--pill-zoom)));
 }
 
 /* The header background choice still owns the merged row's surface. */
@@ -907,11 +946,11 @@ button svg {
   display: flex;
   flex-direction: column;
   min-height: 0;
-  background: var(--bg);
+  background: var(--sunrise-surface-raised);
   border-right: none;
   border-radius: var(--chrome-radius);
   overflow: clip;
-  color: var(--text);
+  color: var(--sunrise-text);
   font-family: var(--font-ui);
 }
 
@@ -934,10 +973,10 @@ button svg {
   pointer-events: none;
   background: linear-gradient(
     to right,
-    rgba(0, 0, 0, 0) 0%,
-    rgba(0, 0, 0, 0.012) 38%,
-    rgba(0, 0, 0, 0.035) 72%,
-    rgba(0, 0, 0, 0.058) 100%
+    rgba(18, 16, 11, 0) 0%,
+    rgba(18, 16, 11, 0.012) 38%,
+    rgba(18, 16, 11, 0.035) 72%,
+    rgba(18, 16, 11, 0.058) 100%
   );
 }
 
@@ -967,8 +1006,8 @@ button svg {
   width: 264px;
   max-height: min(640px, calc(100vh - var(--strip-h) - 24px));
   border-radius: 18px;
-  border: 1px solid var(--border);
-  box-shadow: var(--shadow-popover);
+  border: 1px solid var(--sunrise-border);
+  box-shadow: 0 24px 60px -24px rgba(18, 16, 11, 0.42), 0 8px 20px -12px rgba(18, 16, 11, 0.3);
   overflow: hidden;
 }
 
@@ -986,8 +1025,8 @@ button svg {
   width: auto;
   height: 152px;
   border-radius: 20px;
-  border: 1px solid var(--border);
-  box-shadow: var(--shadow-popover);
+  border: 1px solid var(--sunrise-border);
+  box-shadow: 0 24px 60px -24px rgba(18, 16, 11, 0.42), 0 8px 20px -12px rgba(18, 16, 11, 0.3);
   overflow: hidden;
 }
 
@@ -1072,10 +1111,10 @@ button svg {
   .vertical-tabs-rail::after {
     background: linear-gradient(
       to right,
-      rgba(0, 0, 0, 0) 0%,
-      rgba(0, 0, 0, 0.055) 38%,
-      rgba(0, 0, 0, 0.14) 72%,
-      rgba(0, 0, 0, 0.22) 100%
+      rgba(10, 8, 6, 0) 0%,
+      rgba(10, 8, 6, 0.055) 38%,
+      rgba(10, 8, 6, 0.14) 72%,
+      rgba(10, 8, 6, 0.22) 100%
     );
   }
 }
@@ -1083,10 +1122,10 @@ button svg {
 :root[data-theme="private"] .vertical-tabs-rail::after {
   background: linear-gradient(
     to right,
-    rgba(0, 0, 0, 0) 0%,
-    rgba(0, 0, 0, 0.07) 38%,
-    rgba(0, 0, 0, 0.18) 72%,
-    rgba(0, 0, 0, 0.28) 100%
+    rgba(10, 8, 6, 0) 0%,
+    rgba(10, 8, 6, 0.07) 38%,
+    rgba(10, 8, 6, 0.18) 72%,
+    rgba(10, 8, 6, 0.28) 100%
   );
 }
 
@@ -1100,19 +1139,33 @@ button svg {
   flex: 0 0 auto;
 }
 
-/* Frosted-glass material on every tab-layout nav surface — the vertical rail,
-   and its flyout / drawer / cards variants (all `.vertical-tabs-rail`). Always
-   frosted (the only glass material now), scaled by the same Settings →
-   Customize factors as the Island so the sliders keep working. */
+/* Solid warm-paper material on the vertical rail and its flyout / drawer /
+   cards variants (all `.vertical-tabs-rail`). Opaque parchment instead of
+   frosted glass: tab titles stay legible over any website and the slab reads
+   as one warm object beside the page. The Customize → Glass sliders shape the
+   Island and overlay only; this surface never blurs. */
 .vertical-tabs-rail {
-  background: var(--glass-face);
-  border: 1px solid var(--glass-edge);
-  backdrop-filter: blur(var(--glass-blur));
-  -webkit-backdrop-filter: blur(var(--glass-blur));
+  /* Warm ink scoped to the rail so labels, active rows and focus rings belong
+     to the same paper as the slab. */
+  --text: var(--sunrise-text);
+  --text-dim: var(--sunrise-text-dim);
+  --accent: var(--sunrise-accent);
+  --accent-dim: var(--sunrise-accent-dim);
+  --rail-highlight: rgba(255, 255, 255, 0.6);
+  background: var(--sunrise-surface-raised);
+  border: 1px solid var(--sunrise-border);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
   box-shadow:
-    inset 0 0 0 1px rgba(255, 255, 255, calc(0.2 * var(--glass-glow))),
-    inset 0 0 14px rgba(255, 255, 255, calc(0.3 * var(--glass-glow))),
-    0 calc(6px * var(--glass-glow)) calc(34px * var(--glass-glow)) rgba(0, 0, 0, calc(0.16 * var(--glass-glow)));
+    inset 0 1px 0 var(--rail-highlight),
+    0 12px 32px -16px rgba(18, 16, 11, 0.28),
+    0 2px 8px -4px rgba(18, 16, 11, 0.2);
+}
+@media (prefers-color-scheme: dark) {
+  .vertical-tabs-rail { --rail-highlight: rgba(255, 255, 255, 0.12); }
+}
+:root[data-theme="private"] .vertical-tabs-rail {
+  --rail-highlight: rgba(255, 255, 255, 0.1);
 }
 
 /* ---------- Accent color (Settings → Accent color) ----------
@@ -1317,35 +1370,11 @@ body[data-mode="switcher"] #backdrop {
     0 calc(6px * var(--glass-glow)) calc(34px * var(--glass-glow)) rgba(0, 0, 0, calc(0.16 * var(--glass-glow)));
 }
 
-/* Floating rail: the website keeps its full width underneath this transparent
-   view. A blurred sample of that page stands in for backdrop-filter (which
-   cannot sample a native WebContentsView), so the glass shows the site instead
-   of the chrome document's flat background. */
-.rail-preview {
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  overflow: hidden;
-  border-radius: inherit;
-  pointer-events: none;
-  background-color: var(--bg);
-  background-size: cover;
-  background-position: left center;
-  filter: blur(12px) saturate(1.2) brightness(0.82);
-  transform: scale(1.25);
-  opacity: 0;
-  transition: opacity 180ms ease;
-}
-html[data-rail-preview="true"] .rail-preview { opacity: 1; }
-html[data-rail-preview="true"] .vertical-tabs-rail {
-  background: transparent;
-  border-color: var(--glass-edge);
-  backdrop-filter: none;
-  -webkit-backdrop-filter: none;
-  box-shadow:
-    inset 0 0 0 1px rgba(255, 255, 255, calc(0.24 * var(--glass-glow))),
-    0 calc(6px * var(--glass-glow)) calc(34px * var(--glass-glow)) rgba(0, 0, 0, calc(0.2 * var(--glass-glow)));
-}
+/* The rail is opaque paper, so the blurred page sample main still sends is
+   never painted: there is no glass to show the website through. Left as a
+   no-op hook so the host bridge can keep feeding frames without a cost to the
+   surface's appearance. */
+.rail-preview { display: none; }
 .vertical-tabs-rail > .vertical-tabs-toolbar,
 .vertical-tabs-rail > .vertical-tabs-list,
 .vertical-tabs-rail > .vertical-tabs-footer {
@@ -4253,8 +4282,9 @@ body[data-glance-purpose="change"] .glance-picker {
 /* The permission prompt lives in its OWN small WebContentsView, attached by
    main bottom-center over the page while prompts are pending — the strip
    only paints the top band, and anything near the island competes with it.
-   Still deliberately SUBORDINATE styling: flat surface, hairline border,
-   small radius, no popover shadow. The island stays the only capsule. */
+   A raised frosted card that reads clearly over any page (visible border,
+   layered shadow, accent hairline) while staying subordinate to the island:
+   no pill zoom, no island geometry, just a tidy decision card. */
 html:has(> body.permission-surface),
 body.permission-surface { background: transparent; }
 
@@ -4267,56 +4297,95 @@ body.permission-surface { background: transparent; }
   height: 100vh;
 }
 #permissionBar {
+  position: relative;
+  overflow: hidden;
+  width: min(520px, calc(100vw - 24px));
   max-width: calc(100vw - 24px);
   margin: 0 auto 12px;
   display: flex;
   flex-direction: column;
   gap: 12px;
-  padding: 14px 14px 12px;
-  background: color-mix(in srgb, var(--sunrise-surface) 90%, transparent);
-  border: 1px solid var(--glass-edge);
-  border-radius: 16px;
-  backdrop-filter: blur(var(--glass-blur));
-  -webkit-backdrop-filter: blur(var(--glass-blur));
-  box-shadow: 0 8px 24px -12px color-mix(in srgb, var(--sunrise-text) 30%, transparent);
-  animation: permission-in 180ms cubic-bezier(.16, 1, .3, 1) both;
+  padding: 16px 18px 14px;
+  background: color-mix(in srgb, var(--sunrise-surface-raised) 94%, transparent);
+  border: 1px solid var(--sunrise-border);
+  border-radius: var(--radius-xl);
+  backdrop-filter: blur(var(--glass-blur)) saturate(1.15);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(1.15);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.38),
+    0 24px 48px -18px color-mix(in srgb, var(--sunrise-text) 42%, transparent),
+    0 8px 20px -10px color-mix(in srgb, var(--sunrise-text) 28%, transparent);
+  animation: permission-in 220ms cubic-bezier(.16, 1, .3, 1) both;
+}
+/* Accent hairline along the top edge — the card's one brand gesture. */
+#permissionBar::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, var(--sunrise-accent) 18%, var(--sunrise-accent) 82%, transparent);
+  opacity: .85;
 }
 @keyframes permission-in {
-  from { opacity: 0; transform: scale(.95) translateY(4px); }
+  from { opacity: 0; transform: scale(.97) translateY(10px); }
   to { opacity: 1; transform: none; }
 }
+:root[data-theme="private"] #permissionBar { border-style: dashed; }
 
-.permission-card-main { display: flex; align-items: flex-start; gap: 12px; min-width: 0; }
+.permission-card-main { display: flex; align-items: flex-start; gap: 14px; min-width: 0; }
 .permission-glyph-disc {
   flex: 0 0 auto;
-  width: 36px;
-  height: 36px;
-  display: grid;
-  place-items: center;
-  border-radius: 50%;
-  background: var(--sunrise-accent-dim);
+  min-width: 46px;
+  height: 46px;
+  padding: 0 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border-radius: 14px;
+  background:
+    linear-gradient(145deg, color-mix(in srgb, var(--sunrise-accent-dim) 130%, transparent), var(--sunrise-accent-dim));
+  border: 1px solid color-mix(in srgb, var(--sunrise-accent) 24%, transparent);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35);
   color: var(--sunrise-accent);
 }
 .permission-glyph-disc[hidden] { display: none; }
 .permission-glyph-disc svg {
-  width: 20px; height: 20px; fill: none; stroke: currentColor;
-  stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round;
+  width: 22px; height: 22px; flex: 0 0 auto; fill: none; stroke: currentColor;
+  stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round;
 }
 .permission-glyph-disc svg[hidden] { display: none; }
 
-.permission-card-copy { display: flex; flex-direction: column; gap: 3px; min-width: 0; flex: 1 1 auto; }
+.permission-card-copy { display: flex; flex-direction: column; gap: 3px; min-width: 0; flex: 1 1 auto; padding-top: 1px; }
 .permission-site {
-  color: var(--sunrise-accent);
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: .04em;
+  color: var(--sunrise-text-dim);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: .09em;
+  text-transform: uppercase;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
-.permission-note { color: var(--sunrise-text-dim); font-size: 11px; line-height: 1.35; }
+.permission-site::before {
+  content: "";
+  display: inline-block;
+  width: 6px; height: 6px;
+  margin-right: 7px;
+  border-radius: 50%;
+  background: var(--sunrise-accent);
+  vertical-align: 1px;
+}
+.permission-note { color: var(--sunrise-text-dim); font-size: 11px; line-height: 1.4; }
 
-.permission-actions { display: flex; justify-content: flex-end; gap: 8px; }
+.permission-actions {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 8px;
+  padding-top: 12px;
+  border-top: 1px solid var(--sunrise-border);
+}
 
 /* --- Capture popover (overlay 'capture' mode) --- */
 /* Same card treatment as #shieldPop: the overlay view is transparent, so the
@@ -4478,31 +4547,58 @@ body.permission-surface { background: transparent; }
 #permissionText {
   min-width: 0;
   color: var(--sunrise-text);
-  font-size: 14px;
-  font-weight: 600;
-  line-height: 1.35;
+  font-size: 15px;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+  line-height: 1.4;
   overflow: hidden;
   display: -webkit-box;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 2;
   overflow-wrap: anywhere;
 }
+#permissionText .permission-host {
+  background: var(--sunrise-accent-dim);
+  color: var(--sunrise-accent);
+  padding: 1px 7px;
+  border-radius: var(--radius-full);
+  font-weight: 700;
+  white-space: nowrap;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
 
 #permissionBar .permission-btn {
-  height: 32px;
-  padding: 0 16px;
-  border-radius: 999px;
-  font-size: 12px;
-  font-weight: 600;
+  height: 36px;
+  padding: 0 20px;
+  border-radius: var(--radius-full);
+  font-size: 13px;
+  font-weight: 650;
+  letter-spacing: .01em;
+  cursor: var(--cursor-pointer);
   flex: 0 0 auto;
   transition: transform 120ms ease-out, background-color 120ms ease-out,
-    border-color 120ms ease-out, color 120ms ease-out;
+    border-color 120ms ease-out, color 120ms ease-out, filter 120ms ease-out;
 }
-#permissionBar .permission-btn:hover { transform: scale(1.03); }
+#permissionBar .permission-btn:hover { transform: translateY(-1px); }
 #permissionBar .permission-btn:active { transform: scale(.97); transition-duration: 80ms; }
-#permAllowBtn { background: var(--sunrise-accent); color: var(--sunrise-bg); }
-#permBlockBtn { border: 1px solid var(--sunrise-border); color: var(--sunrise-text-dim); }
-#permBlockBtn:hover { color: var(--sunrise-text); background: var(--sunrise-surface-raised); }
+#permAllowBtn {
+  background: var(--sunrise-accent);
+  color: var(--sunrise-bg);
+  border: 1px solid color-mix(in srgb, var(--sunrise-accent) 80%, var(--sunrise-text));
+  box-shadow: 0 6px 16px -8px color-mix(in srgb, var(--sunrise-accent) 70%, transparent);
+}
+#permAllowBtn:hover { filter: brightness(1.09); }
+#permBlockBtn {
+  background: transparent;
+  border: 1px solid var(--sunrise-border);
+  color: var(--sunrise-text-dim);
+}
+#permBlockBtn:hover {
+  color: var(--sunrise-text);
+  border-color: color-mix(in srgb, var(--sunrise-text) 32%, transparent);
+  background: color-mix(in srgb, var(--sunrise-text) 6%, transparent);
+}
 #permissionBar .permission-btn:focus-visible {
   outline: 2px solid var(--sunrise-accent);
   outline-offset: 2px;

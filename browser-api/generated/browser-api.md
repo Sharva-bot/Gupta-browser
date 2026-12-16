@@ -202,7 +202,7 @@ Connection claim for a committed URL. null in a payload means no claim (loading,
 
 Tab presentation; main ignores other values.
 
-`'island' \| 'vertical' \| 'flyout' \| 'drawer' \| 'cards' \| 'horizontal'`
+`'island' \| 'vertical' \| 'horizontal'`
 
 ### `ChromeAppearance`
 
@@ -221,6 +221,12 @@ Selectable mouse cursor; system keeps the OS cursor, the others ship the Gupta c
 Settings → Customize sliders projected to the chrome renderers; each is an integer in its own range, 100 is the neutral default.
 
 `{ glassStrength: number; chromeRadius: number; chromeOpacity: number; chromeGlow: number; chromeDensity: number }`
+
+### `HeaderBackground`
+
+Bar behind the Island; default follows the theme/site tint, custom shows the uploaded image.
+
+`'default' \| 'white' \| 'black' \| 'custom'`
 
 ### `ThemePreference`
 
@@ -293,6 +299,7 @@ A pending mindful-pause open, pushed by main.js over the page pane.
 | --- | --- | --- |
 | `host` | `string` | The lowercased listed host the user is about to open. |
 | `hasRedirect` | `boolean` | Whether a Settings redirect target is configured; shows the second button. |
+| `isPrivate` | `boolean` | Whether the pending tab is private; the prompt renders in the private theme. |
 
 ### `TabCapture`
 
@@ -536,6 +543,8 @@ The tabs:updated broadcast, built by currentTabsPayload() in main.js.
 | `chromeCustomization` | `ChromeCustomization` |  |
 | `cursorStyle` | `CursorStyle` |  |
 | `accentColor` | `string \| null` |  |
+| `headerBackground` | `HeaderBackground` |  |
+| `headerBackgroundVersion` | `number` |  |
 | `adblockEnabled` | `boolean` |  |
 | `shieldPopover` | `ShieldPopover \| null` |  |
 | `captureChip` | `CaptureChip` |  |

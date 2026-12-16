@@ -15,7 +15,19 @@ const { DEFAULT_PROFILE_ID } = require('./local-profile-model');
  *  - everything else: denied.
  */
 const AUTO_ALLOWED = new Set(['fullscreen', 'pointerLock', 'clipboard-sanitized-write']);
-const PROMPTED = new Set(['media', 'geolocation', 'notifications']);
+// Capabilities a site may ask for. display-capture stays denied (no picker UI)
+// and everything outside these sets is denied without a prompt.
+const PROMPTED = new Set([
+  'media',
+  'geolocation',
+  'notifications',
+  'speaker-selection',
+  'midiSysex',
+  'localFonts',
+  'idleDetector',
+  'mediaKeySystem',
+  'window-management',
+]);
 
 // store.js requires electron at load, so it's pulled in lazily: the module
 // itself then loads under plain `node --test`, and the private-permissions

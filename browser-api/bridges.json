@@ -1057,6 +1057,17 @@
         "doc": "Write a partial settings update."
       },
       {
+        "name": "settings.pickHeaderBackground",
+        "kind": "invoke",
+        "channel": "pages:header-background:pick",
+        "hosts": [
+          "settings"
+        ],
+        "params": [],
+        "returns": "unknown",
+        "doc": "Open a file picker, save the chosen header background image, and switch to it."
+      },
+      {
         "name": "settings.language",
         "kind": "invoke",
         "channel": "pages:settings:language",

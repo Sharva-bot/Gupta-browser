@@ -9,12 +9,25 @@
   const copyBtn = document.getElementById('qrCopy');
   const SVG_NS = 'http://www.w3.org/2000/svg';
 
-  const rawUrl = (new URLSearchParams(window.location.search).get('url') || '').trim();
+  const params = new URLSearchParams(window.location.search);
+  if (params.has('private')) document.documentElement.dataset.theme = 'private';
+  const rawUrl = (params.get('url') || '').trim();
+
+  function isFinderCenter(row, col, size) {
+    return (
+      (row >= 2 && row <= 4 && col >= 2 && col <= 4)
+      || (row >= 2 && row <= 4 && col >= size - 5 && col <= size - 3)
+      || (row >= size - 5 && row <= size - 3 && col >= 2 && col <= 4)
+    );
+  }
 
   // Collapse every horizontal run of dark modules into one path segment: a
   // 177x177 matrix would otherwise be tens of thousands of <rect> nodes.
-  function runPath(modules, size) {
-    const parts = [];
+  // Finder centers render separately so they can carry the browser's accent
+  // color while keeping the outer 7x7 finder rings in primary ink.
+  function runPaths(modules, size) {
+    const mainParts = [];
+    const finderParts = [];
     for (let row = 0; row < size; row += 1) {
       let col = 0;
       while (col < size) {
@@ -22,12 +35,17 @@
           col += 1;
           continue;
         }
+        const finder = isFinderCenter(row, col, size);
         const start = col;
-        while (col < size && modules[row][col]) col += 1;
-        parts.push(`M${start} ${row}h${col - start}v1h-${start - col}z`);
+        while (col < size && modules[row][col] && isFinderCenter(row, col, size) === finder) {
+          col += 1;
+        }
+        const seg = `M${start} ${row}h${col - start}v1h-${col - start}z`;
+        if (finder) finderParts.push(seg);
+        else mainParts.push(seg);
       }
     }
-    return parts.join('');
+    return { main: mainParts.join(''), finders: finderParts.join('') };
   }
 
   function draw(matrix) {
@@ -36,10 +54,17 @@
     svg.setAttribute('viewBox', `0 0 ${size} ${size}`);
     svg.setAttribute('shape-rendering', 'crispEdges');
     svg.setAttribute('focusable', 'false');
-    const path = document.createElementNS(SVG_NS, 'path');
-    path.setAttribute('d', runPath(modules, size));
-    path.setAttribute('fill', '#0e0e0e');
-    svg.append(path);
+    const paths = runPaths(modules, size);
+    const mainPath = document.createElementNS(SVG_NS, 'path');
+    mainPath.setAttribute('class', 'qr-modules');
+    mainPath.setAttribute('d', paths.main);
+    svg.append(mainPath);
+    if (paths.finders) {
+      const finderPath = document.createElementNS(SVG_NS, 'path');
+      finderPath.setAttribute('class', 'qr-finders');
+      finderPath.setAttribute('d', paths.finders);
+      svg.append(finderPath);
+    }
     canvas.replaceChildren(svg);
   }
 

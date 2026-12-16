@@ -9,10 +9,20 @@
   const permissionBar = document.getElementById('permissionBar');
   const permissionText = document.getElementById('permissionText');
   const permissionGlyphs = document.getElementById('permissionGlyphs');
-  const permGlyphMic = document.getElementById('permGlyphMic');
-  const permGlyphCam = document.getElementById('permGlyphCam');
+  const permissionSite = document.getElementById('permissionSite');
   const permAllowBtn = document.getElementById('permAllowBtn');
   const permBlockBtn = document.getElementById('permBlockBtn');
+
+  // One glyph per capability family. Unknown requests get the shield, so a
+  // permission Chromium adds later still reads as a deliberate choice.
+  const GLYPHS = ['permGlyphMic', 'permGlyphCam', 'permGlyphSpeaker',
+    'permGlyphLocation', 'permGlyphApp', 'permGlyphGeneric'];
+
+  function showGlyphs(ids) {
+    for (const id of GLYPHS) {
+      document.getElementById(id)?.toggleAttribute('hidden', !ids.includes(id));
+    }
+  }
 
   const permissionQueue = [];
   let activePermissionPrompt = null;
@@ -38,6 +48,10 @@
     }
     if (permission === 'geolocation') return blancI18n.parts('permission.prompt.geolocation', { host });
     if (permission === 'notifications') return blancI18n.parts('permission.prompt.notifications', { host });
+    if (permission === 'speaker-selection' || permission === 'audio') {
+      return blancI18n.parts('permission.prompt.speaker', { host });
+    }
+    if (permission === 'openExternal') return blancI18n.parts('permission.prompt.openExternal', { host });
     return blancI18n.parts('permission.prompt.other', { host, permission });
   }
 
@@ -58,12 +72,20 @@
     activePermissionPrompt = permissionQueue.shift() ?? null;
     permissionBar.hidden = !activePermissionPrompt;
     if (activePermissionPrompt) {
-      renderPrompt(activePermissionPrompt);
-      const isMedia = activePermissionPrompt.permission === 'media';
-      permissionGlyphs.hidden = !isMedia;
+      const prompt = activePermissionPrompt;
+      renderPrompt(prompt);
+      if (permissionSite) permissionSite.textContent = new URL(prompt.origin).host;
+      const media = prompt.permission === 'media' ? prompt.mediaTypes : [];
+      const glyphs = [];
+      if (media.includes('audio')) glyphs.push('permGlyphMic');
+      if (media.includes('video')) glyphs.push('permGlyphCam');
+      if (prompt.permission === 'speaker-selection' || prompt.permission === 'audio') glyphs.push('permGlyphSpeaker');
+      if (prompt.permission === 'geolocation') glyphs.push('permGlyphLocation');
+      if (prompt.permission === 'openExternal') glyphs.push('permGlyphApp');
+      if (!glyphs.length) glyphs.push('permGlyphGeneric');
+      permissionGlyphs.hidden = false;
       // toggleAttribute — SVGElement has no hidden IDL property.
-      permGlyphMic.toggleAttribute('hidden', !(isMedia && activePermissionPrompt.mediaTypes.includes('audio')));
-      permGlyphCam.toggleAttribute('hidden', !(isMedia && activePermissionPrompt.mediaTypes.includes('video')));
+      showGlyphs(glyphs);
     }
   }
 

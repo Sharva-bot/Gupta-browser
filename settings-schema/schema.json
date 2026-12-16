@@ -105,13 +105,10 @@
     "libre-caslon-text",
     "instrument-serif"
   ],
-  "$tabLayouts": "Desktop-only, device-local tab presentation. Default: island. 'horizontal' pins a full-width horizontal tab strip at the top of the window; 'vertical' reserves a left pane or a top tab strip; 'flyout', 'drawer' and 'cards' float tab lists over the website pane. Never included in Profile Sync or generated mobile settings.",
+  "$tabLayouts": "Desktop-only, device-local tab presentation. Default: island. 'horizontal' pins a full-width horizontal tab strip at the top of the window; 'vertical' reserves a left pane that auto-hides to a reveal strip when the pointer leaves. Never included in Profile Sync or generated mobile settings.",
   "tabLayouts": [
     "island",
     "vertical",
-    "flyout",
-    "drawer",
-    "cards",
     "horizontal"
   ],
   "webrtcPolicies": [
@@ -183,6 +180,8 @@
     "chromeOpacity",
     "chromeGlow",
     "chromeDensity",
+    "headerBackground",
+    "headerBackgroundVersion",
     "accentColor",
     "cursorStyle",
     "islandSiteColors",

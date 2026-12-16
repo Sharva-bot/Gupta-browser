@@ -26,13 +26,16 @@ test('product UI uses Inter while Mahjong tile faces retain their separate font'
   assert.match(game, /<body class="mahjong-body"/);
 });
 
-test('Newsreader is bundled for the Billboard clock, invitations, and sheet headings', () => {
+test('Playfair Display is the bundled display face; Newsreader stays for the clock', () => {
   const pages = read('src/renderer/pages/pages.css');
   const chrome = read('src/renderer/styles.css');
   const newtab = withoutInterfaceKeys(read('src/renderer/pages/newtab.html'));
+  const weather = read('src/renderer/pages/weather.css');
   const font = fs.readFileSync(path.join(root, 'src/renderer/pages/newsreader-condensed-latin-opsz-normal.woff2'));
+  const playfair = fs.readFileSync(path.join(root, 'src/renderer/pages/playfair-display-latin.woff2'));
 
   assert.deepEqual([...font.subarray(0, 4)], [119, 79, 70, 50], 'font is WOFF2');
+  assert.deepEqual([...playfair.subarray(0, 4)], [119, 79, 70, 50], 'font is WOFF2');
   assert.equal(
     crypto.createHash('sha256').update(font).digest('hex'),
     crypto.createHash('sha256').update(fs.readFileSync(path.join(root, 'site/src/fonts/newsreader-condensed-latin-opsz-normal.woff2'))).digest('hex'),
@@ -42,14 +45,20 @@ test('Newsreader is bundled for the Billboard clock, invitations, and sheet head
     pages,
     /font-family: "Newsreader Condensed";\s*src: url\("newsreader-condensed-latin-opsz-normal\.woff2"\) format\("woff2-variations"\);/
   );
-  assert.match(pages, /--font-display:\s*"Newsreader Condensed"[^;]*serif;/);
+  assert.match(
+    pages,
+    /@font-face \{\s*font-family: "Playfair Display";\s*src: url\("playfair-display-latin\.woff2"\) format\("woff2"\);[\s\S]*?font-weight: 400 700;/s
+  );
+  assert.match(pages, /--font-display:\s*"Playfair Display"[^;]*serif;/);
+  assert.match(weather, /\.weather-temp \{[^}]*font-family: var\(--font-display\)/s);
+  assert.match(weather, /\.weather-city \{[^}]*font-family: var\(--font-display\)/s);
   assert.match(pages, /body\.sheet \.page h1\s*\{[^}]*font-family:\s*var\(--font-display\)/s);
   assert.match(pages, /body\.sheet \.group-title,\s*body\.sheet \.shortcut-section \.section-title\s*\{[^}]*font-family:\s*var\(--font-display\)/s);
   assert.match(pages, /\.bb-clock\s*\{[^}]*font-family:\s*var\(--font-display\)[^}]*font-size:\s*clamp\(80px, 12vw, 148px\)[^}]*font-weight:\s*500[^}]*font-optical-sizing:\s*auto/s);
   assert.match(pages, /\.migration-checklist-heading h2\s*\{[^}]*font-family:\s*var\(--font-display\)[^}]*font-size:\s*28px[^}]*font-weight:\s*400[^}]*line-height:\s*1\.05[^}]*letter-spacing:\s*-0\.04em[^}]*font-optical-sizing:\s*auto/s);
   assert.match(pages, /\.migration-checklist-heading \{ gap: 14px; \}\s*\.migration-checklist-heading h2 \{\s*font-size: 27px;\s*letter-spacing: -0\.045em;/,
     'the later Sunrise override is the effective checklist heading spacing, so it carries the -0.02em compensation too');
-  assert.match(pages, /\.ob-content h1\s*\{[^}]*font-family:\s*var\(--font-display\)[^}]*font-size:\s*22px[^}]*font-weight:\s*400[^}]*line-height:\s*1\.15[^}]*letter-spacing:\s*-0\.035em[^}]*font-optical-sizing:\s*auto[^}]*text-wrap:\s*balance/s);
+  assert.match(pages, /\.ob-content h1\s*\{[^}]*font-family:\s*var\(--font-display\)[^}]*font-size:\s*33px[^}]*font-weight:\s*400[^}]*line-height:\s*1\.04[^}]*letter-spacing:\s*-0\.03em[^}]*font-optical-sizing:\s*auto[^}]*text-wrap:\s*balance/s);
   assert.doesNotMatch(newtab, /bbMeridiem|bb-meridiem/, 'the Billboard clock shows no am/pm');
   assert.doesNotMatch(pages, /bb-meridiem/);
   assert.match(newtab, /id="startDate" class="start-brand-date"/);

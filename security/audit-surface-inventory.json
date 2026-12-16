@@ -133,7 +133,7 @@
     },
     {
       "file": "src/main/chrome-protocol.js",
-      "sha256": "8d60e79a95db24049b88128353b5ef8545a996b5da68aaf254b9144a026acb22",
+      "sha256": "75e9255f8197d8c92634287d76d14bec9d430688d9b4cff0188522417c462e72",
       "literalChannels": [
         "gupta-chrome"
       ],
@@ -220,7 +220,7 @@
     },
     {
       "file": "src/main/main.js",
-      "sha256": "f974f75af4025987dc016f8df35178a73db0b81d996162694a413bb0b5c7250a",
+      "sha256": "8b7641c401158f153067a665b7e3ef068123d72a8758717d84ac459d00ef0b13",
       "literalChannels": [
         "activate",
         "assistant:ask",
@@ -451,7 +451,7 @@
     },
     {
       "file": "src/main/pages.js",
-      "sha256": "7f05625c632966cd9dc2408cbe3e267a4214aac8cf2730efa96cf3bb33adb6d8",
+      "sha256": "297f6b1a58cfe5f42066e67a9192c829179c8d3b1d7f8c26bd569b4e663cef25",
       "literalChannels": [
         "gupta",
         "pages:alarms:add",
@@ -490,6 +490,7 @@
         "pages:downloads:retry",
         "pages:downloads:show",
         "pages:error:continue-unsafe",
+        "pages:header-background:pick",
         "pages:history:clear",
         "pages:history:list",
         "pages:history:remove",
@@ -571,7 +572,7 @@
     },
     {
       "file": "src/main/permissions.js",
-      "sha256": "9a7ab75ac32998ab9b95d416225d202750bc722e1d42c1f0e6026fc864b74032",
+      "sha256": "6f91a3c2965a8115be4cc45491469991cbee1acf5c497ae962fa99a8decf64f5",
       "literalChannels": [],
       "role": "privileged implementation or service"
     },
@@ -818,7 +819,7 @@
     },
     {
       "file": "src/main/tab-preload.js",
-      "sha256": "84019c51b24baa4741e300656d3665dbd238335602cd1169d4204e8f1db3e42c",
+      "sha256": "3f334db1e0349a1c90ba51732439631e1c9dfb50f0eea1922d746a91d9045990",
       "literalChannels": [
         "page-tint:changed",
         "pages:alarms:add",
@@ -858,6 +859,7 @@
         "pages:downloads:retry",
         "pages:downloads:show",
         "pages:error:continue-unsafe",
+        "pages:header-background:pick",
         "pages:history:clear",
         "pages:history:list",
         "pages:history:remove",
@@ -951,7 +953,7 @@
     },
     {
       "file": "src/main/tab-view.js",
-      "sha256": "c77ae4df420028321177f9146d3b430395ade6082a256db2f3428b3682de2dea",
+      "sha256": "1932d10cbbe4f81654723fde94d6aefce26e28e32a154c0da7c746c7b8b01889",
       "literalChannels": [
         "audio-state-changed",
         "before-input-event",
@@ -976,7 +978,8 @@
         "page-title-updated",
         "render-process-gone",
         "will-navigate",
-        "will-prevent-unload"
+        "will-prevent-unload",
+        "will-redirect"
       ],
       "role": "privileged implementation or service"
     },

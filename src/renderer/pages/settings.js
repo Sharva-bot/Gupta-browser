@@ -649,22 +649,9 @@
   }
 
   // --- Tab presentation (desktop-only, device-local) ---
-  // Every layout is selectable. Vertical tabs is the stable one; the others
-  // carry the Beta badge in their option labels, matching the Island picker.
-  const BETA_TAB_LAYOUTS = new Set(['island', 'flyout', 'drawer', 'cards', 'horizontal']);
-  const markBetaTabLayoutOptions = (select) => {
-    const badge = t('settings.general.betaBadge');
-    for (const option of select.options) {
-      if (!BETA_TAB_LAYOUTS.has(option.value)) continue;
-      const base = option.dataset.layoutLabel ?? option.textContent;
-      option.dataset.layoutLabel = base;
-      option.textContent = `${base} (${badge})`;
-    }
-  };
   if (supports('tabLayout')) {
     const tabLayout = document.getElementById('tabLayout');
     tabLayout.value = settings.tabLayout ?? 'island';
-    markBetaTabLayoutOptions(tabLayout);
     tabLayout.addEventListener('change', () =>
       window.bowserPages.settings.set({ tabLayout: tabLayout.value }));
   } else {
@@ -683,6 +670,39 @@
     });
   } else {
     document.getElementById('islandSiteColorsSetting')?.remove();
+  }
+
+  // --- Header background (device-local) ---
+  const headerBackgroundSetting = document.getElementById('headerBackgroundSetting');
+  if (headerBackgroundSetting && supports('chromeAppearance')) {
+    const select = document.getElementById('headerBackground');
+    const upload = document.getElementById('headerBackgroundUpload');
+    const preview = document.getElementById('headerBackgroundPreview');
+    const reflect = (next) => {
+      if (!next) return;
+      settings.headerBackground = next.headerBackground;
+      settings.headerBackgroundVersion = next.headerBackgroundVersion;
+      select.value = next.headerBackground;
+      const showImage = next.headerBackground === 'custom' && next.headerBackgroundVersion > 0;
+      preview.hidden = !showImage;
+      if (showImage) {
+        preview.src = `gupta://header-background/?v=${next.headerBackgroundVersion}`;
+      } else {
+        preview.removeAttribute('src');
+      }
+    };
+    reflect(settings);
+    select.addEventListener('change', async () => {
+      const result = await window.bowserPages.settings.set({ headerBackground: select.value });
+      reflect(result);
+    });
+    upload.addEventListener('click', async () => {
+      const result = await window.bowserPages.settings.pickHeaderBackground();
+      if (!result || result.cancelled || result.error) return;
+      reflect(result.settings);
+    });
+  } else {
+    headerBackgroundSetting?.remove();
   }
 
   // --- Dark websites (device-local) ---

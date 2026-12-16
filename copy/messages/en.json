@@ -3037,7 +3037,7 @@
     "note": "Folder name for favorites imported from another browser’s mobile bookmarks; saved as the folder’s name."
   },
   "about.credits": {
-    "message": "Independent browser by Sharva Gavalkar.",
+    "message": "Independent browser by Sharva Gavalkar, based on Blanc by Bananify Creative.",
     "note": "macOS About panel credits line."
   },
   "settings.page.title": {
@@ -3142,6 +3142,42 @@
   "settings.general.islandSiteColors.hint": {
     "message": "Tint the Island bar with the color of the page you’re on. Off keeps it on your theme’s background.",
     "note": "Settings → General: explanation under a setting."
+  },
+  "settings.general.headerBackground.label": {
+    "message": "Header background",
+    "note": "Settings → General: setting name."
+  },
+  "settings.general.headerBackground.hint": {
+    "message": "Set the bar behind the Island: your theme, solid white or black, or a GIF you upload.",
+    "note": "Settings → General: explanation under a setting."
+  },
+  "settings.general.headerBackground.default": {
+    "message": "Theme",
+    "note": "Settings → General: header background option that follows the theme."
+  },
+  "settings.general.headerBackground.white": {
+    "message": "White",
+    "note": "Settings → General: header background option, solid white."
+  },
+  "settings.general.headerBackground.black": {
+    "message": "Black",
+    "note": "Settings → General: header background option, solid black."
+  },
+  "settings.general.headerBackground.custom": {
+    "message": "Custom image",
+    "note": "Settings → General: header background option using the user's uploaded image."
+  },
+  "settings.general.headerBackground.upload": {
+    "message": "Upload…",
+    "note": "Settings → General: button that opens a file picker for a header background image."
+  },
+  "settings.general.headerBackground.pickTitle": {
+    "message": "Choose a header background",
+    "note": "File picker title when choosing an image for the header background."
+  },
+  "settings.general.headerBackground.filter": {
+    "message": "Images",
+    "note": "File picker filter name for supported header background image types."
   },
   "settings.general.darkWebsites.label": {
     "message": "Dark websites",
@@ -3269,7 +3305,7 @@
     "note": "Settings → General: setting name."
   },
   "settings.general.tabLayout.hint": {
-    "message": "Choose where tabs live: in the horizontal tab strip, the Island pill, a left rail, or one of the floating popups; search and commands always stay in the Island",
+    "message": "Choose where tabs live: in the horizontal tab strip, the Island pill, or a left rail that opens when you hover it; search and commands always stay in the Island",
     "note": "Settings → General: explanation under a setting."
   },
   "settings.general.tabLayout.island": {
@@ -3824,6 +3860,66 @@
   "settings.trust.trustReceiptStatus": {
     "message": "Checking the installed build…",
     "note": "Settings → About & Trust: explanation under a setting."
+  },
+  "settings.legal.title": {
+    "message": "Terms, credits & licence",
+    "note": "Settings → About & Trust: legal card heading."
+  },
+  "settings.legal.intro": {
+    "message": "Gupta Browser is an independent desktop browser developed and maintained by Sharva Gavalkar (github.com/Sharva-bot/Gupta-browser). Gupta is a modified fork of Blanc, originally created by the Bananify Creative team. By installing or using Gupta you agree to these terms; if you do not agree, please do not use Gupta. Gupta is not affiliated with, sponsored by, or endorsed by Blanc or Bananify Creative.",
+    "note": "Settings → About & Trust → Terms: opening paragraph naming Gupta, its maintainer and its Blanc origin."
+  },
+  "settings.legal.license": {
+    "message": "Licence. Gupta and the original Blanc code it is based on are released under the MIT License — Copyright © 2026 Bananify Creative for the original work, and Copyright © 2026 Sharva Gavalkar for the Gupta modifications. You may use, copy, modify, merge, publish, distribute and sell copies under the MIT conditions, keeping the copyright and permission notices. Filter lists, fonts, uBlock Origin, Dark Reader, pdf.js and other third-party components keep their own licences; see LICENSE, THIRD-PARTY-NOTICES.md and ASSET-LICENSE.md in the Gupta repository.",
+    "note": "Settings → About & Trust → Terms: MIT licence paragraph."
+  },
+  "settings.legal.warranty": {
+    "message": "No warranty. Gupta is provided “as is”, without warranty of any kind, express or implied, including fitness for a particular purpose and non-infringement. To the maximum extent permitted by law, Sharva Gavalkar and the Bananify Creative contributors are not liable for any claim, damages or other liability arising from the use of, or inability to use, Gupta or its data, even if advised of the possibility of such damage.",
+    "note": "Settings → About & Trust → Terms: no-warranty paragraph."
+  },
+  "settings.legal.use": {
+    "message": "Your use. You are responsible for how you use Gupta, the websites you visit, the files you download and any extensions or services you enable. Do not use Gupta for unlawful purposes. Websites, downloads and third-party services are not controlled by Gupta and are governed by their own terms; Gupta cannot guarantee that they are safe, available or lawful. Updates, when offered, replace the app and may require a restart.",
+    "note": "Settings → About & Trust → Terms: acceptable-use paragraph."
+  },
+  "settings.legal.privacy": {
+    "message": "Your data. Gupta is local-first: history, Favorites, settings and downloads stay on your device unless you turn on a feature that sends data, such as encrypted Sync, search suggestions, secure DNS or usage measurement — each can be controlled in Settings → Privacy & Security. Private tabs are not recorded to history and are discarded on quit. Keep your Sync passphrase somewhere safe: Gupta cannot recover a forgotten passphrase.",
+    "note": "Settings → About & Trust → Terms: local data paragraph."
+  },
+  "settings.legal.trademarks": {
+    "message": "Names and marks. The MIT licence grants copyright permissions only; it does not grant rights in the Gupta, Blanc or Bananify Creative names or logos. Do not present a modified build as Blanc, or as an official Gupta or Blanc release, and do not use those names or logos to endorse your build without permission. Ship derivative builds under your own name and mark.",
+    "note": "Settings → About & Trust → Terms: trademark paragraph."
+  },
+  "settings.legal.changes": {
+    "message": "Changes. These terms apply to the Gupta version you are using and may be updated in a future release. The current text is always shown here, in Settings → About & Trust, and as TERMS.md in the Gupta repository. Continued use after an update means you accept the updated terms.",
+    "note": "Settings → About & Trust → Terms: changes paragraph."
+  },
+  "settings.credits.title": {
+    "message": "Credits",
+    "note": "Settings → About & Trust: credits heading."
+  },
+  "settings.credits.blanc": {
+    "message": "Original browser. Blanc (formerly Bowser) — including the Island chrome and the original source code this fork is based on — was created by the Bananify Creative team (bnfy) and released under the MIT License. Thank you to the Bananify Creative team for that original work, which made Gupta possible.",
+    "note": "Settings → About & Trust → Credits: Blanc and Bananify Creative credit."
+  },
+  "settings.credits.gupta": {
+    "message": "Gupta. The rebranding to Gupta, the interface and feature changes built on Blanc, and the ongoing maintenance of this fork are by Sharva Gavalkar.",
+    "note": "Settings → About & Trust → Credits: Gupta maintainer credit."
+  },
+  "settings.credits.thirdParty": {
+    "message": "Third-party credits. Built on Electron and Chromium; blocking with Ghostery and the EasyList and EasyPrivacy filter lists by The EasyList authors (CC BY-SA 3.0 or later); optional uBlock Origin by Raymond Hill and contributors (GPL-3.0-or-later); Dark Reader (MIT); pdf.js by Mozilla (Apache-2.0); Inter, JetBrains Mono, Caveat and Newsreader fonts (SIL OFL 1.1); Lucide icons (ISC); and the 1Password JavaScript SDK (MIT). Full notices: THIRD-PARTY-NOTICES.md in the repository.",
+    "note": "Settings → About & Trust → Credits: third-party credits paragraph."
+  },
+  "settings.legal.fullTerms": {
+    "message": "Read the full terms (TERMS.md)",
+    "note": "Settings → About & Trust → Terms: link to the full terms file in the Gupta repository."
+  },
+  "settings.legal.guptaRepo": {
+    "message": "Gupta source code",
+    "note": "Settings → About & Trust → Terms: link to the Gupta repository."
+  },
+  "settings.legal.blancRepo": {
+    "message": "Original Blanc source code (Bananify Creative)",
+    "note": "Settings → About & Trust → Terms: link to the original Blanc repository."
   },
   "settings.diagnostics.title": {
     "message": "Diagnostics",
@@ -7879,5 +7975,17 @@
     "message": "Copied",
     "note": "QR sheet: confirmation shown briefly after copying the address.",
     "maxLength": 12
+  },
+  "permission.prompt.speaker": {
+    "message": "<0>{host}</0> wants to play sound through your speakers",
+    "note": "Permission prompt; <0>{host}</0> is the requesting site host."
+  },
+  "permission.prompt.openExternal": {
+    "message": "<0>{host}</0> wants to open an application on this device",
+    "note": "Permission prompt; <0>{host}</0> is the requesting site host."
+  },
+  "permission.window.note": {
+    "message": "You can change this later in Settings, under Site permissions.",
+    "note": "Note shown under the permission request card."
   }
 }

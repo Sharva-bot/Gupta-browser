@@ -833,7 +833,7 @@ You can retry with “%2$s”, or reinstall from gupta.day.</string>
     <string name="import_folder_bookmarks_bar">Bookmarks bar</string>
     <string name="import_folder_other">Other bookmarks</string>
     <string name="import_folder_mobile">Mobile bookmarks</string>
-    <string name="about_credits">Independent browser by Sharva Gavalkar.</string>
+    <string name="about_credits">Independent browser by Sharva Gavalkar, based on Blanc by Bananify Creative.</string>
     <string name="settings_page_title">Settings</string>
     <string name="pages_nav_settings">Settings</string>
     <string name="pages_nav_bookmarks">Favorites</string>
@@ -856,6 +856,15 @@ You can retry with “%2$s”, or reinstall from gupta.day.</string>
     <string name="settings_general_theme_dark">Dark</string>
     <string name="settings_general_island_site_colors_label">Match site colors</string>
     <string name="settings_general_island_site_colors_hint">Tint the Island bar with the color of the page you’re on. Off keeps it on your theme’s background.</string>
+    <string name="settings_general_header_background_label">Header background</string>
+    <string name="settings_general_header_background_hint">Set the bar behind the Island: your theme, solid white or black, or a GIF you upload.</string>
+    <string name="settings_general_header_background_default">Theme</string>
+    <string name="settings_general_header_background_white">White</string>
+    <string name="settings_general_header_background_black">Black</string>
+    <string name="settings_general_header_background_custom">Custom image</string>
+    <string name="settings_general_header_background_upload">Upload…</string>
+    <string name="settings_general_header_background_pick_title">Choose a header background</string>
+    <string name="settings_general_header_background_filter">Images</string>
     <string name="settings_general_dark_websites_label">Dark websites</string>
     <string name="settings_general_dark_websites_hint">While Gupta is dark, darken websites that have no dark mode of their own. Uses the open-source Dark Reader engine.</string>
     <string name="settings_general_sites_listed_here_keep">Sites listed here keep their own colors. Type /dark-site on a site to add or remove it.</string>
@@ -886,7 +895,7 @@ You can retry with “%2$s”, or reinstall from gupta.day.</string>
     <string name="settings_general_beta_tab_layouts_label">Switchable tab layouts</string>
     <string name="settings_general_beta_tab_layouts_hint">The tab layouts beyond the Island are experimental and are switched off by default. Turn this on to choose one below or from the Island.</string>
     <string name="settings_general_tab_layout_label">Tab layout</string>
-    <string name="settings_general_tab_layout_hint">Choose where tabs live: in the horizontal tab strip, the Island pill, a left rail, or one of the floating popups; search and commands always stay in the Island</string>
+    <string name="settings_general_tab_layout_hint">Choose where tabs live: in the horizontal tab strip, the Island pill, or a left rail that opens when you hover it; search and commands always stay in the Island</string>
     <string name="settings_general_tab_layout_island">Island</string>
     <string name="settings_general_tab_layout_vertical">Vertical tabs</string>
     <string name="settings_general_tab_layout_flyout">Tab popup</string>
@@ -1014,6 +1023,21 @@ You can retry with “%2$s”, or reinstall from gupta.day.</string>
     <string name="settings_trust_title">About &amp; Trust</string>
     <string name="settings_trust_facts_checked_on_this">Facts checked on this device. Opening this section makes no network request.</string>
     <string name="settings_trust_trust_receipt_status">Checking the installed build…</string>
+    <string name="settings_legal_title">Terms, credits &amp; licence</string>
+    <string name="settings_legal_intro">Gupta Browser is an independent desktop browser developed and maintained by Sharva Gavalkar (github.com/Sharva-bot/Gupta-browser). Gupta is a modified fork of Blanc, originally created by the Bananify Creative team. By installing or using Gupta you agree to these terms; if you do not agree, please do not use Gupta. Gupta is not affiliated with, sponsored by, or endorsed by Blanc or Bananify Creative.</string>
+    <string name="settings_legal_license">Licence. Gupta and the original Blanc code it is based on are released under the MIT License — Copyright © 2026 Bananify Creative for the original work, and Copyright © 2026 Sharva Gavalkar for the Gupta modifications. You may use, copy, modify, merge, publish, distribute and sell copies under the MIT conditions, keeping the copyright and permission notices. Filter lists, fonts, uBlock Origin, Dark Reader, pdf.js and other third-party components keep their own licences; see LICENSE, THIRD-PARTY-NOTICES.md and ASSET-LICENSE.md in the Gupta repository.</string>
+    <string name="settings_legal_warranty">No warranty. Gupta is provided “as is”, without warranty of any kind, express or implied, including fitness for a particular purpose and non-infringement. To the maximum extent permitted by law, Sharva Gavalkar and the Bananify Creative contributors are not liable for any claim, damages or other liability arising from the use of, or inability to use, Gupta or its data, even if advised of the possibility of such damage.</string>
+    <string name="settings_legal_use">Your use. You are responsible for how you use Gupta, the websites you visit, the files you download and any extensions or services you enable. Do not use Gupta for unlawful purposes. Websites, downloads and third-party services are not controlled by Gupta and are governed by their own terms; Gupta cannot guarantee that they are safe, available or lawful. Updates, when offered, replace the app and may require a restart.</string>
+    <string name="settings_legal_privacy">Your data. Gupta is local-first: history, Favorites, settings and downloads stay on your device unless you turn on a feature that sends data, such as encrypted Sync, search suggestions, secure DNS or usage measurement — each can be controlled in Settings → Privacy &amp; Security. Private tabs are not recorded to history and are discarded on quit. Keep your Sync passphrase somewhere safe: Gupta cannot recover a forgotten passphrase.</string>
+    <string name="settings_legal_trademarks">Names and marks. The MIT licence grants copyright permissions only; it does not grant rights in the Gupta, Blanc or Bananify Creative names or logos. Do not present a modified build as Blanc, or as an official Gupta or Blanc release, and do not use those names or logos to endorse your build without permission. Ship derivative builds under your own name and mark.</string>
+    <string name="settings_legal_changes">Changes. These terms apply to the Gupta version you are using and may be updated in a future release. The current text is always shown here, in Settings → About &amp; Trust, and as TERMS.md in the Gupta repository. Continued use after an update means you accept the updated terms.</string>
+    <string name="settings_credits_title">Credits</string>
+    <string name="settings_credits_blanc">Original browser. Blanc (formerly Bowser) — including the Island chrome and the original source code this fork is based on — was created by the Bananify Creative team (bnfy) and released under the MIT License. Thank you to the Bananify Creative team for that original work, which made Gupta possible.</string>
+    <string name="settings_credits_gupta">Gupta. The rebranding to Gupta, the interface and feature changes built on Blanc, and the ongoing maintenance of this fork are by Sharva Gavalkar.</string>
+    <string name="settings_credits_third_party">Third-party credits. Built on Electron and Chromium; blocking with Ghostery and the EasyList and EasyPrivacy filter lists by The EasyList authors (CC BY-SA 3.0 or later); optional uBlock Origin by Raymond Hill and contributors (GPL-3.0-or-later); Dark Reader (MIT); pdf.js by Mozilla (Apache-2.0); Inter, JetBrains Mono, Caveat and Newsreader fonts (SIL OFL 1.1); Lucide icons (ISC); and the 1Password JavaScript SDK (MIT). Full notices: THIRD-PARTY-NOTICES.md in the repository.</string>
+    <string name="settings_legal_full_terms">Read the full terms (TERMS.md)</string>
+    <string name="settings_legal_gupta_repo">Gupta source code</string>
+    <string name="settings_legal_blanc_repo">Original Blanc source code (Bananify Creative)</string>
     <string name="settings_diagnostics_title">Diagnostics</string>
     <string name="settings_diagnostics_blanc_keeps_a_local">Gupta keeps a local, 50-event crash ledger with timestamps, process type, and failure reason. It never includes URLs, page titles, history, profile names, account data, identifiers, quiet-tab state, or closed-tab state, and nothing is sent automatically.</string>
     <string name="settings_diagnostics_diagnostics_summary">Checking local crash history…</string>
@@ -2097,4 +2121,7 @@ You can retry with “%2$s”, or reinstall from gupta.day.</string>
     <string name="qr_canvas_label">QR code for this page</string>
     <string name="qr_copy">Copy link</string>
     <string name="qr_copied">Copied</string>
+    <string name="permission_prompt_speaker">&lt;0&gt;%1$s&lt;/0&gt; wants to play sound through your speakers</string>
+    <string name="permission_prompt_open_external">&lt;0&gt;%1$s&lt;/0&gt; wants to open an application on this device</string>
+    <string name="permission_window_note">You can change this later in Settings, under Site permissions.</string>
 </resources>

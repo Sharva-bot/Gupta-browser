@@ -25,6 +25,7 @@
   const stripEl = document.getElementById('strip');
   const islandPill = document.getElementById('islandPill');
   const pillDots = document.getElementById('pillDots');
+const tabStrip = document.getElementById('tabStrip');
   const pillNav = document.getElementById('pillNav');
   const pillActions = document.getElementById('pillActions');
   const pillFavicon = document.getElementById('pillFavicon');
@@ -355,6 +356,20 @@
   downloadsBtn.classList.add('pill-download');
   downloadsBtn.hidden = true;
   pillActions.append(downloadsBtn);
+
+  // Secondary controls the merged horizontal island hides (they live in the
+  // ⌘L panel and the menus). Per-tab essentials — reload, favorite, close and
+  // the layout picker — stay put so the merged header still works without the
+  // Island ever growing and squeezing the tab row. Status chips (shield,
+  // downloads, private/capture) and the address stay put in every layout.
+  for (const button of [
+    pickColorBtn,
+    identifyFontBtn,
+    customizeBtn,
+    ...shortcuts.map((shortcut) => shortcut.button),
+  ]) {
+    button.classList.add('pill-optional');
+  }
 
   // The cistern: while a download is in flight the button fills like a vessel,
   // its surface a pair of drifting waves, and the glyph goes under as the level
@@ -812,6 +827,7 @@
     });
   }
   let lastDotsSig = null;
+  let lastTabsSig = null;
   let lastAppliedTabLayout = null;
 
   function tabDot(t) {
@@ -1014,15 +1030,122 @@
     activeDot?.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'smooth' });
   }
 
+  // Build one horizontal-strip tab button: title + close. Mirrors Image 1's
+  // rounded tab cards; clicking switches tabs, clicking × closes the tab.
+  function buildTab(tab) {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'tab' + (tab.id === state.activeTabId ? ' active' : '');
+    btn.dataset.tabId = String(tab.id);
+    btn.title = tab.title || tabDomain(tab) || blancI18n.t('tab.untitled');
+    btn.addEventListener('click', (event) => {
+      event.stopPropagation();
+      window.browserAPI.switchTab(tab.id);
+    });
+    const favicon = document.createElement('span');
+    setFavicon(favicon, tab);
+    favicon.setAttribute('aria-hidden', 'true');
+    const title = document.createElement('span');
+    title.className = 'tab-title';
+    title.textContent = tab.title || tabDomain(tab) || blancI18n.t('tab.untitled');
+    const close = document.createElement('button');
+    close.type = 'button';
+    close.className = 'tab-close';
+    close.setAttribute('aria-label', blancI18n.t('tab.close'));
+    close.innerHTML = '×';
+    close.addEventListener('click', (event) => {
+      event.stopPropagation();
+      window.browserAPI.closeTab(tab.id);
+    });
+    btn.append(favicon, title, close);
+    return btn;
+  }
+
+  // Trailing "+" that opens a tab without leaving the merged header row.
+  function buildNewTabButton() {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'tab-new';
+    const shortcut = window.browserAPI.platform === 'darwin' ? '⌘T' : `${blancI18n.t('key.ctrl')}+T`;
+    btn.title = blancI18n.t('pill.newTab.title', { shortcut });
+    btn.setAttribute('aria-label', blancI18n.t('tab.new'));
+    btn.innerHTML = PILL_ICONS.plus;
+    btn.addEventListener('click', (event) => {
+      event.stopPropagation();
+      window.browserAPI.createTab(null, { focusAddress: true });
+    });
+    return btn;
+  }
+  const tabNewBtn = buildNewTabButton();
+
+  // --- Self-closing horizontal tab row --------------------------------
+  // Folded, the row keeps only the active tab so the merged header stays
+  // quiet; approaching or focusing it slides the rest back in and it folds
+  // again a beat after the pointer leaves.
+  const TAB_CONDENSE_DELAY_MS = 420;
+  const TAB_REVEAL_SETTLE_MS = 320;
+  let tabCondenseTimer = 0;
+  let tabLastRevealAt = 0;
+
+  function expandTabs() {
+    clearTimeout(tabCondenseTimer);
+    tabCondenseTimer = 0;
+    tabLastRevealAt = Date.now();
+    tabStrip.classList.remove('is-condensed');
+  }
+
+  function condenseTabs() {
+    if (document.documentElement.dataset.tabLayout !== 'horizontal') return;
+    // Nothing to fold when the active tab is the only one.
+    if (state.tabs.length < 2) return;
+    // Re-check at fold time: a transient leave while the row resizes must not
+    // pull the tabs out from under a pointer that is still on them.
+    if (Date.now() - tabLastRevealAt < TAB_REVEAL_SETTLE_MS) return;
+    if (tabStrip.matches(':hover')) return;
+    if (tabStrip.contains(document.activeElement)) return;
+    tabStrip.classList.add('is-condensed');
+  }
+
+  function scheduleTabCondense() {
+    clearTimeout(tabCondenseTimer);
+    tabCondenseTimer = setTimeout(condenseTabs, TAB_CONDENSE_DELAY_MS);
+  }
+
+  tabStrip.addEventListener('pointerenter', expandTabs);
+  tabStrip.addEventListener('pointermove', () => {
+    if (tabCondenseTimer) {
+      clearTimeout(tabCondenseTimer);
+      tabCondenseTimer = 0;
+    }
+  }, { passive: true });
+  tabStrip.addEventListener('pointerleave', (event) => {
+    if (event.relatedTarget && tabStrip.contains(event.relatedTarget)) return;
+    scheduleTabCondense();
+  });
+  tabStrip.addEventListener('focusin', expandTabs);
+  tabStrip.addEventListener('focusout', (event) => {
+    if (tabStrip.contains(event.relatedTarget)) return;
+    scheduleTabCondense();
+  });
+
   function render() {
     requestAnimationFrame(() => reportIslandRect());
     // The rail is a presentation of this same trusted payload, not another
     // tab store. Its module also applies the layout attribute/width used to
     // center the resting Island over the remaining website pane.
     window.blancVerticalTabs?.render(state);
+    // Mirror the applied layout onto the root so the stylesheet can hide the
+    // horizontal strip in vertical mode even before the first payload lands.
+    document.documentElement.dataset.tabLayout = state.tabLayout || 'island';
     const appliedTabLayout = document.documentElement.dataset.tabLayout;
+    // The merged horizontal header collapses the Island's secondary actions so
+    // the address reads as one quiet pill; CSS reveals them on interaction.
+    islandPill.classList.toggle('island-compact', appliedTabLayout === 'horizontal');
     if (appliedTabLayout !== lastAppliedTabLayout) {
       lastAppliedTabLayout = appliedTabLayout;
+      // Entering the merged header folds the row to the active tab; leaving it
+      // restores the full rail and drops the fold class entirely.
+      tabStrip.classList.toggle('is-condensed', appliedTabLayout === 'horizontal');
       scrollActiveTabIntoView();
     }
     renderLayoutButton();
@@ -1062,6 +1185,36 @@
       lastDotsSig = dotsSig;
       pillDots.replaceChildren(...islandDots());
       scrollActiveTabIntoView();
+    }
+
+    const tabsSig = state.tabs.map((t) => `${t.id}:${t.title}:${t.url}`).join('|');
+    if (tabsSig !== lastTabsSig) {
+      lastTabsSig = tabsSig;
+      tabStrip.replaceChildren(...state.tabs.map(buildTab), tabNewBtn);
+    }
+    // Active state is a class toggle rather than a rebuild: the marker can
+    // animate, keyboard focus on a sibling survives a switch, and the strip
+    // keeps its scroll position while a page title changes.
+    let activeStripTab = null;
+    for (const button of tabStrip.querySelectorAll('.tab')) {
+      const active = button.dataset.tabId === String(state.activeTabId);
+      button.classList.toggle('active', active);
+      if (active) {
+        button.setAttribute('aria-current', 'page');
+        activeStripTab = button;
+      } else {
+        button.removeAttribute('aria-current');
+      }
+    }
+    if (appliedTabLayout === 'horizontal' && activeStripTab) {
+      const view = tabStrip.getBoundingClientRect();
+      const tabRect = activeStripTab.getBoundingClientRect();
+      let target = tabStrip.scrollLeft;
+      if (tabRect.left < view.left) target -= view.left - tabRect.left + 4;
+      else if (tabRect.right > view.right) target += tabRect.right - view.right + 4;
+      if (target !== tabStrip.scrollLeft) {
+        tabStrip.scrollTo({ left: target, behavior: 'smooth' });
+      }
     }
 
     setFavicon(pillFavicon, tab);
@@ -1301,6 +1454,7 @@
   window.browserAPI.onTabsUpdated((payload) => {
     state = payload;
     window.blancChromeAppearance?.apply(payload);
+    window.blancHeaderBackground?.apply(payload);
     render();
   });
   window.browserAPI.onPageTint(({ id, color }) => {

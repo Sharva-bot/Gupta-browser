@@ -50,7 +50,7 @@
       "doc": "Connection claim for a committed URL. null in a payload means no claim (loading, or not HTTP)."
     },
     "TabLayout": {
-      "ts": "'island' | 'vertical' | 'flyout' | 'drawer' | 'cards' | 'horizontal'",
+      "ts": "'island' | 'vertical' | 'horizontal'",
       "doc": "Tab presentation; main ignores other values."
     },
     "ChromeAppearance": {
@@ -64,6 +64,10 @@
     "ChromeCustomization": {
       "ts": "{ glassStrength: number; chromeRadius: number; chromeOpacity: number; chromeGlow: number; chromeDensity: number }",
       "doc": "Settings → Customize sliders projected to the chrome renderers; each is an integer in its own range, 100 is the neutral default."
+    },
+    "HeaderBackground": {
+      "ts": "'default' | 'white' | 'black' | 'custom'",
+      "doc": "Bar behind the Island; default follows the theme/site tint, custom shows the uploaded image."
     },
     "ThemePreference": {
       "ts": "'system' | 'light' | 'dark'",
@@ -166,6 +170,10 @@
         "hasRedirect": {
           "type": "boolean",
           "doc": "Whether a Settings redirect target is configured; shows the second button."
+        },
+        "isPrivate": {
+          "type": "boolean",
+          "doc": "Whether the pending tab is private; the prompt renders in the private theme."
         }
       }
     },
@@ -626,6 +634,12 @@
         },
         "accentColor": {
           "type": "string | null"
+        },
+        "headerBackground": {
+          "type": "HeaderBackground"
+        },
+        "headerBackgroundVersion": {
+          "type": "number"
         },
         "adblockEnabled": {
           "type": "boolean"

@@ -268,6 +268,7 @@ if (window.location.protocol === 'gupta:') {
         mcpRevoke: () => invoke('pages:mcp:revoke'),
         analyzeSite: () => invoke('pages:site:analyze'),
         set: (partial) => invoke('pages:settings:set', partial),
+        pickHeaderBackground: () => invoke('pages:header-background:pick'),
         language: (code, restart) => invoke('pages:settings:language', code, restart),
         onAppearance: (callback) => {
           ipcRenderer.on('pages:settings:appearance', (_event, status) => callback(status));

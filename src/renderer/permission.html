@@ -10,19 +10,45 @@
 </head>
 <body class="permission-surface">
   <div id="permissionBar" class="no-drag" role="group" aria-label="Site permission request" data-i18n-aria-label="permission.label" aria-describedby="permissionText" hidden>
-    <span id="permissionGlyphs" aria-hidden="true" hidden>
-      <svg id="permGlyphMic" viewBox="0 0 16 16" hidden>
-        <rect x="6" y="2.2" width="4" height="7" rx="2"/>
-        <path d="M3.8 8.2a4.2 4.2 0 0 0 8.4 0M8 12.4v1.8"/>
-      </svg>
-      <svg id="permGlyphCam" viewBox="0 0 16 16" hidden>
-        <rect x="2.2" y="4.6" width="8.2" height="6.8" rx="1.6"/>
-        <path d="M10.4 7.2l3.4-1.8v5.2l-3.4-1.8z"/>
-      </svg>
-    </span>
-    <span id="permissionText"></span>
-    <button id="permAllowBtn" data-i18n="permission.allow">Allow</button>
-    <button id="permBlockBtn" data-i18n="permission.block">Block</button>
+    <div class="permission-card-main">
+      <span id="permissionGlyphs" class="permission-glyph-disc" aria-hidden="true" hidden>
+        <svg id="permGlyphMic" viewBox="0 0 24 24" hidden>
+          <rect x="9" y="3" width="6" height="11" rx="3"/>
+          <path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M9 21h6"/>
+        </svg>
+        <svg id="permGlyphCam" viewBox="0 0 24 24" hidden>
+          <rect x="3" y="6.5" width="12" height="11" rx="2.5"/>
+          <path d="M15 11l5.5-3v8L15 13z"/>
+        </svg>
+        <svg id="permGlyphSpeaker" viewBox="0 0 24 24" hidden>
+          <path d="M4 9.5h3.5L12 5.5v13L7.5 14.5H4z"/>
+          <path d="M15.5 9a4.5 4.5 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/>
+        </svg>
+        <svg id="permGlyphLocation" viewBox="0 0 24 24" hidden>
+          <path d="M12 21s7-6.3 7-11a7 7 0 1 0-14 0c0 4.7 7 11 7 11z"/>
+          <circle cx="12" cy="10" r="2.5"/>
+        </svg>
+        <svg id="permGlyphApp" viewBox="0 0 24 24" hidden>
+          <rect x="4" y="4" width="7" height="7" rx="1.8"/>
+          <rect x="13" y="4" width="7" height="7" rx="1.8"/>
+          <rect x="4" y="13" width="7" height="7" rx="1.8"/>
+          <path d="M16.5 13v8M12.5 17h8"/>
+        </svg>
+        <svg id="permGlyphGeneric" viewBox="0 0 24 24" hidden>
+          <path d="M12 3l7.5 4v6c0 4.2-3 7.4-7.5 9-4.5-1.6-7.5-4.8-7.5-9V7z"/>
+          <path d="M9 12l2 2 4-4"/>
+        </svg>
+      </span>
+      <div class="permission-card-copy">
+        <span id="permissionSite" class="permission-site" data-i18n-ignore aria-hidden="true"></span>
+        <span id="permissionText" class="permission-request"></span>
+        <span id="permissionNote" class="permission-note" data-i18n="permission.window.note">You can change this later in Settings, under Site permissions.</span>
+      </div>
+    </div>
+    <div class="permission-actions">
+      <button type="button" id="permBlockBtn" class="permission-btn permission-btn-block" data-i18n="permission.block">Block</button>
+      <button type="button" id="permAllowBtn" class="permission-btn permission-btn-allow" data-i18n="permission.allow">Allow</button>
+    </div>
   </div>
   <script src="permission.js"></script>
 </body>

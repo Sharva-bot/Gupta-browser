@@ -32,6 +32,12 @@ body.sheet.calc-sheet .page {
 body.sheet.calc-sheet .page-nav { padding-inline: 16px; }
 body.sheet.calc-sheet .calc-header { padding: 12px 16px; }
 body.sheet.calc-sheet .calc-main { padding: 12px 16px; }
+/* The calculator opens in the ~460px utility sheet, but that sheet's viewport
+   is the whole window, so the wide-layout viewport media queries never fire and
+   the 270px history column squeezed the keypad until labels like sin⁻¹ clipped.
+   Force the stacked layout for the sheet so the keypad gets the full width. */
+body.sheet.calc-sheet .calc-view { grid-template-columns: minmax(0, 1fr); }
+body.sheet.calc-sheet .calc-history-panel { max-height: 280px; }
 .calc-url-row {
   display: flex;
   flex-wrap: wrap;
@@ -269,6 +275,22 @@ body.sheet.calc-sheet .calc-main { padding: 12px 16px; }
 
 .calc-key:hover { background: var(--accent-dim); }
 .calc-key:active { transform: translateY(1px); }
+
+.calc-del {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.calc-del-icon {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
 
 .calc-key.is-fn {
   min-height: 40px;

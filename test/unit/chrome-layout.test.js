@@ -24,19 +24,9 @@ test('invalid or missing layout values preserve Island as the default', () => {
   assert.equal(normalizeTabLayout('vertical'), 'vertical');
 });
 
-test('floating layouts normalize and keep full-width Island geometry', () => {
+test('retired floating layouts normalize back to Island', () => {
   for (const layout of ['flyout', 'drawer', 'cards']) {
-    assert.equal(normalizeTabLayout(layout), layout);
-    const floating = calculateChromeLayout({
-      width: 1280,
-      height: 800,
-      chromeHeight: CHROME_HEIGHT,
-      tabLayout: layout,
-      verticalTabsWidth: 248,
-    });
-    assert.equal(floating.tabLayout, layout);
-    assert.equal(floating.railWidth, 0, `${layout} must not reserve Chromium pane width`);
-    assert.deepEqual(floating.pageBounds, { x: 0, y: CHROME_HEIGHT, width: 1280, height: 732 });
+    assert.equal(normalizeTabLayout(layout), 'island');
   }
 });
 
@@ -271,7 +261,7 @@ test('a collapsed auto-hide rail reserves only the reveal strip', () => {
   assert.equal(collapsed.verticalTabsPreferredWidth, 320);
 
   // Collapsing is vertical-only: every other layout ignores it entirely.
-  for (const layout of ['island', 'flyout', 'drawer', 'cards', 'horizontal']) {
+  for (const layout of ['island', 'horizontal']) {
     const floating = calculateChromeLayout({
       width: 1280,
       height: 800,

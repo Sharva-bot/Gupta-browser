@@ -44,7 +44,7 @@ test('resting island counter-scales fixed geometry and grows every element toget
   assert.match(pill, /border-radius:\s*calc\(var\(--island-resting-radius\) \/ var\(--pill-zoom\)\)/);
   assert.match(pill, /transform:\s*none/);
   assert.match(face, /background:\s*var\(--island-resting-surface\)/);
-  assert.match(face, /backdrop-filter:\s*blur\(16px\)/);
+  assert.match(face, /backdrop-filter:\s*blur\(var\(--glass-blur\)\)/);
   assert.match(face, /box-shadow:\s*var\(--shadow-island-resting\)/);
   assert.doesNotMatch(face, /box-shadow:[^;]*--island-k/);
   // The swell pauses while a popover hangs from the pill (the shield or the Spaces menu).

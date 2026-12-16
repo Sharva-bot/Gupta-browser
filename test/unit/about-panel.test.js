@@ -5,6 +5,7 @@ const packageJson = require('../../package.json');
 
 const {
   ABOUT_APPLICATION_NAME,
+  ABOUT_AUTHORS,
   ABOUT_COPYRIGHT,
   ABOUT_WEBSITE,
   aboutPanelOptions,
@@ -12,7 +13,7 @@ const {
 } = require('../../src/main/about-panel');
 const { englishT: t } = require('../support/english-t');
 
-test('about panel metadata comes from the running Blanc build', () => {
+test('about panel metadata comes from the running Gupta build', () => {
   const options = aboutPanelOptions({ app: { getVersion: () => '1.0.2-dev.3' }, t });
 
   assert.deepEqual(options, {
@@ -20,10 +21,15 @@ test('about panel metadata comes from the running Blanc build', () => {
     applicationVersion: '1.0.2-dev.3',
     copyright: ABOUT_COPYRIGHT,
     credits: t('about.credits'),
-    authors: ['Bananify'],
+    authors: ABOUT_AUTHORS,
     website: ABOUT_WEBSITE,
     iconPath: path.join(__dirname, '../../src/renderer/pages/icon-sunrise.png'),
   });
+  assert.equal(ABOUT_APPLICATION_NAME, 'Gupta');
+  assert.equal(ABOUT_WEBSITE, 'https://github.com/Sharva-bot/Gupta-browser');
+  assert.match(ABOUT_COPYRIGHT, /Sharva Gavalkar/);
+  assert.match(ABOUT_COPYRIGHT, /Bananify Creative/);
+  assert.deepEqual(ABOUT_AUTHORS, ['Sharva Gavalkar', 'Bananify Creative (original Blanc)']);
 });
 
 test('showAboutPanel configures metadata before opening the native dialog', () => {

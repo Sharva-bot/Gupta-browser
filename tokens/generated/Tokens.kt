@@ -108,24 +108,24 @@ object BlancTokens {
         BlancTheme.PRIVATE -> "#0a0a0a"
     }
     fun glassFace(theme: BlancTheme): String = when (theme) {
-        BlancTheme.LIGHT -> "rgba(255, 255, 255, calc(0.12 * var(--glass-opacity)))"
+        BlancTheme.LIGHT -> "rgba(255, 255, 255, calc(0.2 * var(--glass-opacity)))"
         BlancTheme.DARK -> "rgba(24, 24, 28, calc(0.42 * var(--glass-opacity)))"
         BlancTheme.PRIVATE -> "rgba(24, 24, 28, calc(0.42 * var(--glass-opacity)))"
     }
     fun glassFaceStrong(theme: BlancTheme): String = when (theme) {
-        BlancTheme.LIGHT -> "rgba(255, 255, 255, calc(0.2 * var(--glass-opacity)))"
+        BlancTheme.LIGHT -> "rgba(255, 255, 255, calc(0.28 * var(--glass-opacity)))"
         BlancTheme.DARK -> "rgba(38, 38, 44, calc(0.5 * var(--glass-opacity)))"
         BlancTheme.PRIVATE -> "rgba(38, 38, 44, calc(0.5 * var(--glass-opacity)))"
     }
     fun glassEdge(theme: BlancTheme): String = when (theme) {
-        BlancTheme.LIGHT -> "rgba(255, 255, 255, 0.35)"
-        BlancTheme.DARK -> "rgba(255, 255, 255, 0.18)"
-        BlancTheme.PRIVATE -> "rgba(255, 255, 255, 0.18)"
+        BlancTheme.LIGHT -> "rgba(255, 255, 255, 0.4)"
+        BlancTheme.DARK -> "rgba(255, 255, 255, 0.4)"
+        BlancTheme.PRIVATE -> "rgba(255, 255, 255, 0.4)"
     }
     fun glassEdgeStrong(theme: BlancTheme): String = when (theme) {
-        BlancTheme.LIGHT -> "rgba(255, 255, 255, 0.5)"
-        BlancTheme.DARK -> "rgba(255, 255, 255, 0.3)"
-        BlancTheme.PRIVATE -> "rgba(255, 255, 255, 0.3)"
+        BlancTheme.LIGHT -> "rgba(255, 255, 255, 0.55)"
+        BlancTheme.DARK -> "rgba(255, 255, 255, 0.55)"
+        BlancTheme.PRIVATE -> "rgba(255, 255, 255, 0.55)"
     }
     fun selectCaret(theme: BlancTheme): String = when (theme) {
         BlancTheme.LIGHT -> "url(\"select-caret.svg\")"
@@ -141,7 +141,7 @@ object BlancTokens {
     const val spaceSlate: String = "#576471"
     const val spaceGraphite: String = "#3a3a3a"
     const val fontUi: String = "\"Inter\", -apple-system, \"Segoe UI Variable\", \"Segoe UI\", system-ui, sans-serif"
-    const val fontDisplay: String = "\"Newsreader Condensed\", \"Newsreader\", \"Iowan Old Style\", \"Palatino Linotype\", Palatino, serif"
+    const val fontDisplay: String = "\"Playfair Display\", \"Newsreader Condensed\", \"Newsreader\", \"Iowan Old Style\", \"Palatino Linotype\", Palatino, serif"
     const val typeBodySize: String = "13px"
     const val typePageTitleSize: String = "24px"
     const val typePageTitleWeight: String = "650"
@@ -165,11 +165,13 @@ object BlancTokens {
     const val radiusFull: String = "999px"
     const val islandRestingHeight: String = "calc(44px * var(--chrome-density))"
     const val islandRestingRadius: String = "var(--chrome-radius)"
+    const val tabStripH: String = "calc(44px * var(--chrome-density))"
     const val islandPanelRadius: String = "18px"
     const val glassStrength: String = "1"
+    const val glassBlur: String = "calc(12px * var(--glass-strength))"
     const val glassOpacity: String = "1"
     const val glassGlow: String = "1"
-    const val chromeRadius: String = "17px"
+    const val chromeRadius: String = "16px"
     const val chromeDensity: String = "1"
     const val cursorDefault: String = "default"
     const val cursorPointer: String = "pointer"

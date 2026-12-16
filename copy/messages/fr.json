@@ -3039,9 +3039,9 @@
     "source": "sha256:6cf50e27d54a296ea9937e4fc7588eddd2ab710fb8a7da239fc3ff3a3eed18db"
   },
   "about.credits": {
-    "message": "Navigateur ind�pendant de Sharva Gavalkar.",
+    "message": "Navigateur indépendant de Sharva Gavalkar, basé sur Blanc de Bananify Creative.",
     "note": "macOS About panel credits line.",
-    "source": "sha256:5bc7877e8eaf69f36fd6781fb631f622c608e50d2db4ac05a4cbeb9d690d9722"
+    "source": "sha256:f9d24e3da9998f12e159b4816c413b400d44dd73ad8c4ee75cb61e688b275dd4"
   },
   "settings.page.title": {
     "message": "Réglages",
@@ -3131,6 +3131,42 @@
   "settings.general.islandSiteColors.hint": {
     "message": "Teinte la barre de l’Island avec la couleur de la page affichée. Désactivé, elle garde le fond de votre thème.",
     "source": "sha256:78d7d211d0d40ad09c99bc03626c7ba30ce3b94cd37749872d38aaf2b2bc0bc4"
+  },
+  "settings.general.headerBackground.label": {
+    "message": "Fond d’en-tête",
+    "source": "sha256:0699eebfffadbed637a9a910330299dcea21eaf87d525eae4ec481a1cb7ebd9e"
+  },
+  "settings.general.headerBackground.hint": {
+    "message": "Définit la barre derrière l’Island : votre thème, un blanc ou noir uni, ou un GIF que vous importez.",
+    "source": "sha256:2a5061b05f41c8a2f2a44cadfcc75f35cdbf3ea7e335150b208ad6a37d5fda31"
+  },
+  "settings.general.headerBackground.default": {
+    "message": "Thème",
+    "source": "sha256:d39620994de7b19dc3b11a84df1bc3b69cfe5e6a3127027561715a6e71f72362"
+  },
+  "settings.general.headerBackground.white": {
+    "message": "Blanc",
+    "source": "sha256:3d2928eaa72ae1d62262a57eba8db908f79bcd2b7c13c54c339ee15ed536889b"
+  },
+  "settings.general.headerBackground.black": {
+    "message": "Noir",
+    "source": "sha256:f9587f0d4d9d431fef66ac8115c49e5ade105b23839a0cc756d90fd83e6bdb7a"
+  },
+  "settings.general.headerBackground.custom": {
+    "message": "Image personnalisée",
+    "source": "sha256:7a0b3a5b8e4f692a78f3b89681a7d7babe83d4f26c13ec01d3231e5673643bbc"
+  },
+  "settings.general.headerBackground.upload": {
+    "message": "Importer…",
+    "source": "sha256:febf02b2ae26c16d95cf6aab7239a81505b9a61ea3f036fc54a15bed64d4a366"
+  },
+  "settings.general.headerBackground.pickTitle": {
+    "message": "Choisir un fond d’en-tête",
+    "source": "sha256:1a1edf175237fe976b7ba1347a86f149aebb4685a74d666d158af82d43cf7e9b"
+  },
+  "settings.general.headerBackground.filter": {
+    "message": "Fichiers d’image",
+    "source": "sha256:aaa777943ef0be4f5f3ff767f51bbaaab7291f4cc9228083cfda89307a375546"
   },
   "settings.general.darkWebsites.label": {
     "message": "Sites sombres",
@@ -3270,9 +3306,9 @@
     "source": "sha256:02ebe82f380afb4c6e8de87a29ed911b7df6dc56a1ba7d679ffa691d4358e166"
   },
   "settings.general.tabLayout.hint": {
-    "message": "Choisissez o� vivent les onglets : dans la pilule Island, dans un rail � gauche ou dans l'un des trois pop-ups flottants ; la recherche et les commandes restent toujours dans Island",
+    "message": "Choisissez où vivent les onglets : dans la bande horizontale, la pilule Island ou un rail à gauche qui s'ouvre au survol ; la recherche et les commandes restent toujours dans Island",
     "note": "Settings → General: explanation under a setting.",
-    "source": "sha256:00ccd7be1550f34a49a62cdfac363cda7900c29c6f33ee820aa93ae76b725b01"
+    "source": "sha256:43a89314222745b8c69a470b9caf68623a7c3de2c57ad71935569f4ee8523b37"
   },
   "settings.general.tabLayout.island": {
     "message": "Island",
@@ -3799,6 +3835,66 @@
   "settings.trust.trustReceiptStatus": {
     "message": "Vérification de la version installée…",
     "source": "sha256:846286536973ce10499773900d9e44ca4138d56917d6b2224c0a50d443f668a1"
+  },
+  "settings.legal.title": {
+    "message": "Conditions, crédits et licence",
+    "source": "sha256:2f1f3b1a9b73613df21655071ec61930366e02bcaba4a8a71200d71e48457bbb"
+  },
+  "settings.legal.intro": {
+    "message": "Gupta Browser est un navigateur de bureau indépendant développé et maintenu par Sharva Gavalkar (github.com/Sharva-bot/Gupta-browser). Gupta est un fork modifié de Blanc, créé à l’origine par l’équipe de Bananify Creative. En installant ou en utilisant Gupta, vous acceptez ces conditions ; sinon, veuillez ne pas utiliser Gupta. Gupta n’est affilié ni à Blanc ni à Bananify Creative, et n’est ni parrainé ni approuvé par eux.",
+    "source": "sha256:5b8e1c8292f3c57aef7c4a1c0c367cd2bbedf45c3cbb1132f5454fb00bdae9ec"
+  },
+  "settings.legal.license": {
+    "message": "Licence. Gupta et le code Blanc d’origine sur lequel il repose sont publiés sous la licence MIT — Copyright © 2026 Bananify Creative pour l’œuvre originale et Copyright © 2026 Sharva Gavalkar pour les modifications Gupta. Vous pouvez utiliser, copier, modifier, fusionner, publier, distribuer et vendre des copies selon les conditions de la MIT, en conservant les mentions de copyright et d’autorisation. Les listes de filtres, polices, uBlock Origin, Dark Reader, pdf.js et autres composants tiers conservent leurs propres licences ; voir LICENSE, THIRD-PARTY-NOTICES.md et ASSET-LICENSE.md dans le dépôt Gupta.",
+    "source": "sha256:1886dce6e265c67327af491ff686d8fadf8df26f4619642d10f079119d868e2b"
+  },
+  "settings.legal.warranty": {
+    "message": "Sans garantie. Gupta est fourni « tel quel », sans aucune garantie, expresse ou implicite, notamment d’adéquation à un usage particulier et de non-contrefaçon. Dans la mesure maximale permise par la loi, Sharva Gavalkar et les contributeurs de Bananify Creative ne sauraient être tenus responsables de toute réclamation, tout dommage ou toute autre responsabilité découlant de l’utilisation de Gupta ou de ses données, ou de l’impossibilité de les utiliser, même s’ils ont été informés d’un tel risque.",
+    "source": "sha256:bcfc597f860b7f9181aec024a4c3862f24fdf1a1d46e164cca78e85d8b53d9af"
+  },
+  "settings.legal.use": {
+    "message": "Votre utilisation. Vous êtes responsable de votre utilisation de Gupta, des sites web que vous visitez, des fichiers que vous téléchargez et des extensions ou services que vous activez. N’utilisez pas Gupta à des fins illégales. Les sites web, téléchargements et services tiers ne sont pas contrôlés par Gupta et sont régis par leurs propres conditions ; Gupta ne peut garantir leur sécurité, leur disponibilité ou leur légalité. Les mises à jour, lorsqu’elles sont proposées, remplacent l’application et peuvent nécessiter un redémarrage.",
+    "source": "sha256:e134f7a4005f8fe1ea4cc5d8bc8db4bbd165403a159ce10a8ae350751662a2e7"
+  },
+  "settings.legal.privacy": {
+    "message": "Vos données. Gupta privilégie le local : historique, favoris, réglages et téléchargements restent sur votre appareil, sauf si vous activez une fonction qui envoie des données, comme la synchronisation chiffrée, les suggestions de recherche, le DNS sécurisé ou la mesure d’utilisation — chacune se contrôle dans Réglages → Confidentialité et sécurité. Les onglets privés ne sont pas consignés dans l’historique et sont supprimés à la fermeture. Conservez votre phrase secrète de synchronisation en lieu sûr : Gupta ne peut pas récupérer une phrase oubliée.",
+    "source": "sha256:c025f1c2e8d9071700b36a902e1dc8674437e591de4f3c9288c49c5eec7fe52d"
+  },
+  "settings.legal.trademarks": {
+    "message": "Noms et marques. La licence MIT n’accorde que des autorisations de droit d’auteur ; elle ne confère aucun droit sur les noms ou logos Gupta, Blanc ou Bananify Creative. Ne présentez pas une version modifiée comme Blanc ni comme une version officielle de Gupta ou de Blanc, et n’utilisez pas ces noms ou logos pour recommander votre version sans autorisation. Publiez les versions dérivées sous votre propre nom et marque.",
+    "source": "sha256:b0eb7c7ee5bcd7cb519bf85141d4488ac567d7fc234224804bc579ab28991729"
+  },
+  "settings.legal.changes": {
+    "message": "Modifications. Ces conditions s’appliquent à la version de Gupta que vous utilisez et peuvent être mises à jour dans une future version. Le texte actuel est toujours affiché ici, dans Réglages → À propos et confiance, et sous forme de TERMS.md dans le dépôt Gupta. L’utilisation continue après une mise à jour vaut acceptation des conditions mises à jour.",
+    "source": "sha256:7f8c208ed519863124b2e6e8c4f5b7b6c31a502fac0f6cef02ed02c5b850a76a"
+  },
+  "settings.credits.title": {
+    "message": "Crédits",
+    "source": "sha256:eb754b2faff6e86987b5756aae0fdcf7d7be5643cc373f1a10fd7460be81efb0"
+  },
+  "settings.credits.blanc": {
+    "message": "Navigateur d’origine. Blanc (anciennement Bowser) — y compris l’interface Island et le code source d’origine sur lequel repose ce fork — a été créé par l’équipe Bananify Creative (bnfy) et publié sous la licence MIT. Merci à l’équipe Bananify Creative pour ce travail original, qui a rendu Gupta possible.",
+    "source": "sha256:5396498ae50470df3233ca4ac2aa246463bb322c72fad70deb6975450079301e"
+  },
+  "settings.credits.gupta": {
+    "message": "Gupta. Le changement de marque vers Gupta, les modifications d’interface et de fonctions construites sur Blanc, et la maintenance continue de ce fork sont l’œuvre de Sharva Gavalkar.",
+    "source": "sha256:cb372ee6988b30de74d55ffdc4eee65e130cc979347793953318d08b2e2c2acd"
+  },
+  "settings.credits.thirdParty": {
+    "message": "Crédits tiers. Basé sur Electron et Chromium ; blocage avec Ghostery et les listes de filtres EasyList et EasyPrivacy de The EasyList authors (CC BY-SA 3.0 ou ultérieure) ; uBlock Origin optionnel de Raymond Hill et ses contributeurs (GPL-3.0-or-later) ; Dark Reader (MIT) ; pdf.js de Mozilla (Apache-2.0) ; polices Inter, JetBrains Mono, Caveat et Newsreader (SIL OFL 1.1) ; icônes Lucide (ISC) ; et le SDK JavaScript 1Password (MIT). Mentions complètes : THIRD-PARTY-NOTICES.md dans le dépôt.",
+    "source": "sha256:a4302b3888195e627f8d3850a4d1dce841e711afe118bacde85ea4fbd412a7a9"
+  },
+  "settings.legal.fullTerms": {
+    "message": "Lire les conditions complètes (TERMS.md)",
+    "source": "sha256:a92708f976d010451e5988ae07ae69d6d56037c430032e69e3d10561c7b8c876"
+  },
+  "settings.legal.guptaRepo": {
+    "message": "Code source de Gupta",
+    "source": "sha256:55d3e0e780332922422e320e3502f70862c8ce1e16f0a5f72f68629717e67879"
+  },
+  "settings.legal.blancRepo": {
+    "message": "Code source original de Blanc (Bananify Creative)",
+    "source": "sha256:ae3b9d0146ad2032947aaf713f683fbd8e17ce729252e8f8a6afc0e82458dee4"
   },
   "settings.diagnostics.title": {
     "message": "Diagnostics",
@@ -7804,5 +7900,20 @@
   "qr.copied": {
     "message": "Copié",
     "source": "sha256:0f2458321bb72a8a49ddd22ff47432012550584473d156552b15579b17f812fd"
+  },
+  "permission.prompt.speaker": {
+    "message": "<0>{host}</0> wants to play sound through your speakers",
+    "note": "Permission prompt; <0>{host}</0> is the requesting site host.",
+    "source": "sha256:c1b5c9f50b3d8943e16f9b1cf32d90a21f30e4889cde0c1c10efc54bc25f82fb"
+  },
+  "permission.prompt.openExternal": {
+    "message": "<0>{host}</0> wants to open an application on this device",
+    "note": "Permission prompt; <0>{host}</0> is the requesting site host.",
+    "source": "sha256:d2bd280b1b45b096a17a18965d48a532656b8b34b975af37aac0f50863a0a4b3"
+  },
+  "permission.window.note": {
+    "message": "You can change this later in Settings, under Site permissions.",
+    "note": "Note shown under the permission request card.",
+    "source": "sha256:e5450851dd1f534bd72a41e143c619b40fc5e28842ab5b28c2932f6f9226412f"
   }
 }

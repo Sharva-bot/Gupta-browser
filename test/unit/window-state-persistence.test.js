@@ -6,6 +6,8 @@ const fs = require('node:fs');
 const path = require('node:path');
 
 const {
+  clampBoundsToWorkArea,
+  restoredWindowAdjustment,
   savesSessionEntry,
   shouldClearPersistedWindowState,
   windowCloseSessionEffect,
@@ -129,6 +131,46 @@ test('on Windows and Linux the last open window keeps its tabs, as Quit does', (
       }), 'remove', `${platform} ${isPrimaryWindow ? 'primary' : 'secondary'} with another window open`);
     }
   }
+});
+
+test('a restored window that overhangs the work area is clamped inside it', () => {
+  const workArea = { x: 0, y: 0, width: 1280, height: 680 };
+  // The frameless-maximized overhang seen on Windows: 7px past the left/top and
+  // 8px past the bottom, which would sit over the taskbar.
+  assert.deepEqual(
+    clampBoundsToWorkArea({ x: -7, y: 0, width: 1295, height: 687 }, workArea),
+    { x: 0, y: 0, width: 1280, height: 680 },
+  );
+  // A normal window that fits is left untouched.
+  assert.equal(clampBoundsToWorkArea({ x: 100, y: 40, width: 900, height: 600 }, workArea), null);
+  // Off-screen to the right is pulled back in.
+  assert.deepEqual(
+    clampBoundsToWorkArea({ x: 1200, y: 0, width: 400, height: 400 }, workArea),
+    { x: 880, y: 0, width: 400, height: 400 },
+  );
+  // Unusable inputs change nothing.
+  assert.equal(clampBoundsToWorkArea(null, workArea), null);
+  assert.equal(clampBoundsToWorkArea({ x: 0, y: 0, width: 100, height: 100 }, { x: 0, y: 0, width: 0, height: 0 }), null);
+});
+
+test('a restored window sized to the work area is re-maximized, not left overhanging', () => {
+  const workArea = { x: 0, y: 0, width: 1280, height: 680 };
+  assert.deepEqual(
+    restoredWindowAdjustment({ x: -7, y: 0, width: 1295, height: 687 }, workArea),
+    { type: 'maximize' },
+  );
+  assert.deepEqual(
+    restoredWindowAdjustment({ x: 0, y: 0, width: 1280, height: 680 }, workArea),
+    { type: 'maximize' },
+  );
+  assert.deepEqual(
+    restoredWindowAdjustment({ x: 1200, y: 0, width: 400, height: 400 }, workArea),
+    { type: 'clamp', bounds: { x: 880, y: 0, width: 400, height: 400 } },
+  );
+  assert.equal(
+    restoredWindowAdjustment({ x: 100, y: 40, width: 900, height: 600 }, workArea),
+    null,
+  );
 });
 
 test('the pinned Electron major supports native window-state persistence', () => {

@@ -225,6 +225,7 @@
       "scripts/build-ublock-adaptation.cjs",
       "package.json",
       "LICENSE",
+      "TERMS.md",
       "THIRD-PARTY-NOTICES.md",
       "ASSET-LICENSE.md"
     ],

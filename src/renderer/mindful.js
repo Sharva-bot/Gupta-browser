@@ -23,12 +23,15 @@
   function fadeOrbIn() {
     // Restart the scale transition from its rest state each run.
     orb.classList.remove('breathing');
+    void orb.offsetWidth;
     requestAnimationFrame(() => requestAnimationFrame(() => orb.classList.add('breathing')));
   }
 
   function renderPrompt(payload) {
     clearTimers();
     pendingAction = null;
+    if (payload.isPrivate) document.documentElement.dataset.theme = 'private';
+    else delete document.documentElement.dataset.theme;
     card.hidden = false;
     card.classList.remove('done');
     actions.hidden = true;

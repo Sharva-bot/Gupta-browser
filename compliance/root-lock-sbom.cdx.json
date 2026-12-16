@@ -8709,14 +8709,14 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:npm/electron@44.5.1",
+      "bom-ref": "pkg:npm/electron@45.6.2",
       "name": "electron",
-      "version": "44.5.1",
+      "version": "45.6.2",
       "scope": "required",
       "hashes": [
         {
           "alg": "SHA-512",
-          "content": "971ec06281488b2bc4be0be9c963bd90e0bad31b4d3e988f640b61e859a0f4dbadce908030bc295256816361177d9c888147731262cc8fd2af2b456ba24975c9"
+          "content": "9fa36b96ca58facbb6801dcd958405ed5935327d097bcf1e1fd71c53221a031a768f9270985933427d0f9b0eab3f024e0f4b45a53409a6cf04e5f66fd9b6ee84"
         }
       ],
       "licenses": [
@@ -8726,7 +8726,7 @@
           }
         }
       ],
-      "purl": "pkg:npm/electron@44.5.1",
+      "purl": "pkg:npm/electron@45.6.2",
       "properties": [
         {
           "name": "blanc:development",
@@ -8748,7 +8748,7 @@
       "externalReferences": [
         {
           "type": "distribution",
-          "url": "https://registry.npmjs.org/electron/-/electron-44.5.1.tgz"
+          "url": "https://registry.npmjs.org/electron/-/electron-45.6.2.tgz"
         }
       ]
     },
@@ -21356,7 +21356,7 @@
         "pkg:npm/electron-builder@26.17.0",
         "pkg:npm/electron-chrome-extensions@4.10.0",
         "pkg:npm/electron-updater@6.8.9",
-        "pkg:npm/electron@44.5.1",
+        "pkg:npm/electron@45.6.2",
         "pkg:npm/eslint@10.12.0",
         "pkg:npm/globals@17.13.0",
         "pkg:npm/playwright@1.63.0",
@@ -22570,7 +22570,7 @@
       ]
     },
     {
-      "ref": "pkg:npm/electron@44.5.1",
+      "ref": "pkg:npm/electron@45.6.2",
       "dependsOn": [
         "pkg:npm/%40electron-internal/extract-zip@1.0.4",
         "pkg:npm/%40electron/get@5.0.0",

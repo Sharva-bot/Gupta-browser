@@ -29,6 +29,12 @@
   border-bottom: 1px solid var(--border);
   animation: wx-fade 420ms ease both;
 }
+/* Playfair Display carries the weather surface's editorial headings. */
+.weather-sheet .todo-header h1 {
+  font-family: var(--font-display);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
 .weather-sheet .wc-main { padding: 14px 20px 22px; }
 .weather-sheet .page-nav { padding-inline: 20px; }
 .weather-today {
@@ -46,17 +52,18 @@
   flex: 1 1 200px;
   min-width: 0;
   padding: 9px 11px;
-  border: 1px solid var(--border);
+  border: 1px solid color-mix(in srgb, var(--border) 60%, transparent);
   border-radius: 10px;
-  background: var(--card);
+  background: color-mix(in srgb, var(--card) 80%, transparent);
   color: var(--card-foreground);
   font: inherit;
   font-size: 12px;
-  transition: border-color 160ms ease, box-shadow 160ms ease;
+  transition: border-color 160ms ease, box-shadow 160ms ease, background 160ms ease;
 }
 .wx-search input:focus {
   outline: none;
   border-color: var(--primary);
+  background: var(--card);
   box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary) 18%, transparent);
 }
 .wx-search button {
@@ -69,9 +76,10 @@
   font-size: 12px;
   font-weight: 600;
   cursor: var(--cursor-pointer, pointer);
-  transition: transform 140ms ease, filter 140ms ease;
+  transition: transform 140ms ease, filter 140ms ease, box-shadow 140ms ease;
+  box-shadow: 0 2px 8px color-mix(in srgb, var(--primary) 25%, transparent);
 }
-.wx-search button:hover { filter: brightness(1.06); transform: translateY(-1px); }
+.wx-search button:hover { filter: brightness(1.06); transform: translateY(-1px); box-shadow: 0 4px 12px color-mix(in srgb, var(--primary) 35%, transparent); }
 .wx-search button:active { transform: translateY(0); }
 
 .weather-card {
@@ -79,10 +87,12 @@
   margin-top: 14px;
   padding: 0;
   overflow: hidden;
-  border: 1px solid var(--border);
+  border: 1px solid color-mix(in srgb, var(--border) 60%, transparent);
   border-radius: 18px;
-  background: var(--card);
-  box-shadow: 0 18px 44px rgba(58, 40, 20, 0.12);
+  background: color-mix(in srgb, var(--card) 88%, transparent);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 18px 44px color-mix(in srgb, var(--text) 12%, transparent);
   animation: wx-enter 560ms cubic-bezier(.2, .8, .2, 1) 80ms both;
 }
 .weather-card[hidden] { display: none; }
@@ -185,7 +195,7 @@
 
 .wx-card-content { position: relative; padding: 16px 18px 18px; }
 .wx-place-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-.weather-city { margin: 0; font-size: 17px; font-weight: 650; letter-spacing: -0.01em; }
+.weather-city { margin: 0; font-family: var(--font-display); font-size: 20px; font-weight: 500; letter-spacing: -0.015em; }
 .wx-badge {
   display: inline-flex;
   align-items: center;
@@ -211,9 +221,10 @@
 
 .weather-temp-row { display: flex; align-items: baseline; gap: 12px; margin-top: 6px; }
 .weather-temp {
-  font-size: 48px;
-  font-weight: 650;
-  letter-spacing: -0.045em;
+  font-family: var(--font-display);
+  font-size: 52px;
+  font-weight: 500;
+  letter-spacing: -0.03em;
   color: var(--card-foreground);
   font-variant-numeric: tabular-nums;
   animation: wx-count 620ms cubic-bezier(.2, .8, .2, 1) both;
@@ -236,11 +247,17 @@
 }
 .wx-metric {
   padding: 10px 11px;
-  border: 1px solid var(--border);
+  border: 1px solid color-mix(in srgb, var(--border) 50%, transparent);
   border-radius: 12px;
-  background: var(--muted);
+  background: color-mix(in srgb, var(--muted) 85%, transparent);
   animation: wx-rise 500ms cubic-bezier(.2, .8, .2, 1) both;
   animation-delay: calc(var(--i, 0) * 70ms + 140ms);
+  transition: all 0.18s ease;
+}
+.wx-metric:hover {
+  border-color: var(--primary);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px color-mix(in srgb, var(--primary) 15%, transparent);
 }
 .wx-metric-head { display: flex; align-items: baseline; justify-content: space-between; gap: 6px; font-size: 10px; color: var(--muted-foreground); }
 .wx-metric-head strong { color: var(--card-foreground); font-size: 12px; font-variant-numeric: tabular-nums; }
@@ -255,10 +272,12 @@
 .wx-progress span {
   display: block;
   height: 100%;
-  width: 0;
+  width: 100%;
   border-radius: inherit;
   background: var(--primary);
-  transition: width 780ms cubic-bezier(.2, .8, .2, 1);
+  transform: scaleX(var(--wx-progress, 0));
+  transform-origin: left center;
+  transition: transform 180ms cubic-bezier(.16, 1, .3, 1);
 }
 
 .wx-hourly { margin-top: 16px; }
@@ -285,12 +304,19 @@
   align-items: center;
   gap: 4px;
   padding: 9px 6px;
-  border: 1px solid var(--border);
+  border: 1px solid color-mix(in srgb, var(--border) 50%, transparent);
   border-radius: 11px;
-  background: var(--card);
+  background: color-mix(in srgb, var(--card) 85%, transparent);
   font-size: 11px;
   animation: wx-pop 420ms cubic-bezier(.2, .8, .2, 1) both;
   animation-delay: calc(var(--i, 0) * 55ms + 220ms);
+  transition: all 0.18s ease;
+}
+.wx-hour:hover {
+  border-color: var(--primary);
+  background: var(--card);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px color-mix(in srgb, var(--primary) 15%, transparent);
 }
 .wx-hour span:first-child { color: var(--muted-foreground); font-size: 10px; }
 .wx-hour strong { font-size: 13px; font-variant-numeric: tabular-nums; }
@@ -341,14 +367,18 @@
   align-items: center;
   justify-content: space-between;
   padding: 9px 12px;
-  border: 1px solid var(--border);
+  border: 1px solid color-mix(in srgb, var(--border) 50%, transparent);
   border-radius: 10px;
-  background: var(--card);
+  background: color-mix(in srgb, var(--card) 85%, transparent);
   animation: wx-slide 420ms cubic-bezier(.2, .8, .2, 1) both;
   animation-delay: calc(var(--i, 0) * 45ms + 260ms);
-  transition: transform 160ms ease, border-color 160ms ease;
+  transition: transform 160ms ease, border-color 160ms ease, background 160ms ease;
 }
-.weather-clock-row:hover { transform: translateX(3px); border-color: var(--primary); }
+.weather-clock-row:hover {
+  transform: translateX(3px);
+  border-color: var(--primary);
+  background: var(--card);
+}
 .weather-clock-name { font-size: 13px; }
 .weather-clock-time {
   font-family: var(--font-mono, ui-monospace, monospace);

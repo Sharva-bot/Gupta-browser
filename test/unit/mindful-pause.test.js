@@ -1,6 +1,13 @@
 const assert = require('node:assert/strict');
 const test = require('node:test');
-const { hostForUrl, normalizeSiteList, gateDecision } = require('../../src/main/mindful-pause');
+const {
+  CONTINUE_GRACE_MS,
+  hostForUrl,
+  normalizeSiteList,
+  gateDecision,
+  createContinueGrant,
+  isRedirectBypassed,
+} = require('../../src/main/mindful-pause');
 
 test('hostForUrl lowercases, strips www. and rejects non-http schemes', () => {
   assert.equal(hostForUrl('https://www.Instagram.com/explore/'), 'instagram.com');
@@ -49,4 +56,14 @@ test('gateDecision only carries a validated https redirect target', () => {
 test('gateDecision reports the matched host for the surface copy', () => {
   assert.equal(gateDecision(settings, 'https://www.instagram.com/').host, 'instagram.com');
   assert.equal(gateDecision(settings, undefined).host, null);
+});
+
+test('continue grant only bypasses short-lived same-host HTTP redirects', () => {
+  const grant = createContinueGrant('instagram.com', 1000);
+  assert.ok(grant);
+  assert.equal(isRedirectBypassed(grant, 'https://www.instagram.com/accounts/login/', 2000), true);
+  assert.equal(isRedirectBypassed(grant, 'https://x.com/', 2000), false);
+  assert.equal(isRedirectBypassed(grant, 'https://www.instagram.com/', 1000 + CONTINUE_GRACE_MS + 1), false);
+  assert.equal(isRedirectBypassed(null, 'https://www.instagram.com/', 2000), false);
+  assert.equal(createContinueGrant(''), null);
 });

@@ -57,4 +57,24 @@ function gateDecision(settings, url) {
   return { gated, host, redirectUrl };
 }
 
-module.exports = { hostForUrl, normalizeSiteList, gateDecision };
+const CONTINUE_GRACE_MS = 15000;
+
+function createContinueGrant(host, now = Date.now()) {
+  if (typeof host !== 'string' || !host) return null;
+  return { host, until: now + CONTINUE_GRACE_MS };
+}
+
+function isRedirectBypassed(grant, url, now = Date.now()) {
+  if (!grant || typeof grant.host !== 'string' || !Number.isFinite(grant.until)) return false;
+  if (now > grant.until) return false;
+  return hostForUrl(url) === grant.host;
+}
+
+module.exports = {
+  CONTINUE_GRACE_MS,
+  hostForUrl,
+  normalizeSiteList,
+  gateDecision,
+  createContinueGrant,
+  isRedirectBypassed,
+};

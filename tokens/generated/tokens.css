@@ -54,15 +54,17 @@
   --radius-full: 999px;
   --island-resting-height: calc(44px * var(--chrome-density));
   --island-resting-radius: var(--chrome-radius);
+  --tab-strip-h: calc(44px * var(--chrome-density));
   --island-panel-radius: 18px;
   --glass-strength: 1;
+  --glass-blur: calc(12px * var(--glass-strength));
   --glass-opacity: 1;
   --glass-glow: 1;
-  --glass-face: rgba(255, 255, 255, calc(0.12 * var(--glass-opacity)));
-  --glass-face-strong: rgba(255, 255, 255, calc(0.2 * var(--glass-opacity)));
-  --glass-edge: rgba(255, 255, 255, 0.35);
-  --glass-edge-strong: rgba(255, 255, 255, 0.5);
-  --chrome-radius: 17px;
+  --glass-face: rgba(255, 255, 255, calc(0.2 * var(--glass-opacity)));
+  --glass-face-strong: rgba(255, 255, 255, calc(0.28 * var(--glass-opacity)));
+  --glass-edge: rgba(255, 255, 255, 0.4);
+  --glass-edge-strong: rgba(255, 255, 255, 0.55);
+  --chrome-radius: 16px;
   --chrome-density: 1;
   --cursor-default: default;
   --cursor-pointer: pointer;
@@ -99,8 +101,8 @@
     --on-danger: #0e0e0e;
     --glass-face: rgba(24, 24, 28, calc(0.42 * var(--glass-opacity)));
     --glass-face-strong: rgba(38, 38, 44, calc(0.5 * var(--glass-opacity)));
-    --glass-edge: rgba(255, 255, 255, 0.18);
-    --glass-edge-strong: rgba(255, 255, 255, 0.3);
+    --glass-edge: rgba(255, 255, 255, 0.4);
+    --glass-edge-strong: rgba(255, 255, 255, 0.55);
   }
 }
 :root[data-theme="private"] {
@@ -126,8 +128,8 @@
   --on-danger: #0a0a0a;
   --glass-face: rgba(24, 24, 28, calc(0.42 * var(--glass-opacity)));
   --glass-face-strong: rgba(38, 38, 44, calc(0.5 * var(--glass-opacity)));
-  --glass-edge: rgba(255, 255, 255, 0.18);
-  --glass-edge-strong: rgba(255, 255, 255, 0.3);
+  --glass-edge: rgba(255, 255, 255, 0.4);
+  --glass-edge-strong: rgba(255, 255, 255, 0.55);
 }
 
 /* pages — src/renderer/pages/pages.css */
@@ -152,7 +154,7 @@
   --danger: #ff3b30;
   --on-danger: #ffffff;
   --font-ui: "Inter", -apple-system, "Segoe UI Variable", "Segoe UI", system-ui, sans-serif;
-  --font-display: "Newsreader Condensed", "Newsreader", "Iowan Old Style", "Palatino Linotype", Palatino, serif;
+  --font-display: "Playfair Display", "Newsreader Condensed", "Newsreader", "Iowan Old Style", "Palatino Linotype", Palatino, serif;
   --type-body-size: 13px;
   --type-page-title-size: 24px;
   --type-page-title-weight: 650;

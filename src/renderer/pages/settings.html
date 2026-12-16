@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; script-src 'self'; font-src 'self';" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; script-src 'self'; font-src 'self'; img-src 'self' data: gupta: gupta-chrome:;" />
   <script src="strings.js"></script>
   <script src="i18n.js"></script>
   <script src="cursor.js"></script>
@@ -122,6 +122,23 @@
               <label class="toggle"><input id="islandSiteColors" type="checkbox" aria-label="Match site colors" aria-describedby="islandSiteColorsHint"  data-i18n-aria-label="settings.general.islandSiteColors.label"/><span class="track"></span></label>
             </div>
 
+            <div class="setting" id="headerBackgroundSetting">
+              <div class="label">
+                <span data-i18n="settings.general.headerBackground.label">Header background</span>
+                <span class="hint" data-i18n="settings.general.headerBackground.hint">Set the bar behind the Island: your theme, solid white or black, or a GIF you upload.</span>
+              </div>
+              <div class="header-bg-row">
+                <select id="headerBackground" aria-label="Header background" data-i18n-aria-label="settings.general.headerBackground.label">
+                  <option value="default" data-i18n="settings.general.headerBackground.default">Theme</option>
+                  <option value="white" data-i18n="settings.general.headerBackground.white">White</option>
+                  <option value="black" data-i18n="settings.general.headerBackground.black">Black</option>
+                  <option value="custom" data-i18n="settings.general.headerBackground.custom">Custom image</option>
+                </select>
+                <button id="headerBackgroundUpload" data-i18n="settings.general.headerBackground.upload">Upload…</button>
+                <img id="headerBackgroundPreview" class="header-bg-preview" alt="" hidden />
+              </div>
+            </div>
+
             <div class="setting" id="darkWebsitesSetting">
               <div class="label">
                 <span data-i18n="settings.general.darkWebsites.label">Dark websites</span>
@@ -218,14 +235,11 @@
             <div class="setting" id="tabLayoutSetting">
               <div class="label">
                 <span data-i18n="settings.general.tabLayout.label">Tab layout</span>
-                <span class="hint" data-i18n="settings.general.tabLayout.hint">Choose where tabs live: in the horizontal tab strip, the Island pill, a left rail, or one of the floating popups; search and commands always stay in the Island</span>
+                <span class="hint" data-i18n="settings.general.tabLayout.hint">Choose where tabs live: in the horizontal tab strip, the Island pill, or a left rail that opens when you hover it; search and commands always stay in the Island</span>
               </div>
               <select id="tabLayout" aria-label="Tab layout" data-i18n-aria-label="settings.general.tabLayout.label">
                 <option value="island" data-i18n="settings.general.tabLayout.island">Island</option>
                 <option value="vertical" data-i18n="settings.general.tabLayout.vertical">Vertical tabs</option>
-                <option value="flyout" data-i18n="settings.general.tabLayout.flyout">Tab popup</option>
-                <option value="drawer" data-i18n="settings.general.tabLayout.drawer">Bottom drawer</option>
-                <option value="cards" data-i18n="settings.general.tabLayout.cards">Card rail</option>
                 <option value="horizontal" data-i18n="settings.general.tabLayout.horizontal">Horizontal tabs</option>
               </select>
             </div>
@@ -800,6 +814,25 @@
             <p class="section-hint" id="trustReceiptStatus" data-i18n="settings.trust.trustReceiptStatus">Checking the installed build…</p>
             <dl class="trust-receipt-list" id="trustReceiptList" hidden></dl>
             <div class="toolbar-row trust-receipt-links" id="trustReceiptLinks" hidden></div>
+          </div>
+          <div class="settings-card settings-card--content" id="guptaLegalCard">
+            <h3 class="card-title" data-i18n="settings.legal.title">Terms, credits &amp; licence</h3>
+            <p class="section-hint" data-i18n="settings.legal.intro">Gupta Browser is an independent desktop browser developed and maintained by Sharva Gavalkar (github.com/Sharva-bot/Gupta-browser). Gupta is a modified fork of Blanc, originally created by the Bananify Creative team. By installing or using Gupta you agree to these terms; if you do not agree, please do not use Gupta. Gupta is not affiliated with, sponsored by, or endorsed by Blanc or Bananify Creative.</p>
+            <p class="section-hint" data-i18n="settings.legal.license">Licence. Gupta and the original Blanc code it is based on are released under the MIT License — Copyright © 2026 Bananify Creative for the original work, and Copyright © 2026 Sharva Gavalkar for the Gupta modifications. You may use, copy, modify, merge, publish, distribute and sell copies under the MIT conditions, keeping the copyright and permission notices. Filter lists, fonts, uBlock Origin, Dark Reader, pdf.js and other third-party components keep their own licences; see LICENSE, THIRD-PARTY-NOTICES.md and ASSET-LICENSE.md in the Gupta repository.</p>
+            <p class="section-hint" data-i18n="settings.legal.warranty">No warranty. Gupta is provided “as is”, without warranty of any kind, express or implied, including fitness for a particular purpose and non-infringement. To the maximum extent permitted by law, Sharva Gavalkar and the Bananify Creative contributors are not liable for any claim, damages or other liability arising from the use of, or inability to use, Gupta or its data, even if advised of the possibility of such damage.</p>
+            <p class="section-hint" data-i18n="settings.legal.use">Your use. You are responsible for how you use Gupta, the websites you visit, the files you download and any extensions or services you enable. Do not use Gupta for unlawful purposes. Websites, downloads and third-party services are not controlled by Gupta and are governed by their own terms; Gupta cannot guarantee that they are safe, available or lawful. Updates, when offered, replace the app and may require a restart.</p>
+            <p class="section-hint" data-i18n="settings.legal.privacy">Your data. Gupta is local-first: history, Favorites, settings and downloads stay on your device unless you turn on a feature that sends data, such as encrypted Sync, search suggestions, secure DNS or usage measurement — each can be controlled in Settings → Privacy &amp; Security. Private tabs are not recorded to history and are discarded on quit. Keep your Sync passphrase somewhere safe: Gupta cannot recover a forgotten passphrase.</p>
+            <p class="section-hint" data-i18n="settings.legal.trademarks">Names and marks. The MIT licence grants copyright permissions only; it does not grant rights in the Gupta, Blanc or Bananify Creative names or logos. Do not present a modified build as Blanc, or as an official Gupta or Blanc release, and do not use those names or logos to endorse your build without permission. Ship derivative builds under your own name and mark.</p>
+            <p class="section-hint" data-i18n="settings.legal.changes">Changes. These terms apply to the Gupta version you are using and may be updated in a future release. The current text is always shown here, in Settings → About &amp; Trust, and as TERMS.md in the Gupta repository. Continued use after an update means you accept the updated terms.</p>
+            <h3 class="card-title" data-i18n="settings.credits.title">Credits</h3>
+            <p class="section-hint" data-i18n="settings.credits.blanc">Original browser. Blanc (formerly Bowser) — including the Island chrome and the original source code this fork is based on — was created by the Bananify Creative team (bnfy) and released under the MIT License. Thank you to the Bananify Creative team for that original work, which made Gupta possible.</p>
+            <p class="section-hint" data-i18n="settings.credits.gupta">Gupta. The rebranding to Gupta, the interface and feature changes built on Blanc, and the ongoing maintenance of this fork are by Sharva Gavalkar.</p>
+            <p class="section-hint" data-i18n="settings.credits.thirdParty">Third-party credits. Built on Electron and Chromium; blocking with Ghostery and the EasyList and EasyPrivacy filter lists by The EasyList authors (CC BY-SA 3.0 or later); optional uBlock Origin by Raymond Hill and contributors (GPL-3.0-or-later); Dark Reader (MIT); pdf.js by Mozilla (Apache-2.0); Inter, JetBrains Mono, Caveat and Newsreader fonts (SIL OFL 1.1); Lucide icons (ISC); and the 1Password JavaScript SDK (MIT). Full notices: THIRD-PARTY-NOTICES.md in the repository.</p>
+            <div class="about-links">
+              <a href="https://github.com/Sharva-bot/Gupta-browser/blob/archimedes/TERMS.md" rel="noreferrer" data-i18n="settings.legal.fullTerms">Read the full terms (TERMS.md)</a>
+              <a href="https://github.com/Sharva-bot/Gupta-browser" rel="noreferrer" data-i18n="settings.legal.guptaRepo">Gupta source code</a>
+              <a href="https://github.com/bnfy/blanc" rel="noreferrer" data-i18n="settings.legal.blancRepo">Original Blanc source code (Bananify Creative)</a>
+            </div>
           </div>
         </section>
 

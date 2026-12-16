@@ -4,7 +4,7 @@
 (() => {
   'use strict';
 
-  const TAB_LAYOUTS = new Set(['island', 'vertical', 'flyout', 'drawer', 'cards', 'horizontal']);
+  const TAB_LAYOUTS = new Set(['island', 'vertical', 'horizontal']);
   const api = window.browserAPI;
   const rail = document.getElementById('verticalTabsRail');
   const isFloatingRail = !!document.getElementById('railPreview');
@@ -14,10 +14,6 @@
   const newTabShortcut = document.getElementById('verticalTabsNewShortcut');
   const resizeHandle = document.getElementById('verticalTabsResizeHandle');
   const announcer = document.getElementById('verticalTabsAnnouncer');
-  // The auto-hide chip lives in the strip, outside the rail, so it can still
-  // be clicked while the rail is asleep. It mirrors main's payload; the rail
-  // module owns its interaction because it owns every other rail affordance.
-  const autoHideChip = document.getElementById('railAutoHide');
   if (!api) return;
 
   // The chrome strip keeps layout tokens but no rail markup; the visible rail
@@ -28,7 +24,11 @@
       document.documentElement.dataset.tabLayout = payload?.tabLayout || 'island';
     });
     api.onVerticalTabsWidth((metrics) => {
-      const width = Number(metrics?.verticalTabsPreferredWidth);
+      // The strip must reserve exactly the width the page pane gives up, so it
+      // reads the live width (the 20px reveal strip while the rail is asleep)
+      // rather than the preferred width. Otherwise the Island stays centered
+      // over a full-width rail that isn't drawn and looks off-center.
+      const width = Number(metrics?.verticalTabsWidth);
       if (Number.isFinite(width) && width > 0) {
         document.documentElement.style.setProperty('--vertical-tabs-w', `${Math.round(width)}px`);
       }
@@ -138,12 +138,16 @@
     };
     if (lastCollapsed === true && !collapsed) {
       rail.dataset.revealing = 'true';
+      lastRevealAt = Date.now();
       clearTimeout(revealTimer);
-      revealTimer = setTimeout(() => { delete rail.dataset.revealing; }, 260);
+      revealTimer = setTimeout(() => { delete rail.dataset.revealing; }, 190);
     }
     lastCollapsed = collapsed;
     rail.dataset.collapsed = collapsed ? 'true' : 'false';
     rail.tabIndex = collapsed ? 0 : -1;
+    // Main reports the reveal strip as liveWidth while collapsed and the full
+    // slab once revealed. Use the live value: chosenWidth here would paint a
+    // 248px rail over the page while the rail is meant to be a 20px sliver.
     document.documentElement.style.setProperty('--vertical-tabs-w', `${liveWidth}px`);
     resizeHandle.setAttribute('aria-valuemin', String(widthMetrics.minWidth));
     resizeHandle.setAttribute('aria-valuemax', String(widthMetrics.maxWidth));
@@ -564,9 +568,14 @@
   // collapsed strip wakes the rail and leaving it sleeps it again. Main moves
   // the website pane on every transition, so a reveal is a real layout change,
   // not a CSS-only overlay.
-  const CONCEAL_DELAY_MS = 380;
-  const CONCEAL_ANIMATION_MS = 180;
+  const CONCEAL_DELAY_MS = 300;
+  const CONCEAL_ANIMATION_MS = 130;
+  // A reveal resizes the native view as well as the slab, so a pointerleave
+  // can arrive from the old geometry while the pointer is still over the rail.
+  // Ignore conceal intent for a short window after every reveal.
+  const REVEAL_SETTLE_MS = 400;
   let concealTimer = 0;
+  let lastRevealAt = 0;
 
   function railIsCollapsed() {
     return rail.dataset.collapsed === 'true';
@@ -582,20 +591,29 @@
 
   function revealRail() {
     cancelConceal();
+    lastRevealAt = Date.now();
     if (!railIsCollapsed()) return;
     invoke('reveal rail', () => api.setRailRevealed(true));
   }
 
+  function railStillWanted() {
+    if (Date.now() - lastRevealAt < REVEAL_SETTLE_MS) return true;
+    if (rail.matches(':hover')) return true;
+    if (rail.contains(document.activeElement)) return true;
+    return drag.isActive();
+  }
+
   function concealRail() {
     if (railIsCollapsed() || concealCommitTimer) return;
-    // A rail that still holds focus or an in-flight tab drag stays open; the
-    // pointer leaving mid-gesture must not yank the surface away.
-    if (rail.contains(document.activeElement)) return;
-    if (drag.isActive()) return;
+    // Re-check at commit time: a transient leave during the reveal's geometry
+    // change must not pull a rail the pointer is still resting on out from
+    // under it.
+    if (railStillWanted()) return;
     rail.dataset.concealing = 'true';
     concealCommitTimer = setTimeout(() => {
       concealCommitTimer = 0;
       delete rail.dataset.concealing;
+      if (railStillWanted()) return;
       invoke('conceal rail', () => api.setRailRevealed(false));
     }, CONCEAL_ANIMATION_MS);
   }
@@ -603,15 +621,11 @@
   function scheduleConceal() {
     cancelConceal();
     if (railIsCollapsed() || rail.dataset.revealing === 'true') return;
+    if (railStillWanted()) return;
     concealTimer = setTimeout(() => {
       concealTimer = 0;
       concealRail();
     }, CONCEAL_DELAY_MS);
-  }
-
-  function renderAutoHideChip(payload) {
-    if (!autoHideChip) return;
-    autoHideChip.setAttribute('aria-pressed', payload.railAutoHide === true ? 'true' : 'false');
   }
 
   // A drag (or a settling drop) freezes only the list: the newest payload
@@ -644,7 +658,6 @@
     // strip itself (rail hidden), same ownership model as the resting Island.
     rail.hidden = !isFloatingRail || layout === 'island' || layout === 'horizontal';
     rail.dataset.activeTabId = payload.activeTabId || '';
-    renderAutoHideChip(payload);
     if (layout === 'island' || layout === 'horizontal') {
       lastSignature = null;
       return;
@@ -762,6 +775,7 @@
     event.preventDefault();
     resizeState = {
       pointerId: event.pointerId,
+      startX: event.clientX,
       startWidth: widthMetrics.preferredWidth,
       lastWidth: widthMetrics.width,
     };
@@ -770,7 +784,7 @@
   });
   resizeHandle.addEventListener('pointermove', (event) => {
     if (!resizeState || resizeState.pointerId !== event.pointerId) return;
-    const width = Math.round(event.clientX);
+    const width = Math.round(resizeState.startWidth + (event.clientX - resizeState.startX));
     resizeState.lastWidth = width;
     queueWidthPreview(width);
   });
@@ -844,17 +858,18 @@
   // grace period so brushing past the edge does not flap the choreography.
   rail.addEventListener('pointerenter', revealRail);
   rail.addEventListener('pointerdown', revealRail);
-  rail.addEventListener('pointerleave', scheduleConceal);
+  rail.addEventListener('pointermove', () => {
+    if (concealTimer) cancelConceal();
+  }, { passive: true });
+  rail.addEventListener('pointerleave', (event) => {
+    if (event.relatedTarget && rail.contains(event.relatedTarget)) return;
+    scheduleConceal();
+  });
   rail.addEventListener('focusin', revealRail);
   rail.addEventListener('focusout', (event) => {
     if (rail.contains(event.relatedTarget)) return;
     scheduleConceal();
   });
-  autoHideChip?.addEventListener('click', () => {
-    const next = autoHideChip.getAttribute('aria-pressed') !== 'true';
-    invoke('toggle rail auto-hide', () => api.setRailAutoHide(next));
-  });
-
   api.onVerticalTabsWidth((metrics) => {
     applyWidthMetrics(metrics);
   });

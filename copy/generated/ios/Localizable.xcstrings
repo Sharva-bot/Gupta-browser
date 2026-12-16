@@ -33638,37 +33638,37 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Independent browser by Sharva Gavalkar."
+            "value": "Independent browser by Sharva Gavalkar, based on Blanc by Bananify Creative."
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Unabh�ngiger Browser von Sharva Gavalkar."
+            "value": "Unabhängiger Browser von Sharva Gavalkar, basierend auf Blanc von Bananify Creative."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Navegador independiente de Sharva Gavalkar."
+            "value": "Navegador independiente de Sharva Gavalkar, basado en Blanc de Bananify Creative."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Navigateur ind�pendant de Sharva Gavalkar."
+            "value": "Navigateur indépendant de Sharva Gavalkar, basé sur Blanc de Bananify Creative."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Browser indipendente di Sharva Gavalkar."
+            "value": "Browser indipendente di Sharva Gavalkar, basato su Blanc di Bananify Creative."
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Navegador independente de Sharva Gavalkar."
+            "value": "Navegador independente de Sharva Gavalkar, baseado em Blanc, de Bananify Creative."
           }
         }
       }
@@ -34593,6 +34593,384 @@
           "stringUnit": {
             "state": "translated",
             "value": "Tinge a barra da Island com a cor da página em que você está. Desativado, ela mantém o fundo do seu tema."
+          }
+        }
+      }
+    },
+    "settings.general.headerBackground.label": {
+      "comment": "Settings → General: setting name.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Header background"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kopfzeilen-Hintergrund"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fondo del encabezado"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fond d’en-tête"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sfondo dell’intestazione"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fundo do cabeçalho"
+          }
+        }
+      }
+    },
+    "settings.general.headerBackground.hint": {
+      "comment": "Settings → General: explanation under a setting.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Set the bar behind the Island: your theme, solid white or black, or a GIF you upload."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Legt die Leiste hinter der Island fest: dein Design, einfarbig weiß oder schwarz oder ein von dir hochgeladenes GIF."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Define la barra detrás de la Island: tu tema, blanco o negro sólido, o un GIF que subas."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Définit la barre derrière l’Island : votre thème, un blanc ou noir uni, ou un GIF que vous importez."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Imposta la barra dietro l’Island: il tuo tema, bianco o nero pieno, o una GIF che carichi."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Define a barra atrás da Island: seu tema, branco ou preto sólido, ou um GIF que você enviar."
+          }
+        }
+      }
+    },
+    "settings.general.headerBackground.default": {
+      "comment": "Settings → General: header background option that follows the theme.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Theme"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Design"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tema"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Thème"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tema"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tema"
+          }
+        }
+      }
+    },
+    "settings.general.headerBackground.white": {
+      "comment": "Settings → General: header background option, solid white.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "White"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Weiß"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Blanco"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Blanc"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bianco"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Branco"
+          }
+        }
+      }
+    },
+    "settings.general.headerBackground.black": {
+      "comment": "Settings → General: header background option, solid black.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Black"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Schwarz"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Negro"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Noir"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nero"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Preto"
+          }
+        }
+      }
+    },
+    "settings.general.headerBackground.custom": {
+      "comment": "Settings → General: header background option using the user's uploaded image.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Custom image"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eigenes Bild"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Imagen personalizada"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Image personnalisée"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Immagine personalizzata"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Imagem personalizada"
+          }
+        }
+      }
+    },
+    "settings.general.headerBackground.upload": {
+      "comment": "Settings → General: button that opens a file picker for a header background image.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Upload…"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hochladen…"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Subir…"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Importer…"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Carica…"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enviar…"
+          }
+        }
+      }
+    },
+    "settings.general.headerBackground.pickTitle": {
+      "comment": "File picker title when choosing an image for the header background.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choose a header background"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kopfzeilen-Hintergrund wählen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Elige un fondo del encabezado"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choisir un fond d’en-tête"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scegli uno sfondo dell’intestazione"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Escolha um fundo do cabeçalho"
+          }
+        }
+      }
+    },
+    "settings.general.headerBackground.filter": {
+      "comment": "File picker filter name for supported header background image types.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Images"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bilder"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Imágenes"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fichiers d’image"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Immagini"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Imagens"
           }
         }
       }
@@ -35864,37 +36242,37 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Choose where tabs live: in the horizontal tab strip, the Island pill, a left rail, or one of the floating popups; search and commands always stay in the Island"
+            "value": "Choose where tabs live: in the horizontal tab strip, the Island pill, or a left rail that opens when you hover it; search and commands always stay in the Island"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "W�hle, wo Tabs leben: in der Island-Pille, in einer linken Leiste oder in einem der drei schwebenden Pop-ups; Suche und Befehle bleiben immer in der Island"
+            "value": "Wähle, wo Tabs leben: in der horizontalen Tab-Leiste, der Island-Pille oder einer linken Leiste, die beim Darüberfahren aufklappt; Suche und Befehle bleiben immer in der Island"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Elige d�nde viven las pesta�as: en la p�ldora Island, en una barra izquierda o en uno de los tres pop-ups flotantes; la b�squeda y los comandos siempre permanecen en Island"
+            "value": "Elige dónde viven las pestañas: en la tira horizontal, la píldora Island o una barra izquierda que se abre al pasar el cursor; la búsqueda y los comandos siempre permanecen en Island"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Choisissez o� vivent les onglets : dans la pilule Island, dans un rail � gauche ou dans l'un des trois pop-ups flottants ; la recherche et les commandes restent toujours dans Island"
+            "value": "Choisissez où vivent les onglets : dans la bande horizontale, la pilule Island ou un rail à gauche qui s'ouvre au survol ; la recherche et les commandes restent toujours dans Island"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Scegli dove vivono le schede: nella pastiglia Island, in una barra a sinistra o in uno dei tre popup flottanti; ricerca e comandi restano sempre nella Island"
+            "value": "Scegli dove vivono le schede: nella barra orizzontale, nella pastiglia Island o in una barra a sinistra che si apre al passaggio del mouse; ricerca e comandi restano sempre nella Island"
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Escolha onde as abas vivem: na p�lula Island, em uma barra � esquerda ou em um dos tr�s pop-ups flutuantes; pesquisa e comandos sempre ficam na Island"
+            "value": "Escolha onde as abas vivem: na faixa horizontal, na pílula Island ou em uma barra à esquerda que abre ao passar o mouse; pesquisa e comandos sempre ficam na Island"
           }
         }
       }
@@ -41229,6 +41607,636 @@
           "stringUnit": {
             "state": "translated",
             "value": "Verificando a versão instalada…"
+          }
+        }
+      }
+    },
+    "settings.legal.title": {
+      "comment": "Settings → About & Trust: legal card heading.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Terms, credits & licence"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nutzungsbedingungen, Credits & Lizenz"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Términos, créditos y licencia"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conditions, crédits et licence"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Termini, crediti e licenza"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Termos, créditos e licença"
+          }
+        }
+      }
+    },
+    "settings.legal.intro": {
+      "comment": "Settings → About & Trust → Terms: opening paragraph naming Gupta, its maintainer and its Blanc origin.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gupta Browser is an independent desktop browser developed and maintained by Sharva Gavalkar (github.com/Sharva-bot/Gupta-browser). Gupta is a modified fork of Blanc, originally created by the Bananify Creative team. By installing or using Gupta you agree to these terms; if you do not agree, please do not use Gupta. Gupta is not affiliated with, sponsored by, or endorsed by Blanc or Bananify Creative."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gupta Browser ist ein unabhängiger Desktop-Browser, entwickelt und betreut von Sharva Gavalkar (github.com/Sharva-bot/Gupta-browser). Gupta ist eine modifizierte Abspaltung von Blanc, das ursprünglich vom Team von Bananify Creative geschaffen wurde. Mit der Installation oder Nutzung von Gupta stimmst du diesen Bedingungen zu; wenn du nicht einverstanden bist, verwende Gupta bitte nicht. Gupta ist weder mit Blanc oder Bananify Creative verbunden noch wird es von ihnen gesponsert oder unterstützt."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gupta Browser es un navegador de escritorio independiente desarrollado y mantenido por Sharva Gavalkar (github.com/Sharva-bot/Gupta-browser). Gupta es una bifurcación modificada de Blanc, creado originalmente por el equipo de Bananify Creative. Al instalar o utilizar Gupta aceptas estos términos; si no estás de acuerdo, no utilices Gupta. Gupta no está afiliado a Blanc ni a Bananify Creative, ni está patrocinado ni respaldado por ellos."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gupta Browser est un navigateur de bureau indépendant développé et maintenu par Sharva Gavalkar (github.com/Sharva-bot/Gupta-browser). Gupta est un fork modifié de Blanc, créé à l’origine par l’équipe de Bananify Creative. En installant ou en utilisant Gupta, vous acceptez ces conditions ; sinon, veuillez ne pas utiliser Gupta. Gupta n’est affilié ni à Blanc ni à Bananify Creative, et n’est ni parrainé ni approuvé par eux."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gupta Browser è un browser desktop indipendente sviluppato e mantenuto da Sharva Gavalkar (github.com/Sharva-bot/Gupta-browser). Gupta è un fork modificato di Blanc, originariamente creato dal team di Bananify Creative. Installando o utilizzando Gupta accetti questi termini; in caso contrario, non utilizzare Gupta. Gupta non è affiliato a Blanc né a Bananify Creative, né è sponsorizzato o approvato da essi."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gupta Browser é um navegador para desktop independente, desenvolvido e mantido por Sharva Gavalkar (github.com/Sharva-bot/Gupta-browser). Gupta é uma bifurcação modificada do Blanc, criado originalmente pela equipe da Bananify Creative. Ao instalar ou usar o Gupta, você concorda com estes termos; se não concordar, não use o Gupta. O Gupta não é afiliado ao Blanc nem à Bananify Creative, nem é patrocinado ou endossado por eles."
+          }
+        }
+      }
+    },
+    "settings.legal.license": {
+      "comment": "Settings → About & Trust → Terms: MIT licence paragraph.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Licence. Gupta and the original Blanc code it is based on are released under the MIT License — Copyright © 2026 Bananify Creative for the original work, and Copyright © 2026 Sharva Gavalkar for the Gupta modifications. You may use, copy, modify, merge, publish, distribute and sell copies under the MIT conditions, keeping the copyright and permission notices. Filter lists, fonts, uBlock Origin, Dark Reader, pdf.js and other third-party components keep their own licences; see LICENSE, THIRD-PARTY-NOTICES.md and ASSET-LICENSE.md in the Gupta repository."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lizenz. Gupta und der ursprüngliche Blanc-Code, auf dem es basiert, werden unter der MIT-Lizenz veröffentlicht — Copyright © 2026 Bananify Creative für das Originalwerk und Copyright © 2026 Sharva Gavalkar für die Gupta-Modifikationen. Du darfst Kopien unter den MIT-Bedingungen nutzen, kopieren, ändern, zusammenführen, veröffentlichen, verteilen und verkaufen, sofern die Urheber- und Erlaubnishinweise erhalten bleiben. Filterlisten, Schriftarten, uBlock Origin, Dark Reader, pdf.js und andere Komponenten Dritter behalten ihre eigenen Lizenzen; siehe LICENSE, THIRD-PARTY-NOTICES.md und ASSET-LICENSE.md im Gupta-Repository."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Licencia. Gupta y el código original de Blanc en el que se basa se publican bajo la Licencia MIT: Copyright © 2026 Bananify Creative para la obra original y Copyright © 2026 Sharva Gavalkar para las modificaciones de Gupta. Puedes usar, copiar, modificar, fusionar, publicar, distribuir y vender copias bajo las condiciones de la MIT, manteniendo los avisos de copyright y permiso. Las listas de filtros, las fuentes, uBlock Origin, Dark Reader, pdf.js y otros componentes de terceros conservan sus propias licencias; consulta LICENSE, THIRD-PARTY-NOTICES.md y ASSET-LICENSE.md en el repositorio de Gupta."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Licence. Gupta et le code Blanc d’origine sur lequel il repose sont publiés sous la licence MIT — Copyright © 2026 Bananify Creative pour l’œuvre originale et Copyright © 2026 Sharva Gavalkar pour les modifications Gupta. Vous pouvez utiliser, copier, modifier, fusionner, publier, distribuer et vendre des copies selon les conditions de la MIT, en conservant les mentions de copyright et d’autorisation. Les listes de filtres, polices, uBlock Origin, Dark Reader, pdf.js et autres composants tiers conservent leurs propres licences ; voir LICENSE, THIRD-PARTY-NOTICES.md et ASSET-LICENSE.md dans le dépôt Gupta."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Licenza. Gupta e il codice Blanc originale su cui si basa sono rilasciati sotto la licenza MIT — Copyright © 2026 Bananify Creative per l’opera originale e Copyright © 2026 Sharva Gavalkar per le modifiche Gupta. Puoi utilizzare, copiare, modificare, unire, pubblicare, distribuire e vendere copie alle condizioni MIT, mantenendo gli avvisi di copyright e di autorizzazione. Elenchi di filtri, font, uBlock Origin, Dark Reader, pdf.js e altri componenti di terze parti mantengono le proprie licenze; vedi LICENSE, THIRD-PARTY-NOTICES.md e ASSET-LICENSE.md nel repository Gupta."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Licença. O Gupta e o código original do Blanc em que ele se baseia são lançados sob a Licença MIT — Copyright © 2026 Bananify Creative pela obra original e Copyright © 2026 Sharva Gavalkar pelas modificações do Gupta. Você pode usar, copiar, modificar, mesclar, publicar, distribuir e vender cópias sob as condições da MIT, mantendo os avisos de copyright e de permissão. Listas de filtros, fontes, uBlock Origin, Dark Reader, pdf.js e outros componentes de terceiros mantêm suas próprias licenças; veja LICENSE, THIRD-PARTY-NOTICES.md e ASSET-LICENSE.md no repositório do Gupta."
+          }
+        }
+      }
+    },
+    "settings.legal.warranty": {
+      "comment": "Settings → About & Trust → Terms: no-warranty paragraph.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No warranty. Gupta is provided “as is”, without warranty of any kind, express or implied, including fitness for a particular purpose and non-infringement. To the maximum extent permitted by law, Sharva Gavalkar and the Bananify Creative contributors are not liable for any claim, damages or other liability arising from the use of, or inability to use, Gupta or its data, even if advised of the possibility of such damage."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keine Garantie. Gupta wird „wie besehen“ bereitgestellt, ohne ausdrückliche oder stillschweigende Garantie jeglicher Art, einschließlich der Eignung für einen bestimmten Zweck und der Nichtverletzung von Rechten. Soweit gesetzlich zulässig, haften Sharva Gavalkar und die Beitragenden von Bananify Creative nicht für Ansprüche, Schäden oder sonstige Haftung aus der Nutzung oder Nichtnutzbarkeit von Gupta oder seiner Daten, selbst wenn auf die Möglichkeit solcher Schäden hingewiesen wurde."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sin garantía. Gupta se proporciona «tal cual», sin garantía de ningún tipo, expresa o implícita, incluida la idoneidad para un fin determinado y la no infracción. En la máxima medida permitida por la ley, Sharva Gavalkar y los colaboradores de Bananify Creative no serán responsables de ninguna reclamación, daño u otra responsabilidad derivada del uso o la imposibilidad de uso de Gupta o sus datos, incluso si se les advirtió de dicha posibilidad."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sans garantie. Gupta est fourni « tel quel », sans aucune garantie, expresse ou implicite, notamment d’adéquation à un usage particulier et de non-contrefaçon. Dans la mesure maximale permise par la loi, Sharva Gavalkar et les contributeurs de Bananify Creative ne sauraient être tenus responsables de toute réclamation, tout dommage ou toute autre responsabilité découlant de l’utilisation de Gupta ou de ses données, ou de l’impossibilité de les utiliser, même s’ils ont été informés d’un tel risque."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nessuna garanzia. Gupta è fornito « così com’è », senza garanzie di alcun tipo, esplicite o implicite, incluse idoneità a uno scopo particolare e non violazione. Nella misura massima consentita dalla legge, Sharva Gavalkar e i contributori di Bananify Creative non sono responsabili per reclami, danni o altre responsabilità derivanti dall’uso di Gupta o dei suoi dati, o dall’impossibilità di utilizzarli, anche se informati di tale possibilità."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sem garantia. O Gupta é fornecido « como está », sem garantia de qualquer tipo, expressa ou implícita, incluindo adequação a um fim específico e não infração. Na máxima extensão permitida pela lei, Sharva Gavalkar e os colaboradores da Bananify Creative não serão responsáveis por qualquer reclamação, dano ou outra responsabilidade decorrente do uso ou da impossibilidade de usar o Gupta ou seus dados, mesmo que avisados dessa possibilidade."
+          }
+        }
+      }
+    },
+    "settings.legal.use": {
+      "comment": "Settings → About & Trust → Terms: acceptable-use paragraph.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your use. You are responsible for how you use Gupta, the websites you visit, the files you download and any extensions or services you enable. Do not use Gupta for unlawful purposes. Websites, downloads and third-party services are not controlled by Gupta and are governed by their own terms; Gupta cannot guarantee that they are safe, available or lawful. Updates, when offered, replace the app and may require a restart."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deine Nutzung. Du bist für die Nutzung von Gupta, die von dir besuchten Websites, die heruntergeladenen Dateien und alle von dir aktivierten Erweiterungen oder Dienste verantwortlich. Verwende Gupta nicht für rechtswidrige Zwecke. Websites, Downloads und Dienste Dritter werden nicht von Gupta kontrolliert und unterliegen ihren eigenen Bedingungen; Gupta kann nicht garantieren, dass sie sicher, verfügbar oder rechtmäßig sind. Updates ersetzen, wenn angeboten, die App und können einen Neustart erfordern."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tu uso. Eres responsable de cómo usas Gupta, de los sitios web que visitas, de los archivos que descargas y de cualquier extensión o servicio que actives. No utilices Gupta con fines ilícitos. Los sitios web, las descargas y los servicios de terceros no están controlados por Gupta y se rigen por sus propios términos; Gupta no puede garantizar que sean seguros, estén disponibles o sean legales. Las actualizaciones, cuando se ofrezcan, reemplazan la aplicación y pueden requerir un reinicio."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Votre utilisation. Vous êtes responsable de votre utilisation de Gupta, des sites web que vous visitez, des fichiers que vous téléchargez et des extensions ou services que vous activez. N’utilisez pas Gupta à des fins illégales. Les sites web, téléchargements et services tiers ne sont pas contrôlés par Gupta et sont régis par leurs propres conditions ; Gupta ne peut garantir leur sécurité, leur disponibilité ou leur légalité. Les mises à jour, lorsqu’elles sont proposées, remplacent l’application et peuvent nécessiter un redémarrage."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il tuo utilizzo. Sei responsabile del modo in cui utilizzi Gupta, dei siti web che visiti, dei file che scarichi e di eventuali estensioni o servizi che abiliti. Non utilizzare Gupta per scopi illeciti. Siti web, download e servizi di terze parti non sono controllati da Gupta e sono regolati dai loro termini; Gupta non può garantire che siano sicuri, disponibili o leciti. Gli aggiornamenti, quando offerti, sostituiscono l’app e possono richiedere un riavvio."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seu uso. Você é responsável pelo uso que faz do Gupta, pelos sites que visita, pelos arquivos que baixa e por quaisquer extensões ou serviços que ativa. Não use o Gupta para fins ilícitos. Sites, downloads e serviços de terceiros não são controlados pelo Gupta e são regidos por seus próprios termos; o Gupta não pode garantir que sejam seguros, disponíveis ou legais. As atualizações, quando oferecidas, substituem o aplicativo e podem exigir uma reinicialização."
+          }
+        }
+      }
+    },
+    "settings.legal.privacy": {
+      "comment": "Settings → About & Trust → Terms: local data paragraph.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your data. Gupta is local-first: history, Favorites, settings and downloads stay on your device unless you turn on a feature that sends data, such as encrypted Sync, search suggestions, secure DNS or usage measurement — each can be controlled in Settings → Privacy & Security. Private tabs are not recorded to history and are discarded on quit. Keep your Sync passphrase somewhere safe: Gupta cannot recover a forgotten passphrase."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deine Daten. Gupta arbeitet lokal zuerst: Verlauf, Favoriten, Einstellungen und Downloads bleiben auf deinem Gerät, sofern du keine Funktion aktiviert hast, die Daten sendet, etwa verschlüsselte Synchronisierung, Suchvorschläge, verschlüsseltes DNS oder Nutzungsmessung — all dies kannst du unter Einstellungen → Datenschutz & Sicherheit steuern. Private Tabs werden nicht im Verlauf gespeichert und beim Beenden verworfen. Bewahre dein Synchronisierungs-Passwort sicher auf: Gupta kann ein vergessenes Passwort nicht wiederherstellen."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tus datos. Gupta prioriza lo local: el historial, los favoritos, los ajustes y las descargas permanecen en tu dispositivo salvo que actives una función que envíe datos, como la sincronización cifrada, las sugerencias de búsqueda, el DNS seguro o la medición de uso; cada una puede controlarse en Ajustes → Privacidad y seguridad. Las pestañas privadas no se registran en el historial y se descartan al salir. Guarda tu frase de contraseña de sincronización en un lugar seguro: Gupta no puede recuperar una frase olvidada."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vos données. Gupta privilégie le local : historique, favoris, réglages et téléchargements restent sur votre appareil, sauf si vous activez une fonction qui envoie des données, comme la synchronisation chiffrée, les suggestions de recherche, le DNS sécurisé ou la mesure d’utilisation — chacune se contrôle dans Réglages → Confidentialité et sécurité. Les onglets privés ne sont pas consignés dans l’historique et sont supprimés à la fermeture. Conservez votre phrase secrète de synchronisation en lieu sûr : Gupta ne peut pas récupérer une phrase oubliée."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "I tuoi dati. Gupta privilegia i dati locali: cronologia, preferiti, impostazioni e download restano sul tuo dispositivo, a meno che tu abiliti una funzione che invia dati, come la sincronizzazione crittografata, i suggerimenti di ricerca, il DNS sicuro o la misurazione dell’utilizzo — ciascuna è controllabile in Impostazioni → Privacy e sicurezza. Le schede private non vengono registrate nella cronologia e vengono eliminate alla chiusura. Conserva la tua passphrase di sincronizzazione in un luogo sicuro: Gupta non può recuperare una passphrase dimenticata."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seus dados. O Gupta prioriza o local: histórico, favoritos, configurações e downloads permanecem no seu dispositivo, a menos que você ative um recurso que envie dados, como sincronização criptografada, sugestões de pesquisa, DNS seguro ou medição de uso — cada um pode ser controlado em Configurações → Privacidade e segurança. As guias privadas não são registradas no histórico e são descartadas ao sair. Guarde sua frase-senha de sincronização em um lugar seguro: o Gupta não pode recuperar uma frase esquecida."
+          }
+        }
+      }
+    },
+    "settings.legal.trademarks": {
+      "comment": "Settings → About & Trust → Terms: trademark paragraph.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Names and marks. The MIT licence grants copyright permissions only; it does not grant rights in the Gupta, Blanc or Bananify Creative names or logos. Do not present a modified build as Blanc, or as an official Gupta or Blanc release, and do not use those names or logos to endorse your build without permission. Ship derivative builds under your own name and mark."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Namen und Zeichen. Die MIT-Lizenz gewährt nur urheberrechtliche Erlaubnisse; sie gewährt keine Rechte an den Namen oder Logos von Gupta, Blanc oder Bananify Creative. Stelle einen geänderten Build nicht als Blanc oder als offizielle Gupta- oder Blanc-Veröffentlichung dar und verwende diese Namen oder Logos nicht ohne Erlaubnis, um deinen Build zu empfehlen. Veröffentliche abgeleitete Builds unter deinem eigenen Namen und Zeichen."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nombres y marcas. La Licencia MIT concede solo permisos de copyright; no concede derechos sobre los nombres ni logotipos de Gupta, Blanc o Bananify Creative. No presentes una compilación modificada como Blanc ni como una versión oficial de Gupta o Blanc, y no utilices esos nombres o logotipos para respaldar tu compilación sin permiso. Distribuye las compilaciones derivadas bajo tu propio nombre y marca."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Noms et marques. La licence MIT n’accorde que des autorisations de droit d’auteur ; elle ne confère aucun droit sur les noms ou logos Gupta, Blanc ou Bananify Creative. Ne présentez pas une version modifiée comme Blanc ni comme une version officielle de Gupta ou de Blanc, et n’utilisez pas ces noms ou logos pour recommander votre version sans autorisation. Publiez les versions dérivées sous votre propre nom et marque."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nomi e marchi. La licenza MIT concede solo autorizzazioni di copyright; non concede diritti sui nomi o loghi Gupta, Blanc o Bananify Creative. Non presentare una build modificata come Blanc né come release ufficiale Gupta o Blanc, e non utilizzare quei nomi o loghi per promuovere la tua build senza autorizzazione. Pubblica le build derivate con il tuo nome e marchio."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nomes e marcas. A Licença MIT concede apenas permissões de copyright; ela não concede direitos sobre os nomes ou logotipos Gupta, Blanc ou Bananify Creative. Não apresente uma compilação modificada como Blanc nem como lançamento oficial do Gupta ou do Blanc, e não use esses nomes ou logotipos para endossar sua compilação sem permissão. Publique compilações derivadas sob seu próprio nome e marca."
+          }
+        }
+      }
+    },
+    "settings.legal.changes": {
+      "comment": "Settings → About & Trust → Terms: changes paragraph.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Changes. These terms apply to the Gupta version you are using and may be updated in a future release. The current text is always shown here, in Settings → About & Trust, and as TERMS.md in the Gupta repository. Continued use after an update means you accept the updated terms."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Änderungen. Diese Bedingungen gelten für die von dir verwendete Gupta-Version und können in einer künftigen Version aktualisiert werden. Der aktuelle Text wird hier unter Einstellungen → Info & Vertrauen sowie als TERMS.md im Gupta-Repository angezeigt. Die weitere Nutzung nach einem Update bedeutet, dass du die aktualisierten Bedingungen akzeptierst."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cambios. Estos términos se aplican a la versión de Gupta que utilizas y pueden actualizarse en una futura versión. El texto vigente se muestra siempre aquí, en Ajustes → Acerca de y confianza, y como TERMS.md en el repositorio de Gupta. El uso continuado tras una actualización implica que aceptas los términos actualizados."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Modifications. Ces conditions s’appliquent à la version de Gupta que vous utilisez et peuvent être mises à jour dans une future version. Le texte actuel est toujours affiché ici, dans Réglages → À propos et confiance, et sous forme de TERMS.md dans le dépôt Gupta. L’utilisation continue après une mise à jour vaut acceptation des conditions mises à jour."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Modifiche. Questi termini si applicano alla versione di Gupta in uso e possono essere aggiornati in una release futura. Il testo vigente è sempre mostrato qui, in Impostazioni → Informazioni e fiducia, e come TERMS.md nel repository Gupta. L’uso continuato dopo un aggiornamento implica l’accettazione dei termini aggiornati."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alterações. Estes termos se aplicam à versão do Gupta que você está usando e podem ser atualizados em um lançamento futuro. O texto atual é sempre mostrado aqui, em Configurações → Sobre e confiança, e como TERMS.md no repositório do Gupta. O uso continuado após uma atualização significa que você aceita os termos atualizados."
+          }
+        }
+      }
+    },
+    "settings.credits.title": {
+      "comment": "Settings → About & Trust: credits heading.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Credits"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Credits und Danksagung"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Créditos"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Crédits"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Crediti"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Créditos"
+          }
+        }
+      }
+    },
+    "settings.credits.blanc": {
+      "comment": "Settings → About & Trust → Credits: Blanc and Bananify Creative credit.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Original browser. Blanc (formerly Bowser) — including the Island chrome and the original source code this fork is based on — was created by the Bananify Creative team (bnfy) and released under the MIT License. Thank you to the Bananify Creative team for that original work, which made Gupta possible."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ursprünglicher Browser. Blanc (früher Bowser) — einschließlich der Island-Chrome und des ursprünglichen Quellcodes, auf dem diese Abspaltung basiert — wurde vom Team von Bananify Creative (bnfy) geschaffen und unter der MIT-Lizenz veröffentlicht. Vielen Dank an das Team von Bananify Creative für dieses Originalwerk, das Gupta möglich gemacht hat."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Navegador original. Blanc (antes Bowser) — incluida la interfaz Island y el código fuente original en el que se basa esta bifurcación — fue creado por el equipo de Bananify Creative (bnfy) y publicado bajo la Licencia MIT. Gracias al equipo de Bananify Creative por esa obra original, que hizo posible Gupta."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Navigateur d’origine. Blanc (anciennement Bowser) — y compris l’interface Island et le code source d’origine sur lequel repose ce fork — a été créé par l’équipe Bananify Creative (bnfy) et publié sous la licence MIT. Merci à l’équipe Bananify Creative pour ce travail original, qui a rendu Gupta possible."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Browser originale. Blanc (precedentemente Bowser) — inclusi l’interfaccia Island e il codice sorgente originale su cui si basa questo fork — è stato creato dal team Bananify Creative (bnfy) e rilasciato sotto licenza MIT. Grazie al team Bananify Creative per questo lavoro originale, che ha reso possibile Gupta."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Navegador original. O Blanc (anteriormente Bowser) — incluindo a interface Island e o código-fonte original em que esta bifurcação se baseia — foi criado pela equipe Bananify Creative (bnfy) e lançado sob a Licença MIT. Obrigado à equipe Bananify Creative por essa obra original, que tornou o Gupta possível."
+          }
+        }
+      }
+    },
+    "settings.credits.gupta": {
+      "comment": "Settings → About & Trust → Credits: Gupta maintainer credit.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gupta. The rebranding to Gupta, the interface and feature changes built on Blanc, and the ongoing maintenance of this fork are by Sharva Gavalkar."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gupta. Die Umbenennung zu Gupta, die auf Blanc aufbauenden Änderungen an Oberfläche und Funktionen sowie die laufende Pflege dieser Abspaltung stammen von Sharva Gavalkar."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gupta. El cambio de marca a Gupta, los cambios de interfaz y funciones construidos sobre Blanc y el mantenimiento continuo de esta bifurcación son obra de Sharva Gavalkar."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gupta. Le changement de marque vers Gupta, les modifications d’interface et de fonctions construites sur Blanc, et la maintenance continue de ce fork sont l’œuvre de Sharva Gavalkar."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gupta. Il rebranding in Gupta, le modifiche all’interfaccia e alle funzionalità costruite su Blanc e la manutenzione continua di questo fork sono opera di Sharva Gavalkar."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gupta. A mudança de marca para Gupta, as alterações de interface e recursos construídas sobre o Blanc e a manutenção contínua desta bifurcação são de Sharva Gavalkar."
+          }
+        }
+      }
+    },
+    "settings.credits.thirdParty": {
+      "comment": "Settings → About & Trust → Credits: third-party credits paragraph.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Third-party credits. Built on Electron and Chromium; blocking with Ghostery and the EasyList and EasyPrivacy filter lists by The EasyList authors (CC BY-SA 3.0 or later); optional uBlock Origin by Raymond Hill and contributors (GPL-3.0-or-later); Dark Reader (MIT); pdf.js by Mozilla (Apache-2.0); Inter, JetBrains Mono, Caveat and Newsreader fonts (SIL OFL 1.1); Lucide icons (ISC); and the 1Password JavaScript SDK (MIT). Full notices: THIRD-PARTY-NOTICES.md in the repository."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Credits Dritter. Auf Electron und Chromium aufgebaut; Blockierung mit Ghostery und den Filterlisten EasyList und EasyPrivacy von The EasyList authors (CC BY-SA 3.0 oder später); optionales uBlock Origin von Raymond Hill und Beitragenden (GPL-3.0-or-later); Dark Reader (MIT); pdf.js von Mozilla (Apache-2.0); Schriftarten Inter, JetBrains Mono, Caveat und Newsreader (SIL OFL 1.1); Lucide-Symbole (ISC); und das 1Password JavaScript SDK (MIT). Vollständige Hinweise: THIRD-PARTY-NOTICES.md im Repository."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Créditos de terceros. Basado en Electron y Chromium; bloqueo con Ghostery y las listas de filtros EasyList y EasyPrivacy de The EasyList authors (CC BY-SA 3.0 o posterior); uBlock Origin opcional de Raymond Hill y colaboradores (GPL-3.0-o-posterior); Dark Reader (MIT); pdf.js de Mozilla (Apache-2.0); fuentes Inter, JetBrains Mono, Caveat y Newsreader (SIL OFL 1.1); iconos Lucide (ISC); y el SDK de JavaScript de 1Password (MIT). Avisos completos: THIRD-PARTY-NOTICES.md en el repositorio."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Crédits tiers. Basé sur Electron et Chromium ; blocage avec Ghostery et les listes de filtres EasyList et EasyPrivacy de The EasyList authors (CC BY-SA 3.0 ou ultérieure) ; uBlock Origin optionnel de Raymond Hill et ses contributeurs (GPL-3.0-or-later) ; Dark Reader (MIT) ; pdf.js de Mozilla (Apache-2.0) ; polices Inter, JetBrains Mono, Caveat et Newsreader (SIL OFL 1.1) ; icônes Lucide (ISC) ; et le SDK JavaScript 1Password (MIT). Mentions complètes : THIRD-PARTY-NOTICES.md dans le dépôt."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Crediti di terze parti. Basato su Electron e Chromium; blocco con Ghostery e gli elenchi EasyList ed EasyPrivacy di The EasyList authors (CC BY-SA 3.0 o successiva); uBlock Origin opzionale di Raymond Hill e contributori (GPL-3.0-or-later); Dark Reader (MIT); pdf.js di Mozilla (Apache-2.0); font Inter, JetBrains Mono, Caveat e Newsreader (SIL OFL 1.1); icone Lucide (ISC); e l’SDK JavaScript 1Password (MIT). Avvisi completi: THIRD-PARTY-NOTICES.md nel repository."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Créditos de terceiros. Construído sobre Electron e Chromium; bloqueio com Ghostery e as listas de filtros EasyList e EasyPrivacy de The EasyList authors (CC BY-SA 3.0 ou posterior); uBlock Origin opcional de Raymond Hill e colaboradores (GPL-3.0-ou-posterior); Dark Reader (MIT); pdf.js da Mozilla (Apache-2.0); fontes Inter, JetBrains Mono, Caveat e Newsreader (SIL OFL 1.1); ícones Lucide (ISC); e o SDK JavaScript da 1Password (MIT). Avisos completos: THIRD-PARTY-NOTICES.md no repositório."
+          }
+        }
+      }
+    },
+    "settings.legal.fullTerms": {
+      "comment": "Settings → About & Trust → Terms: link to the full terms file in the Gupta repository.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Read the full terms (TERMS.md)"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vollständige Bedingungen lesen (TERMS.md)"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Leer los términos completos (TERMS.md)"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lire les conditions complètes (TERMS.md)"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Leggi i termini completi (TERMS.md)"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ler os termos completos (TERMS.md)"
+          }
+        }
+      }
+    },
+    "settings.legal.guptaRepo": {
+      "comment": "Settings → About & Trust → Terms: link to the Gupta repository.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gupta source code"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gupta-Quellcode"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Código fuente de Gupta"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Code source de Gupta"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Codice sorgente di Gupta"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Código-fonte do Gupta"
+          }
+        }
+      }
+    },
+    "settings.legal.blancRepo": {
+      "comment": "Settings → About & Trust → Terms: link to the original Blanc repository.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Original Blanc source code (Bananify Creative)"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ursprünglicher Blanc-Quellcode (Bananify Creative)"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Código fuente original de Blanc (Bananify Creative)"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Code source original de Blanc (Bananify Creative)"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Codice sorgente originale di Blanc (Bananify Creative)"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Código-fonte original do Blanc (Bananify Creative)"
           }
         }
       }
@@ -85485,6 +86493,132 @@
           "stringUnit": {
             "state": "translated",
             "value": "Copiado"
+          }
+        }
+      }
+    },
+    "permission.prompt.speaker": {
+      "comment": "Permission prompt; <0>{host}</0> is the requesting site host.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "<0>%1$@</0> wants to play sound through your speakers"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "<0>%1$@</0> wants to play sound through your speakers"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "<0>%1$@</0> wants to play sound through your speakers"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "<0>%1$@</0> wants to play sound through your speakers"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "<0>%1$@</0> wants to play sound through your speakers"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "<0>%1$@</0> wants to play sound through your speakers"
+          }
+        }
+      }
+    },
+    "permission.prompt.openExternal": {
+      "comment": "Permission prompt; <0>{host}</0> is the requesting site host.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "<0>%1$@</0> wants to open an application on this device"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "<0>%1$@</0> wants to open an application on this device"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "<0>%1$@</0> wants to open an application on this device"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "<0>%1$@</0> wants to open an application on this device"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "<0>%1$@</0> wants to open an application on this device"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "<0>%1$@</0> wants to open an application on this device"
+          }
+        }
+      }
+    },
+    "permission.window.note": {
+      "comment": "Note shown under the permission request card.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You can change this later in Settings, under Site permissions."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You can change this later in Settings, under Site permissions."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You can change this later in Settings, under Site permissions."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You can change this later in Settings, under Site permissions."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You can change this later in Settings, under Site permissions."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You can change this later in Settings, under Site permissions."
           }
         }
       }

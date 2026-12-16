@@ -6,6 +6,7 @@ const fs = require('fs');
 const crypto = require('crypto');
 const { installMacOSQuitVisibilityGate } = require('./macos-quit');
 const {
+  restoredWindowAdjustment,
   savesSessionEntry,
   shouldClearPersistedWindowState,
   windowCloseSessionEffect,
@@ -192,6 +193,7 @@ const alarms = require('./alarms');
 const { createMcpService } = require('./mcp-server');
 const pdfDocuments = require('./pdf-documents');
 const imageDocuments = require('./image-documents');
+const headerBackground = require('./header-background');
 const { siteKey: topSiteKey } = require('./top-sites');
 const { JsonStore, discardProfileStoreEntries, enableTempSweep } = require('./store');
 const { persistableEntries, sessionTabMeta } = require('./session-snapshot');
@@ -2867,15 +2869,15 @@ let onePasswordConfigurationKey = JSON.stringify([
 let verticalTabsPreferredWidth = normalizeVerticalTabsWidth(
   initialPresentationSettings.verticalTabsWidth
 );
-// Auto-hide reveal state. Settings owns whether the rail hides at all
-// (railAutoHide, device-local, off by default); this transient flag says
-// whether it is currently awake. Hovering the collapsed strip, focusing rail
-// content, and the strip's Auto hide chip all funnel through setRailRevealed,
-// so child-view bounds and the renderer's rail state move in one step.
+// Auto-hide reveal state. The vertical rail always hides to a reveal strip
+// when the pointer leaves; this transient flag says whether it is currently
+// awake. Hovering the collapsed strip and focusing rail content funnel through
+// setRailRevealed, so child-view bounds and the renderer's rail state move in
+// one step.
 let railRevealed = false;
-// Last applied auto-hide preference, so the settings fan-out only relays out
-// when that setting actually flipped (every other settings write is unrelated).
-let railAutoHideApplied = initialPresentationSettings.railAutoHide === true;
+// Auto-hide is permanent now, so there is no preference to track; kept for the
+// settings fan-out's transition guard.
+let railAutoHideApplied = true;
 
 // The island's expanded states (command bar, ⌘L palette, find capsule)
 // render in a separate always-on-top WebContentsView so they float OVER
@@ -2916,7 +2918,10 @@ function currentChromeLayout() {
 }
 
 function railAutoHideEnabled() {
-  return settings.getSettings().railAutoHide === true;
+  // Permanent behavior: the vertical rail always sleeps to a reveal strip when
+  // the pointer leaves it. Kept as a function so the geometry checks read the
+  // same way they did when this was a user setting.
+  return true;
 }
 
 // Collapsed only ever means "vertical layout, auto-hide on, not revealed".
@@ -3204,7 +3209,8 @@ function syncShieldAnchor() {
 function permissionViewBounds() {
   const { width, height } = rt().window.getContentBounds();
   const w = Math.min(560, Math.max(0, width - 24));
-  const h = 84; // two-line prompt + its 12px bottom margin, drawn by permission.html
+  // A short card: capability glyph, host, request, remember hint and actions.
+  const h = 186;
   return { x: Math.round((width - w) / 2), y: Math.max(0, height - h), width: w, height: h };
 }
 
@@ -3359,9 +3365,11 @@ function ensureMindfulView() {
 }
 
 function mindfulPromptPayload(pending) {
+  const tab = pending.tabId != null ? tabs.get(pending.tabId) : null;
   return {
     host: pending.host,
     hasRedirect: !!pending.redirectUrl,
+    isPrivate: !!tab?.private,
   };
 }
 
@@ -3373,6 +3381,14 @@ function sendMindfulPrompt(webContents, pending) {
   }
   // The FIRST button click keeps focus on the surface; a page keystroke is
   // not a permission to open (same rule as the permission prompter).
+}
+
+/** Keep the Mindful Pause surface above the tab view and utility sheet, and
+ * below the Island overlay and permission prompt — call after tab activation. */
+function restackMindfulView() {
+  if (rt().mindfulViewAttached && rt().mindfulView && hasLiveWindow()) {
+    rt().window.contentView.addChildView(rt().mindfulView);
+  }
 }
 
 function attachMindfulView() {
@@ -3404,12 +3420,17 @@ function cancelMindfulPause() {
   detachMindfulView();
 }
 
-/** The gate itself: called from the three navigation entry points before
- * anything loads. Returns true when the pause now owns the open. */
-function showMindfulPause(tabId, targetUrl) {
+/** The gate itself: called from navigation entry points before anything loads.
+ * Returns true when the pause now owns the open. */
+function showMindfulPause(tabId, targetUrl, { isRedirect = false } = {}) {
+  const existingTab = tabId != null ? tabs.get(tabId) : null;
+  if (isRedirect && existingTab && mindfulPause.isRedirectBypassed(existingTab.mindfulContinueGrant, targetUrl)) {
+    return false;
+  }
   const decision = mindfulPause.gateDecision(settings.getSettings(), targetUrl);
   if (!decision.gated) return false;
   if (!hasLiveWindow()) return false;
+  if (existingTab) existingTab.mindfulContinueGrant = null;
   // One pause at a time: a second gated open replaces the first (the old
   // pending tab is simply left as it is).
   rt().mindfulPending = {
@@ -3433,12 +3454,35 @@ function showMindfulPause(tabId, targetUrl) {
   return true;
 }
 
+/** Create a tab for a target URL, pausing first on listed Mindful Pause sites
+ * so links opened in new tabs (bookmarks, context menu, Ctrl+click) obey the
+ * same gate as typed URLs and in-page link clicks. */
+function createGatedTab(url, opts = {}, { activate = true } = {}) {
+  const isPrivate = !!opts?.private;
+  if (url && showMindfulPause(null, url)) {
+    const id = createTab(isPrivate ? PRIVATE_NEW_TAB_URL : newTabUrl(), {
+      ...opts,
+      private: isPrivate,
+    });
+    rt().mindfulPending.tabId = id;
+    setActiveTab(id, { focusContent: false });
+    return { id, gated: true };
+  }
+  const id = createTab(url || (isPrivate ? PRIVATE_NEW_TAB_URL : newTabUrl()), {
+    ...opts,
+    private: isPrivate,
+  });
+  if (activate && id) setActiveTab(id);
+  return { id, gated: false };
+}
+
 /** 'continue': wake (if quiet) and load the paused URL exactly like the
  * original navigation wanted. Never runs unattended — callers must clear
  * mindfulPending when detaching without continuing. */
 function completeMindfulContinue(pending) {
   const tab = tabs.get(pending.tabId);
   if (!tab) return;
+  tab.mindfulContinueGrant = mindfulPause.createContinueGrant(pending.host);
   setActiveTab(pending.tabId);
   if (tab.asleep) {
     wakeTab(pending.tabId, { navigateTo: pending.targetUrl }).catch(() => {});
@@ -3446,6 +3490,7 @@ function completeMindfulContinue(pending) {
   }
   const wc = liveContents(tab);
   if (!wc) return;
+  if (hasLiveWindow()) wc.focus();
   queueTabNavigation(wc, {
     isCurrent: () => tabs.get(pending.tabId) === tab && liveContents(tab) === wc,
     run: (contents) => contents.loadURL(pending.targetUrl),
@@ -3458,6 +3503,7 @@ function completeMindfulContinue(pending) {
 function completeMindfulRedirect(pending) {
   const tab = tabs.get(pending.tabId);
   if (!tab) return;
+  tab.mindfulContinueGrant = null;
   setActiveTab(pending.tabId);
   if (tab.asleep) {
     wakeTab(pending.tabId, { navigateTo: pending.redirectUrl }).catch(() => {});
@@ -3465,6 +3511,7 @@ function completeMindfulRedirect(pending) {
   }
   const wc = liveContents(tab);
   if (!wc) return;
+  if (hasLiveWindow()) wc.focus();
   queueTabNavigation(wc, {
     isCurrent: () => tabs.get(pending.tabId) === tab && liveContents(tab) === wc,
     run: (contents) => contents.loadURL(pending.redirectUrl),
@@ -3571,7 +3618,8 @@ function ensureRailView() {
     },
   });
   rt().railView = view;
-  windowRuntimes.registerChromeSurface(owner, view.webContents.id);
+  const railWebContentsId = view.webContents.id;
+  windowRuntimes.registerChromeSurface(owner, railWebContentsId);
   view.setBackgroundColor('#00000000');
   lockPrivilegedNavigation(view.webContents, CHROME_RAIL_URL);
   installChromeShortcuts(view.webContents);
@@ -3579,7 +3627,7 @@ function ensureRailView() {
     diagnostics.recordRendererCrash('vertical rail', details);
   }));
   view.webContents.once('destroyed', bindWindowRuntime(owner, () => {
-    windowRuntimes.unregisterChromeSurface(view.webContents.id);
+    windowRuntimes.unregisterChromeSurface(railWebContentsId);
     if (rt().railView === view) rt().railView = null;
     rt().railAttached = false;
   }));
@@ -4065,7 +4113,13 @@ function hideOverlay({ refocusContent = true, reason = null } = {}) {
       : null;
     if (restoreTrigger) rt().window.webContents.focus();
     rt().window.webContents.send('chrome:island-state', { mode: null, trigger: null, restoreTrigger });
-    if (refocusContent && !restoreTrigger) liveContents(tabs.get(rt().activeTabId))?.focus();
+    if (refocusContent && !restoreTrigger) {
+      if (rt().mindfulViewAttached && rt().mindfulView && !rt().mindfulView.webContents.isDestroyed()) {
+        rt().mindfulView.webContents.focus();
+      } else {
+        liveContents(tabs.get(rt().activeTabId))?.focus();
+      }
+    }
     if (retracts) {
       // Wake proximity from where the cursor is now. Moves over the expanded
       // overlay are never watched, so waiting for the next one would leave the
@@ -4261,8 +4315,7 @@ function createUtilitySheet() {
     }
     event.preventDefault();
     if (/^https?:\/\//i.test(targetUrl)) {
-      const id = createTab(targetUrl);
-      if (id) setActiveTab(id);
+      createGatedTab(targetUrl);
     } else {
       handOffToOs(targetUrl);
     }
@@ -5146,7 +5199,7 @@ function currentTabsPayload() {
     tabLayout,
     // Auto-hide state: the setting plus this window's live reveal flag. The
     // rail and the strip chip are presentations of this payload, never owners.
-    railAutoHide: settings.getSettings().railAutoHide === true,
+    railAutoHide: true,
     railCollapsed: railCollapsedNow(),
     // Every layout is reachable now, so the chrome never hides its layout
     // affordances. The field stays for the chrome payload contract.
@@ -5161,6 +5214,8 @@ function currentTabsPayload() {
     },
     cursorStyle: settings.getSettings().cursorStyle,
     accentColor: (settings.getSettings().accentColor || null),
+    headerBackground: settings.getSettings().headerBackground,
+    headerBackgroundVersion: settings.getSettings().headerBackgroundVersion,
     adblockEnabled: settings.getSettings().adblockEnabled,
     shieldPopover: activeShieldPopover(serialized),
     ...captureBroadcastState(serialized),
@@ -5401,20 +5456,11 @@ function setVerticalTabsWidth(nextWidth) {
 const LAYOUT_MENU_KEYS = {
   island: 'menu.layoutIsland',
   vertical: 'menu.layoutVertical',
-  flyout: 'menu.layoutFlyout',
-  drawer: 'menu.layoutDrawer',
-  cards: 'menu.layoutCards',
   horizontal: 'menu.layoutHorizontal',
 };
 
-// User decision: Vertical tabs is the stable layout; every other tab surface
-// is still experimental, so the picker marks it Beta instead of hiding it.
-const BETA_TAB_LAYOUTS = new Set(['island', 'flyout', 'drawer', 'cards', 'horizontal']);
-
 function applyTabLayout(nextLayout) {
   const next = normalizeTabLayout(nextLayout);
-  // Every layout is selectable; only Vertical tabs is stable today, so the
-  // picker marks the rest Beta rather than hiding them behind a gate.
   if (next === tabLayout) return false;
   tabLayout = next;
   // A layout switch always presents the full rail; auto-hide (when enabled)
@@ -5461,17 +5507,13 @@ function toggleTabLayout() {
 // The Island pill's own layout picker: a native radio menu listing every
 // layout, so switching never requires the Window menu or a layout that only
 // exists in Settings. Every label comes from LAYOUT_MENU_KEYS so the
-// i18n-scope guard still sees static keys. Vertical tabs is the stable
-// layout; the rest carry the Beta badge (see BETA_TAB_LAYOUTS).
+// i18n-scope guard still sees static keys.
 function popupTabLayoutMenu(window, point) {
   if (!window || window.isDestroyed()) return Promise.resolve(false);
   const t = mainI18n.t;
-  const beta = t('settings.general.betaBadge');
   const menu = Menu.buildFromTemplate(
     [...TAB_LAYOUTS].map((layout) => ({
-      label: escapeMenuLabel(
-        `${t(LAYOUT_MENU_KEYS[layout])}${BETA_TAB_LAYOUTS.has(layout) ? ` (${beta})` : ''}`
-      ),
+      label: escapeMenuLabel(t(LAYOUT_MENU_KEYS[layout])),
       type: 'radio',
       checked: tabLayout === layout,
       click: () => setTabLayout(layout),
@@ -6772,10 +6814,14 @@ initTabView({
   // Optional (not in tab-view's required list): active-tab main-frame and
   // same-document navigations dismiss that window's fill capsule.
   dismissFillStatusForNavigation: (owner) => fillStatusSurface?.invalidatePending(owner.id),
-  // Optional: gate page-initiated (link click, script) navigation to a
-  // mindful-pause site exactly like typed navigation. Returning true means
-  // the pause now owns that open; tab-view must preventDefault it.
-  onMindfulGateRequest: (tab, url) => showMindfulPause(tab.id, url),
+  // Optional: gate page-initiated (link click, script, redirect, new tab)
+  // navigation to a mindful-pause site exactly like typed navigation.
+  // Returning true means the pause now owns that open; tab-view must
+  // preventDefault it.
+  onMindfulGateRequest: (tab, url, opts) => showMindfulPause(tab.id, url, opts),
+  onMindfulClearGrant: (tab) => { tab.mindfulContinueGrant = null; },
+  onMindfulNewTabGateRequest: (url, opts, { activate = true } = {}) =>
+    createGatedTab(url, opts, { activate }),
   // Optional ambient-hint triggers (fill-hint.js owns all revalidation).
   onFillHintLoad: (tab) => fillHintScheduler?.notePageLoad(tab),
   onFillHintInPageNavigation: (tab) => fillHintScheduler?.noteInPageNavigation(tab),
@@ -7255,7 +7301,8 @@ function setActiveTab(id, {
   restackRailView();
   const sheet = rt().utilitySheetUrl ? liveUtilitySheet() : null;
   if (sheet) rt().window.contentView.addChildView(sheet.view);
-  restackFillStatusView(); // below the overlay and permission prompt
+  restackFillStatusView(); // below the overlay, mindful pause, and permission prompt
+  restackMindfulView();
   if (rt().overlayMode && rt().overlayView) rt().window.contentView.addChildView(rt().overlayView);
   restackPermissionView();
   resizeActiveView();
@@ -7318,7 +7365,8 @@ async function setGlanceTab(id) {
   restackRailView();
   const sheet = rt().utilitySheetUrl ? liveUtilitySheet() : null;
   if (sheet) rt().window.contentView.addChildView(sheet.view);
-  restackFillStatusView(); // below the overlay and permission prompt
+  restackFillStatusView(); // below the overlay, mindful pause, and permission prompt
+  restackMindfulView();
   if (rt().overlayMode && rt().overlayView) rt().window.contentView.addChildView(rt().overlayView);
   restackPermissionView();
   resizeActiveView();
@@ -7957,6 +8005,29 @@ function openInternalPage(url) {
   }
 }
 
+/** Show the PDF inside the current tab instead of opening a second one.
+ *  loadURL on the tab's own WebContentsView keeps the previous page in that
+ *  view's history, so the browser's Back returns to the site we came from. */
+function showPdfInActiveTab(url) {
+  const id = rt().activeTabId;
+  const tab = tabs.get(id);
+  if (!tab || !liveContents(tab)) {
+    setActiveTab(createTab(url));
+    return;
+  }
+  rt().tabsWantingAddressBarFocus.delete(id);
+  if (tab.asleep) {
+    wakeTab(id, { navigateTo: url }).catch(() => {});
+    return;
+  }
+  const wc = liveContents(tab);
+  const owner = windowRuntimes.runtimeForTab(id);
+  queueTabNavigation(wc, {
+    isCurrent: () => tabs.get(id) === tab && liveContents(tab) === wc && windowRuntimes.runtimeForTab(id) === owner,
+    run: contents => contents.loadURL(url),
+  });
+}
+
 /** Choose a local PDF in a native dialog and open it in the in-app annotator.
  *  Only an opaque id reaches the renderer; main owns the bytes and the path. */
 async function openPdfFromDialog() {
@@ -7974,7 +8045,9 @@ async function openPdfFromDialog() {
     }).catch(() => {});
     return;
   }
-  openInternalPage(`gupta://pdf/?id=${encodeURIComponent(picked.id)}`);
+  const activePrivate = !!tabs.get(rt().activeTabId)?.private;
+  const name = pdfDocuments.read(picked.id)?.name ?? 'document';
+  showPdfInActiveTab(`gupta://pdf/?id=${encodeURIComponent(picked.id)}&name=${encodeURIComponent(name)}${activePrivate ? '&private=1' : ''}`);
 }
 
 /** Choose a local image and open it in the in-app editor. Only an opaque id
@@ -8481,7 +8554,7 @@ function registerIpcHandlers() {
     if (url && showMindfulPause(null, url)) {
       const id = createTab(isPrivate ? PRIVATE_NEW_TAB_URL : newTabUrl(), { private: isPrivate });
       rt().mindfulPending.tabId = id;
-      setActiveTab(id, { focusAddress: false });
+      setActiveTab(id, { focusContent: false });
       return id;
     }
     // A plain new tab is deliberately ungrouped — createTab defaults groupId
@@ -8834,7 +8907,7 @@ function registerIpcHandlers() {
     } catch {
       return false;
     }
-    showUtilityPage(`gupta://qr/?url=${encodeURIComponent(url)}`);
+    showUtilityPage(`gupta://qr/?url=${encodeURIComponent(url)}${tab.private ? '&private=1' : ''}`);
     return true;
   });
   chromeHandle('chrome:open-main-menu', (event, point) => {
@@ -9143,7 +9216,10 @@ function favoritesMenuItems(owner = rt()) {
     const t = b.title || b.url;
     return t.length > 120 ? `${t.slice(0, 119)}…` : t;
   };
-  const open = (b) => ({ label: escapeMenuLabel(label(b)), click: bindWindowRuntime(owner, () => setActiveTab(createTab(b.url))) });
+  const open = (b) => ({
+    label: escapeMenuLabel(label(b)),
+    click: bindWindowRuntime(owner, () => createGatedTab(b.url)),
+  });
   // Folders as submenus first (alphabetical), then ungrouped favorites inline —
   // mirroring the Favorites page. Everything is shown; folders keep the menu
   // navigable regardless of favorite count (no flat cap on ungrouped either).
@@ -9652,6 +9728,27 @@ function profileWindowTitle(profile) {
     : `${profile?.name ?? mainI18n.t('profile.unnamed')} — ${appName}`;
 }
 
+/** Keep a restored window from covering the Windows taskbar. Electron's
+ * experimental window-state persistence can restore a saved maximized window as
+ * a normal window whose bounds reach past the display's work area; re-maximize
+ * it (native maximize is work-area aware) or clamp an ordinary overhanging
+ * window back inside the work area. Also drops any restored fullscreen/kiosk
+ * mode, which is the only other way the taskbar could be hidden. */
+function normalizeRestoredWindow(win) {
+  if (!win || win.isDestroyed()) return;
+  if (win.isKiosk()) win.setKiosk(false);
+  if (win.isFullScreen()) win.setFullScreen(false);
+  if (win.isMaximized()) return;
+  const bounds = win.getBounds();
+  const adjustment = restoredWindowAdjustment(
+    bounds,
+    screen.getDisplayMatching(bounds).workArea,
+  );
+  if (!adjustment) return;
+  if (adjustment.type === 'maximize') win.maximize();
+  else win.setBounds(adjustment.bounds);
+}
+
 function createMainWindowForRuntime(runtime, { ensureStartTab = false } = {}) {
   if (runtime.window && !runtime.window.isDestroyed()) return runtime;
   runtime.closing = false;
@@ -9686,6 +9783,7 @@ function createMainWindowForRuntime(runtime, { ensureStartTab = false } = {}) {
       sandbox: true,
     },
   });
+  normalizeRestoredWindow(newWindow);
   windowRuntimes.attachWindow(runtime, { window: newWindow });
   windowRuntimes.registerChromeSurface(runtime, newWindow.webContents.id);
   // The chrome document's static <title> is just its document label. Keep the
@@ -10561,6 +10659,7 @@ let lastSecureDns = null;
 let lastSecureDnsTemplate = null;
 // Same idea for Match site colors: re-project strips only on a real change.
 let lastIslandSiteColors = null;
+let lastHeaderBackgroundKey = null;
 let lastDarkWebsitesKey = null;
 let displayCaptureRegistry = null;
 let displayCaptureBroker = null;
@@ -10785,7 +10884,13 @@ app.whenReady().then(bindWindowRuntime(primaryRuntime, async () => {
   const developmentBrandMarkPath = developmentPreviewPath('BLANC_DEV_BRAND_MARK_PREVIEW');
   const developmentDockIconPath = developmentPreviewPath('BLANC_DEV_DOCK_ICON_PREVIEW');
   const developmentDarkDockIconPath = developmentPreviewPath('BLANC_DEV_DOCK_ICON_DARK_PREVIEW');
-  setupChromeProtocol({ session: chromeSes, net, developmentBrandMarkPath, stringsScript: () => mainI18n.stringsScript() });
+  setupChromeProtocol({
+    session: chromeSes,
+    net,
+    developmentBrandMarkPath,
+    stringsScript: () => mainI18n.stringsScript(),
+    resolveHeaderBackground: () => headerBackground.resolve(app.getPath('userData')),
+  });
   // Acceptance runs are isolated, unpackaged fixtures. Complete first-run
   // locally so existing suggestion/navigation scenarios exercise their
   // intended feature instead of the onboarding card; telemetry is disabled.
@@ -10811,6 +10916,10 @@ app.whenReady().then(bindWindowRuntime(primaryRuntime, async () => {
   if (spaceTaskPatch) settings.setSettings(spaceTaskPatch);
   // Baseline for the settings fan-out's Match site colors re-projection.
   lastIslandSiteColors = settings.getSettings().islandSiteColors;
+  lastHeaderBackgroundKey = JSON.stringify([
+    settings.getSettings().headerBackground,
+    settings.getSettings().headerBackgroundVersion,
+  ]);
   lastDarkWebsitesKey = JSON.stringify([
     settings.getSettings().darkWebsites,
     settings.getSettings().darkWebsitesExceptions,
@@ -10855,6 +10964,10 @@ app.whenReady().then(bindWindowRuntime(primaryRuntime, async () => {
       browsingSession.registerPreloadScript({
         type: 'frame',
         filePath: path.join(__dirname, 'chrome-compat-preload.js'),
+      });
+      browsingSession.registerPreloadScript({
+        type: 'frame',
+        filePath: path.join(__dirname, 'color-picker-preload.js'),
       });
       browsingSession.registerPreloadScript({
         type: 'frame',
@@ -12044,6 +12157,13 @@ app.whenReady().then(bindWindowRuntime(primaryRuntime, async () => {
         const active = runtime.activeTabId != null ? tabs.get(runtime.activeTabId) : null;
         if (s.islandSiteColors && active) scheduleSampleTint(active);
       }, { liveOnly: true });
+    }
+    const nextHeaderBackgroundKey = JSON.stringify([s.headerBackground, s.headerBackgroundVersion]);
+    if (nextHeaderBackgroundKey !== lastHeaderBackgroundKey) {
+      lastHeaderBackgroundKey = nextHeaderBackgroundKey;
+      // The strip repaints from the fresh tab projection; a new image version
+      // also makes it reload past the browser cache.
+      forEachWindowRuntime(() => broadcastTabs(), { liveOnly: true });
     }
     broadcastWorkspacesUpdated();
     // WebRTC reapply is unconditional — setWebRTCIPHandlingPolicy is a cheap,

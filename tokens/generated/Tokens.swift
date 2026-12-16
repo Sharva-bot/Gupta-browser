@@ -153,30 +153,30 @@ public enum BlancTokens {
     }
     public static func glassFace(_ theme: BlancTheme) -> String {
         switch theme {
-        case .light: return "rgba(255, 255, 255, calc(0.12 * var(--glass-opacity)))"
+        case .light: return "rgba(255, 255, 255, calc(0.2 * var(--glass-opacity)))"
         case .dark: return "rgba(24, 24, 28, calc(0.42 * var(--glass-opacity)))"
         case .privateBrowsing: return "rgba(24, 24, 28, calc(0.42 * var(--glass-opacity)))"
         }
     }
     public static func glassFaceStrong(_ theme: BlancTheme) -> String {
         switch theme {
-        case .light: return "rgba(255, 255, 255, calc(0.2 * var(--glass-opacity)))"
+        case .light: return "rgba(255, 255, 255, calc(0.28 * var(--glass-opacity)))"
         case .dark: return "rgba(38, 38, 44, calc(0.5 * var(--glass-opacity)))"
         case .privateBrowsing: return "rgba(38, 38, 44, calc(0.5 * var(--glass-opacity)))"
         }
     }
     public static func glassEdge(_ theme: BlancTheme) -> String {
         switch theme {
-        case .light: return "rgba(255, 255, 255, 0.35)"
-        case .dark: return "rgba(255, 255, 255, 0.18)"
-        case .privateBrowsing: return "rgba(255, 255, 255, 0.18)"
+        case .light: return "rgba(255, 255, 255, 0.4)"
+        case .dark: return "rgba(255, 255, 255, 0.4)"
+        case .privateBrowsing: return "rgba(255, 255, 255, 0.4)"
         }
     }
     public static func glassEdgeStrong(_ theme: BlancTheme) -> String {
         switch theme {
-        case .light: return "rgba(255, 255, 255, 0.5)"
-        case .dark: return "rgba(255, 255, 255, 0.3)"
-        case .privateBrowsing: return "rgba(255, 255, 255, 0.3)"
+        case .light: return "rgba(255, 255, 255, 0.55)"
+        case .dark: return "rgba(255, 255, 255, 0.55)"
+        case .privateBrowsing: return "rgba(255, 255, 255, 0.55)"
         }
     }
     public static func selectCaret(_ theme: BlancTheme) -> String {
@@ -195,7 +195,7 @@ public enum BlancTokens {
     public static let spaceSlate = "#576471"
     public static let spaceGraphite = "#3a3a3a"
     public static let fontUi = "\"Inter\", -apple-system, \"Segoe UI Variable\", \"Segoe UI\", system-ui, sans-serif"
-    public static let fontDisplay = "\"Newsreader Condensed\", \"Newsreader\", \"Iowan Old Style\", \"Palatino Linotype\", Palatino, serif"
+    public static let fontDisplay = "\"Playfair Display\", \"Newsreader Condensed\", \"Newsreader\", \"Iowan Old Style\", \"Palatino Linotype\", Palatino, serif"
     public static let typeBodySize = "13px"
     public static let typePageTitleSize = "24px"
     public static let typePageTitleWeight = "650"
@@ -219,11 +219,13 @@ public enum BlancTokens {
     public static let radiusFull = "999px"
     public static let islandRestingHeight = "calc(44px * var(--chrome-density))"
     public static let islandRestingRadius = "var(--chrome-radius)"
+    public static let tabStripH = "calc(44px * var(--chrome-density))"
     public static let islandPanelRadius = "18px"
     public static let glassStrength = "1"
+    public static let glassBlur = "calc(12px * var(--glass-strength))"
     public static let glassOpacity = "1"
     public static let glassGlow = "1"
-    public static let chromeRadius = "17px"
+    public static let chromeRadius = "16px"
     public static let chromeDensity = "1"
     public static let cursorDefault = "default"
     public static let cursorPointer = "pointer"

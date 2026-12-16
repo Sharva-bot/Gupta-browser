@@ -1580,14 +1580,16 @@
           "emit": [
             {
               "host": "mindful-prompt-payload-1",
-              "hasRedirect": true
+              "hasRedirect": true,
+              "isPrivate": true
             }
           ],
           "callbacks": [
             [
               {
                 "host": "mindful-prompt-payload-1",
-                "hasRedirect": true
+                "hasRedirect": true,
+                "isPrivate": true
               }
             ]
           ]
@@ -1793,51 +1795,6 @@
           ]
         },
         {
-          "label": "layout = \"flyout\"",
-          "args": [
-            "flyout"
-          ],
-          "sends": [
-            {
-              "kind": "invoke",
-              "channel": "chrome:set-tab-layout",
-              "args": [
-                "flyout"
-              ]
-            }
-          ]
-        },
-        {
-          "label": "layout = \"drawer\"",
-          "args": [
-            "drawer"
-          ],
-          "sends": [
-            {
-              "kind": "invoke",
-              "channel": "chrome:set-tab-layout",
-              "args": [
-                "drawer"
-              ]
-            }
-          ]
-        },
-        {
-          "label": "layout = \"cards\"",
-          "args": [
-            "cards"
-          ],
-          "sends": [
-            {
-              "kind": "invoke",
-              "channel": "chrome:set-tab-layout",
-              "args": [
-                "cards"
-              ]
-            }
-          ]
-        },
-        {
           "label": "layout = \"horizontal\"",
           "args": [
             "horizontal"
@@ -1856,9 +1813,6 @@
       "replies": [
         "island",
         "vertical",
-        "flyout",
-        "drawer",
-        "cards",
         "horizontal"
       ]
     },
@@ -4948,6 +4902,8 @@
               },
               "cursorStyle": "system",
               "accentColor": "tabs-updated-payload-1",
+              "headerBackground": "default",
+              "headerBackgroundVersion": 1,
               "adblockEnabled": true,
               "shieldPopover": {
                 "variant": "site",
@@ -5013,6 +4969,8 @@
                 },
                 "cursorStyle": "system",
                 "accentColor": "tabs-updated-payload-1",
+                "headerBackground": "default",
+                "headerBackgroundVersion": 1,
                 "adblockEnabled": true,
                 "shieldPopover": {
                   "variant": "site",
@@ -5145,6 +5103,8 @@
               },
               "cursorStyle": "system",
               "accentColor": "tabs-updated-payload-1",
+              "headerBackground": "default",
+              "headerBackgroundVersion": 1,
               "adblockEnabled": true,
               "shieldPopover": {
                 "variant": "site",
@@ -5293,6 +5253,8 @@
                 },
                 "cursorStyle": "system",
                 "accentColor": "tabs-updated-payload-1",
+                "headerBackground": "default",
+                "headerBackgroundVersion": 1,
                 "adblockEnabled": true,
                 "shieldPopover": {
                   "variant": "site",

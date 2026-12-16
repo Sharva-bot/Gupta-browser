@@ -46,7 +46,7 @@
 
   function setProgress(id, value) {
     const bar = byId(id);
-    if (bar) bar.style.width = `${Math.max(0, Math.min(100, Number(value) || 0))}%`;
+    if (bar) bar.style.setProperty('--wx-progress', String(Math.max(0, Math.min(100, Number(value) || 0)) / 100));
   }
 
   function setText(id, value) {

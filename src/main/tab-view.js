@@ -422,6 +422,7 @@ function wireTabView(tab, view, { owner, adopted }) {
   // would clear the hint at did-start-navigation and never re-probe.
   wc.on('did-finish-load', boundToTab(() => {
     if (tab.sleeping || tab.view?.webContents !== wc) return;
+    deps.onMindfulClearGrant?.(tab);
     deps.onFillHintLoad?.(tab);
   }));
   wc.on('focus', boundToTab(() => {
@@ -447,11 +448,19 @@ function wireTabView(tab, view, { owner, adopted }) {
     // Mindful Pause: a listed site's page-initiated open (a link click)
     // pauses exactly like a typed navigation. Main answers before anything
     // loads; a gated open is prevented here and continued by the surface.
+    deps.onMindfulClearGrant?.(tab);
     if (/^https?:/i.test(targetUrl) && deps.onMindfulGateRequest?.(tab, targetUrl)) {
       event.preventDefault();
       return;
     }
     if (/^blanc:/i.test(targetUrl) && !wc.getURL().startsWith('gupta://')) event.preventDefault();
+  }));
+  wc.on('will-redirect', boundToTab((event, targetUrl, _isInPlace, isMainFrame) => {
+    if (tab.sleeping || tab.view?.webContents !== wc) return;
+    if (!isMainFrame) return;
+    if (/^https?:/i.test(targetUrl) && deps.onMindfulGateRequest?.(tab, targetUrl, { isRedirect: true })) {
+      event.preventDefault();
+    }
   }));
   // ERR_ABORTED is an ordinary cancelled load. The startup gate deliberately
   // queues HTTP(S) navigation until the blocker is ready, so do not replace
@@ -587,6 +596,15 @@ function wireTabView(tab, view, { owner, adopted }) {
           const childView = options.webContents
             ? new WebContentsView({ webContents: options.webContents })
             : null;
+          if (!childView && !managedExtension && /^https?:/i.test(targetUrl) && deps.onMindfulNewTabGateRequest) {
+            const gatedResult = deps.onMindfulNewTabGateRequest(targetUrl, {
+              private: tab.private,
+              groupId: tab.groupId,
+              openerSandboxFlags: options.webPreferences?.openerSandboxFlags ?? 0,
+              httpReferrer: referrer,
+            }, { activate: disposition !== 'background-tab' });
+            if (gatedResult?.id) return liveContents(tabs.get(gatedResult.id));
+          }
           // A discarded opener leaves this child's window.opener unusable.
           const newId = createTab(targetUrl, {
             private: tab.private, groupId: tab.groupId, view: childView, managedExtension,
@@ -624,15 +642,23 @@ function wireTabView(tab, view, { owner, adopted }) {
   attachContextMenu(wc, {
     t: deps.t,
     extensionItems: (params) => deps.extensionContextItems?.(tab, params) ?? [],
-    showContextMenu: (payload) => deps.showContextMenu?.(tab, payload),
+    showContextMenu: boundToTab((payloadArg) => deps.showContextMenu?.(tab, payloadArg)),
     openBackgroundTab: boundToTab((targetUrl) => {
       if (handOffToOs(targetUrl)) return;
       if (isForbiddenTopLevelUrl(targetUrl)) return;
+      if (deps.onMindfulNewTabGateRequest) {
+        deps.onMindfulNewTabGateRequest(targetUrl, { private: tab.private, groupId: tab.groupId }, { activate: false });
+        return;
+      }
       createTab(targetUrl, { private: tab.private, groupId: tab.groupId });
     }),
     openTab: boundToTab((targetUrl) => {
       if (handOffToOs(targetUrl)) return;
       if (isForbiddenTopLevelUrl(targetUrl)) return;
+      if (deps.onMindfulNewTabGateRequest) {
+        deps.onMindfulNewTabGateRequest(targetUrl, { private: tab.private, groupId: tab.groupId }, { activate: true });
+        return;
+      }
       setActiveTab(createTab(targetUrl, { private: tab.private, groupId: tab.groupId }));
     }),
   }, () => {

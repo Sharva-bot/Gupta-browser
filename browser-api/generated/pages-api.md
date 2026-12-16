@@ -74,6 +74,7 @@ Exposed by `src/main/tab-preload.js` to the top-level `gupta://` page on each ho
 | `tabImport.arcCancel` | invoke | `pages:arc-import:cancel` | tab-import | Discard the Arc import session. |
 | `settings.get` | invoke | `pages:settings:get` | settings | Current settings plus derived status for the Settings page. |
 | `settings.set` | invoke | `pages:settings:set` | settings | Write a partial settings update. |
+| `settings.pickHeaderBackground` | invoke | `pages:header-background:pick` | settings | Open a file picker, save the chosen header background image, and switch to it. |
 | `settings.language` | invoke | `pages:settings:language` | settings | Choose the interface language; optionally relaunch to apply it. |
 | `settings.blockingStatus` | invoke | `pages:blocking:status` | settings | Blocking provider status. |
 | `settings.blockingRetry` | invoke | `pages:blocking:retry` | settings | Retry a blocking provider that failed to start. |

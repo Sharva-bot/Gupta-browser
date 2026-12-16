@@ -33,7 +33,7 @@ export type BlockingProviderId = 'blanc' | 'ublock-origin';
 export type ConnectionState = 'https' | 'http' | 'local';
 
 /** Tab presentation; main ignores other values. */
-export type TabLayout = 'island' | 'vertical' | 'flyout' | 'drawer' | 'cards' | 'horizontal';
+export type TabLayout = 'island' | 'vertical' | 'horizontal';
 
 /** Tab-chrome glass material; only frosted (translucent blur) remains. */
 export type ChromeAppearance = 'frosted';
@@ -43,6 +43,9 @@ export type CursorStyle = 'system' | 'ink' | 'snow' | 'sunrise';
 
 /** Settings → Customize sliders projected to the chrome renderers; each is an integer in its own range, 100 is the neutral default. */
 export type ChromeCustomization = { glassStrength: number; chromeRadius: number; chromeOpacity: number; chromeGlow: number; chromeDensity: number };
+
+/** Bar behind the Island; default follows the theme/site tint, custom shows the uploaded image. */
+export type HeaderBackground = 'default' | 'white' | 'black' | 'custom';
 
 /** Appearance preference. */
 export type ThemePreference = 'system' | 'light' | 'dark';
@@ -98,6 +101,8 @@ export interface MindfulPromptPayload {
   host: string;
   /** Whether a Settings redirect target is configured; shows the second button. */
   hasRedirect: boolean;
+  /** Whether the pending tab is private; the prompt renders in the private theme. */
+  isPrivate: boolean;
 }
 
 /** A tab's live capture state. */
@@ -303,6 +308,8 @@ export interface TabsUpdatedPayload {
   chromeCustomization: ChromeCustomization;
   cursorStyle: CursorStyle;
   accentColor: string | null;
+  headerBackground: HeaderBackground;
+  headerBackgroundVersion: number;
   adblockEnabled: boolean;
   shieldPopover: ShieldPopover | null;
   captureChip: CaptureChip;

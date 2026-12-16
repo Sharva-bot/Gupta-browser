@@ -62,6 +62,8 @@ const HOST_ASSETS = new Map([
     // Pure Blanc Spaces identity (presets, symbols, readability guard). No IPC
     // and no application data; the strip mark and the Spaces menu share it.
     ['/space-identity.js', 'space-identity.js'],
+    // Paints the strip's chosen header background from the settings payload.
+    ['/header-background.js', 'header-background.js'],
   ])],
   ['overlay', new Map([
     ['/', 'overlay.html'],
@@ -132,8 +134,30 @@ function chromeResourcePath(rawUrl, platform = process.platform) {
 const englishStringsScript = () =>
   stringsScriptFor({ source: fs.readFileSync(ENGLISH_STRINGS_PATH, 'utf8'), formatLocale: 'en', strict: false });
 
-function createChromeProtocolHandler({ net, developmentBrandMarkPath = null, stringsScript = englishStringsScript }) {
+function createChromeProtocolHandler({
+  net,
+  developmentBrandMarkPath = null,
+  stringsScript = englishStringsScript,
+  resolveHeaderBackground = () => null,
+}) {
   return (request) => {
+    let parsed;
+    try {
+      parsed = new URL(request.url);
+    } catch {
+      return new Response('Not found', { status: 404 });
+    }
+    // The user's header background is a userData file, not a bundled asset, so
+    // it has its own route. The version segment only busts the strip's cache.
+    if (
+      parsed.protocol === `${CHROME_SCHEME}:`
+      && parsed.hostname === 'index'
+      && parsed.pathname.startsWith('/header-background/')
+    ) {
+      const image = resolveHeaderBackground();
+      if (!image) return new Response('Not found', { status: 404 });
+      return net.fetch(pathToFileURL(image.path).href);
+    }
     const defaultPath = chromeResourcePath(request.url);
     if (!defaultPath) return new Response('Not found', { status: 404 });
     if (defaultPath === STRINGS_VIRTUAL_PATH) {
@@ -148,11 +172,12 @@ function createChromeProtocolHandler({ net, developmentBrandMarkPath = null, str
   };
 }
 
-function setupChromeProtocol({ session, net, developmentBrandMarkPath = null, stringsScript }) {
+function setupChromeProtocol({ session, net, developmentBrandMarkPath = null, stringsScript, resolveHeaderBackground }) {
   session.protocol.handle(CHROME_SCHEME, createChromeProtocolHandler({
     net,
     developmentBrandMarkPath,
     stringsScript,
+    resolveHeaderBackground,
   }));
 }
 
