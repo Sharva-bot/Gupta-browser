@@ -1,12 +1,12 @@
 {
-  "1.33.0": ["Blanc Spaces, free for everyone", "Space colours and symbols", "Italian interface"],
+  "1.33.0": ["Gupta Spaces, free for everyone", "Space colours and symbols", "Italian interface"],
   "1.32.0": ["Import Spaces from Arc", "Four new interface languages"],
   "1.31.0": ["Tidier start page footer", "Centered Billboard clock", "Clearer private tab markers"],
   "1.30.0": ["Drag to reorder tabs and groups"],
   "1.29.0": ["Intel Mac builds", "uBO auto-restart"],
   "1.28.0": ["Dark websites, powered by Dark Reader", "Island bar matches the site’s background", "Resumable downloads"],
   "1.27.0": ["Optional uBlock Origin"],
-  "1.26.0": ["About Blanc"],
+  "1.26.0": ["About Gupta"],
   "1.24.0": ["Time-of-day wallpaper", "Wallpaper fades", "Linux launch fixes"],
   "1.23.0": ["Refined utility sheets", "History by day", "Clearer downloads"],
   "1.22.0": ["Custom mouse gestures", "Refined onboarding", "Billboard clock spacing"],
@@ -30,7 +30,7 @@
   "1.1.0": ["Proximity-aware island", "island open/close motion"],
   "1.0.9": ["Connection status", "Not secure controls"],
   "1.0.8": ["Site controls", "Favorites import"],
-  "1.0.0": ["Vertical tabs", "island command surface", "Named tab groups", "Private tabs", "Blanc Blocker", "Profile Sync"],
+  "1.0.0": ["Vertical tabs", "island command surface", "Named tab groups", "Private tabs", "Gupta Blocker", "Profile Sync"],
   "0.22.0": ["island search", "Synced tab favicons"],
   "0.21.0": ["Utility sheets", "Quieter island rows"],
   "0.20.0": ["Tab Sync"],
@@ -42,9 +42,9 @@
   "0.14.0": ["island panel launchers", "Domain-aware iOS blocking", "Monochrome island"],
   "0.13.0": ["Cross-platform parity", "Active-user metrics"],
   "0.12.0": ["End-to-end encrypted Profile Sync"],
-  "0.10.0": ["Keyboard workspace navigation", "Keyboard Shortcuts", "Blanc Supporter"],
+  "0.10.0": ["Keyboard workspace navigation", "Keyboard Shortcuts", "Gupta Supporter"],
   "0.9.7": ["Windows & Linux builds"],
   "0.9.2": ["Optional launch telemetry"],
-  "0.7.0": ["Blanc marketing site"],
-  "0.2.0": ["Blanc rebrand", "Extensions popover"]
+  "0.7.0": ["Gupta marketing site"],
+  "0.2.0": ["Gupta rebrand", "Extensions popover"]
 }

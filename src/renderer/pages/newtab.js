@@ -1,7 +1,7 @@
 const isPrivate = new URLSearchParams(location.search).has('private');
 const isMac = navigator.platform.startsWith('Mac');
-const { t } = blancI18n;
-const TOP_SITES_HIDDEN_KEY = 'blanc.billboard.hidden-top-sites.v1';
+const { t } = guptaI18n;
+const TOP_SITES_HIDDEN_KEY = 'gupta.billboard.hidden-top-sites.v1';
 const MAX_HIDDEN_TOP_SITES = 200;
 const TOP_SITES_PAGE_SIZE = 48;
 
@@ -49,7 +49,7 @@ if (isPrivate) document.documentElement.dataset.theme = 'private';
 // Shared by every layout through the single Sunrise header.
 const dateText = isPrivate
   ? t('newtab.privateTab')
-  : new Date().toLocaleDateString(blancI18n.formatLocale(), { weekday: 'long', month: 'long', day: 'numeric' });
+  : new Date().toLocaleDateString(guptaI18n.formatLocale(), { weekday: 'long', month: 'long', day: 'numeric' });
 
 document.getElementById('startDate').textContent = dateText;
 // The date comes from the locale's own formats, not the catalog.
@@ -61,7 +61,7 @@ const islandShortcut = isMac ? '⌘L' : `${t('key.ctrl')}+L`;
 document.getElementById('goAnywhere').textContent = t('newtab.goAnywhere', { shortcut: islandShortcut });
 // Onboarding's hint; tag 0 is the shortcut, drawn as a key.
 document.getElementById('obIslandHint').replaceChildren(
-  ...blancI18n.parts('onboarding.island.hint', { shortcut: islandShortcut }).map((part) => {
+  ...guptaI18n.parts('onboarding.island.hint', { shortcut: islandShortcut }).map((part) => {
     if (part.tag === undefined) return document.createTextNode(part.text);
     const key = document.createElement('span');
     key.className = 'ob-kbd';
@@ -133,7 +133,7 @@ function renderLaunchStatus({ startup, recovery, privacy } = {}) {
   // First-run onboarding replaced the privacy card outright (privacy is its
   // step 5, migration its step 2). It waits out the startup card and needs
   // the onboarding projection from start.data() before it will open.
-  window.blancOnboarding?.maybeShow({
+  window.guptaOnboarding?.maybeShow({
     startup: showRecovery ? { phase: 'initializing' } : startup,
     privacy,
   }, state.onboarding);
@@ -260,15 +260,15 @@ const closeMigrationChecklistPopover = () => {
 };
 migrationSyncAction.addEventListener('click', () => {
   closeMigrationChecklistPopover();
-  window.bowserPages?.start.openSettings('sync').catch(() => {});
+  window.guptaPages?.start.openSettings('sync').catch(() => {});
 });
 migrationTabsAction.addEventListener('click', closeMigrationChecklistPopover);
 migrationSpaceAction.addEventListener('click', () => {
   closeMigrationChecklistPopover();
-  window.bowserPages?.start.openSpaces().catch(() => {});
+  window.guptaPages?.start.openSpaces().catch(() => {});
 });
 migrationChecklistHide.addEventListener('click', () => {
-  window.bowserPages?.start.dismissMigrationChecklist().catch(() => {});
+  window.guptaPages?.start.dismissMigrationChecklist().catch(() => {});
 });
 migrationChecklist.addEventListener('toggle', (event) => {
   migrationChecklistCompact.setAttribute('aria-expanded', String(event.newState === 'open'));
@@ -277,7 +277,7 @@ window.addEventListener('focus', presentPendingMigrationChecklistCompletion);
 document.addEventListener('visibilitychange', () => {
   if (!document.hidden) presentPendingMigrationChecklistCompletion();
 });
-window.bowserPages?.start.onUtilitySheetVisibility((visible) => {
+window.guptaPages?.start.onUtilitySheetVisibility((visible) => {
   migrationChecklistUtilitySheetVisible = visible;
   if (!visible) presentPendingMigrationChecklistCompletion();
 });
@@ -286,7 +286,7 @@ startupRetry.addEventListener('click', async () => {
   startupRetry.disabled = true;
   startupContinue.disabled = true;
   try {
-    await window.bowserPages?.start.retryStartup();
+    await window.guptaPages?.start.retryStartup();
   } finally {
     startupRetry.disabled = false;
     startupContinue.disabled = false;
@@ -297,7 +297,7 @@ startupContinue.addEventListener('click', async () => {
   startupRetry.disabled = true;
   startupContinue.disabled = true;
   try {
-    await window.bowserPages?.start.continueWithoutBlocking();
+    await window.guptaPages?.start.continueWithoutBlocking();
   } finally {
     startupRetry.disabled = false;
     startupContinue.disabled = false;
@@ -308,7 +308,7 @@ async function chooseRecovery(choice) {
   recoveryRestore.disabled = true;
   recoveryFresh.disabled = true;
   try {
-    const result = await window.bowserPages?.start.recoverSession(choice);
+    const result = await window.guptaPages?.start.recoverSession(choice);
     if (result?.recovery) renderLaunchStatus({ recovery: result.recovery });
   } finally {
     recoveryRestore.disabled = false;
@@ -318,7 +318,7 @@ async function chooseRecovery(choice) {
 recoveryRestore.addEventListener('click', () => chooseRecovery('restore'));
 recoveryFresh.addEventListener('click', () => chooseRecovery('fresh'));
 
-window.bowserPages?.appVersion().then((version) => {
+window.guptaPages?.appVersion().then((version) => {
   document.getElementById('version').textContent = t('newtab.version', { version });
 });
 
@@ -406,7 +406,7 @@ function groupChip(group, { withCount = false } = {}) {
     count.textContent = String(group.count);
     chip.append(count);
   }
-  chip.addEventListener('click', () => window.bowserPages.start.focusGroup(group.id));
+  chip.addEventListener('click', () => window.guptaPages.start.focusGroup(group.id));
   return chip;
 }
 
@@ -482,9 +482,9 @@ const invalidate = () => rendered.clear();
 // Monday-first weekday names in the interface's locale, lowercase like the
 // rest of Tally: a two-letter initial under each bar and the full name.
 const weekdays = (style) => {
-  const format = new Intl.DateTimeFormat(blancI18n.formatLocale(), { weekday: style });
+  const format = new Intl.DateTimeFormat(guptaI18n.formatLocale(), { weekday: style });
   // 1 January 2024 was a Monday.
-  return [0, 1, 2, 3, 4, 5, 6].map((i) => format.format(new Date(2024, 0, 1 + i)).toLocaleLowerCase(blancI18n.formatLocale()));
+  return [0, 1, 2, 3, 4, 5, 6].map((i) => format.format(new Date(2024, 0, 1 + i)).toLocaleLowerCase(guptaI18n.formatLocale()));
 };
 const DAY_INITIALS = weekdays('short').map((day) => day.replace(/\.$/, '').slice(0, 2));
 const DAY_NAMES = weekdays('long');
@@ -509,7 +509,7 @@ function renderLedgerGroups(groups) {
     count.className = 'gcount';
     count.textContent = t('newtab.groups.count', { count: g.count });
     row.append(cluster, name, count);
-    row.addEventListener('click', () => window.bowserPages.start.focusGroup(g.id));
+    row.addEventListener('click', () => window.guptaPages.start.focusGroup(g.id));
     list.appendChild(row);
   }
 }
@@ -543,7 +543,7 @@ function renderBillboard() {
     const fullTitle = (site.title || hostOf(site.url) || t('newtab.billboard.untitled')).trim();
     const label = document.createElement('span');
     label.className = 'label';
-    label.textContent = globalThis.blancStartSiteName.shortSiteName(fullTitle, site.url);
+    label.textContent = globalThis.guptaStartSiteName.shortSiteName(fullTitle, site.url);
     label.title = fullTitle;
     label.dataset.i18nIgnore = ''; // the site's own name
     link.setAttribute('aria-label', t('newtab.billboard.open', { title: fullTitle }));
@@ -591,12 +591,12 @@ async function fillBillboardSites() {
     !topSitesReady ||
     topSitesExhausted ||
     visibleBillboardSites().length >= 6 ||
-    typeof window.bowserPages?.start?.topSites !== 'function'
+    typeof window.guptaPages?.start?.topSites !== 'function'
   ) return;
   if (topSitesLoad) return topSitesLoad;
 
   const offset = topSitesOffset;
-  topSitesLoad = window.bowserPages.start.topSites({
+  topSitesLoad = window.guptaPages.start.topSites({
     offset,
     limit: TOP_SITES_PAGE_SIZE,
   }).then((sites) => {
@@ -624,7 +624,7 @@ function shelfColumns(count) {
 }
 
 function renderShelf() {
-  document.getElementById('shBlocked').textContent = state.blockedThisWeek.toLocaleString(blancI18n.formatLocale());
+  document.getElementById('shBlocked').textContent = state.blockedThisWeek.toLocaleString(guptaI18n.formatLocale());
   // The count is drawn large on its own; the words after it still agree with it.
   document.getElementById('shBlockedUnit').textContent = t('newtab.shelf.unit', { count: state.blockedThisWeek });
   // Private tabs show no blocked counts on any layout.
@@ -663,7 +663,7 @@ function renderShelf() {
 }
 
 function renderTally() {
-  document.getElementById('tlCount').textContent = state.blockedThisWeek.toLocaleString(blancI18n.formatLocale());
+  document.getElementById('tlCount').textContent = state.blockedThisWeek.toLocaleString(guptaI18n.formatLocale());
   // Private tabs show no blocked counts; the data column goes entirely.
   document.querySelector('.tally-right').hidden = isPrivate;
 
@@ -714,7 +714,7 @@ function renderTally() {
 // It shows the hour and minute in the locale's own form but no day period
 // (am/pm, p. m., 午後…): a glanceable clock, like the lock screen's.
 let clockTimer = null;
-const clockFormat = new Intl.DateTimeFormat(blancI18n.formatLocale(), { hour: 'numeric', minute: '2-digit' });
+const clockFormat = new Intl.DateTimeFormat(guptaI18n.formatLocale(), { hour: 'numeric', minute: '2-digit' });
 function updateClock() {
   document.getElementById('bbClock').textContent = clockFormat
     .formatToParts(new Date())
@@ -743,12 +743,12 @@ document.getElementById('mahjongLink').href = isPrivate
   : 'gupta://mahjong/';
 document.getElementById('mahjongLink').addEventListener('click', (event) => {
   event.preventDefault();
-  window.bowserPages.start.openMahjong(event.metaKey || event.ctrlKey).catch(() => {});
+  window.guptaPages.start.openMahjong(event.metaKey || event.ctrlKey).catch(() => {});
 });
 document.getElementById('mahjongLink').addEventListener('auxclick', (event) => {
   if (event.button !== 1) return;
   event.preventDefault();
-  window.bowserPages.start.openMahjong(true).catch(() => {});
+  window.guptaPages.start.openMahjong(true).catch(() => {});
 });
 
 function applyLayout(name) {
@@ -756,7 +756,7 @@ function applyLayout(name) {
   state.layout = name;
   document.body.dataset.layout = name;
   presentPendingMigrationChecklistCompletion();
-  window.bowserPages?.start?.layoutUsed?.(name).catch(() => {});
+  window.guptaPages?.start?.layoutUsed?.(name).catch(() => {});
   for (const button of document.querySelectorAll('[data-layout-pick]')) {
     const isActive = button.dataset.layoutPick === name;
     button.classList.toggle('active', isActive);
@@ -777,7 +777,7 @@ for (const button of document.querySelectorAll('[data-layout-pick]')) {
   button.addEventListener('click', () => {
     const pick = button.dataset.layoutPick;
     applyLayout(pick); // instant, per the handoff — the write follows
-    window.bowserPages?.start.setLayout(pick);
+    window.guptaPages?.start.setLayout(pick);
   });
 }
 
@@ -794,13 +794,13 @@ customizePopover.addEventListener('toggle', (event) => {
 // whichever landed first would cache a half-empty draw, so the alternative
 // layouts wait for both; the ledger still paints incrementally as it always
 // has.
-const favoritesReady = window.bowserPages?.bookmarks.list().then((items) => {
+const favoritesReady = window.guptaPages?.bookmarks.list().then((items) => {
   state.favorites = items;
   renderLedgerFavorites(items);
   invalidate();
 });
 
-const wallpaper = window.blancNewtabWallpaper.mount(document, window);
+const wallpaper = window.guptaNewtabWallpaper.mount(document, window);
 const wallpaperToggle = document.getElementById('dynamicWallpaperToggle');
 // Static wallpaper artwork shares the theme overlay; hidden unless 'still'.
 const stillWallpaper = document.createElement('div');
@@ -830,7 +830,7 @@ wallpaperToggle.addEventListener('click', async () => {
   wallpaperUpdatePending = true;
   wallpaperToggle.disabled = true;
   try {
-    applyDynamicWallpaper(await window.bowserPages.start.setDynamicWallpaper(!dynamicWallpaperEnabled));
+    applyDynamicWallpaper(await window.guptaPages.start.setDynamicWallpaper(!dynamicWallpaperEnabled));
   } catch {
     // Keep the last acknowledged state when the write fails.
   } finally {
@@ -838,7 +838,7 @@ wallpaperToggle.addEventListener('click', async () => {
     wallpaperToggle.disabled = false;
   }
 });
-const dataReady = window.bowserPages?.start.data().then((data) => {
+const dataReady = window.guptaPages?.start.data().then((data) => {
   wallpaper.setVisible(data.wallpaperVisible === true);
   applyWallpaperState(data);
   migrationChecklistUtilitySheetVisible = data.utilitySheetVisible === true;
@@ -870,9 +870,9 @@ Promise.all([favoritesReady, dataReady]).then(() => {
   requestAnimationFrame(() => document.body.classList.add('layout-ready'));
 });
 
-window.bowserPages?.start.onVisibility((visible) => wallpaper.setVisible(visible));
-window.bowserPages?.start.onRemoteTabs(renderRemote);
-window.bowserPages?.start.onStatus((status) => {
+window.guptaPages?.start.onVisibility((visible) => wallpaper.setVisible(visible));
+window.guptaPages?.start.onRemoteTabs(renderRemote);
+window.guptaPages?.start.onStatus((status) => {
   renderLaunchStatus(status);
   if (status && 'dynamicWallpaperEnabled' in status) {
     applyWallpaperState(status);
@@ -933,11 +933,11 @@ document.addEventListener('keydown', (e) => {
   // would then open the island BEHIND the modal. Matched by role rather
   // than by id so a future modal is covered without touching this file.
   if (document.querySelector('[role="dialog"][aria-modal="true"]:not([hidden])')) return;
-  if (!globalThis.blancTypeToOpen.isTypeToOpenKey(e, isMac)) return;
+  if (!globalThis.guptaTypeToOpen.isTypeToOpenKey(e, isMac)) return;
   e.preventDefault();
   // `?.` on the bridge matches the rest of this file — tab-preload only
-  // exposes bowserPages on the blanc: protocol. The gate is called directly:
+  // exposes guptaPages on the gupta: protocol. The gate is called directly:
   // if type-to-open.js failed to load that is a build error worth surfacing,
   // not something to swallow on every keystroke.
-  window.bowserPages?.start.openIsland(e.key);
+  window.guptaPages?.start.openIsland(e.key);
 });

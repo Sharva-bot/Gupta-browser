@@ -16,12 +16,12 @@ const adblockCacheId = createHash('sha256')
 const adblockCacheFile = `adblock-engine.v4.${adblockCacheId}.bin`;
 
 const defaultExecutable = process.platform === 'darwin'
-  ? path.resolve('dist/mac-arm64/Gupta.app/Contents/MacOS/Blanc')
+  ? path.resolve('dist/mac-arm64/Gupta.app/Contents/MacOS/Gupta')
   : null;
-const executablePath = process.env.BLANC_PACKAGED_EXECUTABLE || defaultExecutable;
+const executablePath = process.env.GUPTA_PACKAGED_EXECUTABLE || defaultExecutable;
 if (!executablePath || !fs.existsSync(executablePath)) {
   throw new Error(
-    'Packaged Blanc executable not found. Set BLANC_PACKAGED_EXECUTABLE or build dist/mac-arm64 first.'
+    'Packaged Gupta executable not found. Set GUPTA_PACKAGED_EXECUTABLE or build dist/mac-arm64 first.'
   );
 }
 
@@ -57,14 +57,14 @@ const readIslandChrome = async (app) => {
 };
 
 const withPackagedApp = async ({ label, env = {}, launchArgs = [], prepare }, run) => {
-  const userDataDir = fs.mkdtempSync(path.join(os.tmpdir(), `blanc-${label}-`));
+  const userDataDir = fs.mkdtempSync(path.join(os.tmpdir(), `gupta-${label}-`));
   let app;
   try {
     await prepare?.(userDataDir);
     app = await launchPackagedOverCdp({
       executablePath,
       args: [`--user-data-dir=${userDataDir}`, ...launchArgs],
-      env: { ...process.env, BLANC_TEST: '0', ...env },
+      env: { ...process.env, GUPTA_TEST: '0', ...env },
     });
     await poll(
       () => readIslandChrome(app),
@@ -237,7 +237,7 @@ await withPackagedApp({
   assert.equal(cold.islandMode, null, 'a cold launch must leave the island closed');
 
   // 3. Typing lands somewhere, which is what the caret promises: a real key
-  //    event through the page's own listener, the blanc: preload bridge,
+  //    event through the page's own listener, the gupta: preload bridge,
   //    main's validator and the overlay — every hop in its packaged form,
   //    including type-to-open.js being served out of the asar.
   //
@@ -263,8 +263,8 @@ await withPackagedApp({
   label: 'packaged-filter-retry',
   launchArgs: ['https://example.com/queued-for-retry'],
   env: {
-    BLANC_TEST: '1',
-    BLANC_TEST_ADBLOCK_FAILURE: 'once',
+    GUPTA_TEST: '1',
+    GUPTA_TEST_ADBLOCK_FAILURE: 'once',
   },
   prepare: async (userDataDir) => {
     fs.writeFileSync(path.join(userDataDir, adblockCacheFile), 'corrupt cache');
@@ -298,8 +298,8 @@ await withPackagedApp({
   label: 'packaged-filter-cache-write-recovery',
   launchArgs: ['https://example.com/queued-behind-cache-recovery'],
   env: {
-    BLANC_TEST: '1',
-    BLANC_TEST_ADBLOCK_CACHE_WRITE_FAILURE: '1',
+    GUPTA_TEST: '1',
+    GUPTA_TEST_ADBLOCK_CACHE_WRITE_FAILURE: '1',
   },
   prepare: async (userDataDir) => {
     fs.writeFileSync(path.join(userDataDir, adblockCacheFile), 'corrupt cache');
@@ -333,8 +333,8 @@ await withPackagedApp({
   label: 'packaged-filter-failure',
   launchArgs: ['https://example.com/queued-at-startup'],
   env: {
-    BLANC_TEST: '1',
-    BLANC_TEST_ADBLOCK_FAILURE: 'always',
+    GUPTA_TEST: '1',
+    GUPTA_TEST_ADBLOCK_FAILURE: 'always',
   },
   prepare: async (userDataDir) => {
     // A corrupt cache must fall back to the verified bundled snapshot. The

@@ -33,7 +33,7 @@ test('all HTTP authentication challenges are cancelled without credentials', () 
   }
 });
 
-test('the separate Blanc credentials page and preload are gone', () => {
+test('the separate Gupta credentials page and preload are gone', () => {
   for (const file of [
     'src/main/auth-dialog.js',
     'src/main/auth-preload.js',

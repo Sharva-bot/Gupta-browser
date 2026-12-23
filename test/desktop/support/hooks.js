@@ -28,7 +28,7 @@ let uncaughtLogPath;
 function mainProcessExceptionsSinceLaunch(electronApp) {
   if (!uncaughtLogPath || !fs.existsSync(uncaughtLogPath)) return '';
   const contents = fs.readFileSync(uncaughtLogPath, 'utf8');
-  return contents.slice(electronApp.__blancUncaughtOffset ?? 0).trim();
+  return contents.slice(electronApp.__guptaUncaughtOffset ?? 0).trim();
 }
 
 function assertNoMainProcessExceptions(electronApp) {
@@ -77,17 +77,17 @@ async function launchApp() {
     ],
     env: {
       ...cleanEnv,
-      BLANC_TEST: '1',
-      BLANC_TEST_BROWSER_HOME: browserHomeDir,
-      BLANC_TEST_UNCAUGHT_LOG: uncaughtLogPath,
+      GUPTA_TEST: '1',
+      GUPTA_TEST_BROWSER_HOME: browserHomeDir,
+      GUPTA_TEST_UNCAUGHT_LOG: uncaughtLogPath,
     },
   });
-  if (process.env.BLANC_TEST_APP_OUTPUT === '1') {
+  if (process.env.GUPTA_TEST_APP_OUTPUT === '1') {
     for (const stream of ['stdout', 'stderr']) {
       electronApp.process()[stream]?.on('data', (chunk) => process.stderr.write(`[app ${stream}] ${chunk}`));
     }
   }
-  electronApp.__blancUncaughtOffset = fs.existsSync(uncaughtLogPath)
+  electronApp.__guptaUncaughtOffset = fs.existsSync(uncaughtLogPath)
     ? fs.statSync(uncaughtLogPath).size
     : 0;
 
@@ -98,7 +98,7 @@ async function launchApp() {
   await electronApp.evaluate(
     () => new Promise((resolve) => {
       const t = setInterval(() => {
-        if (globalThis.__blancCall && globalThis.__blanc?.startupReady?.()) {
+        if (globalThis.__guptaCall && globalThis.__gupta?.startupReady?.()) {
           clearInterval(t);
           resolve();
         }
@@ -114,7 +114,7 @@ BeforeAll({ timeout: 120_000 }, async () => {
 
   // Mint a throwaway self-signed cert for secure.test and pin its SPKI at
   // launch, so F12-8 can assert a real https-committed page fully offline.
-  const certDir = fs.mkdtempSync(path.join(os.tmpdir(), 'blanc-fixture-cert-'));
+  const certDir = fs.mkdtempSync(path.join(os.tmpdir(), 'gupta-fixture-cert-'));
   const keyPath = path.join(certDir, 'key.pem');
   const certPath = path.join(certDir, 'cert.pem');
   execFileSync('openssl', [
@@ -133,9 +133,9 @@ BeforeAll({ timeout: 120_000 }, async () => {
   ctx.secureFixturesBase = `https://secure.test:${secureFixturesHandle.port}`;
 
   // A second key is intentionally absent from the SPKI allowlist above. It
-  // exercises Chromium's real certificate rejection and Blanc's interstitial
+  // exercises Chromium's real certificate rejection and Gupta's interstitial
   // without any production-only fixture seam.
-  const badCertDir = fs.mkdtempSync(path.join(os.tmpdir(), 'blanc-untrusted-cert-'));
+  const badCertDir = fs.mkdtempSync(path.join(os.tmpdir(), 'gupta-untrusted-cert-'));
   const badKeyPath = path.join(badCertDir, 'key.pem');
   const badCertPath = path.join(badCertDir, 'cert.pem');
   execFileSync('openssl', [
@@ -152,7 +152,7 @@ BeforeAll({ timeout: 120_000 }, async () => {
   // Local-use names (F39-2..7). A and B are two untrusted keys, so their
   // fingerprints differ; the trusted pair's SPKI is added to the allowlist
   // so F39-7 can make a genuinely trusted load on the same host.
-  const localCertDir = fs.mkdtempSync(path.join(os.tmpdir(), 'blanc-local-cert-'));
+  const localCertDir = fs.mkdtempSync(path.join(os.tmpdir(), 'gupta-local-cert-'));
   const mintLocal = (name) => {
     const key = path.join(localCertDir, `${name}-key.pem`);
     const cert = path.join(localCertDir, `${name}-cert.pem`);
@@ -181,9 +181,9 @@ BeforeAll({ timeout: 120_000 }, async () => {
   };
 
   // Isolated, throwaway profile so no prior session/history/settings leaks in.
-  userDataDir = fs.mkdtempSync(path.join(os.tmpdir(), 'blanc-acceptance-'));
+  userDataDir = fs.mkdtempSync(path.join(os.tmpdir(), 'gupta-acceptance-'));
   uncaughtLogPath = path.join(userDataDir, 'main-process-uncaught.log');
-  browserHomeDir = fs.mkdtempSync(path.join(os.tmpdir(), 'blanc-browser-home-'));
+  browserHomeDir = fs.mkdtempSync(path.join(os.tmpdir(), 'gupta-browser-home-'));
   ctx.browserHomeDir = browserHomeDir;
   const chromeRoot = browserDataRoot('chrome', {
     platform: process.platform,

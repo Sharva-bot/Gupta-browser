@@ -25,7 +25,7 @@ test('Billboard top sites stay local, private-safe, and independently dismissibl
   assert.match(renderer, /localStorage\.setItem\(TOP_SITES_HIDDEN_KEY/);
   assert.match(renderer, /key\.length > 0 && key\.length <= 255/);
   assert.match(renderer, /const fullTitle = \(site\.title \|\| hostOf\(site\.url\) \|\| t\('newtab\.billboard\.untitled'\)\)\.trim\(\);/);
-  assert.match(renderer, /label\.textContent = globalThis\.blancStartSiteName\.shortSiteName\(fullTitle, site\.url\);/);
+  assert.match(renderer, /label\.textContent = globalThis\.guptaStartSiteName\.shortSiteName\(fullTitle, site\.url\);/);
   assert.match(renderer, /label\.title = fullTitle;/);
   assert.match(renderer, /link\.setAttribute\('aria-label', t\('newtab\.billboard\.open', \{ title: fullTitle \}\)\);/);
   assert.match(css, /\.bb-fav \.label \{[^}]*white-space: nowrap;[^}]*text-overflow: ellipsis;/s);

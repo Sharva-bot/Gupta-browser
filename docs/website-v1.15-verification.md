@@ -17,7 +17,7 @@ Status: implemented, merged, and deployed to production on September 4, 2026
   mega-menu spotlight compact, remove excess mobile caption height, and use
   the fuller Turtle / Classic Mahjong capture.
 - Ten reviewed native captures and five distinct generated 1200×630 social
-  cards are included. The historical Blanc 1.0 press announcement is unchanged.
+  cards are included. The historical Gupta 1.0 press announcement is unchanged.
 - Existing `feature_cta_click` is reused; no new telemetry event was added.
 - Unrelated marketing/social and security-evidence working-tree changes are
   outside this website handoff and must remain excluded from its commit.
@@ -43,8 +43,8 @@ Status: implemented, merged, and deployed to production on September 4, 2026
 | Targeted navigation/public-truth/OG/website-evidence unit tests | 25 passed |
 | `npm run test:unit` | 1,439 passed; 0 failed |
 | `npm run site:build` | Pass; brand assets current; 24 pages and 24 sitemap URLs pass SEO checks |
-| Chromium: `BLANC_SITE_URL=http://127.0.0.1:4322 node --test --test-concurrency=1 test/site/*.test.mjs` | 32 passed; 0 failed |
-| WebKit: same command with `BLANC_SITE_BROWSER=webkit` | 32 passed; 0 failed |
+| Chromium: `GUPTA_SITE_URL=http://127.0.0.1:4322 node --test --test-concurrency=1 test/site/*.test.mjs` | 32 passed; 0 failed |
+| WebKit: same command with `GUPTA_SITE_BROWSER=webkit` | 32 passed; 0 failed |
 | `git diff --check` | Pass |
 
 Browser coverage includes 360/768/1440px layouts, images loading without
@@ -93,7 +93,7 @@ site behavior was not changed to bypass those tests.
   reviewed files in the merged checkout. The published Mahjong capture is the
   Turtle / Classic replacement recorded in the capture manifest.
 - Canonical Chromium verification passed 12/12 tests with
-  `BLANC_SITE_URL=https://blancbrowser.com node --test --test-concurrency=1
+  `GUPTA_SITE_URL=https://blancbrowser.com node --test --test-concurrency=1
   test/site/feature-expansion.test.mjs test/site/masthead.test.mjs`.
   It covered 360/768/1440px layouts, lowercase breadcrumbs, transparent capture
   corners, all five guides, unique metadata, keyboard access, the fourteen-guide

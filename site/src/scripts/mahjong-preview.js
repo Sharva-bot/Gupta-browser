@@ -35,7 +35,7 @@ export function initMahjongPreview(video, controls, { view = window } = {}) {
     const scene = scenes[index];
     video.poster = `/revamp/mahjong-${scene.id}-v1.27.0.webp`;
     video.src = `/revamp/mahjong-${scene.id}-v1.27.0.mp4`;
-    video.setAttribute('aria-label', `Recorded Blanc v1.27.0 Mahjong gameplay: ${scene.label}`);
+    video.setAttribute('aria-label', `Recorded Gupta v1.27.0 Mahjong gameplay: ${scene.label}`);
     choices.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.mahjongScene === scene.id)));
     video.load();
     syncPlayback();

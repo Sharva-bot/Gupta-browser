@@ -53,7 +53,7 @@ test('/sync exists in all four command copies with the same hint', () => {
   assert.equal(JSON.parse(read('copy/messages/en.json'))['slash.sync.hint'].message, hint);
   assert.equal(copy.commands[idx - 1].command, '/settings');
   // overlay.js reads the hint from the interface catalog (F44).
-  assert.match(read('src/renderer/overlay.js'), /\{ cmd: '\/sync', hint: blancI18n\.t\('slash\.sync\.hint'\), run: \(\) => window\.browserAPI\.openPage\('settings', 'sync'\) \}/);
+  assert.match(read('src/renderer/overlay.js'), /\{ cmd: '\/sync', hint: guptaI18n\.t\('slash\.sync\.hint'\), run: \(\) => window\.browserAPI\.openPage\('settings', 'sync'\) \}/);
   // shortcuts.js pairs the command with its catalog key too (F44).
   assert.match(read('src/renderer/pages/shortcuts.js'), /\['\/sync', 'slash\.sync\.hint'\]/);
   // main.js pairs the command with its catalog key (F44).

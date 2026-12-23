@@ -1,6 +1,7 @@
 'use strict';
 
-const TAB_IMPORT_SCHEME = 'blanc-import';
+const TAB_IMPORT_SCHEME = 'gupta-import';
+const LEGACY_TAB_IMPORT_SCHEME = 'blanc-import';
 
 /**
  * electron-builder emits the macOS URL type and Linux desktop MIME metadata.
@@ -12,13 +13,13 @@ function registerWindowsTabImportProtocol(app, { platform = process.platform } =
     return { attempted: false, registered: false };
   }
   try {
-    return {
-      attempted: true,
-      registered: app.setAsDefaultProtocolClient(TAB_IMPORT_SCHEME) === true,
-    };
+    const registered = app.setAsDefaultProtocolClient(TAB_IMPORT_SCHEME) === true;
+    // Legacy scheme stays claimed so pre-rename shared links keep opening us.
+    try { app.setAsDefaultProtocolClient(LEGACY_TAB_IMPORT_SCHEME); } catch {}
+    return { attempted: true, registered };
   } catch {
     return { attempted: true, registered: false };
   }
 }
 
-module.exports = { TAB_IMPORT_SCHEME, registerWindowsTabImportProtocol };
+module.exports = { TAB_IMPORT_SCHEME, LEGACY_TAB_IMPORT_SCHEME, registerWindowsTabImportProtocol };

@@ -21,9 +21,9 @@ async function review() {
   const calls = [];
   const control = { result: { ok: true } };
   vm.runInNewContext(source, {
-    blancI18n: { t: englishT },
+    guptaI18n: { t: englishT },
     document: { getElementById: (id) => elements[id], createElement: element },
-    window: { bowserPages: { tabHandoff: {
+    window: { guptaPages: { tabHandoff: {
       get: async () => ({ state: 'ready', sourceBrowser: 'brave', profileName: 'Personal', tabs: [{ title: '<script>untrusted</script>', domain: 'example.test' }] }),
       accept: async (destination) => { calls.push(destination); return control.result; },
       cancel() {},

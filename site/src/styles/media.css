@@ -1,5 +1,5 @@
 /* Media page (/media). The one bold element is the island index: the page's
-   section navigator drawn as Blanc's resting island, where each dot is a
+   section navigator drawn as Gupta's resting island, where each dot is a
    section the way each dot in the app is a tab. Everything around it stays
    quiet. Motion uses one critically damped spring (damping 1.0, response
    0.35 s), sampled into linear(); sizes animate, never scale. */
@@ -287,7 +287,7 @@ body:has(.site-header.is-scroll-hidden) .media-index { top: 14px; }
 .media-kit-row {
   display: grid;
   /* The expanded capture takes a full row like the lead; the two marks
-     share the next one, and the two Blanc Mail icons the one after. */
+     share the next one, and the two Gupta Mail icons the one after. */
   grid-template-columns: repeat(2, minmax(0, 1fr));
   align-items: start;
   gap: clamp(48px, 6vw, 72px) clamp(20px, 3vw, 32px);

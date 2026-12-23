@@ -1,4 +1,4 @@
-// RSS 2.0 renderer for the Blanc changelog. Pure: releases in, XML out.
+// RSS 2.0 renderer for the Gupta changelog. Pure: releases in, XML out.
 // Consumed by src/pages/changelog.xml.js at build and by
 // test/unit/site-changelog.test.js. The template moved verbatim from
 // scripts/generate-site-changelog.mjs — keep it byte-identical to the
@@ -40,7 +40,7 @@ export function renderRss(releases) {
   const items = releases.slice(0, 20).map((release) => {
     const summary = summarize(release);
     return `    <item>
-      <title>${escapeXml(`Blanc ${release.version}`)}</title>
+      <title>${escapeXml(`Gupta ${release.version}`)}</title>
       <link>${escapeXml(release.url)}</link>
       <guid isPermaLink="true">${escapeXml(release.url)}</guid>
       <pubDate>${escapeXml(new Date(release.publishedAt).toUTCString())}</pubDate>
@@ -51,9 +51,9 @@ export function renderRss(releases) {
   return `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0">
   <channel>
-    <title>Blanc Browser Changelog</title>
+    <title>Gupta Browser Changelog</title>
     <link>${CHANGELOG_URL}</link>
-    <description>New features, fixes, and platform updates in Blanc Browser.</description>
+    <description>New features, fixes, and platform updates in Gupta Browser.</description>
     <language>en-us</language>${newest ? `
     <lastBuildDate>${escapeXml(new Date(newest).toUTCString())}</lastBuildDate>` : ''}
 ${items}

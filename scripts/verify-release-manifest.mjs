@@ -39,16 +39,16 @@ for (const arch of macArches) {
 
 const expected = new Set(['latest-mac.yml']);
 if (macArches.has('arm64')) {
-  expected.add(`Blanc-${version}-arm64-mac.zip`);
-  expected.add(`Blanc-${version}-arm64-mac.zip.blockmap`);
-  expected.add(`Blanc-${version}-arm64.dmg`);
-  expected.add(`Blanc-${version}-arm64.dmg.blockmap`);
+  expected.add(`Gupta-${version}-arm64-mac.zip`);
+  expected.add(`Gupta-${version}-arm64-mac.zip.blockmap`);
+  expected.add(`Gupta-${version}-arm64.dmg`);
+  expected.add(`Gupta-${version}-arm64.dmg.blockmap`);
 }
 if (macArches.has('x64')) {
-  expected.add(`Blanc-${version}-mac.zip`);
-  expected.add(`Blanc-${version}-mac.zip.blockmap`);
-  expected.add(`Blanc-${version}.dmg`);
-  expected.add(`Blanc-${version}.dmg.blockmap`);
+  expected.add(`Gupta-${version}-mac.zip`);
+  expected.add(`Gupta-${version}-mac.zip.blockmap`);
+  expected.add(`Gupta-${version}.dmg`);
+  expected.add(`Gupta-${version}.dmg.blockmap`);
 }
 if (platforms.has('windows')) {
   expected.add(`Gupta-Setup-${version}.exe`);
@@ -57,13 +57,13 @@ if (platforms.has('windows')) {
   expected.add('latest.yml');
 }
 if (platforms.has('linux')) {
-  expected.add(`Blanc-${version}.AppImage`);
+  expected.add(`Gupta-${version}.AppImage`);
   expected.add('latest-linux.yml');
 }
 
 const sumsFile = path.join(directory, 'SHA256SUMS');
 const hasReleaseManifest = fs.existsSync(sumsFile);
-const sbomName = `Blanc-${version}.cdx.json`;
+const sbomName = `Gupta-${version}.cdx.json`;
 const signatureName = 'SHA256SUMS.sigstore.json';
 if (hasReleaseManifest) {
   expected.add(sbomName);
@@ -114,7 +114,7 @@ if (fs.existsSync(sumsFile)) {
   if (
     sbom.bomFormat !== 'CycloneDX'
     || sbom.specVersion !== '1.6'
-    || sbom.metadata?.component?.name !== 'Blanc'
+    || sbom.metadata?.component?.name !== 'Gupta'
     || sbom.metadata?.component?.version !== version
     || !Array.isArray(sbom.components)
     || sbom.components.length === 0

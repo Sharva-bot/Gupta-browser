@@ -15,16 +15,16 @@
 // move the token on, so a reply from an abandoned attempt is dropped and the
 // enable effect's own `path` (never live state) decides the result copy.
 (function (root, factory) {
-  // The interface language's translator: the page's blancI18n in the app,
+  // The interface language's translator: the page's guptaI18n in the app,
   // the English catalog under Node (unit tests require this module directly).
-  const i18n = root.blancI18n || (() => {
+  const i18n = root.guptaI18n || (() => {
     const { createTranslator } = require('./i18n.js');
     const t = createTranslator({ locale: 'en', messages: require('./strings.en.js').messages });
     return { t, formatLocale: () => 'en' };
   })();
   const api = factory(i18n);
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
-  else root.blancSyncSetupModel = api;
+  else root.guptaSyncSetupModel = api;
 })(typeof self !== 'undefined' ? self : this, function ({ t, formatLocale }) {
   const trimmed = (value) => String(value ?? '').trim();
 

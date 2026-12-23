@@ -65,7 +65,7 @@ test('a colour too close to the surface behind it gets an edge, on that theme on
 });
 
 test("presets are the spec's table: stored and drawn as these hexes, with this colour on them", () => {
-  const spec = require('node:fs').readFileSync(require('node:path').join(__dirname, '../../docs/superpowers/specs/2026-10-13-blanc-spaces-redesign-design.md'), 'utf8');
+  const spec = require('node:fs').readFileSync(require('node:path').join(__dirname, '../../docs/superpowers/specs/2026-10-13-gupta-spaces-redesign-design.md'), 'utf8');
   assert.equal(identity.PRESETS.length, 8);
   for (const { id, hex } of identity.PRESETS) {
     const name = id[0].toUpperCase() + id.slice(1);

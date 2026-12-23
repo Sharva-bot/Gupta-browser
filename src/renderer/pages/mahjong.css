@@ -1918,7 +1918,7 @@
   .mj-tray-slot { width: 64px; height: 74px; }
 }
 
-/* The rail is sized from the standalone tab viewport below Blanc's 68px
+/* The rail is sized from the standalone tab viewport below Gupta's 68px
    Island strip. Tiers were measured against the worst case (a Burst table,
    whose rack sits below the board): six controls must fit a 369px table at a
    611px content viewport and a 418px table at 660px. At 721px and above the

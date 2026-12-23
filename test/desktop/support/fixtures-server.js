@@ -67,7 +67,7 @@ function workspaceResponse(req, res) {
   return false;
 }
 // HTTP authentication fixtures (F20). A fixed test credential exists only so
-// the routes can prove that Blanc never supplies one: the app must let the
+// the routes can prove that Gupta never supplies one: the app must let the
 // 401/407 reach the page instead of opening its own credentials dialog.
 const AUTH_ACCEPTED = `Basic ${Buffer.from('user:pass').toString('base64')}`;
 

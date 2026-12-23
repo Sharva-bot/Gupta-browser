@@ -6,7 +6,7 @@ const { UNSAFE_SANDBOX_SWITCHES, SETUP_GUIDE_URL, unsafeSandboxSwitch, enforceLi
 const WAYLAND = { WAYLAND_DISPLAY: 'wayland-0', XDG_SESSION_TYPE: 'wayland' };
 
 // Runs a refused Linux launch with scripted dialog answers and resolves once
-// Blanc exits, recording every native dialog, browser open, copy and exit.
+// Gupta exits, recording every native dialog, browser open, copy and exit.
 // The environment defaults to an X11 session so results don't depend on the
 // session running the tests.
 async function refusedLaunch({ argv = ['--no-sandbox'], env = { DISPLAY: ':0', XDG_SESSION_TYPE: 'x11' }, responses = [], openExternal = async () => {}, showMessageBox } = {}) {
@@ -35,7 +35,7 @@ test('both Chromium switch prefixes and assigned values refuse every unsafe swit
   for (const name of UNSAFE_SANDBOX_SWITCHES) {
     for (const prefix of ['-', '--']) {
       for (const suffix of ['', '=true', '=false', '=0']) {
-        assert.equal(unsafeSandboxSwitch(['blanc', `${prefix}${name}${suffix}`]), name);
+        assert.equal(unsafeSandboxSwitch(['gupta', `${prefix}${name}${suffix}`]), name);
       }
     }
   }
@@ -64,7 +64,7 @@ test('unsafe Linux launches initialize no browser code and open the setup guide 
   assert.ok(enforcement >= 0 && enforcement < source.indexOf("require('./adblock')"));
 });
 
-test('copying the setup link keeps Blanc running until its confirmation is dismissed', async () => {
+test('copying the setup link keeps Gupta running until its confirmation is dismissed', async () => {
   const { kinds, calls, dialogs } = await refusedLaunch({ responses: [1, 0] });
   assert.deepEqual(kinds, ['terminal', 'dialog', 'copy', 'dialog', 'exit']);
   assert.deepEqual(calls[2], ['copy', SETUP_GUIDE_URL]);
@@ -87,7 +87,7 @@ test('quitting or closing the dialog exits without opening or copying anything',
   }
 });
 
-test('a launch asked to open the guide offers only copying, so a default-browser Blanc cannot relaunch itself', async () => {
+test('a launch asked to open the guide offers only copying, so a default-browser Gupta cannot relaunch itself', async () => {
   const { kinds, dialogs } = await refusedLaunch({ argv: ['--no-sandbox', SETUP_GUIDE_URL], responses: [0, 0] });
   assert.deepEqual(dialogs[0].buttons, ['Copy Link', 'Quit']);
   assert.equal(dialogs[0].cancelId, 1);

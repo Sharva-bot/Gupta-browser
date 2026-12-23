@@ -1,5 +1,5 @@
 // Pure model for the optional E2EE tab-icon sidecar. Keeping icon bytes out
-// of the `session` store preserves that store's deployed schema: older Blanc
+// of the `session` store preserves that store's deployed schema: older Gupta
 // clients rebuild every device entry from known fields and would otherwise
 // strip a newly-added favicon field, causing repair-write ping-pong.
 

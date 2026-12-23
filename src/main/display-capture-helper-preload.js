@@ -2,7 +2,7 @@
 
 const { contextBridge, ipcRenderer } = require('electron');
 
-contextBridge.exposeInMainWorld('blancDisplayCaptureHelper', {
+contextBridge.exposeInMainWorld('guptaDisplayCaptureHelper', {
   ready: () => ipcRenderer.send('display-capture-helper:ready'),
   onAuthorize: (fn) => ipcRenderer.on('display-capture-helper:authorize', (_e, payload) => fn(payload)),
   onSignal: (fn) => ipcRenderer.on('display-capture-helper:signal', (_e, payload) => fn(payload)),

@@ -1,7 +1,7 @@
 # Repository and checked-in artifact inventory
 
 Reviewed September 4, 2026. This inventory covers
-[`bnfy/blanc`](https://github.com/bnfy/blanc), not every repository or private
+[`bnfy/gupta`](https://github.com/bnfy/blanc), not every repository or private
 service maintained by its owner.
 
 | Component | Location | Purpose |
@@ -18,7 +18,7 @@ service maintained by its owner.
 Third-party dependencies and license boundaries are documented in
 [THIRD-PARTY-NOTICES.md](../THIRD-PARTY-NOTICES.md) and the generated compliance
 inventory. External services and upstream projects are dependencies; this
-inventory does not imply that Blanc owns or audits them.
+inventory does not imply that Gupta owns or audits them.
 
 ## Binary review
 

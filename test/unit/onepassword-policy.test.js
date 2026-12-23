@@ -92,7 +92,7 @@ test('field-rect script validates without consuming the stash and reads geometry
     expectedURL: 'https://example.com/login', expectedTimeOrigin: 123, nonce: 'nonce',
   });
   // Read-only: the fill still needs the stash after the menu.
-  assert.doesNotMatch(script, /__blancOnePasswordFill = null/);
+  assert.doesNotMatch(script, /__guptaOnePasswordFill = null/);
   assert.match(script, /authorization\.nonce !== "nonce"/);
   assert.match(script, /getBoundingClientRect/);
   assert.match(script, /isConnected/);
@@ -110,8 +110,8 @@ test('inspect is credential-free and fill spends its isolated-world authorizatio
     expectedURL: 'https://example.com/login', expectedTimeOrigin: 123,
     nonce: 'nonce', username: 'alice@example.test', password: 'hunter2',
   });
-  assert.match(fill, /globalThis\.__blancOnePasswordFill = null/);
-  assert.ok(fill.indexOf('globalThis.__blancOnePasswordFill = null') < fill.indexOf('location.href !=='));
+  assert.match(fill, /globalThis\.__guptaOnePasswordFill = null/);
+  assert.ok(fill.indexOf('globalThis.__guptaOnePasswordFill = null') < fill.indexOf('location.href !=='));
   assert.match(fill, /alice@example\.test/);
   assert.match(fill, /hunter2/);
 });

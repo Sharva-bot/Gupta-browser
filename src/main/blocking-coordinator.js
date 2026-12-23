@@ -37,7 +37,7 @@ function createBlockingCoordinator() {
     const observing = typeof provider?.observe === 'function';
     if (observing === state.observing) return;
     state.observing = observing;
-    // Only uBO needs the five observation stages. Blanc's network/CSP
+    // Only uBO needs the five observation stages. Gupta's network/CSP
     // decisions and independent browser policies keep the three callbacks.
     for (const event of OBSERVE_EVENTS) {
       session.webRequest[event]({ urls: ['<all_urls>'] }, observing || state.requestObserver ? details => {

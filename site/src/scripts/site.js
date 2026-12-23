@@ -162,7 +162,7 @@ const openAIAttribution = (() => {
 // identifier. Google analytics and ad attribution are separately opt-in. It only loads on non-legal
 // pages because site.js itself is gated by BaseLayout's `analytics` prop.
 // The token is public (it names the site, not an account); leave it empty to
-// ship without the beacon. EasyPrivacy blocks cloudflareinsights.com, so Blanc
+// ship without the beacon. EasyPrivacy blocks cloudflareinsights.com, so Gupta
 // and other blocker users are never counted — it measures the non-blocking share.
 try {
   const CF_BEACON_TOKEN = '5bb5a98e48364f51b4fea600381c2a0c';

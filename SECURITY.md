@@ -2,15 +2,15 @@
 
 ## Supported versions
 
-Security fixes are shipped through the newest published Blanc release. Older
-releases are not maintained as separate support branches. Because Blanc embeds
-Chromium, staying on the current Blanc release is part of its security model.
+Security fixes are shipped through the newest published Gupta release. Older
+releases are not maintained as separate support branches. Because Gupta embeds
+Chromium, staying on the current Gupta release is part of its security model.
 The full support scope and duration are in [SUPPORT.md](SUPPORT.md).
 
 ## Report a vulnerability
 
 Email `support@blanc.day` with **Security** in the subject. Please
-include the affected Blanc version and platform, reproduction steps, impact,
+include the affected Gupta version and platform, reproduction steps, impact,
 and any proof-of-concept material that can be shared safely. If an attachment
 contains sensitive material, describe it first and wait for a protected
 transfer method instead of sending credentials, tokens, or private browsing
@@ -35,13 +35,13 @@ requested after affected users have a safe update.
 
 ## Public vulnerability record
 
-After a coordinated fix is available, Blanc publishes confirmed
+After a coordinated fix is available, Gupta publishes confirmed
 vulnerabilities in [GitHub Security Advisories](https://github.com/bnfy/blanc/security/advisories)
 and identifies the affected and fixed versions, impact, and update guidance.
 The corresponding [GitHub release](https://github.com/bnfy/blanc/releases) and
 [release notes](docs/press/release-notes/) link or summarize the advisory when
 users need to take action. If an investigation finds that a report does not
-affect a released Blanc version, private reporter details remain private and no
+affect a released Gupta version, private reporter details remain private and no
 advisory is required.
 
 The public [security and privacy assessment](security_privacy_audit_2026-08-12.md)
@@ -52,7 +52,7 @@ controls, and residual risks are maintained in the
 
 ## Scope and safe harbor
 
-Good-faith research against Blanc itself, Blanc-owned workers, and
+Good-faith research against Gupta itself, Gupta-owned workers, and
 blanc.day (including the former blancbrowser.com) is welcome when it avoids
 privacy violations, service disruption, persistence, social engineering, and
 access to data that is not your own. Use test accounts and the minimum proof
@@ -67,7 +67,7 @@ does not authorize testing third-party sites, services, accounts, or people.
 ## Release integrity
 
 Official artifacts are published only through the
-[Blanc GitHub releases](https://github.com/bnfy/blanc/releases). Each new
+[Gupta GitHub releases](https://github.com/bnfy/blanc/releases). Each new
 release is expected to include `SHA256SUMS`, a Sigstore bundle for that
 manifest, a CycloneDX SBOM, and platform signature evidence. See
 [docs/release-verification.md](docs/release-verification.md) for the exact

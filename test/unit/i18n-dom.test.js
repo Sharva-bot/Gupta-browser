@@ -63,7 +63,7 @@ test('bootstrap sets lang and dir, hides non-English documents until applied, th
   const doc = documentWith([el], { readyState: 'loading' });
   const scope = {
     document: doc, console: { warn() {} }, setTimeout: () => {},
-    blancStrings: { locale: 'de', dir: 'ltr', formatLocale: 'de-AT', messages: { k: 'Sprache' }, fallback: {} },
+    guptaStrings: { locale: 'de', dir: 'ltr', formatLocale: 'de-AT', messages: { k: 'Sprache' }, fallback: {} },
   };
   const api = require('../../src/renderer/pages/i18n');
   api.bootstrap(scope);
@@ -89,7 +89,7 @@ test('text a page renders before DOMContentLoaded survives the static pass', () 
   const api = require('../../src/renderer/pages/i18n');
   api.bootstrap({
     document: doc, setTimeout: () => {},
-    blancStrings: { locale: 'de', dir: 'ltr', messages: {
+    guptaStrings: { locale: 'de', dir: 'ltr', messages: {
       preparing: 'Blockierung wird vorbereitet…', failed: 'Blockierung konnte nicht starten.', later: 'Später',
     }, fallback: {} },
   });
@@ -115,7 +115,7 @@ test('lookups before DOMContentLoaded rescan only after the document grows', () 
   const api = require('../../src/renderer/pages/i18n');
   api.bootstrap({
     document: doc, setTimeout: () => {},
-    blancStrings: { locale: 'de', dir: 'ltr', messages: { a: 'Ä', b: 'Ö' }, fallback: {} },
+    guptaStrings: { locale: 'de', dir: 'ltr', messages: { a: 'Ä', b: 'Ö' }, fallback: {} },
   });
   api.t('a');
   api.parts('a');
@@ -136,7 +136,7 @@ test('bootstrap never hides an English document', () => {
   const doc = documentWith([]);
   require('../../src/renderer/pages/i18n').bootstrap({
     document: doc, setTimeout: () => {},
-    blancStrings: { locale: 'en', dir: 'ltr', messages: {}, fallback: {} },
+    guptaStrings: { locale: 'en', dir: 'ltr', messages: {}, fallback: {} },
   });
   assert.equal(doc.documentElement.style.visibility, '');
 });
@@ -147,7 +147,7 @@ test('bootstrap reveals the document even when applying throws', () => {
   const api = require('../../src/renderer/pages/i18n');
   assert.throws(() => api.bootstrap({
     document: doc, setTimeout: () => {},
-    blancStrings: { locale: 'de', dir: 'ltr', messages: { rich: 'a <0>b</0>' }, fallback: {} },
+    guptaStrings: { locale: 'de', dir: 'ltr', messages: { rich: 'a <0>b</0>' }, fallback: {} },
   }));
   assert.equal(doc.documentElement.style.visibility, '');
 });
@@ -157,6 +157,6 @@ test('strict mode turns a missing key into an exception', () => {
   const api = require('../../src/renderer/pages/i18n');
   assert.throws(() => api.bootstrap({
     document: documentWith([el]), setTimeout: () => {},
-    blancStrings: { locale: 'en', dir: 'ltr', messages: {}, fallback: {}, strict: true },
+    guptaStrings: { locale: 'en', dir: 'ltr', messages: {}, fallback: {}, strict: true },
   }), /missing interface string: absent/);
 });

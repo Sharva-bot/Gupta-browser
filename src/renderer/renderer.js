@@ -14,9 +14,9 @@
   // at event time (same mechanism as the overlay's rows): main reads the id
   // instead of hit-testing coordinates the strip may have re-rendered under.
   document.addEventListener('contextmenu', (e) => {
-    window.__blancCtxRowTabId =
+    window.__guptaCtxRowTabId =
       e.target.closest('.vertical-tab-row[data-tab-id]')?.dataset.tabId ?? null;
-    if (!e.target.closest('#islandPill') && window.__blancCtxRowTabId == null) {
+    if (!e.target.closest('#islandPill') && window.__guptaCtxRowTabId == null) {
       e.preventDefault();
     }
   });
@@ -32,8 +32,8 @@ const tabStrip = document.getElementById('tabStrip');
   const pillDomain = document.getElementById('pillDomain');
   const pillSlash = document.getElementById('pillSlash');
   const pillFillHint = document.getElementById('pillFillHint');
-  const fillHintLabel = blancI18n.t('pill.fillHint', {
-    shortcut: isMac ? '⌥⌘P' : `${blancI18n.t('key.ctrl')}+${blancI18n.t('key.shift')}+P`,
+  const fillHintLabel = guptaI18n.t('pill.fillHint', {
+    shortcut: isMac ? '⌥⌘P' : `${guptaI18n.t('key.ctrl')}+${guptaI18n.t('key.shift')}+P`,
   });
   pillFillHint.title = fillHintLabel;
   pillFillHint.setAttribute('aria-label', fillHintLabel);
@@ -164,33 +164,33 @@ const tabStrip = document.getElementById('tabStrip');
     return b;
   }
 
-  const backBtn = pillButton('back', blancI18n.t('pill.back'), () => state.activeTabId && window.browserAPI.goBack(state.activeTabId));
-  const forwardBtn = pillButton('forward', blancI18n.t('pill.forward'), () => state.activeTabId && window.browserAPI.goForward(state.activeTabId));
+  const backBtn = pillButton('back', guptaI18n.t('pill.back'), () => state.activeTabId && window.browserAPI.goBack(state.activeTabId));
+  const forwardBtn = pillButton('forward', guptaI18n.t('pill.forward'), () => state.activeTabId && window.browserAPI.goForward(state.activeTabId));
   pillNav.append(backBtn, forwardBtn);
 
-  const newTabShortcut = window.browserAPI.platform === 'darwin' ? '⌘T' : `${blancI18n.t('key.ctrl')}+T`;
-  const newTabBtn = pillButton('plus', blancI18n.t('pill.newTab.title', { shortcut: newTabShortcut }), () => {
+  const newTabShortcut = window.browserAPI.platform === 'darwin' ? '⌘T' : `${guptaI18n.t('key.ctrl')}+T`;
+  const newTabBtn = pillButton('plus', guptaI18n.t('pill.newTab.title', { shortcut: newTabShortcut }), () => {
     window.browserAPI.createTab(null, { focusAddress: true });
   });
   newTabBtn.id = 'pillNewTab';
   newTabBtn.classList.add('pill-shortcut');
-  newTabBtn.setAttribute('aria-label', blancI18n.t('tab.new'));
+  newTabBtn.setAttribute('aria-label', guptaI18n.t('tab.new'));
   pillSlash.after(newTabBtn);
-  const reloadBtn = pillButton('reload', blancI18n.t('pill.reload'), () => {
+  const reloadBtn = pillButton('reload', guptaI18n.t('pill.reload'), () => {
     const t = activeTab();
     if (!t) return;
     if (t.isLoading) window.browserAPI.stop(t.id);
     else window.browserAPI.reload(t.id);
   });
-  const favoriteBtn = pillButton('heart', blancI18n.t('pill.favorite'), () => window.browserAPI.toggleBookmark());
-  const closeBtn = pillButton('close', blancI18n.t('pill.closeTab'), () => {
+  const favoriteBtn = pillButton('heart', guptaI18n.t('pill.favorite'), () => window.browserAPI.toggleBookmark());
+  const closeBtn = pillButton('close', guptaI18n.t('pill.closeTab'), () => {
     if (state.activeTabId) window.browserAPI.closeTab(state.activeTabId);
   });
   closeBtn.classList.add('pill-close');
   // The layout picker belongs in the pill so the five tab layouts are reachable
   // from the chrome itself, not just Settings or the Window menu. It opens a
   // native radio menu (main owns the list); the title tracks the active layout.
-  const layoutBtn = pillButton('layout', blancI18n.t('menu.tabLayout'), async () => {
+  const layoutBtn = pillButton('layout', guptaI18n.t('menu.tabLayout'), async () => {
     const rect = layoutBtn.getBoundingClientRect();
     await window.browserAPI.openLayoutMenu({ x: rect.left, y: rect.bottom });
   });
@@ -198,27 +198,27 @@ const tabStrip = document.getElementById('tabStrip');
   // Page inspectors: the eyedropper copies a sampled color, the A copies the
   // font family. Both act on the active site and no-op on app surfaces, so
   // their disabled state rides the tab render pass below.
-  const pickColorBtn = pillButton('eyedropper', blancI18n.t('pill.pickColor'), () => window.browserAPI.pickPageColor());
+  const pickColorBtn = pillButton('eyedropper', guptaI18n.t('pill.pickColor'), () => window.browserAPI.pickPageColor());
   pickColorBtn.id = 'pillPickColor';
-  const identifyFontBtn = pillButton('font', blancI18n.t('pill.identifyFont'), () => window.browserAPI.identifyPageFont());
+  const identifyFontBtn = pillButton('font', guptaI18n.t('pill.identifyFont'), () => window.browserAPI.identifyPageFont());
   identifyFontBtn.id = 'pillIdentifyFont';
-  const qrBtn = pillButton('qr', blancI18n.t('pill.qr'), () => window.browserAPI.showPageQr());
+  const qrBtn = pillButton('qr', guptaI18n.t('pill.qr'), () => window.browserAPI.showPageQr());
   qrBtn.id = 'pillQr';
-  const calculatorBtn = pillButton('calculator', blancI18n.t('pill.calculator'), () => window.browserAPI.openPage('calculator'));
+  const calculatorBtn = pillButton('calculator', guptaI18n.t('pill.calculator'), () => window.browserAPI.openPage('calculator'));
   calculatorBtn.id = 'pillCalculator';
-  const mediaBtn = pillButton('media', blancI18n.t('media.title'), () => window.browserAPI.openMediaPopup());
+  const mediaBtn = pillButton('media', guptaI18n.t('media.title'), () => window.browserAPI.openMediaPopup());
   mediaBtn.id = 'pillMedia';
-  const todosBtn = pillButton('todos', blancI18n.t('pill.todos'), () => window.browserAPI.openPage('todos'));
+  const todosBtn = pillButton('todos', guptaI18n.t('pill.todos'), () => window.browserAPI.openPage('todos'));
   todosBtn.id = 'pillTodos';
-  const imageBtn = pillButton('image', blancI18n.t('menu.openImage'), () => window.browserAPI.openImage());
+  const imageBtn = pillButton('image', guptaI18n.t('menu.openImage'), () => window.browserAPI.openImage());
   imageBtn.id = 'pillImage';
-  const pdfBtn = pillButton('pdf', blancI18n.t('menu.openPdf'), () => window.browserAPI.openPdf());
+  const pdfBtn = pillButton('pdf', guptaI18n.t('menu.openPdf'), () => window.browserAPI.openPdf());
   pdfBtn.id = 'pillPdf';
-  const alarmBtn = pillButton('alarm', blancI18n.t('pill.alarms'), () => window.browserAPI.openPage('alarms'));
+  const alarmBtn = pillButton('alarm', guptaI18n.t('pill.alarms'), () => window.browserAPI.openPage('alarms'));
   alarmBtn.id = 'pillAlarms';
-  const weatherBtn = pillButton('weather', blancI18n.t('pill.weather'), () => window.browserAPI.openPage('weather'));
+  const weatherBtn = pillButton('weather', guptaI18n.t('pill.weather'), () => window.browserAPI.openPage('weather'));
   weatherBtn.id = 'pillWeather';
-  const extensionsBtn = pillButton('extensions', blancI18n.t('pill.extensions'), () => window.browserAPI.openExtensions());
+  const extensionsBtn = pillButton('extensions', guptaI18n.t('pill.extensions'), () => window.browserAPI.openExtensions());
   extensionsBtn.id = 'pillExtensions';
   pillActions.append(pickColorBtn, identifyFontBtn, qrBtn, calculatorBtn, mediaBtn, todosBtn, imageBtn, pdfBtn, alarmBtn, weatherBtn, extensionsBtn, layoutBtn, reloadBtn, favoriteBtn, closeBtn);
 
@@ -232,15 +232,15 @@ const tabStrip = document.getElementById('tabStrip');
     if (Array.isArray(saved)) shortcutOrder = saved;
   } catch {}
   const shortcuts = [
-    { id: 'media', label: blancI18n.t('media.title'), button: mediaBtn },
-    { id: 'todos', label: blancI18n.t('pill.todos'), button: todosBtn },
-    { id: 'weather', label: blancI18n.t('pill.weather'), button: weatherBtn },
-    { id: 'extensions', label: blancI18n.t('pill.extensions'), button: extensionsBtn },
-    { id: 'image', label: blancI18n.t('menu.openImage'), button: imageBtn },
-    { id: 'pdf', label: blancI18n.t('menu.openPdf'), button: pdfBtn },
-    { id: 'alarms', label: blancI18n.t('pill.alarms'), button: alarmBtn },
-    { id: 'calculator', label: blancI18n.t('pill.calculator'), button: calculatorBtn },
-    { id: 'qr', label: blancI18n.t('pill.qr'), button: qrBtn },
+    { id: 'media', label: guptaI18n.t('media.title'), button: mediaBtn },
+    { id: 'todos', label: guptaI18n.t('pill.todos'), button: todosBtn },
+    { id: 'weather', label: guptaI18n.t('pill.weather'), button: weatherBtn },
+    { id: 'extensions', label: guptaI18n.t('pill.extensions'), button: extensionsBtn },
+    { id: 'image', label: guptaI18n.t('menu.openImage'), button: imageBtn },
+    { id: 'pdf', label: guptaI18n.t('menu.openPdf'), button: pdfBtn },
+    { id: 'alarms', label: guptaI18n.t('pill.alarms'), button: alarmBtn },
+    { id: 'calculator', label: guptaI18n.t('pill.calculator'), button: calculatorBtn },
+    { id: 'qr', label: guptaI18n.t('pill.qr'), button: qrBtn },
   ];
   const orderedShortcuts = () => [
     ...shortcutOrder.map((id) => shortcuts.find((shortcut) => shortcut.id === id)).filter(Boolean),
@@ -261,18 +261,18 @@ const tabStrip = document.getElementById('tabStrip');
   };
   applyShortcutPrefs();
 
-  const customizeBtn = pillButton('customize', blancI18n.t('settings.customize.title'), () => toggleShortcutMenu());
+  const customizeBtn = pillButton('customize', guptaI18n.t('settings.customize.title'), () => toggleShortcutMenu());
   customizeBtn.id = 'pillCustomize';
   customizeBtn.setAttribute('aria-expanded', 'false');
   document.getElementById('pillShortcuts')?.after(customizeBtn);
   const shortcutMenu = document.createElement('div');
   shortcutMenu.className = 'island-shortcut-menu';
   shortcutMenu.setAttribute('role', 'dialog');
-  shortcutMenu.setAttribute('aria-label', blancI18n.t('settings.customize.title'));
+  shortcutMenu.setAttribute('aria-label', guptaI18n.t('settings.customize.title'));
   shortcutMenu.hidden = true;
   const shortcutTitle = document.createElement('div');
   shortcutTitle.className = 'island-shortcut-title';
-  shortcutTitle.textContent = blancI18n.t('settings.customize.title');
+  shortcutTitle.textContent = guptaI18n.t('settings.customize.title');
   shortcutMenu.append(shortcutTitle);
   const shortcutRows = document.createElement('div');
   shortcutRows.className = 'island-shortcut-rows';
@@ -349,7 +349,7 @@ const tabStrip = document.getElementById('tabStrip');
   pillActions.append(layoutBtn, reloadBtn, favoriteBtn, closeBtn);
 
   let downloadState = { active: 0, hasRecent: false, receivedBytes: 0, totalBytes: 0 };
-  const downloadsBtn = pillButton('download', blancI18n.t('pill.downloads'), () => {
+  const downloadsBtn = pillButton('download', guptaI18n.t('pill.downloads'), () => {
     window.browserAPI.openPage('downloads');
     window.browserAPI.acknowledgeDownloads();
   });
@@ -470,8 +470,8 @@ const tabStrip = document.getElementById('tabStrip');
     downloadsBtn.style.setProperty('--dl-progress', String(pct));
 
     downloadsBtn.title = active > 0
-      ? blancI18n.t('pill.downloading', { count: active })
-      : heldFull ? blancI18n.t('pill.downloadDone') : blancI18n.t('pill.downloads');
+      ? guptaI18n.t('pill.downloading', { count: active })
+      : heldFull ? guptaI18n.t('pill.downloadDone') : guptaI18n.t('pill.downloads');
   }
   renderDownloads();
 
@@ -501,11 +501,11 @@ const tabStrip = document.getElementById('tabStrip');
       return b;
     };
     windowControls.append(
-      mk(ICONS.heart, blancI18n.t('menu.showFavorites'), () => window.browserAPI.openPage('bookmarks')),
-      mk(ICONS.bot, blancI18n.t('assistant.open'), () => window.browserAPI.openAssistantPopup()),
-      mk(ICONS.minimize, blancI18n.t('window.minimize'), () => window.browserAPI.minimizeWindow()),
-      mk(ICONS.maximize, blancI18n.t('window.maximize'), () => window.browserAPI.maximizeWindow()),
-      mk(ICONS.close, blancI18n.t('window.close'), () => window.browserAPI.closeWindow(), 'close-btn')
+      mk(ICONS.heart, guptaI18n.t('menu.showFavorites'), () => window.browserAPI.openPage('bookmarks')),
+      mk(ICONS.bot, guptaI18n.t('assistant.open'), () => window.browserAPI.openAssistantPopup()),
+      mk(ICONS.minimize, guptaI18n.t('window.minimize'), () => window.browserAPI.minimizeWindow()),
+      mk(ICONS.maximize, guptaI18n.t('window.maximize'), () => window.browserAPI.maximizeWindow()),
+      mk(ICONS.close, guptaI18n.t('window.close'), () => window.browserAPI.closeWindow(), 'close-btn')
     );
   }
 
@@ -557,9 +557,9 @@ const tabStrip = document.getElementById('tabStrip');
   // no-op, so the class does not churn either.
   function renderPillLabel(tab) {
     const next = pillLabelMode(tab);
-    pillDomain.textContent = next === 'loading' ? blancI18n.t('tab.loading')
+    pillDomain.textContent = next === 'loading' ? guptaI18n.t('tab.loading')
       : next === 'domain' ? tabDomain(tab)
-        : blancI18n.t('pill.placeholder');
+        : guptaI18n.t('pill.placeholder');
     // A host name is page data, not interface copy (pseudo-locale sweep).
     pillDomain.toggleAttribute('data-i18n-ignore', next === 'domain');
     pillDomain.classList.toggle('dim', next === 'loading');
@@ -622,7 +622,7 @@ const tabStrip = document.getElementById('tabStrip');
     glanceDivider.style.height = `${divider.height}px`;
     glanceDivider.setAttribute('aria-orientation', direction === 'horizontal' ? 'vertical' : 'horizontal');
     glanceDivider.setAttribute('aria-valuenow', String(Math.round(ratio * 100)));
-    glanceDivider.setAttribute('aria-valuetext', blancI18n.t('glance.dividerValue', { percent: Math.round(ratio * 100) }));
+    glanceDivider.setAttribute('aria-valuetext', guptaI18n.t('glance.dividerValue', { percent: Math.round(ratio * 100) }));
 
     glanceHeader.style.left = `${header.x}px`;
     glanceHeader.style.top = `${header.y}px`;
@@ -636,7 +636,7 @@ const tabStrip = document.getElementById('tabStrip');
     // same rule as the picker rows: replacing useful identity with a generic
     // loading label makes the header useless on slow or long-lived loads.
     glanceTitle.textContent = tab.title || tabDomain(tab)
-      || (tab.isLoading ? blancI18n.t('tab.loading') : tab.private ? blancI18n.t('tab.privateLabel') : blancI18n.t('tab.new'));
+      || (tab.isLoading ? guptaI18n.t('tab.loading') : tab.private ? guptaI18n.t('tab.privateLabel') : guptaI18n.t('tab.new'));
     glanceHeader.title = tab.title || glanceTitle.textContent;
   }
 
@@ -787,7 +787,7 @@ const tabStrip = document.getElementById('tabStrip');
       const more = document.createElement('button');
       more.className = 'pill-overflow';
       more.textContent = `+${hidden}`;
-      more.title = blancI18n.t('pill.moreTabs', { count: hidden });
+      more.title = guptaI18n.t('pill.moreTabs', { count: hidden });
       more.setAttribute('aria-label', more.title);
       more.addEventListener('click', (e) => { e.stopPropagation(); window.browserAPI.openIsland(); });
       nodes.push(more);
@@ -845,13 +845,13 @@ const tabStrip = document.getElementById('tabStrip');
       (t.isLoading ? ' loading' : '') +
       (t.private ? ' private' : '') +
       (groupColor ? ` group-${groupColor}` : '');
-    const dotTitle = t.title || blancI18n.t('tab.untitled');
+    const dotTitle = t.title || guptaI18n.t('tab.untitled');
     dot.title = dotTitle;
     // A tab title is page data, not interface copy (pseudo-locale sweep).
     if (t.title) dot.dataset.i18nIgnore = '';
     // A dot is a switch target, not a status field: quiet is carried by the
     // row-level dim on the panel row and rail, never on the dot.
-    dot.setAttribute('aria-label', blancI18n.t('dot.switchTo', { title: dotTitle }));
+    dot.setAttribute('aria-label', guptaI18n.t('dot.switchTo', { title: dotTitle }));
     // Hover/focus peek: the dot blooms into its tab's favicon so you can tell
     // which site it holds before switching. Reuses the pill favicon rendering
     // (has-icon / internal / loading / fallback); the native title tooltip
@@ -897,7 +897,7 @@ const tabStrip = document.getElementById('tabStrip');
   });
   pillDots.addEventListener('dragend', () => { dotDraggingId = null; });
 
-  // ---- Blanc Spaces mark (F41) ----
+  // ---- Gupta Spaces mark (F41) ----
   // The strip reads the same projection as the Spaces menu and only draws the
   // current space's mark: its symbol and name on its colour, the grey Spaces
   // planet (SpaceIdentity.SPACES_GLYPH) when this window is in no space,
@@ -944,13 +944,13 @@ const tabStrip = document.getElementById('tabStrip');
       pillSpace.style.setProperty('--space-on', painted.on);
       pillSpace.dataset.edge = String(painted.edge);
       document.documentElement.style.setProperty('--space-band-wash', SpaceIdentity.wash(painted.fill, theme));
-      pillSpace.title = blancI18n.t('spaces.mark.current', { name: bound.name });
+      pillSpace.title = guptaI18n.t('spaces.mark.current', { name: bound.name });
     } else {
       pillSpace.style.removeProperty('--space-fill');
       pillSpace.style.removeProperty('--space-on');
       delete pillSpace.dataset.edge;
       document.documentElement.style.removeProperty('--space-band-wash');
-      pillSpace.title = blancI18n.t('footer.workspaces');
+      pillSpace.title = guptaI18n.t('footer.workspaces');
     }
     pillSpace.setAttribute('aria-label', pillSpace.title);
     const symbol = bound ? (SpaceIdentity.isSymbol(bound.symbol) ? bound.symbol : SpaceIdentity.SYMBOL_IDS[0]) : 'neutral';
@@ -1017,8 +1017,8 @@ const tabStrip = document.getElementById('tabStrip');
   function renderLayoutButton() {
     const layout = LAYOUT_LABEL_KEYS[state.tabLayout] ? state.tabLayout : 'island';
     layoutBtn.dataset.layout = layout;
-    const beta = layout === 'vertical' ? '' : ` (${blancI18n.t('settings.general.betaBadge')})`;
-    const title = `${blancI18n.t('menu.tabLayout')} · ${blancI18n.t(LAYOUT_LABEL_KEYS[layout])}${beta}`;
+    const beta = layout === 'vertical' ? '' : ` (${guptaI18n.t('settings.general.betaBadge')})`;
+    const title = `${guptaI18n.t('menu.tabLayout')} · ${guptaI18n.t(LAYOUT_LABEL_KEYS[layout])}${beta}`;
     layoutBtn.title = title;
     layoutBtn.setAttribute('aria-label', title);
   }
@@ -1037,7 +1037,7 @@ const tabStrip = document.getElementById('tabStrip');
     btn.type = 'button';
     btn.className = 'tab' + (tab.id === state.activeTabId ? ' active' : '');
     btn.dataset.tabId = String(tab.id);
-    btn.title = tab.title || tabDomain(tab) || blancI18n.t('tab.untitled');
+    btn.title = tab.title || tabDomain(tab) || guptaI18n.t('tab.untitled');
     btn.addEventListener('click', (event) => {
       event.stopPropagation();
       window.browserAPI.switchTab(tab.id);
@@ -1047,11 +1047,11 @@ const tabStrip = document.getElementById('tabStrip');
     favicon.setAttribute('aria-hidden', 'true');
     const title = document.createElement('span');
     title.className = 'tab-title';
-    title.textContent = tab.title || tabDomain(tab) || blancI18n.t('tab.untitled');
+    title.textContent = tab.title || tabDomain(tab) || guptaI18n.t('tab.untitled');
     const close = document.createElement('button');
     close.type = 'button';
     close.className = 'tab-close';
-    close.setAttribute('aria-label', blancI18n.t('tab.close'));
+    close.setAttribute('aria-label', guptaI18n.t('tab.close'));
     close.innerHTML = '×';
     close.addEventListener('click', (event) => {
       event.stopPropagation();
@@ -1066,9 +1066,9 @@ const tabStrip = document.getElementById('tabStrip');
     const btn = document.createElement('button');
     btn.type = 'button';
     btn.className = 'tab-new';
-    const shortcut = window.browserAPI.platform === 'darwin' ? '⌘T' : `${blancI18n.t('key.ctrl')}+T`;
-    btn.title = blancI18n.t('pill.newTab.title', { shortcut });
-    btn.setAttribute('aria-label', blancI18n.t('tab.new'));
+    const shortcut = window.browserAPI.platform === 'darwin' ? '⌘T' : `${guptaI18n.t('key.ctrl')}+T`;
+    btn.title = guptaI18n.t('pill.newTab.title', { shortcut });
+    btn.setAttribute('aria-label', guptaI18n.t('tab.new'));
     btn.innerHTML = PILL_ICONS.plus;
     btn.addEventListener('click', (event) => {
       event.stopPropagation();
@@ -1133,7 +1133,7 @@ const tabStrip = document.getElementById('tabStrip');
     // The rail is a presentation of this same trusted payload, not another
     // tab store. Its module also applies the layout attribute/width used to
     // center the resting Island over the remaining website pane.
-    window.blancVerticalTabs?.render(state);
+    window.guptaVerticalTabs?.render(state);
     // Mirror the applied layout onto the root so the stylesheet can hide the
     // horizontal strip in vertical mode even before the first payload lands.
     document.documentElement.dataset.tabLayout = state.tabLayout || 'island';
@@ -1158,7 +1158,7 @@ const tabStrip = document.getElementById('tabStrip');
     if (reloadBtn.dataset.mode !== reloadMode) {
       reloadBtn.dataset.mode = reloadMode;
       reloadBtn.innerHTML = PILL_ICONS[reloadMode];
-      reloadBtn.title = reloadMode === 'stop' ? blancI18n.t('pill.stop') : blancI18n.t('pill.reload');
+      reloadBtn.title = reloadMode === 'stop' ? guptaI18n.t('pill.stop') : guptaI18n.t('pill.reload');
     }
     // Nothing to close with no tabs. This has to ride the tab render pass:
     // renderDownloads() only runs on download broadcasts, so a session with
@@ -1175,7 +1175,7 @@ const tabStrip = document.getElementById('tabStrip');
     identifyFontBtn.disabled = !inspectable;
     qrBtn.disabled = !/^https?:\/\//.test(tab?.url || '');
     favoriteBtn.classList.toggle('on', favoritable && !!tab?.bookmarked);
-    favoriteBtn.title = tab?.bookmarked ? blancI18n.t('pill.unfavorite') : blancI18n.t('pill.favorite');
+    favoriteBtn.title = tab?.bookmarked ? guptaI18n.t('pill.unfavorite') : guptaI18n.t('pill.favorite');
 
     // Only rebuild the dot row when the dots themselves change — not on every
     // blocked-count broadcast (see dotsSignature). Rebuilding tears down each
@@ -1224,8 +1224,8 @@ const tabStrip = document.getElementById('tabStrip');
     // old page's security state can't linger under a "Loading…" domain).
     const securityWarning = ['insecure', 'certificate-error', 'certificate-exception'].includes(tab?.siteInfo?.state);
     pillInsecure.hidden = !securityWarning;
-    pillInsecure.title = tab?.siteInfo?.title ?? blancI18n.t('pill.insecure.fallback');
-    pillInsecure.setAttribute('aria-label', blancI18n.t('pill.insecure.open', { title: pillInsecure.title }));
+    pillInsecure.title = tab?.siteInfo?.title ?? guptaI18n.t('pill.insecure.fallback');
+    pillInsecure.setAttribute('aria-label', guptaI18n.t('pill.insecure.open', { title: pillInsecure.title }));
 
     pillPrivateChip.hidden = !tab?.private;
     // A view-source tab is opened fresh, so Back is dead and the island has
@@ -1262,8 +1262,8 @@ const tabStrip = document.getElementById('tabStrip');
     // so the property form silently does nothing on these glyphs.
     pillCaptureMic.toggleAttribute('hidden', !cap.audio);
     pillCaptureCam.toggleAttribute('hidden', !cap.video);
-    const capTitle = cap.audio && cap.video ? blancI18n.t('capture.both')
-      : cap.video ? blancI18n.t('capture.camera') : blancI18n.t('capture.microphone');
+    const capTitle = cap.audio && cap.video ? guptaI18n.t('capture.both')
+      : cap.video ? guptaI18n.t('capture.camera') : guptaI18n.t('capture.microphone');
     pillCapture.title = capTitle;
     pillCapture.setAttribute('aria-label', capTitle);
 
@@ -1271,10 +1271,10 @@ const tabStrip = document.getElementById('tabStrip');
     // any tab in this window, including a backgrounded sharing tab.
     const shares = state.displayShares ?? [];
     pillDisplayShare.hidden = shares.length === 0;
-    const shareTitle = shares.length !== 1 ? blancI18n.t('share.count', { count: shares.length })
-      : shares[0].pending ? blancI18n.t('share.choosing')
-        : shares[0].surfaceLabel ? blancI18n.t('share.sharing', { surface: shares[0].surfaceLabel })
-          : blancI18n.t('share.sharingScreen');
+    const shareTitle = shares.length !== 1 ? guptaI18n.t('share.count', { count: shares.length })
+      : shares[0].pending ? guptaI18n.t('share.choosing')
+        : shares[0].surfaceLabel ? guptaI18n.t('share.sharing', { surface: shares[0].surfaceLabel })
+          : guptaI18n.t('share.sharingScreen');
     pillDisplayShare.title = shareTitle;
     pillDisplayShare.setAttribute('aria-label', shareTitle);
 
@@ -1427,7 +1427,7 @@ const tabStrip = document.getElementById('tabStrip');
     // Typing while the pill has keyboard focus goes where the caret says it
     // does. Extended here rather than in a second listener so the pill's
     // activation semantics stay in one place.
-    if (!globalThis.blancTypeToOpen.isTypeToOpenKey(e, isMac)) return;
+    if (!globalThis.guptaTypeToOpen.isTypeToOpenKey(e, isMac)) return;
     e.preventDefault();
     window.browserAPI.openIslandTyping(e.key);
   });
@@ -1453,8 +1453,8 @@ const tabStrip = document.getElementById('tabStrip');
   // --- State sync ---
   window.browserAPI.onTabsUpdated((payload) => {
     state = payload;
-    window.blancChromeAppearance?.apply(payload);
-    window.blancHeaderBackground?.apply(payload);
+    window.guptaChromeAppearance?.apply(payload);
+    window.guptaHeaderBackground?.apply(payload);
     render();
   });
   window.browserAPI.onPageTint(({ id, color }) => {

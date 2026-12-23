@@ -1,5 +1,5 @@
 (async () => {
-  const { t } = blancI18n;
+  const { t } = guptaI18n;
   const list = document.getElementById('list');
   const search = document.getElementById('search');
   const clearAll = document.getElementById('clearAll');
@@ -22,7 +22,7 @@
 
     const meta = document.createElement('div');
     meta.className = 'meta';
-    meta.textContent = window.blancHistoryGroups.timeLabel(e.visitedAt, blancI18n.formatLocale());
+    meta.textContent = window.guptaHistoryGroups.timeLabel(e.visitedAt, guptaI18n.formatLocale());
     meta.dataset.i18nIgnore = ''; // the locale's own time format
 
     const actions = document.createElement('div');
@@ -32,17 +32,17 @@
     remove.textContent = t('history.remove');
     remove.setAttribute('aria-label', t('history.removeLabel', { title: e.title }));
     remove.addEventListener('click', async () => {
-      await window.bowserPages.history.remove(e.url, e.visitedAt);
+      await window.guptaPages.history.remove(e.url, e.visitedAt);
       refresh();
     });
     actions.append(remove);
 
-    row.append(window.blancRowIcon.rowIcon(document, e.url, e.favicon), main, meta, actions);
+    row.append(window.guptaRowIcon.rowIcon(document, e.url, e.favicon), main, meta, actions);
     return row;
   }
 
   async function refresh() {
-    const entries = await window.bowserPages.history.list({ query: search.value, limit: 500 });
+    const entries = await window.guptaPages.history.list({ query: search.value, limit: 500 });
     list.replaceChildren();
 
     if (entries.length === 0) {
@@ -54,7 +54,7 @@
       return;
     }
 
-    for (const group of window.blancHistoryGroups.groupByDay(entries, new Date(), blancI18n.formatLocale())) {
+    for (const group of window.guptaHistoryGroups.groupByDay(entries, new Date(), guptaI18n.formatLocale())) {
       const heading = document.createElement('h2');
       heading.className = 'day-heading';
       heading.textContent = group.label;
@@ -72,7 +72,7 @@
   });
 
   clearAll.addEventListener('click', async () => {
-    await window.bowserPages.history.clear();
+    await window.guptaPages.history.clear();
     refresh();
   });
 

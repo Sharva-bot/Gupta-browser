@@ -30,7 +30,7 @@ const reorder = JSON.parse(read('docs/website-reorder-claims-v1.30.json'));
 const G = (evidence, qualification, measurements) => ({ evidence, qualification, ...(measurements && { measurements }) });
 const evidenceGroups = {
   overview: G(['LICENSE', 'package.json', 'src/renderer/index.html', 'spec/acceptance/tabs-and-groups.feature'],
-    'Desktop builds for macOS, Windows and Linux; first-party code MIT with the carve-outs in THIRD-PARTY-NOTICES.md and ASSET-LICENSE.md. Grouping is user-directed; Blanc does not infer tasks or organize tabs by meaning.'),
+    'Desktop builds for macOS, Windows and Linux; first-party code MIT with the carve-outs in THIRD-PARTY-NOTICES.md and ASSET-LICENSE.md. Grouping is user-directed; Gupta does not infer tasks or organize tabs by meaning.'),
   glance: G(['src/main/glance-layout.js', 'src/main/main.js', 'spec/acceptance/glance.feature'], 'Another tab from the same window beside the main page; resizable, swappable, closable; never restored or synced.'),
   island: G(['src/renderer/index.html', 'src/renderer/renderer.js', 'src/renderer/styles.css', 'spec/acceptance/island-and-commands.feature'], 'The resting Island keeps a reserved band above the page and replaces the tab strip and toolbar; its panel overlays the page.'),
   quietTabs: G(['src/main/tab-sleep.js', 'settings-schema/schema.json', 'spec/acceptance/quiet-tabs.feature', 'test/unit/tab-sleep.test.js'], 'Eligible background tabs release renderer memory after the device-local delay (off, 30m, 1h default, 6h) and reload when revisited; audible, muted, pinned, capturing and dirty tabs stay awake. Claims name memory only.'),
@@ -42,15 +42,15 @@ const evidenceGroups = {
   profiles: G(['src/main/local-profiles.js', 'src/main/local-profile-model.js', 'src/main/profile-sessions.js', 'spec/acceptance/local-profiles.feature'], 'Named profiles separate cookies, site data, Favorites, history, download metadata and remembered permissions; settings and Patron are device-level.'),
   quickSwitcher: G(['src/renderer/overlay.html', 'src/renderer/overlay.js', 'copy/slash-commands.json', 'spec/acceptance/island-and-commands.feature', 'spec/acceptance/find-favorites-history.feature'], 'Command/Ctrl+L; matches tabs, Favorites, history and Named Groups; Enter opens the highlighted result, exact-text web search chosen explicitly; slash commands exist in copy/slash-commands.json.'),
   startPage: G(['src/main/settings.js', 'src/renderer/pages/newtab.js', 'settings-schema/schema.json'], 'Four layouts Ledger, Billboard, Shelf, Tally; Billboard uses local history; layout choice is synced; history is not.'),
-  namedGroups: G(['spec/acceptance/tabs-and-groups.feature', 'spec/acceptance/tab-drag.feature', 'src/renderer/overlay.js', 'src/main/tab-context-menu-model.js'], 'User-created and user-assigned via /group or the tab menu; Blanc never infers or sorts groups; drag ordering user-directed (v1.30.0).'),
+  namedGroups: G(['spec/acceptance/tabs-and-groups.feature', 'spec/acceptance/tab-drag.feature', 'src/renderer/overlay.js', 'src/main/tab-context-menu-model.js'], 'User-created and user-assigned via /group or the tab menu; Gupta never infers or sorts groups; drag ordering user-directed (v1.30.0).'),
   workspaces: G(['src/main/workspaces.js', 'src/main/main.js', 'spec/acceptance/F41-named-workspaces.feature'], 'Active Patrons create and save; a bound workspace saves tabs and groups as the user browses; existing workspaces stay usable after membership ends.'),
   sync: G(['src/main/sync.js', 'src/main/sync-crypto.js', 'spec/acceptance/sync.feature'], 'Opt-in, end-to-end encrypted, Personal profile only; Favorites, settings and optional open-tab snapshots; never history, cookies or private tabs.'),
   verticalTabs: G(['src/renderer/vertical-tabs.js', 'spec/acceptance/vertical-tabs.feature', 'spec/acceptance/tab-drag.feature'], 'Optional resizable left rail; Island remains the address and command surface; drag ordering user-directed.'),
   gestures: G(['src/main/mouse-gestures.js', 'settings-schema/schema.json', 'test/unit/mouse-gestures.test.js'], 'Off by default; right-button drag or Alt/Option one-finger trackpad drag; assignable actions include Back, Forward, Reload; device-local.'),
   onepassword: G(['src/main/onepassword-broker.js', 'src/main/onepassword-availability.js', 'src/main/credential-fill-controller.js', 'docs/1password-integration.md'], 'macOS only, optional, needs the installed 1Password app and account; explicit invoke (⌥⌘P, menu, /1password); never automatic.'),
   ublock: G(['docs/ublock-origin-support-matrix-2026-10-03.md', 'docs/ublock-origin-shipping-2026-10-03.md', 'src/renderer/overlay.html'], 'Full uBO 1.75.0 for regular tabs on Apple Silicon, native Intel Mac, Windows x64 and Linux x64; chosen from the shield, applies after restart; private tabs and Rosetta use Gupta Blocker.'),
-  darkWebsites: G(['src/main/dark-websites.js', 'src/renderer/overlay.html', 'dark-reader/pinned.json'], 'Off by default, device-local; darkens http(s) pages without their own dark mode only while Blanc is dark; per-site switch in the shield; iframes keep their colors.'),
-  passkeys: G(['src/main/webauthn.js', 'test/unit/webauthn-packaging.test.js'], 'macOS Touch ID passkeys created by Blanc, device-bound in the Secure Enclave; does not read third-party credential managers.'),
+  darkWebsites: G(['src/main/dark-websites.js', 'src/renderer/overlay.html', 'dark-reader/pinned.json'], 'Off by default, device-local; darkens http(s) pages without their own dark mode only while Gupta is dark; per-site switch in the shield; iframes keep their colors.'),
+  passkeys: G(['src/main/webauthn.js', 'test/unit/webauthn-packaging.test.js'], 'macOS Touch ID passkeys created by Gupta, device-bound in the Secure Enclave; does not read third-party credential managers.'),
   reorder: G(['src/renderer/tab-drag.js', 'spec/acceptance/tab-drag.feature', 'test/unit/tab-drag.test.js'], 'v1.30.0 drag and Alt/Option+Shift+Up/Down in the expanded Island and vertical tabs; user-directed; pinned state unchanged.'),
   importing: G(['src/main/bookmark-import.js', 'src/main/browser-data-import.js'], 'Import from a detected browser profile or an HTML file in Favorites; processed on the device.'),
   capture: G(['src/main/capture-state.js', 'src/main/permissions.js'], 'Island chip and popover show live microphone/camera use and can stop it; sites must request media permission.'),
@@ -65,7 +65,7 @@ const evidenceGroups = {
 };
 const groupForId = {
   glance: 'glance', island: 'island', 'quiet-tabs': 'quietTabs', wallpaper: 'wallpaper', 'ad-blocking': 'blocking',
-  mahjong: 'mahjong', blanc: 'overview', 'reopen-closed-tabs': 'reopening', 'private-tabs': 'privateTabs', profiles: 'profiles',
+  mahjong: 'mahjong', gupta: 'overview', 'reopen-closed-tabs': 'reopening', 'private-tabs': 'privateTabs', profiles: 'profiles',
   commands: 'quickSwitcher', 'slash-commands': 'quickSwitcher', 'start-page': 'startPage', 'tab-groups': 'namedGroups',
   workspaces: 'workspaces', sync: 'sync', 'vertical-tabs': 'verticalTabs', 'mouse-gestures': 'gestures', '1password': 'onepassword',
   'ublock-origin': 'ublock', 'dark-websites': 'darkWebsites', passkeys: 'passkeys', 'drag-to-reorder': 'reorder', import: 'importing',
@@ -87,7 +87,7 @@ for (const match of main.matchAll(/<(h[1-6]|p|figcaption|li|button)\b[^>]*>([\s\
   if (!/\p{L}/u.test(exactWording) || existing.has(exactWording)) continue;
   const group = match.index < firstTile ? 'overview' : groupForId[ownerAt(match.index)];
   if (!group) throw new Error(`no evidence group for: ${exactWording}`);
-  claims.push({ id: `bento-130-${String(claims.length + 1).padStart(3, '0')}`, source: file, exactWording, subject: 'Blanc', evidenceGroups: [group], verdict: 'qualified' });
+  claims.push({ id: `bento-130-${String(claims.length + 1).padStart(3, '0')}`, source: file, exactWording, subject: 'Gupta', evidenceGroups: [group], verdict: 'qualified' });
 }
 const used = new Set(claims.flatMap(c => c.evidenceGroups));
 fs.writeFileSync(ledgerPath, `${JSON.stringify({

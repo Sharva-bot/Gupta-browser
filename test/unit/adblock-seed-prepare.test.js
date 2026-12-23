@@ -9,7 +9,7 @@ const { spawnSync } = require('node:child_process');
 
 test('clean checkout prepares the pinned seed and rejects changed manifests', () => {
   const root = path.resolve(__dirname, '../..');
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'blanc-seed-prepare-'));
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'gupta-seed-prepare-'));
   try {
     fs.cpSync(path.join(root, 'adblock'), path.join(dir, 'adblock'), { recursive: true });
     fs.mkdirSync(path.join(dir, 'src/main/assets'), { recursive: true });

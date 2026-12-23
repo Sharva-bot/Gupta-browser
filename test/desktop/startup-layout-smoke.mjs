@@ -8,7 +8,7 @@ import poll from './support/poll.js';
 
 const { callTestHook } = testHookCall;
 const { waitForValue } = poll;
-const root = fs.mkdtempSync(path.join(os.tmpdir(), 'blanc-startup-layout-'));
+const root = fs.mkdtempSync(path.join(os.tmpdir(), 'gupta-startup-layout-'));
 const userDataDir = path.join(root, 'profile');
 const profile = `${userDataDir}-Dev`;
 fs.mkdirSync(profile);
@@ -22,7 +22,7 @@ let app;
 try {
   app = await _electron.launch({ chromiumSandbox: true,
     args: [path.resolve('.'), `--user-data-dir=${userDataDir}`],
-    env: { ...env, BLANC_TEST: '1', BLANC_TEST_UNCAUGHT_LOG: uncaughtLog },
+    env: { ...env, GUPTA_TEST: '1', GUPTA_TEST_UNCAUGHT_LOG: uncaughtLog },
   });
   if (process.argv.includes('--reopened-window')) {
     assert.equal(process.platform, 'darwin', 'Dock reopen regression runs on macOS');
@@ -38,8 +38,8 @@ try {
     await waitForValue(() => callTestHook(app, 'windowRuntimes'), (rows) => rows.some((rt) => rt.id === 'primary' && rt.tabs.length > 0), 'primary window reopened before recovery choice');
   }
   const page = await waitForValue(async () => (await app.windows()).find((p) => p.url() === 'gupta://newtab/'), Boolean, 'recovery page');
-  await page.waitForFunction(() => window.bowserPages?.start);
-  await waitForValue(() => page.evaluate(async () => (await window.bowserPages.start.data()).recovery?.required), Boolean, 'recovery pending');
+  await page.waitForFunction(() => window.guptaPages?.start);
+  await waitForValue(() => page.evaluate(async () => (await window.guptaPages.start.data()).recovery?.required), Boolean, 'recovery pending');
   const url = 'https://example.test/from-email';
   await app.evaluate(({ app }, url) => app.emit('open-url', { preventDefault() {} }, url), url);
   assert.equal((await callTestHook(app, 'state')).tabs.some((tab) => tab.url === url), false);
@@ -59,7 +59,7 @@ try {
     }
   }
   // The same shared surface carries blocker failure and initialization.
-  const recovery = await page.evaluate(async () => (await window.bowserPages.start.data()).recovery);
+  const recovery = await page.evaluate(async () => (await window.guptaPages.start.data()).recovery);
   for (const phase of ['initializing', 'failed']) {
     await app.evaluate(({ webContents }, phase) => {
       webContents.getAllWebContents().find((wc) => wc.getURL() === 'gupta://newtab/')
@@ -77,8 +77,8 @@ try {
     webContents.getAllWebContents().find((wc) => wc.getURL() === 'gupta://newtab/')
       .send('pages:start:status', { recovery });
   }, recovery);
-  if (process.env.BLANC_STARTUP_LAYOUT_SCREENSHOT) {
-    await page.screenshot({ path: process.env.BLANC_STARTUP_LAYOUT_SCREENSHOT });
+  if (process.env.GUPTA_STARTUP_LAYOUT_SCREENSHOT) {
+    await page.screenshot({ path: process.env.GUPTA_STARTUP_LAYOUT_SCREENSHOT });
   }
   await page.locator('#recoveryRestore').click();
   const restored = await waitForValue(() => callTestHook(app, 'state'), (state) => state.tabs.some((tab) => tab.url === url && tab.id === state.activeTabId), 'queued external URL selected after recovery');

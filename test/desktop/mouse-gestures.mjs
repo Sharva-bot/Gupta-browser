@@ -6,22 +6,22 @@ import os from 'node:os';
 import path from 'node:path';
 import { _electron } from 'playwright';
 
-const profile = fs.mkdtempSync(path.join(os.tmpdir(), 'blanc-mouse-gestures-'));
+const profile = fs.mkdtempSync(path.join(os.tmpdir(), 'gupta-mouse-gestures-'));
 const { ELECTRON_RUN_AS_NODE: _ignored, ...cleanEnv } = process.env;
 void _ignored;
 let electronApp;
 try {
   electronApp = await _electron.launch({ chromiumSandbox: true,
     args: [process.cwd(), `--user-data-dir=${profile}`],
-    env: { ...cleanEnv, BLANC_TEST: '1' },
+    env: { ...cleanEnv, GUPTA_TEST: '1' },
   });
   await electronApp.evaluate(() => new Promise((resolve) => {
     const timer = setInterval(() => {
-      if (globalThis.__blanc?.startupReady?.()) { clearInterval(timer); resolve(); }
+      if (globalThis.__gupta?.startupReady?.()) { clearInterval(timer); resolve(); }
     }, 50);
   }));
   const result = await electronApp.evaluate(async () => {
-    const hook = globalThis.__blanc;
+    const hook = globalThis.__gupta;
     hook.setMouseGestures(true, { R: 'newTab' });
     const initial = hook.state();
     const id = initial.activeTabId;
@@ -59,7 +59,7 @@ try {
   assert.equal(result.gestureContextMenus, 1, 'right drag should not open a page context menu');
   assert.equal(result.newTab.groupId, null, 'gesture new tab should not inherit its source group');
   const trackpadResult = await electronApp.evaluate(async () => {
-    const hook = globalThis.__blanc;
+    const hook = globalThis.__gupta;
     const before = hook.state();
     const id = before.activeTabId;
     await hook.workspacePageScript(id, `
@@ -89,7 +89,7 @@ try {
   assert.equal(trackpadResult.after, trackpadResult.before + 1, 'Alt/Option-drag should open exactly one tab');
   assert.equal(trackpadResult.afterAltClicks, 1, 'Alt/Option-drag should not click the page');
   const privateResult = await electronApp.evaluate(async () => {
-    const hook = globalThis.__blanc;
+    const hook = globalThis.__gupta;
     const id = hook.openTab('gupta://newtab/?private=1', { private: true });
     hook.sendMouseInput(id, { type: 'mouseDown', x: 300, y: 300, button: 'right', clickCount: 1 });
     hook.sendMouseInput(id, { type: 'mouseMove', x: 340, y: 300, button: 'right' });
@@ -100,7 +100,7 @@ try {
   assert.equal(privateResult.private, true, 'gesture new tab should retain private mode');
   assert.equal(privateResult.url, 'gupta://newtab/?private=1', 'private gesture new tab should use the private start page');
   const settingsFocus = await electronApp.evaluate(async ({ webContents }) => {
-    const hook = globalThis.__blanc;
+    const hook = globalThis.__gupta;
     hook.setMouseGestures(true, { L: 'back', R: 'forward', U: 'newTab', D: 'closeTab' });
     hook.openSettings();
     const deadline = Date.now() + 5000;
@@ -136,7 +136,7 @@ try {
       first.click();
       menu.querySelector('[data-value="reload"]').click();
       await until(() => document.getElementById('mouseGestureMessage').textContent.includes('now runs Reload'));
-      const persisted = (await window.bowserPages.settings.get()).settings.mouseGestureMapping;
+      const persisted = (await window.guptaPages.settings.get()).settings.mouseGestureMapping;
       const remove = document.querySelector('#mouseGestureRows .gesture-remove');
       remove.focus();
       remove.click();

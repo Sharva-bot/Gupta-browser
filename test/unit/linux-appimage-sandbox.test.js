@@ -40,14 +40,14 @@ async function generatedDesktopEntry(config) {
 }
 
 function entryFile(t, source) {
-  const directory = fs.mkdtempSync(path.join(os.tmpdir(), 'blanc-appimage-entry-'));
+  const directory = fs.mkdtempSync(path.join(os.tmpdir(), 'gupta-appimage-entry-'));
   t.after(() => fs.rmSync(directory, { recursive: true, force: true }));
-  const file = path.join(directory, 'blanc.desktop');
+  const file = path.join(directory, 'gupta.desktop');
   fs.writeFileSync(file, source);
   return file;
 }
 
-test('Blanc generates an AppImage menu command with no sandbox-disabling arguments', async (t) => {
+test('Gupta generates an AppImage menu command with no sandbox-disabling arguments', async (t) => {
   const source = await generatedDesktopEntry(structuredClone(pkg.build));
   assert.match(source, /^Exec=AppRun %U$/m);
   assert.doesNotThrow(() => verifyLinuxDesktopEntry(entryFile(t, source)));

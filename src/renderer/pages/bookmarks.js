@@ -1,5 +1,5 @@
 (async () => {
-  const { t } = blancI18n;
+  const { t } = guptaI18n;
   const list = document.getElementById('list');
   const bringTabsBtn = document.getElementById('bringTabsBtn');
   const importBtn = document.getElementById('importBtn');
@@ -26,7 +26,7 @@
   importBtn.addEventListener('click', async () => {
     importBtn.disabled = true;
     importStatus.textContent = t('favorites.import.choosing');
-    const res = await window.bowserPages.bookmarks.import();
+    const res = await window.guptaPages.bookmarks.import();
     importBtn.disabled = false;
     if (res.cancelled) { importStatus.textContent = ''; return; }
     if (res.error === 'empty') { importStatus.textContent = t('favorites.import.fileEmpty'); return; }
@@ -37,9 +37,9 @@
   });
 
   // Discovery reads other browsers' profile directories, so it never runs on
-  // its own — only when the person explicitly asks Blanc to look.
+  // its own — only when the person explicitly asks Gupta to look.
   async function loadBrowserSources() {
-    const result = await window.bowserPages.bookmarks.browserSources();
+    const result = await window.guptaPages.bookmarks.browserSources();
     const sources = result?.sources ?? [];
     const unavailable = result?.unavailable ?? [];
     browserSource.replaceChildren();
@@ -95,7 +95,7 @@
     browserSource.disabled = true;
     importStatus.textContent = t('favorites.import.importing');
     try {
-      const res = await window.bowserPages.bookmarks.importBrowser(browserSource.value);
+      const res = await window.guptaPages.bookmarks.importBrowser(browserSource.value);
       if (res.error === 'source-unavailable') {
         importStatus.textContent = t('favorites.import.sourceGone');
         await loadBrowserSources();
@@ -144,7 +144,7 @@
   }
 
   async function refresh() {
-    const items = await window.bowserPages.bookmarks.list();
+    const items = await window.guptaPages.bookmarks.list();
     closeMenu();
     list.replaceChildren();
     if (items.length === 0) {
@@ -190,7 +190,7 @@
     removeBtn.textContent = t('favorites.folder.remove');
     removeBtn.title = t('favorites.folder.removeTitle', { folder: folder.name });
     removeBtn.addEventListener('click', async () => {
-      await window.bowserPages.bookmarks.removeFolder(folder.name);
+      await window.guptaPages.bookmarks.removeFolder(folder.name);
       refresh();
     });
     acts.append(renameBtn, removeBtn);
@@ -230,7 +230,7 @@
       if (settled) return;
       settled = true;
       const next = input.value.trim();
-      if (next && next !== oldName) await window.bowserPages.bookmarks.renameFolder(oldName, next);
+      if (next && next !== oldName) await window.guptaPages.bookmarks.renameFolder(oldName, next);
       refresh();
     };
     const cancel = () => {
@@ -266,7 +266,7 @@
 
     const meta = document.createElement('div');
     meta.className = 'meta';
-    meta.textContent = new Date(b.addedAt).toLocaleDateString(blancI18n.formatLocale());
+    meta.textContent = new Date(b.addedAt).toLocaleDateString(guptaI18n.formatLocale());
     meta.dataset.i18nIgnore = ''; // the locale's own date format
 
     const actions = document.createElement('div');
@@ -288,18 +288,18 @@
     remove.textContent = t('favorites.row.remove');
     remove.setAttribute('aria-label', t('favorites.row.removeLabel', { title: b.title }));
     remove.addEventListener('click', async () => {
-      await window.bowserPages.bookmarks.remove(b.id);
+      await window.guptaPages.bookmarks.remove(b.id);
       refresh();
     });
     actions.append(folderBtn, remove);
 
-    el.append(window.blancRowIcon.rowIcon(document, b.url, b.favicon), main, meta, actions);
+    el.append(window.guptaRowIcon.rowIcon(document, b.url, b.favicon), main, meta, actions);
     return el;
   }
 
   let openMenu = null;
   let openAnchor = null;
-  const surface = window.bowserPages?.surface;
+  const surface = window.guptaPages?.surface;
   function closeMenu() {
     if (!openMenu) return;
     openMenu?.remove();
@@ -353,7 +353,7 @@
       item.className = 'picker-item';
       item.textContent = `→ ${nm}`;
       item.dataset.i18nIgnore = ''; // a folder's name
-      item.addEventListener('click', () => pick(() => window.bowserPages.bookmarks.setFolder(b.id, nm)));
+      item.addEventListener('click', () => pick(() => window.guptaPages.bookmarks.setFolder(b.id, nm)));
       options.append(item);
     }
     if (b.folder) {
@@ -361,7 +361,7 @@
       none.type = 'button';
       none.className = 'picker-item';
       none.textContent = t('favorites.picker.none');
-      none.addEventListener('click', () => pick(() => window.bowserPages.bookmarks.setFolder(b.id, null)));
+      none.addEventListener('click', () => pick(() => window.guptaPages.bookmarks.setFolder(b.id, null)));
       options.append(none);
     }
     const nameInput = document.createElement('input');
@@ -373,7 +373,7 @@
       if (e.key === 'Enter') {
         e.preventDefault();
         const v = nameInput.value.trim();
-        if (v) pick(() => window.bowserPages.bookmarks.setFolder(b.id, v));
+        if (v) pick(() => window.guptaPages.bookmarks.setFolder(b.id, v));
       }
     });
     menu.append(nameInput);

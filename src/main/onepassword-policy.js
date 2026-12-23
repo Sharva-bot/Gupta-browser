@@ -397,7 +397,7 @@ function buildInspectScript({ expectedURL, expectedTimeOrigin, nonce }) {
     ${sharedSelectionSource()}
     var collected = collectCandidates(${selector});
     var picked = selectFields(collected.candidates);
-    globalThis.__blancOnePasswordFill = {
+    globalThis.__guptaOnePasswordFill = {
       nonce: ${nonceValue},
       passwordElement: picked.passwordIndex !== null
         ? collected.elements[picked.passwordIndex] : null,
@@ -425,7 +425,7 @@ function buildFieldRectScript({ expectedURL, expectedTimeOrigin, nonce }) {
   const timeOrigin = JSON.stringify(expectedTimeOrigin);
   const nonceValue = JSON.stringify(nonce);
   return `(function () {
-    var authorization = globalThis.__blancOnePasswordFill;
+    var authorization = globalThis.__guptaOnePasswordFill;
     if (location.href !== ${url}
         || performance.timeOrigin !== ${timeOrigin}
         || !authorization || authorization.nonce !== ${nonceValue}) return { ok: false };
@@ -461,8 +461,8 @@ function buildFillScript({ expectedURL, expectedTimeOrigin, username, password, 
   const nonceValue = JSON.stringify(nonce);
   const selector = JSON.stringify(FORMLIKE_OWNER_SELECTOR);
   return `(function () {
-    var authorization = globalThis.__blancOnePasswordFill;
-    globalThis.__blancOnePasswordFill = null;
+    var authorization = globalThis.__guptaOnePasswordFill;
+    globalThis.__guptaOnePasswordFill = null;
     if (location.href !== ${url} || !document.hasFocus()
         || performance.timeOrigin !== ${timeOrigin}) {
       return { originMismatch: true, filledUser: false, filledPass: false };

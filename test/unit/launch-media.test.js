@@ -31,7 +31,7 @@ test('Product Hunt media matches the declared dimensions and launch wiring', () 
   );
   const readme = fs.readFileSync(path.join(ROOT, 'README.md'), 'utf8');
   const version = readme.match(/\*\*Current release:\*\* v(\d+\.\d+\.\d+)/)?.[1];
-  const mediaVersion = provenance.match(/packaged public Blanc\s+v(\d+\.\d+\.\d+)/)?.[1];
+  const mediaVersion = provenance.match(/packaged public Gupta\s+v(\d+\.\d+\.\d+)/)?.[1];
 
   assert.ok(version, 'README must declare the public release behind launch media');
   assert.ok(mediaVersion, 'launch media must name the packaged public release it depicts');
@@ -49,7 +49,7 @@ test('Product Hunt media matches the declared dimensions and launch wiring', () 
     copy,
     /\| Approved v1\.16\.2 overview \| https:\/\/www\.youtube\.com\/watch\?v=REA1jQN6tY0 \|/
   );
-  assert.match(provenance, /current launch media was captured[\s\S]{0,140}installed packaged public Blanc\s+v1\.16\.2/i);
+  assert.match(provenance, /current launch media was captured[\s\S]{0,140}installed packaged public Gupta\s+v1\.16\.2/i);
   assert.match(provenance, /owner approved the finished overview[\s\S]{0,200}youtube\.com\/watch\?v=REA1jQN6tY0/i);
   assert.ok(provenance.includes('`https://www.youtube.com/watch?v=REA1jQN6tY0`'));
   assert.ok(provenance.includes('`465b6a02-93c0-4ecc-a121-ffba8a12a41e.jpeg`'));

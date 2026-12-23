@@ -21,7 +21,7 @@ async function until(predicate) {
 // Real locked cache selection, download completion, synchronous installation,
 // quit handler and restart action; only the network, signature and NSIS are fake.
 async function fixture(t, { corrupt = false, firstRejection = null } = {}) {
-  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'blanc-update-retry-'));
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'gupta-update-retry-'));
   const platform = Object.getOwnPropertyDescriptor(process, 'platform');
   const interval = global.setInterval;
   const ids = ['electron', 'electron-updater', '../../src/main/windows-update-trust', '../../src/main/updater'].map(require.resolve);

@@ -116,7 +116,7 @@ test('detection finds the MSIX alias when no classic install exists', () => {
 // a stat through it fails and fs.existsSync reports it missing. Detection
 // checks the entry itself, the way a link that can't be followed still is.
 test('default detection counts an entry that exists even when it cannot be followed', (t) => {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'blanc-1p-'));
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'gupta-1p-'));
   t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
   const link = path.join(dir, '1Password.exe');
   try {
@@ -146,7 +146,7 @@ test('Linux starts the detected binary detached with no arguments', () => {
     appPath: '/opt/1Password/1password',
     shell: { openPath: () => assert.fail('xdg-open would not run the binary') },
     spawn: (file, args, options) => { calls.push({ file, args, options }); return child; },
-    env: { HOME: '/home/alice', DISPLAY: ':0', LD_LIBRARY_PATH: '/tmp/.mount_Blanc/usr/lib' },
+    env: { HOME: '/home/alice', DISPLAY: ':0', LD_LIBRARY_PATH: '/tmp/.mount_Gupta/usr/lib' },
     cwd: '/home/alice',
   });
   assert.equal(opened, true);
@@ -169,9 +169,9 @@ test('the Linux launch drops AppImage, loader and Electron overrides only', () =
     XAUTHORITY: '/run/user/1000/xauth',
     WAYLAND_DISPLAY: 'wayland-0',
     LANG: 'fr_FR.UTF-8',
-    LD_LIBRARY_PATH: '/tmp/.mount_Blanc/usr/lib',
+    LD_LIBRARY_PATH: '/tmp/.mount_Gupta/usr/lib',
     LD_PRELOAD: '/tmp/evil.so',
-    APPDIR: '/tmp/.mount_Blanc',
+    APPDIR: '/tmp/.mount_Gupta',
     APPIMAGE: '/home/alice/Gupta.appImage',
     ARGV0: 'Gupta.appImage',
     OWD: '/home/alice',
@@ -187,17 +187,17 @@ test('the Linux launch drops AppImage, loader and Electron overrides only', () =
 
 test('the Linux launch strips AppImage mount entries from search-path lists', () => {
   assert.deepEqual(launchEnvironment({
-    APPDIR: '/tmp/.mount_BlancX',
-    PATH: '/tmp/.mount_BlancX:/tmp/.mount_BlancX/usr/sbin:/home/alice/bin:/usr/bin',
-    XDG_DATA_DIRS: './share/:/tmp/.mount_BlancX/usr/share:/usr/local/share/:/usr/share/',
-    GSETTINGS_SCHEMA_DIR: '/tmp/.mount_BlancX/usr/share/glib-2.0/schemas',
+    APPDIR: '/tmp/.mount_GuptaX',
+    PATH: '/tmp/.mount_GuptaX:/tmp/.mount_GuptaX/usr/sbin:/home/alice/bin:/usr/bin',
+    XDG_DATA_DIRS: './share/:/tmp/.mount_GuptaX/usr/share:/usr/local/share/:/usr/share/',
+    GSETTINGS_SCHEMA_DIR: '/tmp/.mount_GuptaX/usr/share/glib-2.0/schemas',
   }), {
     PATH: '/home/alice/bin:/usr/bin',
     XDG_DATA_DIRS: '/usr/local/share/:/usr/share/',
   });
   // A sibling directory that merely shares the mount's prefix is kept.
-  assert.deepEqual(launchEnvironment({ PATH: '/tmp/.mount_BlancXY/bin', APPDIR: '/tmp/.mount_BlancX' }),
-    { PATH: '/tmp/.mount_BlancXY/bin' });
+  assert.deepEqual(launchEnvironment({ PATH: '/tmp/.mount_GuptaXY/bin', APPDIR: '/tmp/.mount_GuptaX' }),
+    { PATH: '/tmp/.mount_GuptaXY/bin' });
 });
 
 test('macOS and Windows open the detected app through the shell', async () => {

@@ -2,11 +2,11 @@ import assert from 'node:assert/strict';
 import { after, before, test } from 'node:test';
 import { chromium, webkit } from 'playwright';
 
-const baseURL = process.env.BLANC_SITE_URL || 'http://127.0.0.1:4322';
+const baseURL = process.env.GUPTA_SITE_URL || 'http://127.0.0.1:4322';
 const routes = ['start-page', 'glance', 'workspaces', 'profiles', 'reopen-closed-tabs'];
-const linkTab = process.env.BLANC_SITE_BROWSER === 'webkit' && process.platform === 'darwin' ? 'Alt+Tab' : 'Tab';
+const linkTab = process.env.GUPTA_SITE_BROWSER === 'webkit' && process.platform === 'darwin' ? 'Alt+Tab' : 'Tab';
 let browser;
-before(async () => { browser = await (process.env.BLANC_SITE_BROWSER === 'webkit' ? webkit : chromium).launch(); });
+before(async () => { browser = await (process.env.GUPTA_SITE_BROWSER === 'webkit' ? webkit : chromium).launch(); });
 after(async () => { await browser?.close(); });
 
 async function contextFor(options = {}) {
@@ -88,7 +88,7 @@ test('feature hub reaches all sixteen guides and Media kit downloads are real PN
     assert.equal(await page.locator('#small-details-title').innerText(), 'Smaller details that matter.');
     await page.goto(`${baseURL}/media`);
     // The media kit downloads are native 2x captures of one release, the
-    // Sunrise mark in full color and in black, and the 1024px Blanc Mail app
+    // Sunrise mark in full color and in black, and the 1024px Gupta Mail app
     // icon in its light and dark appearances.
     const downloads = page.locator('.media-kit figcaption a[download]');
     assert.equal(await downloads.count(), 6);

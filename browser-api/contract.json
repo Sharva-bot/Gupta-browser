@@ -42,7 +42,7 @@
       "doc": "Id of an active screen share (`share-<n>`), minted by the display-capture registry."
     },
     "BlockingProviderId": {
-      "ts": "'blanc' | 'ublock-origin'",
+      "ts": "'gupta' | 'ublock-origin'",
       "doc": "A blocking provider."
     },
     "ConnectionState": {
@@ -53,17 +53,13 @@
       "ts": "'island' | 'vertical' | 'horizontal'",
       "doc": "Tab presentation; main ignores other values."
     },
-    "ChromeAppearance": {
-      "ts": "'frosted'",
-      "doc": "Tab-chrome glass material; only frosted (translucent blur) remains."
-    },
     "CursorStyle": {
       "ts": "'system' | 'ink' | 'snow' | 'sunrise'",
       "doc": "Selectable mouse cursor; system keeps the OS cursor, the others ship the Gupta cursor set."
     },
     "ChromeCustomization": {
-      "ts": "{ glassStrength: number; chromeRadius: number; chromeOpacity: number; chromeGlow: number; chromeDensity: number }",
-      "doc": "Settings → Customize sliders projected to the chrome renderers; each is an integer in its own range, 100 is the neutral default."
+      "ts": "{ chromeRadius: number; chromeDensity: number }",
+      "doc": "Settings → Customize sliders projected to the chrome renderers; each is an integer in its own range, density 100 is the neutral default. (The former glass strength/opacity/glow factors were removed with the frosted material.)"
     },
     "HeaderBackground": {
       "ts": "'default' | 'white' | 'black' | 'custom'",
@@ -462,7 +458,7 @@
       }
     },
     "ShieldDarkSite": {
-      "doc": "The shield popover's Dark website switch. `on` describes the site while Blanc is dark (what /dark-site flips); `appliesNow` is whether Blanc is dark now.",
+      "doc": "The shield popover's Dark website switch. `on` describes the site while Gupta is dark (what /dark-site flips); `appliesNow` is whether Gupta is dark now.",
       "fields": {
         "on": {
           "type": "boolean"
@@ -562,9 +558,6 @@
           "type": "boolean",
           "doc": "Beta gate mirror: switchable tab layouts are opt-in; chrome hides its switch affordances while false."
         },
-        "chromeAppearance": {
-          "type": "ChromeAppearance"
-        },
         "chromeCustomization": {
           "type": "ChromeCustomization"
         },
@@ -622,9 +615,6 @@
         "tabLayoutsEnabled": {
           "type": "boolean",
           "doc": "Beta gate mirror: switchable tab layouts are opt-in; chrome hides its switch affordances while false."
-        },
-        "chromeAppearance": {
-          "type": "ChromeAppearance"
         },
         "chromeCustomization": {
           "type": "ChromeCustomization"
@@ -785,7 +775,7 @@
     },
     "SpaceTint": {
       "ts": "'mark' | 'island' | 'frame'",
-      "doc": "How strongly a space tints the chrome; island and frame exist only in unpackaged builds (BLANC_SPACE_TINT)."
+      "doc": "How strongly a space tints the chrome; island and frame exist only in unpackaged builds (GUPTA_SPACE_TINT)."
     },
     "SpaceIdentityInput": {
       "doc": "A chosen colour and symbol for a new space; main validates both.",
@@ -890,7 +880,7 @@
       "doc": "The chrome's effective appearance; pending while a system theme is still resolving."
     },
     "DarkSiteResult": {
-      "doc": "The outcome of /dark-site. `darkened` describes the site while Blanc is dark; in a private tab the choice lasts until Blanc quits.",
+      "doc": "The outcome of /dark-site. `darkened` describes the site while Gupta is dark; in a private tab the choice lasts until Gupta quits.",
       "fields": {
         "hostname": {
           "type": "string"
@@ -1252,7 +1242,7 @@
       }
     },
     "BlockAdsResult": {
-      "doc": "What Blanc Blocker did for the block-ads command, from resolveBlockAdsCommand() in adblock-exceptions.js.",
+      "doc": "What Gupta Blocker did for the block-ads command, from resolveBlockAdsCommand() in adblock-exceptions.js.",
       "fields": {
         "action": {
           "type": "'unexcept' | 'toggle'",
@@ -2877,7 +2867,7 @@
       "channel": "chrome:dark-site-active",
       "params": [],
       "returns": "DarkSiteResult | null",
-      "doc": "Darken the active site, or leave it as the site drew it (Dark websites). Resolves to the hostname and whether it is now darkened while Blanc is dark, or null when the page has no website."
+      "doc": "Darken the active site, or leave it as the site drew it (Dark websites). Resolves to the hostname and whether it is now darkened while Gupta is dark, or null when the page has no website."
     },
     {
       "name": "siteInfoForgetCertificateException",

@@ -14,8 +14,8 @@ const { ipcRenderer, webFrame } = require('electron');
 
 // >>> mainworld
 const CAPTURE_MAINWORLD_SOURCE = `(() => {
-  if (navigator.__blancCapturePatched) return;
-  Object.defineProperty(navigator, '__blancCapturePatched', { value: true });
+  if (navigator.__guptaCapturePatched) return;
+  Object.defineProperty(navigator, '__guptaCapturePatched', { value: true });
 
   // Per-consumer display-share adapter constraints. Keep in sync with
   // display-capture-adapter-constraints.js (guarded by unit test).
@@ -120,7 +120,7 @@ const CAPTURE_MAINWORLD_SOURCE = `(() => {
 
   const emit = (payload) => {
     try {
-      window.dispatchEvent(new CustomEvent('blanc:capture-report', {
+      window.dispatchEvent(new CustomEvent('gupta:capture-report', {
         detail: JSON.stringify(payload),
       }));
     } catch {}
@@ -188,7 +188,7 @@ const CAPTURE_MAINWORLD_SOURCE = `(() => {
     });
   };
 
-  window.addEventListener('blanc:capture-stop-request', () => {
+  window.addEventListener('gupta:capture-stop-request', () => {
     for (const track of registered) { try { track.stop(); } catch {} }
     snapshot();
   });
@@ -198,9 +198,9 @@ const CAPTURE_MAINWORLD_SOURCE = `(() => {
   });
 
   // Truthful permissions.query for mic/camera (preflight compatibility).
-  // Blanc's strict check handler deliberately reports undecided as denied,
+  // Gupta's strict check handler deliberately reports undecided as denied,
   // so sites that query before asking declare the device blocked and never
-  // reach the prompt. This patch answers those two names from Blanc's own
+  // reach the prompt. This patch answers those two names from Gupta's own
   // stored decisions over the preload bridge — 'prompt' when undecided —
   // and DOES NOT touch authorization: getUserMedia still runs the same
   // request handler, and any bridge failure falls back to the real
@@ -210,7 +210,7 @@ const CAPTURE_MAINWORLD_SOURCE = `(() => {
     const realQuery = permissions.query.bind(permissions);
     const pending = new Map();
     let nextQueryId = 1;
-    window.addEventListener('blanc:permission-state', (event) => {
+    window.addEventListener('gupta:permission-state', (event) => {
       if (typeof event.detail !== 'string' || event.detail.length > 128) return;
       let payload;
       try { payload = JSON.parse(event.detail); } catch { return; }
@@ -227,7 +227,7 @@ const CAPTURE_MAINWORLD_SOURCE = `(() => {
         if (pending.delete(id)) resolve(null);
       }, 1500);
       try {
-        window.dispatchEvent(new CustomEvent('blanc:permission-query', {
+        window.dispatchEvent(new CustomEvent('gupta:permission-query', {
           detail: JSON.stringify({ id, mediaType }),
         }));
       } catch {
@@ -277,7 +277,7 @@ const CAPTURE_MAINWORLD_SOURCE = `(() => {
       liveStatuses.set(mediaType, { status, fire });
       return status;
     };
-    window.addEventListener('blanc:permission-changed', (event) => {
+    window.addEventListener('gupta:permission-changed', (event) => {
       if (typeof event.detail !== 'string' || event.detail.length > 128) return;
       let payload;
       try { payload = JSON.parse(event.detail); } catch { return; }
@@ -511,8 +511,8 @@ const CAPTURE_MAINWORLD_SOURCE = `(() => {
     // Register site PeerConnections so Meet outbound senders can be probed.
     try {
       const NativePC = window.RTCPeerConnection;
-      if (typeof NativePC === 'function' && !NativePC.__blancCaptureEnergyPatched) {
-        window.RTCPeerConnection = class BlancCaptureEnergyPC extends NativePC {
+      if (typeof NativePC === 'function' && !NativePC.__guptaCaptureEnergyPatched) {
+        window.RTCPeerConnection = class GuptaCaptureEnergyPC extends NativePC {
           constructor(...args) {
             super(...args);
             sitePeerConnections.add(this);
@@ -523,7 +523,7 @@ const CAPTURE_MAINWORLD_SOURCE = `(() => {
             } catch {}
           }
         };
-        window.RTCPeerConnection.__blancCaptureEnergyPatched = true;
+        window.RTCPeerConnection.__guptaCaptureEnergyPatched = true;
       }
     } catch {}
     // Packaged Meet triple probe: page-received broker track + Meet outbound
@@ -531,7 +531,7 @@ const CAPTURE_MAINWORLD_SOURCE = `(() => {
     // sender.track peaks are sender-*input* only. Bound outbound-rtp
     // bytes/packets deltas are transmission *activity*, not audible proof.
     // Audible end-to-end remains the receiver listening check.
-    window.__blancCaptureEnergyProbe = async (ms = 400) => {
+    window.__guptaCaptureEnergyProbe = async (ms = 400) => {
       const duration = Math.max(50, Math.min(Number(ms) || 400, 2000));
       let pageTrack = null;
       for (const share of activeShares.values()) {
@@ -654,7 +654,7 @@ const CAPTURE_MAINWORLD_SOURCE = `(() => {
         const packetsDeltas = meetOutboundBrokered
           .map((row) => row.rtpDelta?.packetsSent)
           .filter((v) => typeof v === 'number');
-        emitBridge('blanc:display-capture-page-diag', {
+        emitBridge('gupta:display-capture-page-diag', {
           event: 'energy-probe',
           pagePeak: typeof page.peak === 'number' ? page.peak : null,
           pageError: page.error || null,
@@ -672,7 +672,7 @@ const CAPTURE_MAINWORLD_SOURCE = `(() => {
       } catch {}
       return result;
     };
-    window.addEventListener('blanc:display-capture-abort', (event) => {
+    window.addEventListener('gupta:display-capture-abort', (event) => {
       if (typeof event.detail !== 'string') return;
       let payload;
       try { payload = JSON.parse(event.detail); } catch { return; }
@@ -685,9 +685,9 @@ const CAPTURE_MAINWORLD_SOURCE = `(() => {
       const relays = new Set();
       for (const track of liveTracks) {
         const wasLive = track.readyState === 'live';
-        abortConsumer(track.__blancAdapterConsumer);
-        if (track.__blancAdapterConsumer?.relayTrack) relays.add(track.__blancAdapterConsumer.relayTrack);
-        try { track.__blancAdapterConsumer?.pipeline?.dispose(); } catch {}
+        abortConsumer(track.__guptaAdapterConsumer);
+        if (track.__guptaAdapterConsumer?.relayTrack) relays.add(track.__guptaAdapterConsumer.relayTrack);
+        try { track.__guptaAdapterConsumer?.pipeline?.dispose(); } catch {}
         try { track.stop(); } catch {}
         if (wasLive) track.dispatchEvent?.(new Event('ended'));
       }
@@ -695,7 +695,7 @@ const CAPTURE_MAINWORLD_SOURCE = `(() => {
         try { relay.stop(); } catch {}
       }
     });
-    window.addEventListener('blanc:display-capture-result', (event) => {
+    window.addEventListener('gupta:display-capture-result', (event) => {
       if (typeof event.detail !== 'string') return;
       let payload;
       try { payload = JSON.parse(event.detail); } catch { return; }
@@ -932,8 +932,8 @@ const CAPTURE_MAINWORLD_SOURCE = `(() => {
       share?.tracks.add(track);
       if (kind === 'audio') markBrokeredAudio(track);
       const releaseConsumer = () => {
-        abortConsumer(track.__blancAdapterConsumer);
-        try { track.__blancAdapterConsumer?.pipeline?.dispose(); } catch {}
+        abortConsumer(track.__guptaAdapterConsumer);
+        try { track.__guptaAdapterConsumer?.pipeline?.dispose(); } catch {}
         share?.tracks.delete(track);
         if (share && ![...share.tracks].some((item) => item.kind === 'audio' && item.readyState === 'live')) {
           stopAudioPlayout(share);
@@ -946,30 +946,30 @@ const CAPTURE_MAINWORLD_SOURCE = `(() => {
       try { track.addEventListener('ended', releaseConsumer); } catch {}
       const stop = track.stop.bind(track);
       track.stop = function stopBrokered() {
-        if (track.__blancStopping) return;
-        track.__blancStopping = true;
-        abortConsumer(track.__blancAdapterConsumer);
-        try { track.__blancAdapterConsumer?.pipeline?.dispose(); } catch {}
+        if (track.__guptaStopping) return;
+        track.__guptaStopping = true;
+        abortConsumer(track.__guptaAdapterConsumer);
+        try { track.__guptaAdapterConsumer?.pipeline?.dispose(); } catch {}
         try { stop(); } catch {}
         releaseConsumer();
-        emitBridge('blanc:display-capture-track-stopped', { shareId, kind, trackKey });
+        emitBridge('gupta:display-capture-track-stopped', { shareId, kind, trackKey });
       };
       const clone = track.clone.bind(track);
       track.clone = function cloneBrokered() {
         const nextKey = 't-' + (nextTrackKey++);
-        const parent = track.__blancAdapterConsumer || null;
+        const parent = track.__guptaAdapterConsumer || null;
         // Never share pipeline ownership across clones.
         const copy = wrapTrack(clone(), shareId, kind, nextKey, displaySurface, videoAdapter, inheritWithoutPipeline(parent));
-        emitBridge('blanc:display-capture-track-added', { shareId, kind, trackKey: nextKey });
+        emitBridge('gupta:display-capture-track-added', { shareId, kind, trackKey: nextKey });
         if (copy.readyState === 'live') {
-          emitBridge('blanc:display-capture-track-ready', { shareId, kind, trackKey: nextKey });
+          emitBridge('gupta:display-capture-track-ready', { shareId, kind, trackKey: nextKey });
         }
         return copy;
       };
       if (kind === 'video') {
         const relayTrack = inherit?.relayTrack || track;
         const relayGetSettings = relayTrack.getSettings?.bind(relayTrack);
-        track.__blancRelayGetSettings = () => {
+        track.__guptaRelayGetSettings = () => {
           try { return relayGetSettings ? relayGetSettings() : {}; } catch { return {}; }
         };
         const cleaned = sanitizeAdapterSnapshot(videoAdapter || {});
@@ -998,7 +998,7 @@ const CAPTURE_MAINWORLD_SOURCE = `(() => {
           relayTrack,
           pipeline: inherit?.pipeline || null,
         };
-        track.__blancAdapterConsumer = consumer;
+        track.__guptaAdapterConsumer = consumer;
         const endFromRelay = () => {
           if (consumer.stopped && track.readyState === 'ended') return;
           const wasLive = track.readyState === 'live';
@@ -1122,7 +1122,7 @@ const CAPTURE_MAINWORLD_SOURCE = `(() => {
           const original = originals[i];
           const cloned = clones[i];
           if (!original || !cloned) continue;
-          const parent = original.__blancAdapterConsumer || null;
+          const parent = original.__guptaAdapterConsumer || null;
           if (!parent && original.kind !== 'audio') continue;
           const kind = cloned.kind;
           const nextKey = 't-' + (nextTrackKey++);
@@ -1144,9 +1144,9 @@ const CAPTURE_MAINWORLD_SOURCE = `(() => {
               if (idx >= 0) copy.tracks[idx] = wrapped;
             }
           }
-          emitBridge('blanc:display-capture-track-added', { shareId, kind, trackKey: nextKey });
+          emitBridge('gupta:display-capture-track-added', { shareId, kind, trackKey: nextKey });
           if (wrapped.readyState === 'live') {
-            emitBridge('blanc:display-capture-track-ready', { shareId, kind, trackKey: nextKey });
+            emitBridge('gupta:display-capture-track-ready', { shareId, kind, trackKey: nextKey });
           }
         }
         wrapStream(copy, shareId, displaySurface, videoAdapter);
@@ -1163,7 +1163,7 @@ const CAPTURE_MAINWORLD_SOURCE = `(() => {
       return new Promise((resolve, reject) => {
         pendingShare.set(id, resolve);
         try {
-          emitBridge('blanc:display-capture-request', { id, options: options || {} });
+          emitBridge('gupta:display-capture-request', { id, options: options || {} });
         } catch (err) {
           pendingShare.delete(id);
           reject(err);
@@ -1179,7 +1179,7 @@ const CAPTURE_MAINWORLD_SOURCE = `(() => {
         activeShares.set(result.shareId, share);
         pc.addEventListener('connectionstatechange', () => {
           if (pc.connectionState === 'failed') {
-            emitBridge('blanc:display-capture-signal', { shareId: result.shareId, type: 'failed' });
+            emitBridge('gupta:display-capture-signal', { shareId: result.shareId, type: 'failed' });
           }
         });
         const tracks = [];
@@ -1199,7 +1199,7 @@ const CAPTURE_MAINWORLD_SOURCE = `(() => {
         const trackIsLive = (track) => !!track && track.readyState === 'live';
         const videoHasDimensions = (track) => {
           try {
-            const settings = (track.__blancRelayGetSettings?.() || track.getSettings?.() || {});
+            const settings = (track.__guptaRelayGetSettings?.() || track.getSettings?.() || {});
             return Number(settings.width) > 0 && Number(settings.height) > 0;
           } catch {
             return false;
@@ -1219,7 +1219,7 @@ const CAPTURE_MAINWORLD_SOURCE = `(() => {
               try { clearTimeout(publishTimer); } catch {}
               publishTimer = null;
             }
-            try { window.removeEventListener('blanc:display-capture-abort', onAbort); } catch {}
+            try { window.removeEventListener('gupta:display-capture-abort', onAbort); } catch {}
             if (err) reject(err);
             else resolve();
           };
@@ -1234,7 +1234,7 @@ const CAPTURE_MAINWORLD_SOURCE = `(() => {
               const live = activeShares.get(result.shareId);
               if (live) {
                 for (const item of live.tracks) {
-                  abortConsumer(item.__blancAdapterConsumer);
+                  abortConsumer(item.__guptaAdapterConsumer);
                 }
               }
               finish(new DOMException(payload.reason || 'AbortError', 'AbortError'));
@@ -1297,7 +1297,7 @@ const CAPTURE_MAINWORLD_SOURCE = `(() => {
               publishTimer = setTimeout(tick, 50);
             }
           };
-          window.addEventListener('blanc:display-capture-abort', onAbort);
+          window.addEventListener('gupta:display-capture-abort', onAbort);
           pc.ontrack = (event) => {
             // An already-queued event must not recreate a sink after teardown.
             if (activeShares.get(result.shareId) !== share) {
@@ -1327,11 +1327,11 @@ const CAPTURE_MAINWORLD_SOURCE = `(() => {
               }
             }
             wrapTrack(pageTrack, result.shareId, kind, trackKey, displaySurface, videoAdapter, inherit);
-            emitBridge('blanc:display-capture-track-added', { shareId: result.shareId, kind, trackKey });
+            emitBridge('gupta:display-capture-track-added', { shareId: result.shareId, kind, trackKey });
             tracks.push(pageTrack);
             const maybeReady = () => {
               if (trackIsLive(pageTrack)) {
-                emitBridge('blanc:display-capture-track-ready', { shareId: result.shareId, kind, trackKey });
+                emitBridge('gupta:display-capture-track-ready', { shareId: result.shareId, kind, trackKey });
               }
               tryReady();
             };
@@ -1359,7 +1359,7 @@ const CAPTURE_MAINWORLD_SOURCE = `(() => {
               });
             });
           }
-          emitBridge('blanc:display-capture-signal', {
+          emitBridge('gupta:display-capture-signal', {
             shareId: result.shareId,
             type: 'answer',
             sdp: pc.localDescription.sdp,
@@ -1373,14 +1373,14 @@ const CAPTURE_MAINWORLD_SOURCE = `(() => {
           pc.close();
           const relays = new Set();
           for (const track of tracks) {
-            if (track.__blancAdapterConsumer?.relayTrack) relays.add(track.__blancAdapterConsumer.relayTrack);
+            if (track.__guptaAdapterConsumer?.relayTrack) relays.add(track.__guptaAdapterConsumer.relayTrack);
             try { track.stop(); } catch {}
           }
           for (const relay of relays) {
             try { relay.stop(); } catch {}
           }
           activeShares.delete(result.shareId);
-          emitBridge('blanc:display-capture-signal', { shareId: result.shareId, type: 'failed' });
+          emitBridge('gupta:display-capture-signal', { shareId: result.shareId, type: 'failed' });
           throw error;
         }
         // Meet-boundary diagnostics only: page-received audio identity at
@@ -1390,7 +1390,7 @@ const CAPTURE_MAINWORLD_SOURCE = `(() => {
             if (track.kind !== 'audio') continue;
             let settings = null;
             try { settings = track.getSettings?.() || null; } catch { settings = null; }
-            emitBridge('blanc:display-capture-page-diag', {
+            emitBridge('gupta:display-capture-page-diag', {
               event: 'audio-handoff',
               shareId: result.shareId,
               label: typeof track.label === 'string' ? track.label.slice(0, 80) : null,
@@ -1408,7 +1408,7 @@ const CAPTURE_MAINWORLD_SOURCE = `(() => {
             });
             void sampleTrackPeak(track, 400).then((sample) => {
               if (sample.error) return;
-              emitBridge('blanc:display-capture-page-diag', {
+              emitBridge('gupta:display-capture-page-diag', {
                 event: 'audio-energy',
                 shareId: result.shareId,
                 peak: sample.peak,
@@ -1427,23 +1427,23 @@ const CAPTURE_MAINWORLD_SOURCE = `(() => {
 // <<< mainworld
 
 if (process.isMainFrame) {
-  window.addEventListener('blanc:capture-report', (event) => {
+  window.addEventListener('gupta:capture-report', (event) => {
     if (typeof event.detail !== 'string' || event.detail.length > 512) return;
     ipcRenderer.send('capture:report', event.detail);
   });
   ipcRenderer.on('capture:stop', () => {
-    window.dispatchEvent(new CustomEvent('blanc:capture-stop-request'));
+    window.dispatchEvent(new CustomEvent('gupta:capture-stop-request'));
   });
   ipcRenderer.on('capture:permission-changed', (_event, payload) => {
     const mediaType = payload?.mediaType;
     const state = payload?.state;
     if (mediaType !== 'audio' && mediaType !== 'video') return;
     if (state !== 'granted' && state !== 'denied' && state !== 'prompt') return;
-    window.dispatchEvent(new CustomEvent('blanc:permission-changed', {
+    window.dispatchEvent(new CustomEvent('gupta:permission-changed', {
       detail: JSON.stringify({ mediaType, state }),
     }));
   });
-  window.addEventListener('blanc:permission-query', async (event) => {
+  window.addEventListener('gupta:permission-query', async (event) => {
     if (typeof event.detail !== 'string' || event.detail.length > 128) return;
     let payload;
     try { payload = JSON.parse(event.detail); } catch { return; }
@@ -1453,7 +1453,7 @@ if (process.isMainFrame) {
     if (mediaType !== 'audio' && mediaType !== 'video') return;
     let state = null;
     try { state = await ipcRenderer.invoke('capture:permission-query', mediaType); } catch {}
-    window.dispatchEvent(new CustomEvent('blanc:permission-state', {
+    window.dispatchEvent(new CustomEvent('gupta:permission-state', {
       detail: JSON.stringify({ id, state }),
     }));
   });
@@ -1471,7 +1471,7 @@ if (process.isMainFrame) {
     } catch {}
     return null;
   };
-  window.addEventListener('blanc:display-capture-request', async (event) => {
+  window.addEventListener('gupta:display-capture-request', async (event) => {
     if (typeof event.detail !== 'string' || event.detail.length > 2048) return;
     let payload;
     try { payload = JSON.parse(event.detail); } catch { return; }
@@ -1492,41 +1492,41 @@ if (process.isMainFrame) {
         result = { id: payload.id, ok: false, errorName: 'NotAllowedError', reason: 'ipc' };
       }
     }
-    window.dispatchEvent(new CustomEvent('blanc:display-capture-result', {
+    window.dispatchEvent(new CustomEvent('gupta:display-capture-result', {
       detail: JSON.stringify(result),
     }));
   });
   ipcRenderer.on('display-capture:abort', (_event, payload) => {
     if (!payload || typeof payload.shareId !== 'string') return;
-    window.dispatchEvent(new CustomEvent('blanc:display-capture-abort', {
+    window.dispatchEvent(new CustomEvent('gupta:display-capture-abort', {
       detail: JSON.stringify({ shareId: payload.shareId, reason: payload.reason || 'AbortError' }),
     }));
   });
-  window.addEventListener('blanc:display-capture-signal', (event) => {
+  window.addEventListener('gupta:display-capture-signal', (event) => {
     if (typeof event.detail !== 'string' || event.detail.length > 65536) return;
     let payload;
     try { payload = JSON.parse(event.detail); } catch { return; }
     ipcRenderer.send('display-capture:signal', payload);
   });
-  window.addEventListener('blanc:display-capture-track-stopped', (event) => {
+  window.addEventListener('gupta:display-capture-track-stopped', (event) => {
     if (typeof event.detail !== 'string' || event.detail.length > 512) return;
     let payload;
     try { payload = JSON.parse(event.detail); } catch { return; }
     ipcRenderer.send('display-capture:track-stopped', payload);
   });
-  window.addEventListener('blanc:display-capture-track-added', (event) => {
+  window.addEventListener('gupta:display-capture-track-added', (event) => {
     if (typeof event.detail !== 'string' || event.detail.length > 512) return;
     let payload;
     try { payload = JSON.parse(event.detail); } catch { return; }
     ipcRenderer.send('display-capture:track-added', payload);
   });
-  window.addEventListener('blanc:display-capture-track-ready', (event) => {
+  window.addEventListener('gupta:display-capture-track-ready', (event) => {
     if (typeof event.detail !== 'string' || event.detail.length > 512) return;
     let payload;
     try { payload = JSON.parse(event.detail); } catch { return; }
     ipcRenderer.send('display-capture:track-ready', payload);
   });
-  window.addEventListener('blanc:display-capture-page-diag', (event) => {
+  window.addEventListener('gupta:display-capture-page-diag', (event) => {
     if (typeof event.detail !== 'string' || event.detail.length > 2048) return;
     let payload;
     try { payload = JSON.parse(event.detail); } catch { return; }

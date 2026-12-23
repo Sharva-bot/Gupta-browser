@@ -39,5 +39,5 @@
     return first.length >= 1 && first.length <= MAX_SHORT_NAME ? first : shortLabel(url, raw);
   }
 
-  globalThis.blancStartSiteName = Object.freeze({ shortSiteName, shortLabel });
+  globalThis.guptaStartSiteName = Object.freeze({ shortSiteName, shortLabel });
 })();

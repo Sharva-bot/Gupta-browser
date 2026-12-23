@@ -18,14 +18,14 @@ const {
 const ROOT = path.join(__dirname, '..', '..');
 
 test('each restored runtime gets a stable, distinct native persistence name', () => {
-  assert.equal(windowStateName('primary'), 'blanc-window-primary');
-  assert.equal(windowStateName('window_abc123'), 'blanc-window-window_abc123');
+  assert.equal(windowStateName('primary'), 'gupta-window-primary');
+  assert.equal(windowStateName('window_abc123'), 'gupta-window-window_abc123');
   assert.notEqual(windowStateName('window_one'), windowStateName('window_two'));
 });
 
 test('native persistence includes both normal bounds and display mode', () => {
   assert.deepEqual(windowStatePersistenceOptions('primary'), {
-    name: 'blanc-window-primary',
+    name: 'gupta-window-primary',
     windowStatePersistence: {
       bounds: true,
       displayMode: true,
@@ -84,7 +84,7 @@ test('a window is saved while it is open or still holds tabs', () => {
   assert.equal(savesSessionEntry({ resident: false, window: null, tabOrder: [] }), false,
     'a windowless runtime with no tabs would only come back as an empty window');
   assert.equal(savesSessionEntry({ resident: true, window: null, tabOrder: ['tab'] }), false,
-    'a Blanc Spaces resident is never a saved window');
+    'a Gupta Spaces resident is never a saved window');
 });
 
 test('a secondary closed as the last Windows/Linux window keeps its native state', () => {
@@ -92,7 +92,7 @@ test('a secondary closed as the last Windows/Linux window keeps its native state
     isQuitting: false,
     isPrimaryWindow: false,
     closeEffect: 'quit',
-  }), false, 'closing the last window quits Blanc, so the window is restored next launch');
+  }), false, 'closing the last window quits Gupta, so the window is restored next launch');
   assert.equal(shouldClearPersistedWindowState({
     isQuitting: false,
     isPrimaryWindow: false,

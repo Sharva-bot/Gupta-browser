@@ -12,7 +12,7 @@ import poll from './support/poll.js';
 
 const { callTestHook } = testHookCall;
 const { waitForValue } = poll;
-const root = fs.mkdtempSync(path.join(os.tmpdir(), 'blanc-external-lifecycle-'));
+const root = fs.mkdtempSync(path.join(os.tmpdir(), 'gupta-external-lifecycle-'));
 const userDataDir = path.join(root, 'profile');
 fs.mkdirSync(`${userDataDir}-Dev`);
 fs.writeFileSync(path.join(`${userDataDir}-Dev`, 'settings.json'), JSON.stringify({
@@ -32,7 +32,7 @@ let app;
 try {
   app = await _electron.launch({ chromiumSandbox: true,
     args: [path.resolve('.'), `--user-data-dir=${userDataDir}`, `${origin}/cold-start`],
-    env: { ...env, BLANC_TEST: '1', BLANC_TEST_UNCAUGHT_LOG: uncaughtLog },
+    env: { ...env, GUPTA_TEST: '1', GUPTA_TEST_UNCAUGHT_LOG: uncaughtLog },
   });
   await app.firstWindow();
   await waitForValue(() => callTestHook(app, 'startupReady'), Boolean, 'startup release');
@@ -103,9 +103,9 @@ try {
       const require = process.getBuiltinModule('module').createRequire(`${root}/package.json`);
       const { createChromeProtocolHandler } = require('./src/main/chrome-protocol');
       const original = createChromeProtocolHandler({ net });
-      const chrome = session.fromPartition('blanc-chrome');
-      chrome.protocol.unhandle('blanc-chrome');
-      chrome.protocol.handle('blanc-chrome', async (request) => {
+      const chrome = session.fromPartition('gupta-chrome');
+      chrome.protocol.unhandle('gupta-chrome');
+      chrome.protocol.handle('gupta-chrome', async (request) => {
         if (request.url === 'gupta-chrome://index/') {
           await new Promise((resolve) => { globalThis.releaseExternalLinkChrome = resolve; });
         }
@@ -163,8 +163,8 @@ try {
         delete globalThis.releaseExternalLinkChrome;
         const require = process.getBuiltinModule('module').createRequire(`${root}/package.json`);
         const { setupChromeProtocol } = require('./src/main/chrome-protocol');
-        const chrome = session.fromPartition('blanc-chrome');
-        chrome.protocol.unhandle('blanc-chrome');
+        const chrome = session.fromPartition('gupta-chrome');
+        chrome.protocol.unhandle('gupta-chrome');
         setupChromeProtocol({ session: chrome, net });
       }, path.resolve('.'));
     }
@@ -179,7 +179,7 @@ try {
   assert.notEqual(receiver.profileId, 'personal');
   assert.equal(receiver.tabs.find((tab) => tab.url === `${origin}/work`).id, receiver.activeTabId);
   // Windows/Linux second-instance handoff opens all URLs and selects the last.
-  await app.evaluate(({ app }, urls) => app.emit('second-instance', {}, ['Blanc', ...urls]),
+  await app.evaluate(({ app }, urls) => app.emit('second-instance', {}, ['Gupta', ...urls]),
     [`${origin}/batch-a`, `${origin}/batch-b`]);
   const final = await waitForValue(() => callTestHook(app, 'windowRuntimes'), (runtimes) =>
     runtimes.some((rt) => rt.id === receiver.id && rt.tabs.some((tab) =>

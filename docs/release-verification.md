@@ -1,13 +1,13 @@
-# Verify a Blanc release
+# Verify a Gupta release
 
-Download Blanc only from the official
+Download Gupta only from the official
 [GitHub releases page](https://github.com/bnfy/blanc/releases). A current
 release contains the installers plus these verification assets:
 
 - `SHA256SUMS` — a SHA-256 digest for every release artifact;
 - `SHA256SUMS.sigstore.json` — the Sigstore bundle authenticating that
   manifest;
-- `Blanc-<version>.cdx.json` — a CycloneDX software bill of materials;
+- `Gupta-<version>.cdx.json` — a CycloneDX software bill of materials;
 - `windows-signature.json` when Windows is included — the publisher and
   digest observed after Authenticode verification.
 
@@ -17,13 +17,13 @@ release contains the installers plus these verification assets:
 these variables are set:
 
 ```sh
-export BLANC_COSIGN_IDENTITY='anthony@bnfy.me'
-export BLANC_COSIGN_OIDC_ISSUER='https://github.com/login/oauth'
+export GUPTA_COSIGN_IDENTITY='anthony@bnfy.me'
+export GUPTA_COSIGN_OIDC_ISSUER='https://github.com/login/oauth'
 ```
 
 These are the authorized values (chosen 2026-08-12): the release operator
 signs in with the `bnfy` GitHub account, whose primary verified email is
-`anthony@bnfy.me`. The same pair is published on the Blanc security page
+`anthony@bnfy.me`. The same pair is published on the Gupta security page
 (https://blanc.day/features/security) so verifiers can pin it
 independently of any release. If the pair ever changes, update the security
 page and this document in the same change, and note the rotation in the next
@@ -60,13 +60,13 @@ wrapper.
 ### Resuming after a flaky packaged check
 
 A packaged check between the macOS build and the tag push can fail for a
-reason that is not a Blanc bug, such as a live website missing its favicon
+reason that is not a Gupta bug, such as a live website missing its favicon
 once. Rerun just that check against the same `dist/` build first. If it passes
 and shows no bug, do not rebuild and re-notarize: rerun the release with
 
 ```sh
-BLANC_RELEASE_RESUME_FROM=<step> \
-BLANC_RELEASE_RESUME_REASON='<the failure and its passing rerun>' \
+GUPTA_RELEASE_RESUME_FROM=<step> \
+GUPTA_RELEASE_RESUME_REASON='<the failure and its passing rerun>' \
 <the same release command>
 ```
 
@@ -88,7 +88,7 @@ candidates without creating a tag, draft, or public updater entry:
 
 ```sh
 gh workflow run release-windows-linux.yml \
-  --repo bnfy/blanc \
+  --repo bnfy/gupta \
   --ref <candidate-branch> \
   -f mode=validation \
   -f platform=all
@@ -111,8 +111,8 @@ the workflow with `mode=release`.
 There are two distinct Windows checks. Installing the candidate EXE validates
 the signature, installation, launch, persisted profile, and packaged feature
 behavior. It does **not** validate the updater handoff. Do not count a direct
-`installer.exe /S` launch over a running Blanc process as an updater test. A
-handoff check must begin inside the old packaged Blanc, discover the exact
+`installer.exe /S` launch over a running Gupta process as an updater test. A
+handoff check must begin inside the old packaged Gupta, discover the exact
 staged `latest.yml`, download the matching installer/blockmap, show the
 downloaded-update prompt, and invoke **Restart Now**. If that harness is not
 available, report the evidence gap rather than improvising or checking the box.
@@ -120,15 +120,15 @@ An owner can waive the gate only after being told the missing evidence and
 risk; preserve the explicit approval in the release incident.
 
 There is a third check that neither of those covers: **close the last visible
-window, then relaunch.** Windows and Linux quit Blanc from `window-all-closed`,
+window, then relaunch.** Windows and Linux quit Gupta from `window-all-closed`,
 which Electron withholds while any hidden `BrowserWindow` exists, and the
 updater handoff cannot catch that class of bug because **Restart Now** calls
 `app.quit()`, which closes hidden windows too. v1.16.0 shipped exactly that
-defect (issue #368: the display-capture helper kept Blanc alive in Task Manager
+defect (issue #368: the display-capture helper kept Gupta alive in Task Manager
 after the window closed, and a relaunch deferred to the stuck instance) and
 passed every gate above. On each affected-machine candidate, and again on the
 updated build after the handoff: close the window with the X button or Alt+F4,
-confirm no Blanc process remains (Task Manager, or `Get-Process Blanc`), then
+confirm no Gupta process remains (Task Manager, or `Get-Process Gupta`), then
 relaunch from the shortcut and confirm a window appears. On Linux, close the
 window and confirm the AppImage process exits before relaunching.
 `npm run test:window-close-quit` covers the unpackaged app on Linux in CI and,
@@ -153,17 +153,17 @@ unless the unsandboxed CLI check, GitHub app, and Git credential have all failed
 
 For the normal stable release from Terminal.app. Apple Silicon is the default
 Mac build and Intel ships alongside it in every release; `release.sh` refuses a
-single Mac architecture unless `BLANC_MAC_ARCH_WAIVER` gives a reason, which
+single Mac architecture unless `GUPTA_MAC_ARCH_WAIVER` gives a reason, which
 the release incident must record:
 
 ```sh
-cd "/Users/anthonyjloria/Projects/Blanc Browser"
-BLANC_RELEASE_OPERATOR=terminal \
-BLANC_COSIGN_IDENTITY='anthony@bnfy.me' \
-BLANC_COSIGN_OIDC_ISSUER='https://github.com/login/oauth' \
-BLANC_RELEASE_MODE=stable \
-BLANC_RELEASE_PLATFORMS=mac,windows,linux \
-BLANC_MAC_ARCHES=arm64,x64 \
+cd "/Users/anthonyjloria/Projects/Gupta Browser"
+GUPTA_RELEASE_OPERATOR=terminal \
+GUPTA_COSIGN_IDENTITY='anthony@bnfy.me' \
+GUPTA_COSIGN_OIDC_ISSUER='https://github.com/login/oauth' \
+GUPTA_RELEASE_MODE=stable \
+GUPTA_RELEASE_PLATFORMS=mac,windows,linux \
+GUPTA_MAC_ARCHES=arm64,x64 \
 npm run release
 ```
 
@@ -171,13 +171,13 @@ For the same release directly from Codex or Claude, use the identical checkout
 and release inputs but select agent mode:
 
 ```sh
-cd "/Users/anthonyjloria/Projects/Blanc Browser"
-BLANC_RELEASE_OPERATOR=agent \
-BLANC_COSIGN_IDENTITY='anthony@bnfy.me' \
-BLANC_COSIGN_OIDC_ISSUER='https://github.com/login/oauth' \
-BLANC_RELEASE_MODE=stable \
-BLANC_RELEASE_PLATFORMS=mac,windows,linux \
-BLANC_MAC_ARCHES=arm64,x64 \
+cd "/Users/anthonyjloria/Projects/Gupta Browser"
+GUPTA_RELEASE_OPERATOR=agent \
+GUPTA_COSIGN_IDENTITY='anthony@bnfy.me' \
+GUPTA_COSIGN_OIDC_ISSUER='https://github.com/login/oauth' \
+GUPTA_RELEASE_MODE=stable \
+GUPTA_RELEASE_PLATFORMS=mac,windows,linux \
+GUPTA_MAC_ARCHES=arm64,x64 \
 npm run release
 ```
 
@@ -193,8 +193,8 @@ Keep the operator session available for these approvals:
    names a different process or asks to add an account manually, stop.
 2. **Sigstore / GitHub identity.** The release-scoped browser shim opens the
    fresh OIDC page in Safari and the callback targets
-   `127.0.0.1:${BLANC_COSIGN_REDIRECT_PORT:-49197}`. Complete it immediately;
-   do not reuse an old page and do not authorize it in Blanc. Override the port
+   `127.0.0.1:${GUPTA_COSIGN_REDIRECT_PORT:-49197}`. Complete it immediately;
+   do not reuse an old page and do not authorize it in Gupta. Override the port
    only if 49197 is already occupied.
 
 During notarization, monitor only process names and elapsed time, for example:
@@ -259,7 +259,7 @@ does not authenticate a manifest downloaded from the same compromised source.
 
 ## 2. Authenticate the manifest
 
-Blanc's release gate requires an exact Sigstore certificate identity and OIDC
+Gupta's release gate requires an exact Sigstore certificate identity and OIDC
 issuer, then verifies the generated bundle before a draft can be published:
 
 ```sh
@@ -271,7 +271,7 @@ cosign verify-blob \
 ```
 
 The expected identity and issuer must be published in the release notes and on
-an independently served Blanc security page before this becomes a useful
+an independently served Gupta security page before this becomes a useful
 public authentication step. Until that operational step is complete, treat
 the Sigstore bundle as release evidence rather than an independently pinned
 trust anchor. Never copy the expected identity from the bundle being checked.
@@ -279,11 +279,11 @@ trust anchor. Never copy the expected identity from the bundle being checked.
 ## 3. Check the platform signature
 
 - **macOS:** after mounting the DMG, run
-  `spctl --assess --type execute --verbose /Volumes/Blanc/Blanc.app` and
-  `codesign --verify --deep --strict --verbose=2 /Volumes/Blanc/Blanc.app`.
-  Gatekeeper should accept the app and report Blanc's Developer ID signature.
+  `spctl --assess --type execute --verbose /Volumes/Gupta/Gupta.app` and
+  `codesign --verify --deep --strict --verbose=2 /Volumes/Gupta/Gupta.app`.
+  Gatekeeper should accept the app and report Gupta's Developer ID signature.
 - **Windows:** open the installer's Properties → Digital Signatures, or run
-  `Get-AuthenticodeSignature .\Blanc-Setup-<version>.exe`. Status must be
+  `Get-AuthenticodeSignature .\Gupta-Setup-<version>.exe`. Status must be
   `Valid`, the publisher must match the publisher named on the release, and a
   timestamp certificate must be present.
 - **Linux:** AppImage has no platform-equivalent publisher signature. Verify

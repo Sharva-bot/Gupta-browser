@@ -9,10 +9,10 @@ test('Mac returns the relay video itself and never constructs an adapter clock',
   const track = stream.getVideoTracks()[0];
   assert.equal(track, w.pcs.at(-1)._video);
   assert.equal(track.getSettings().displaySurface, 'monitor');
-  assert.equal(track.__blancAdapterConsumer, undefined);
+  assert.equal(track.__guptaAdapterConsumer, undefined);
   assert.equal(w.world.__audioProcessors.length, 0);
   const clone = track.clone();
-  assert.equal(clone.__blancAdapterConsumer, undefined);
+  assert.equal(clone.__guptaAdapterConsumer, undefined);
   assert.equal(w.world.__audioProcessors.length, 0);
   track.stop();
   assert.equal(clone.readyState, 'live');
@@ -29,7 +29,7 @@ test('Mac preserves muted private-clone audio playout and trusted abort cleanup'
   assert.notEqual(sinkTrack, audio);
   assert.equal(sink.muted, true);
   assert.equal(sink.volume, 0);
-  w.world.window.dispatchEvent(new w.world.CustomEvent('blanc:display-capture-abort', {detail:JSON.stringify({shareId:'share-1',reason:'stop'})}));
+  w.world.window.dispatchEvent(new w.world.CustomEvent('gupta:display-capture-abort', {detail:JSON.stringify({shareId:'share-1',reason:'stop'})}));
   assert.equal(sinkTrack.readyState, 'ended');
   assert.equal(w.audioElements.length, 0);
   assert.ok(stream.getTracks().every(t=>t.readyState==='ended'));

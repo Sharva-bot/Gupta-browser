@@ -12,13 +12,13 @@ import { chromium } from 'playwright';
 import { launchPackagedOverCdp } from './support/packaged-cdp.mjs';
 import poll from './support/poll.js';
 const { waitForValue, clickWhenSettled, expectPageClose } = poll;
-const executable = process.env.BLANC_PACKAGED_EXECUTABLE;
-const evidence = process.env.BLANC_UBLOCK_EVIDENCE;
+const executable = process.env.GUPTA_PACKAGED_EXECUTABLE;
+const evidence = process.env.GUPTA_UBLOCK_EVIDENCE;
 assert(executable && evidence);
 fs.mkdirSync(path.dirname(evidence), { recursive: true });
 const fd = fs.openSync(evidence, 'wx');
-const profile = fs.mkdtempSync(path.join(os.tmpdir(), 'blanc-installed-ubo-'));
-fs.writeFileSync(path.join(profile, 'settings.json'), JSON.stringify({ onboardingVersion: 1, adblockProvider: 'blanc', adblockEnabled: true, searchSuggestions: false, usagePing: false, onePasswordEnabled: false }));
+const profile = fs.mkdtempSync(path.join(os.tmpdir(), 'gupta-installed-ubo-'));
+fs.writeFileSync(path.join(profile, 'settings.json'), JSON.stringify({ onboardingVersion: 1, adblockProvider: 'gupta', adblockEnabled: true, searchSuggestions: false, usagePing: false, onePasswordEnabled: false }));
 const hits = [];
 const server = http.createServer((request, response) => {
   const route = new URL(request.url, 'http://fixture').pathname;
@@ -32,7 +32,7 @@ await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
 const origin = `http://127.0.0.1:${server.address().port}`;
 const socket = net.createServer(); await new Promise(resolve => socket.listen(0, '127.0.0.1', resolve));
 const port = socket.address().port; await new Promise(resolve => socket.close(resolve));
-const cleanEnv = { ...process.env, BLANC_TEST: '0', BLANC_UBLOCK_TEST: '0' };
+const cleanEnv = { ...process.env, GUPTA_TEST: '0', GUPTA_UBLOCK_TEST: '0' };
 delete cleanEnv.ELECTRON_RUN_AS_NODE;
 let app, browser, context, chrome, settings, ownedPid;
 let stage = 'installed launch';
@@ -49,10 +49,10 @@ async function connect() {
   await chrome.waitForFunction(() => !!window.browserAPI);
   await chrome.evaluate(() => window.browserAPI.openPage('settings'));
   settings = await at('gupta://settings/');
-  await settings.waitForFunction(() => !!window.bowserPages?.settings);
+  await settings.waitForFunction(() => !!window.guptaPages?.settings);
 }
 async function ready(provider) {
-  const status = await waitForValue(() => settings.evaluate(() => window.bowserPages.settings.blockingStatus()), value => {
+  const status = await waitForValue(() => settings.evaluate(() => window.guptaPages.settings.blockingStatus()), value => {
     assert.notEqual(value.phase, 'failed', value.error || 'provider failed');
     return value.phase === 'ready' && value.active === provider;
   }, 'installed provider ready', 40000);
@@ -72,7 +72,7 @@ function matchingProcesses() {
   try {
     if (process.platform === 'win32') {
       const quoted = value => "'" + value.replaceAll("'", "''") + "'";
-      const script = `$blancExe=${quoted(path.resolve(executable))}; @(Get-CimInstance Win32_Process | Where-Object { $_.ExecutablePath -eq $blancExe } | Select-Object -First 16 @{Name='pid';Expression={$_.ProcessId}},@{Name='ppid';Expression={$_.ParentProcessId}}) | ConvertTo-Json -Compress`;
+      const script = `$guptaExe=${quoted(path.resolve(executable))}; @(Get-CimInstance Win32_Process | Where-Object { $_.ExecutablePath -eq $guptaExe } | Select-Object -First 16 @{Name='pid';Expression={$_.ProcessId}},@{Name='ppid';Expression={$_.ParentProcessId}}) | ConvertTo-Json -Compress`;
       const output = execFileSync('powershell.exe', ['-NoProfile', '-NonInteractive', '-EncodedCommand', Buffer.from(script, 'utf16le').toString('base64')], { encoding: 'utf8', timeout: 5000, windowsHide: true }).trim();
       const found = output ? JSON.parse(output) : [];
       return Array.isArray(found) ? found : [found];
@@ -105,7 +105,7 @@ async function restartChoice(provider) {
   const overlay = await at('gupta-chrome://overlay/');
   await overlay.locator('#shieldPopChangeProvider').click();
   await overlay.locator(`[name="shieldProvider"][value="${provider}"]`).check();
-  assert.equal(await overlay.locator('#shieldPopApply').innerText(), 'Restart Blanc');
+  assert.equal(await overlay.locator('#shieldPopApply').innerText(), 'Restart Gupta');
   await overlay.locator('#shieldPopApply').click().catch(error => { if (!/closed/.test(error.message)) throw error; });
   await waitForValue(() => browser.isConnected(), value => !value, 'old browser disconnects on restart', 40000);
   await connect(); await ready(provider);
@@ -129,7 +129,7 @@ async function restartChoice(provider) {
   restartAttempt = null;
 }
 async function dashboard() {
-  await settings.evaluate(() => window.bowserPages.settings.blockingOpen('dashboard'));
+  await settings.evaluate(() => window.guptaPages.settings.blockingOpen('dashboard'));
   const page = await waitForValue(() => pages().find(p => p.url().includes('/dashboard.html')), Boolean, 'original Dashboard');
   await page.waitForFunction(() => { const image = document.querySelector('#dashboard-nav .logo img'); return image?.complete && image.naturalWidth > 0; });
   await page.locator('[data-pane="1p-filters.html"]').click();
@@ -143,17 +143,17 @@ async function popup(tabId) {
   const overlay = await at('gupta-chrome://overlay/'); await overlay.locator('#shieldPopUblock').click();
   const p = await waitForValue(() => pages().find(p => p.url().includes('/popup-fenix.html')), Boolean, 'original popup');
   await p.locator('body:not(.loading)').waitFor();
-  await p.waitForFunction(() => document.querySelector('#blancMark')?.naturalWidth > 0);
+  await p.waitForFunction(() => document.querySelector('#guptaMark')?.naturalWidth > 0);
   return p;
 }
 try {
-  app = await launchPackagedOverCdp({ executablePath: executable, debugPort: port, launchViaOpen: process.platform === 'darwin', args: [`--user-data-dir=${profile}`, '--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1, EXCLUDE localhost', ...(process.env.BLANC_UBLOCK_NATIVE_LOG ? ['--enable-logging=file', `--log-file=${process.env.BLANC_UBLOCK_NATIVE_LOG}`] : [])], env: cleanEnv, timeoutMs: 40000 });
+  app = await launchPackagedOverCdp({ executablePath: executable, debugPort: port, launchViaOpen: process.platform === 'darwin', args: [`--user-data-dir=${profile}`, '--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1, EXCLUDE localhost', ...(process.env.GUPTA_UBLOCK_NATIVE_LOG ? ['--enable-logging=file', `--log-file=${process.env.GUPTA_UBLOCK_NATIVE_LOG}`] : [])], env: cleanEnv, timeoutMs: 40000 });
   browser = app.browser; context = app.context; context.setDefaultTimeout(15000);
   ownedPid = await pid();
   chrome = await at('gupta-chrome://index/'); await chrome.waitForFunction(() => !!window.browserAPI);
   await chrome.evaluate(() => window.browserAPI.openPage('settings')); settings = await at('gupta://settings/');
-  await ready('blanc');
-  report.runtime = await settings.evaluate(async () => (await window.bowserPages.settings.get()).appInfo);
+  await ready('gupta');
+  report.runtime = await settings.evaluate(async () => (await window.guptaPages.settings.get()).appInfo);
   stage = 'shield switch and actual restart'; await open('/start'); await restartChoice('ublock-origin');
   stage = 'original Dashboard custom filter';
   let dash = await dashboard();
@@ -164,7 +164,7 @@ try {
   assert(!hits.includes('/blocked-installed.js')); assert(hits.includes('/allowed.js'));
   report.checks.networkAndCosmetics = true;
   stage = 'original popup and logger';
-  let p = await popup(fixture.id); await p.locator('#blancMore').click(); assert.equal(await p.locator('#blancMore').getAttribute('aria-expanded'), 'true');
+  let p = await popup(fixture.id); await p.locator('#guptaMore').click(); assert.equal(await p.locator('#guptaMore').getAttribute('aria-expanded'), 'true');
   await expectPageClose(p, () => p.locator('a[href="logger-ui.html#_"]').click());
   const logger = await waitForValue(() => pages().find(p => p.url().includes('/logger-ui.html')), Boolean, 'original logger');
   await logger.locator('#netInspector').waitFor(); report.checks.popupMarkAndMoreAndLogger = true;
@@ -184,14 +184,14 @@ try {
   assert(quieted.includes(background.id)); await waitForValue(() => background.page.isClosed(), Boolean, 'quiet renderer closed');
   await chrome.evaluate(id => window.browserAPI.switchTab(id), background.id);
   const awake = await at(origin + '/quiet'); await awake.waitForFunction(() => window.allowed === true);
-  p = await popup(background.id); await expectPageClose(p, () => p.locator('#blancClose').click()); report.checks.quietWakeControls = true;
+  p = await popup(background.id); await expectPageClose(p, () => p.locator('#guptaClose').click()); report.checks.quietWakeControls = true;
   stage = 'provider round trip and filter persistence';
-  await restartChoice('blanc'); await restartChoice('ublock-origin');
+  await restartChoice('gupta'); await restartChoice('ublock-origin');
   dash = await dashboard(); assert((await dash.frame.evaluate(() => document.querySelector('.CodeMirror').CodeMirror.getValue())).includes('/blocked-installed.js$script'));
   report.checks.filtersSurviveProviderRestarts = true;
-  stage = 'global blocking off'; await settings.evaluate(() => window.bowserPages.settings.set({ adblockEnabled: false }));
+  stage = 'global blocking off'; await settings.evaluate(() => window.guptaPages.settings.set({ adblockEnabled: false }));
   hits.length = 0; await open('/off'); assert(hits.includes('/blocked-installed.js'));
-  await settings.evaluate(() => window.bowserPages.settings.set({ adblockEnabled: true })); report.checks.globalSwitch = true;
+  await settings.evaluate(() => window.guptaPages.settings.set({ adblockEnabled: true })); report.checks.globalSwitch = true;
   stage = 'normal last-window close';
   const beforeClose = await pid();
   await chrome.evaluate(() => window.browserAPI.closeWindow());

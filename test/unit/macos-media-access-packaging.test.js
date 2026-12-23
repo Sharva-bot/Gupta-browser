@@ -12,7 +12,7 @@ test('the packaged macOS app declares its microphone purpose', () => {
   const info = pkg.build?.mac?.extendInfo;
 
   // Without these keys macOS refuses to show system device consent, even once
-  // Blanc has allowed a website's getUserMedia request.
+  // Gupta has allowed a website's getUserMedia request.
   assert.equal(info.NSMicrophoneUsageDescription, 'Gupta allows websites you approve to use your microphone.');
   assert.equal(
     info.NSAudioCaptureUsageDescription,

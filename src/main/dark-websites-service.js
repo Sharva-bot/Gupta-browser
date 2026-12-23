@@ -92,7 +92,7 @@ function createDarkWebsitesService({ ipcMain, nativeTheme, settings, getFetchSes
 
   /**
    * "/dark-site" for a tab. Resolves to null when the tab has no website, or
-   * to the hostname and whether it is now darkened when Blanc is dark.
+   * to the hostname and whether it is now darkened when Gupta is dark.
    */
   function runDarkSiteCommand(tab) {
     if (!tab) return null;
@@ -115,8 +115,8 @@ function createDarkWebsitesService({ ipcMain, nativeTheme, settings, getFetchSes
 
   /**
    * The shield popover's Dark website switch for a tab: null when the tab has
-   * no website, else whether the site is darkened while Blanc is dark (the
-   * same state "/dark-site" flips) and whether Blanc is dark right now.
+   * no website, else whether the site is darkened while Gupta is dark (the
+   * same state "/dark-site" flips) and whether Gupta is dark right now.
    */
   function siteState(tab) {
     if (!tab || !darkSiteHostname(tab.url)) return null;

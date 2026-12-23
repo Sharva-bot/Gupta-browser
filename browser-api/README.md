@@ -1,10 +1,10 @@
 # browserAPI contract (Phase 0 bridge contract)
 
-One source of truth for `window.browserAPI`, the bridge that Blanc's trusted
+One source of truth for `window.browserAPI`, the bridge that Gupta's trusted
 chrome documents (the strip, the overlay and the permission prompt) use to talk
 to the main process. It is Phase 0 of the platform evaluation in
 [`docs/platform-migration-electron-to-chromium-2026-10-04.md`](../docs/platform-migration-electron-to-chromium-2026-10-04.md):
-the Island should depend on a Blanc-owned contract, not on Electron IPC details.
+the Island should depend on a Gupta-owned contract, not on Electron IPC details.
 It is useful on Electron today, whatever is decided about the migration, and it
 involves no fork work.
 
@@ -14,13 +14,13 @@ involves no fork work.
 browser-api/
   contract.json      the source of truth — edit HERE
   build.mjs          generator + drift checker
-  bridges.json       the source of truth for window.bowserPages and window.blancFillStatus
+  bridges.json       the source of truth for window.guptaPages and window.guptaFillStatus
   bridges.mjs        their checker and generator, run by build.mjs
   vectors.mjs        test vector generator and replay
   generated/
     browser-api.d.ts   TypeScript declarations for window.browserAPI
     browser-api.md     a reference table of every member
-    pages-api.d.ts     declarations for bowserPages (one interface per host) and blancFillStatus
+    pages-api.d.ts     declarations for guptaPages (one interface per host) and guptaFillStatus
     pages-api.md       a reference table of both
     vectors.json       test vectors for window.browserAPI (see below)
 ```
@@ -301,11 +301,11 @@ Types say `unknown` rather than guess. Overlay `purpose` stays `unknown` inside
 
 Two smaller bridges sit beside `browserAPI` and are checked in the same run:
 
-- **`window.bowserPages`** (`src/main/tab-preload.js`): what each `gupta://`
+- **`window.guptaPages`** (`src/main/tab-preload.js`): what each `gupta://`
   page gets. The internal pages are slated to become WebUI with their own
-  handlers, so they need the same Blanc-owned contract as the Island. Each of the
+  handlers, so they need the same Gupta-owned contract as the Island. Each of the
   88 members lists the hosts it is exposed on.
-- **`window.blancFillStatus`** (`src/main/fill-status-preload.js`): the
+- **`window.guptaFillStatus`** (`src/main/fill-status-preload.js`): the
   1Password fill-status capsule at `gupta-chrome://fill-status/`.
 
 What the check verifies:
@@ -329,8 +329,8 @@ What the check verifies:
   hosts the preload exposes it on. A handler with no member fails, and so does a
   member with no handler. Each event channel must have a `.send('<channel>'`
   site in `src/main`.
-- **Page scripts.** Every `bowserPages` reference in the scripts a
-  `<host>.html` loads (direct chains and `const x = window.bowserPages?.ns`
+- **Page scripts.** Every `guptaPages` reference in the scripts a
+  `<host>.html` loads (direct chains and `const x = window.guptaPages?.ns`
   aliases) must be exposed on that host.
 - **Fill-status payloads.** `FillKind`, `FillMode` and `FillVerb` must equal
   `FILL_KINDS`, `MODES` and the union of their verbs in `fill-status-kinds.js`.
@@ -341,7 +341,7 @@ What the check verifies:
 `test/unit/browser-api-bridges.test.js` makes deliberate drifts on each side
 and requires each to be reported.
 
-**Not typed yet:** `bowserPages` parameters and results are `unknown`, except
+**Not typed yet:** `guptaPages` parameters and results are `unknown`, except
 the two coerced booleans. The fill-status bridge is fully typed. Pinning the
 `pages:*` results against `pages.js` and the modules behind it is the next step,
 in the same way as `browserAPI`.
@@ -350,5 +350,5 @@ in the same way as `browserAPI`.
 
 No Mojo interface or Chromium code is generated, and there is no Chromium
 replay adapter. The owner declined the platform evaluation's Decision 1 on
-October 5, 2026, so Blanc stays on Electron; the contract and vectors guard the
+October 5, 2026, so Gupta stays on Electron; the contract and vectors guard the
 Electron bridge.

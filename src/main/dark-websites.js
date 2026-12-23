@@ -45,8 +45,8 @@ function shouldDarken({ url, enabled, exceptions, systemDark, isPrivate = false,
 }
 
 /**
- * "/dark-site": flip whether this site is darkened, ignoring Blanc's current
- * light/dark appearance so the choice holds for the next time Blanc is dark.
+ * "/dark-site": flip whether this site is darkened, ignoring Gupta's current
+ * light/dark appearance so the choice holds for the next time Gupta is dark.
  * A private tab's choice stays in memory for this run; turning the feature on
  * globally is the only persistent write a private tab can cause, and it
  * reveals nothing about the site.

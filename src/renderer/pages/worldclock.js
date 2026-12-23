@@ -17,7 +17,7 @@
     { zone: 'UTC', name: 'UTC' },
   ];
   const byZone = new Map(CITIES.map((city) => [city.zone, city.name]));
-  const locale = blancI18n.formatLocale();
+  const locale = guptaI18n.formatLocale();
   const form = document.getElementById('addForm');
   const select = document.getElementById('city');
   const list = document.getElementById('list');

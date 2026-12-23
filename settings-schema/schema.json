@@ -174,11 +174,7 @@
     "adblockProvider",
     "tabLayout",
     "betaTabLayouts",
-    "chromeAppearance",
-    "glassStrength",
     "chromeRadius",
-    "chromeOpacity",
-    "chromeGlow",
     "chromeDensity",
     "headerBackground",
     "headerBackgroundVersion",
@@ -240,7 +236,7 @@
       "key": "homePage",
       "type": "string",
       "default": "",
-      "note": "normalized on read/write; only HTTP(S) or blanc://newtab; empty = blanc://newtab"
+      "note": "normalized on read/write; only HTTP(S) or gupta://newtab; empty = gupta://newtab"
     },
     {
       "key": "theme",

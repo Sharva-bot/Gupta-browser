@@ -25,7 +25,7 @@ function loadSettings(userData) {
 }
 
 function freshProfile(t, name, stored) {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), `blanc-search-${name}-`));
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), `gupta-search-${name}-`));
   t.after(() => {
     for (const { userData, settings } of loaded) if (userData === dir) settings.flushSettings();
     fs.rmSync(dir, { recursive: true, force: true });
@@ -161,7 +161,7 @@ test('mixed-version sync never breaks search', (t) => {
   settings.setSettings({ searchEngine: 'custom', searchEngineTemplate: SEARX });
   const later = Date.now() + 60_000;
 
-  // An older Blanc uploads without the address key: the local address survives.
+  // An older Gupta uploads without the address key: the local address survives.
   settings.mergeFromSync({ values: { searchEngine: 'custom' }, meta: { searchEngine: later } });
   assert.equal(settings.getSettings().searchEngineTemplate, SEARX);
   assert.equal(settings.getSettings().searchEngine, 'custom');

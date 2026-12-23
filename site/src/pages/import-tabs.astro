@@ -2,8 +2,8 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 ---
 <BaseLayout
-  title="Open browser tabs in Blanc"
-  description="Complete a private, one-time handoff of selected browser tabs to Blanc."
+  title="Open browser tabs in Gupta"
+  description="Complete a private, one-time handoff of selected browser tabs to Gupta."
   path="/import-tabs"
   header="legal"
   analytics={false}
@@ -22,7 +22,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
         && /^[A-Za-z0-9_-]{22}$/.test(id)
         && /^[A-Za-z0-9_-]{43}$/.test(key);
       const launchUrl = valid
-        ? `blanc-import://tabs?v=1&id=${encodeURIComponent(id)}&key=${encodeURIComponent(key)}`
+        ? `gupta-import://tabs?v=1&id=${encodeURIComponent(id)}&key=${encodeURIComponent(key)}`
         : null;
 
       // Remove the capability from the visible address and browser history before
@@ -31,7 +31,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 
       addEventListener('DOMContentLoaded', () => {
         const status = document.querySelector('[data-import-status]');
-        const button = document.querySelector('[data-open-blanc]');
+        const button = document.querySelector('[data-open-gupta]');
         const fallback = document.querySelector('[data-import-fallback]');
         if (!launchUrl) {
           status.textContent = 'This handoff link is incomplete or invalid.';
@@ -40,11 +40,11 @@ import BaseLayout from '../layouts/BaseLayout.astro';
           return;
         }
 
-        const openBlanc = () => { location.href = launchUrl; };
-        button.addEventListener('click', openBlanc);
-        openBlanc();
+        const openGupta = () => { location.href = launchUrl; };
+        button.addEventListener('click', openGupta);
+        openGupta();
         setTimeout(() => {
-          status.textContent = 'If Blanc did not open, install or update it, then try again.';
+          status.textContent = 'If Gupta did not open, install or update it, then try again.';
           fallback.hidden = false;
         }, 1200);
       }, { once: true });
@@ -53,12 +53,12 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 
   <main id="main-content" class="tab-handoff-landing">
     <section class="tab-handoff-card" aria-labelledby="tab-handoff-title">
-      <h1 id="tab-handoff-title">Opening your tabs in Blanc</h1>
-      <p class="tab-handoff-status" data-import-status aria-live="polite">Blanc should ask you to review the tabs before opening them.</p>
-      <button class="cta" type="button" data-open-blanc>Open in Blanc</button>
+      <h1 id="tab-handoff-title">Opening your tabs in Gupta</h1>
+      <p class="tab-handoff-status" data-import-status aria-live="polite">Gupta should ask you to review the tabs before opening them.</p>
+      <button class="cta" type="button" data-open-gupta>Open in Gupta</button>
       <div class="tab-handoff-fallback" data-import-fallback hidden>
-        <p>This handoff needs a compatible version of the Blanc desktop app. The link expires ten minutes after it was created and works once.</p>
-        <a href="/download">Download Blanc</a>
+        <p>This handoff needs a compatible version of the Gupta desktop app. The link expires ten minutes after it was created and works once.</p>
+        <a href="/download">Download Gupta</a>
       </div>
       <p class="tab-handoff-privacy">The link contains only an opaque one-time ID and decryption key. Your tab details never appear in the address.</p>
     </section>

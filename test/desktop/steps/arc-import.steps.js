@@ -146,7 +146,7 @@ When('I open Bring Your Tabs', async function () {
   this.arcDom = await waitFor(() => sheetDom(this), (d) => !d.entryHidden, 'Arc row');
 });
 
-Then('Blanc offers to bring Spaces from Arc', function () {
+Then('Gupta offers to bring Spaces from Arc', function () {
   assert.deepEqual(this.arcDom.entryButtons, ['Bring Spaces from Arc', 'Choose file…']);
   assert.match(this.arcDom.entryText, /Bring your Spaces, pinned tabs and folders from Arc\./);
 });
@@ -179,7 +179,7 @@ When('I bring both Spaces from Arc', async function () {
     (d) => !d.resultHidden || /fits|space/.test(d.previewText) && d.previewText.includes('Only'), 'Arc result');
 });
 
-Then('Blanc creates spaces named {string} and {string} in one write', async function (first, second) {
+Then('Gupta creates spaces named {string} and {string} in one write', async function (first, second) {
   assert.equal(this.arcDom.resultHidden, false);
   assert.match(this.arcDom.resultText, new RegExp(`Created 2 spaces: ${first} and ${second}\\.`));
   const records = await this.call('arcImport', 'records');
@@ -209,7 +209,7 @@ Then('no window is switched to either space', async function () {
   assert.equal(state.tabs.filter((t) => urls.has(t.url)).length, 0, 'no Arc tab is open in any window');
 });
 
-Then('Blanc explains that only one more space fits', function () {
+Then('Gupta explains that only one more space fits', function () {
   assert.equal(this.arcDom.previewHidden, false);
   assert.match(this.arcDom.previewText, /Only 1 more space fits\./);
 });
@@ -218,7 +218,7 @@ Then('no space is created', async function () {
   assert.deepEqual(await this.call('arcImport', 'records'), this.arcBefore.records);
 });
 
-Given('an Arc sidebar with two top-row Favorites, one already in Blanc', async function () {
+Given('an Arc sidebar with two top-row Favorites, one already in Gupta', async function () {
   this.arcFavoriteUrls = [this.fixtureUrl('arc-calendar'), this.fixtureUrl('arc-existing')];
   writeSidebar(this, { favorites: this.arcFavoriteUrls });
   await this.call('seedFavorite', this.arcFavoriteUrls[1], 'Existing favorite');
@@ -258,11 +258,11 @@ Given('an Arc sidebar with Spaces that use a separate Arc profile', function () 
   writeSidebar(this, { separateProfile: true });
 });
 
-When('Blanc shows the Arc preview', async function () {
+When('Gupta shows the Arc preview', async function () {
   await openSheet(this);
   await waitFor(() => sheetDom(this), (d) => !d.entryHidden, 'Arc row');
   // Exactly what the page's own bridge returns, as the page receives it.
-  this.arcProjection = await this.call('arcImportPage', '() => window.bowserPages.tabImport.arcRead(\'arc\')');
+  this.arcProjection = await this.call('arcImportPage', '() => window.guptaPages.tabImport.arcRead(\'arc\')');
 });
 
 Then('the page receives Space names, counts and opaque ids only', function () {
@@ -280,18 +280,18 @@ Then('no URL, file path, Arc id or Arc profile name reaches the page', function 
   }
 });
 
-Given('Blanc is running on Linux', async function () {
+Given('Gupta is running on Linux', async function () {
   await this.call('arcImport', 'platform', 'linux');
   // A sidebar copied from another computer, chosen through the stand-in for
   // the native file dialog.
-  this.arcChosenDir = fs.mkdtempSync(path.join(os.tmpdir(), 'blanc-arc-chosen-'));
+  this.arcChosenDir = fs.mkdtempSync(path.join(os.tmpdir(), 'gupta-arc-chosen-'));
   writeSidebar(this);
   const chosen = path.join(this.arcChosenDir, 'StorableSidebar.json');
   fs.renameSync(arcFile(), chosen);
   await this.call('arcImport', 'choose-file', chosen);
 });
 
-Then('Blanc explains that Arc never came to Linux', function () {
+Then('Gupta explains that Arc never came to Linux', function () {
   assert.match(this.arcDom.entryText, /Arc never came to Linux\./);
   assert.deepEqual(this.arcDom.entryButtons, ['Choose file…']);
 });
@@ -323,7 +323,7 @@ When('I close Bring Your Tabs', async function () {
   await waitFor(() => this.call('utilitySurface'), (s) => !s?.visible, 'the sheet to close');
 });
 
-Then("Blanc no longer holds Arc's Spaces", async function () {
+Then("Gupta no longer holds Arc's Spaces", async function () {
   assert.equal(await this.call('arcImport', 'has-session'), false);
 });
 

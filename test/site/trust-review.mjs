@@ -6,11 +6,11 @@ import os from 'node:os';
 import path from 'node:path';
 import sharp from 'sharp';
 import { _electron } from 'playwright';
-const root=fs.mkdtempSync(path.join(os.tmpdir(),'blanc-site-trust-'));
+const root=fs.mkdtempSync(path.join(os.tmpdir(),'gupta-site-trust-'));
 const fixture=path.join(root,'host.cjs');
 fs.writeFileSync(fixture,`const {app,BrowserWindow}=require('electron');app.whenReady().then(()=>{new BrowserWindow({show:false,width:1280,height:900,webPreferences:{javascript:process.env.SITE_JS!=='0',contextIsolation:true,sandbox:true,nodeIntegration:false,backgroundThrottling:false}}).loadURL('about:blank');});app.on('window-all-closed',()=>app.quit());`);
-const origin=process.env.BLANC_SITE_PREVIEW_URL || 'http://127.0.0.1:4328';
-const output=process.env.BLANC_REVIEW_OUTPUT_DIR || path.join(os.tmpdir(),'blanc-trust-review');fs.mkdirSync(output,{recursive:true});
+const origin=process.env.GUPTA_SITE_PREVIEW_URL || 'http://127.0.0.1:4328';
+const output=process.env.GUPTA_REVIEW_OUTPUT_DIR || path.join(os.tmpdir(),'gupta-trust-review');fs.mkdirSync(output,{recursive:true});
 const { ELECTRON_RUN_AS_NODE: ignored, ...env }=process.env;
 async function run({choice,storageBlocked=false,js=true},fn) {
   const profile=path.join(root,`${choice||'unset'}-${storageBlocked}-${js}-${Date.now()}`);
@@ -20,7 +20,7 @@ async function run({choice,storageBlocked=false,js=true},fn) {
     page.on('request',r=>requests.push(r.url())); page.on('pageerror',e=>errors.push(e.message));
     await app.context().route('https://**/*',route=>{
       const isReleaseAPI=new URL(route.request().url()).hostname==='api.github.com';
-      return route.fulfill({status:200,contentType:isReleaseAPI?'application/json':'application/javascript',body:isReleaseAPI?JSON.stringify({assets:[{name:'Blanc-1.25.0-arm64.dmg'},{name:'Gupta-Setup-1.25.0.exe'},{name:'Blanc-1.25.0.AppImage'}]}):'void 0;'});
+      return route.fulfill({status:200,contentType:isReleaseAPI?'application/json':'application/javascript',body:isReleaseAPI?JSON.stringify({assets:[{name:'Gupta-1.25.0-arm64.dmg'},{name:'Gupta-Setup-1.25.0.exe'},{name:'Gupta-1.25.0.AppImage'}]}):'void 0;'});
     });
     if(js) await page.addInitScript(({choice,storageBlocked})=>{
       if(storageBlocked) Object.defineProperty(window,'localStorage',{get(){throw new Error('Blocked fixture storage');}});

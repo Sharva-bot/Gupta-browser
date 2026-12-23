@@ -9,23 +9,23 @@
     {
       "id": "1password-windows-linux",
       "stage": "now",
-      "product": "Blanc Browser",
+      "product": "Gupta Browser",
       "title": "1Password fill on Windows and Linux",
       "line": "Built, and being tested on real PCs before we call it ready."
     },
     {
-      "id": "blanc-mail",
+      "id": "gupta-mail",
       "stage": "now",
-      "product": "Blanc Mail",
-      "title": "Blanc Mail for Mac",
-      "line": "A native Gmail app from the makers of Blanc.",
-      "icon": "/blanc-mail-icon.webp?v=80583d44",
+      "product": "Gupta Mail",
+      "title": "Gupta Mail for Mac",
+      "line": "A native Gmail app from the makers of Gupta.",
+      "icon": "/gupta-mail-icon.webp?v=80583d44",
       "link": { "href": "/mail", "label": "Join the waitlist" }
     },
     {
       "id": "crash-reports",
       "stage": "next",
-      "product": "Blanc Browser",
+      "product": "Gupta Browser",
       "title": "Opt-in crash reports",
       "line": "Help us fix bugs faster, only if you turn it on. Reports never include the pages you visit."
     },
@@ -33,22 +33,22 @@
       "id": "iphone",
       "stage": "later",
       "product": "Mobile",
-      "title": "Blanc on iPhone",
+      "title": "Gupta on iPhone",
       "line": "An early version runs in development. It isn’t ready for testers yet."
     },
     {
       "id": "page-translation",
       "stage": "later",
-      "product": "Blanc Browser",
+      "product": "Gupta Browser",
       "title": "Translate pages on your computer",
       "line": "Paused until a fast enough on-device translation engine is available."
     },
     {
       "id": "bitwarden",
       "stage": "later",
-      "product": "Blanc Browser",
+      "product": "Gupta Browser",
       "title": "Bitwarden login fill",
-      "line": "Depends on Bitwarden offering a secure way for Blanc to connect."
+      "line": "Depends on Bitwarden offering a secure way for Gupta to connect."
     }
   ]
 }

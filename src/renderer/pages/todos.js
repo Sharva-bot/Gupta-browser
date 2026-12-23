@@ -1,5 +1,5 @@
 (async () => {
-  const { t } = blancI18n;
+  const { t } = guptaI18n;
   const form = document.getElementById('addForm');
   const textInput = document.getElementById('text');
   const whenInput = document.getElementById('when');
@@ -8,9 +8,9 @@
   const summaryEl = document.getElementById('todoSummary');
   const clearDone = document.getElementById('clearDone');
   const filterButtons = [...document.querySelectorAll('.todo-filters button')];
-  const api = window.bowserPages.todos;
+  const api = window.guptaPages.todos;
 
-  const dateTimeFormat = new Intl.DateTimeFormat(blancI18n.formatLocale(), {
+  const dateTimeFormat = new Intl.DateTimeFormat(guptaI18n.formatLocale(), {
     dateStyle: 'medium',
     timeStyle: 'short',
   });

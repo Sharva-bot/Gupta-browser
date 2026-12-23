@@ -30,9 +30,9 @@
     }
   }
 
-  window.blancHeaderBackground = { apply };
+  window.guptaHeaderBackground = { apply };
 
-  const boot = window.__blancBoot;
+  const boot = window.__guptaBoot;
   if (boot && boot.tabs && boot.tabs.get_all) {
     Promise.resolve(boot.tabs.get_all())
       .then((payload) => {

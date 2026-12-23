@@ -13,16 +13,16 @@ const run = promisify(execFile);
 const nativeScript = fileURLToPath(new URL('./support/macos-activation-state.jxa', import.meta.url));
 const native = async (action, pid = '') => JSON.parse((await run('/usr/bin/osascript',
   ['-l', 'JavaScript', nativeScript, action, String(pid)])).stdout);
-const executablePath = path.resolve(process.env.BLANC_PACKAGED_EXECUTABLE
-  || 'dist/mac-arm64/Gupta.app/Contents/MacOS/Blanc');
-// This variant checks Blanc's own activation: LaunchServices delivers the URL
+const executablePath = path.resolve(process.env.GUPTA_PACKAGED_EXECUTABLE
+  || 'dist/mac-arm64/Gupta.app/Contents/MacOS/Gupta');
+// This variant checks Gupta's own activation: LaunchServices delivers the URL
 // without independently foregrounding the app on the test's behalf.
 const backgroundDelivery = process.argv.includes('--background-delivery');
 const bundlePath = executablePath.slice(0, executablePath.lastIndexOf('.app/') + 4);
-assert.ok(fs.existsSync(executablePath) && bundlePath.endsWith('.app'), 'Packaged Blanc executable required');
+assert.ok(fs.existsSync(executablePath) && bundlePath.endsWith('.app'), 'Packaged Gupta executable required');
 const inventory = await native('inventory');
 assert.ok(!inventory.some((app) => app.bundleId === 'com.sharva.gupta'),
-  'Quit other Blanc instances first: LaunchServices must deliver only to this isolated test process.');
+  'Quit other Gupta instances first: LaunchServices must deliver only to this isolated test process.');
 const finderPid = inventory.find((app) => app.bundleId === 'com.apple.finder')?.pid;
 assert.ok(finderPid, 'A logged-in macOS desktop with Finder is required');
 
@@ -55,7 +55,7 @@ const server = http.createServer((_request, response) => {
 });
 await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
 const origin = `http://127.0.0.1:${server.address().port}`;
-const userDataDir = fs.mkdtempSync(path.join(os.tmpdir(), 'blanc-external-links-'));
+const userDataDir = fs.mkdtempSync(path.join(os.tmpdir(), 'gupta-external-links-'));
 fs.writeFileSync(path.join(userDataDir, 'settings.json'), JSON.stringify({
   adblockEnabled: false, onboardingVersion: 1, searchSuggestions: false, usagePing: false,
 }));
@@ -66,7 +66,7 @@ try {
   browser = await launchPackagedOverCdp({
     executablePath,
     args: [`--user-data-dir=${userDataDir}`],
-    env: { ...process.env, BLANC_TEST: '0' },
+    env: { ...process.env, GUPTA_TEST: '0' },
   });
   console.log('external-links connected to packaged chrome');
   const instance = await poll(() => native('inventory'), (apps) =>
@@ -78,7 +78,7 @@ try {
   const checkFront = async () => {
     const state = await poll(() => native('state', targetPid), (value) =>
       value.frontmostPid === targetPid && value.active && !value.hidden && value.windows.length === 1,
-    'Blanc must be frontmost with its restored browser window onscreen', 5_000);
+    'Gupta must be frontmost with its restored browser window onscreen', 5_000);
     // A transient activation that falls back behind the sender is a failure.
     await delay(500);
     assert.deepEqual(await native('state', targetPid), state, 'Native foreground state must remain stable');
@@ -113,7 +113,7 @@ try {
       console.log(`external-links ${mode} ${i + 1}/${repeats} PASS`);
     }
   }
-  // Background page activity after a completed handoff must not reactivate Blanc.
+  // Background page activity after a completed handoff must not reactivate Gupta.
   const background = browser.pages().find((page) => page.url() === `${origin}/background/0`);
   assert.ok(background);
   await native('activate', finderPid);

@@ -1,14 +1,14 @@
-# Blanc support
+# Gupta support
 
-Blanc supports its newest public stable release from publication until the next
+Gupta supports its newest public stable release from publication until the next
 stable release is published. That next release ends support for every earlier
-version; Blanc does not maintain parallel or long-term-support branches. The
+version; Gupta does not maintain parallel or long-term-support branches. The
 current version is listed on the
 [downloads page](https://blanc.day/download) and in
 [GitHub Releases](https://github.com/bnfy/blanc/releases/latest).
 
-Support covers installation, updates, documented Blanc features, and
-Blanc-operated website and sync services on the operating systems named by the
+Support covers installation, updates, documented Gupta features, and
+Gupta-operated website and sync services on the operating systems named by the
 current release. It does not cover modified builds, obsolete versions,
 third-party websites or services, or operating systems outside the current
 release's published requirements. General support is best effort through

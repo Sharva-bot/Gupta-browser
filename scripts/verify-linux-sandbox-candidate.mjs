@@ -4,7 +4,7 @@ import path from 'node:path';
 import http from 'node:http';
 import { spawn, spawnSync } from 'node:child_process';
 import assert from 'node:assert/strict';
-import { parseBlancProcess } from './linux-sandbox-evidence.js';
+import { parseGuptaProcess } from './linux-sandbox-evidence.js';
 if (process.platform !== 'linux' || process.env.GITHUB_ACTIONS !== 'true') throw new Error('disposable Linux CI only');
 const image = path.resolve(process.argv[2]);
 const extracted = path.resolve(process.argv[3]);
@@ -20,7 +20,7 @@ const nested = path.join(evidence, 'nested-launcher.sh');
 fs.writeFileSync(nested, `#!/bin/sh\nexec ${quote(image)} "$@"\n`, { mode: 0o700 });
 function processes() {
   return spawnSync('ps', ['-eo', 'pid=,ppid=,args='], { encoding: 'utf8' }).stdout.split('\n').flatMap((line) => {
-    const record = parseBlancProcess(line);
+    const record = parseGuptaProcess(line);
     return record ? [record] : [];
   });
 }
@@ -37,7 +37,7 @@ function inspect(proc) {
 async function observe(method, expected, flag = null) {
   const label = `${method}-${expected}-${flag ?? 'default'}`.replaceAll(/[^a-zA-Z0-9_-]/g, '_');
   const profile = path.join(evidence, label);
-  if (process.env.BLANC_UBLOCK_SANDBOX_CANDIDATE === '1') {
+  if (process.env.GUPTA_UBLOCK_SANDBOX_CANDIDATE === '1') {
     fs.mkdirSync(profile, { recursive: true });
     fs.writeFileSync(path.join(profile, 'settings.json'), JSON.stringify({
       onboardingVersion: 1, adblockProvider: 'ublock-origin', adblockEnabled: true,
@@ -52,11 +52,11 @@ async function observe(method, expected, flag = null) {
   if (method === 'menu') {
     const data = path.join(evidence, 'xdg');
     fs.mkdirSync(path.join(data, 'applications'), { recursive: true });
-    const entry = fs.readFileSync(path.join(path.dirname(extracted), 'blanc.desktop'), 'utf8');
+    const entry = fs.readFileSync(path.join(path.dirname(extracted), 'gupta.desktop'), 'utf8');
     const exec = [image, ...flags].map((arg) => `"${arg.replaceAll('\\', '\\\\').replaceAll('"', '\\"')}"`).join(' ');
-    fs.writeFileSync(path.join(data, 'applications', 'blanc-audit.desktop'), entry.replace(/^Exec=.*$/m, `Exec=${exec}`));
+    fs.writeFileSync(path.join(data, 'applications', 'gupta-audit.desktop'), entry.replace(/^Exec=.*$/m, `Exec=${exec}`));
     env.XDG_DATA_HOME = data;
-    executable = 'gtk-launch'; args = ['blanc-audit'];
+    executable = 'gtk-launch'; args = ['gupta-audit'];
   }
   const before = requests;
   const output = [];
@@ -73,7 +73,7 @@ async function observe(method, expected, flag = null) {
     const browser = records.find((p) => p.type === 'browser');
     const renderers = records.filter((p) => p.type === 'renderer');
     const sandboxed = renderers.filter((p) => p.seccomp === '2' && p.noNewPrivs === '1' && ['user', 'pid'].every((kind) => p.namespaces[kind] && browser?.namespaces[kind] && p.namespaces[kind] !== browser.namespaces[kind]));
-    const result = { label, expected, selectedProvider: process.env.BLANC_UBLOCK_SANDBOX_CANDIDATE === '1' ? 'ublock-origin' : 'blanc', browsingRequests: requests - before, records, renderers: renderers.length, sandboxed: sandboxed.length, launcherOutput: output.join('').slice(-5000) };
+    const result = { label, expected, selectedProvider: process.env.GUPTA_UBLOCK_SANDBOX_CANDIDATE === '1' ? 'ublock-origin' : 'gupta', browsingRequests: requests - before, records, renderers: renderers.length, sandboxed: sandboxed.length, launcherOutput: output.join('').slice(-5000) };
     fs.writeFileSync(path.join(evidence, `${label}.json`), JSON.stringify(result, null, 2));
     console.log(JSON.stringify({ ...result, records: undefined, launcherOutput: undefined }));
     if (expected === 'allowed') { assert.ok(requests > before, 'selected provider permits fixture navigation'); assert.ok(renderers.length >= 2); assert.equal(sandboxed.length, renderers.length); }

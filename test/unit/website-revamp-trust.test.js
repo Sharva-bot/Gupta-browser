@@ -31,12 +31,12 @@ test("the October 2 transparency answers survive consolidation verbatim", () => 
       /const QUESTIONS = (\[[\s\S]*?\]);/,
     )[1],
   );
-  // The only reviewed wording changes since, applied in order: the Blanc
-  // Spaces rename, then free Blanc Spaces. Each must still find its exact
+  // The only reviewed wording changes since, applied in order: the Gupta
+  // Spaces rename, then free Gupta Spaces. Each must still find its exact
   // prior text, so no stale exception lingers.
   const supportAnswers = [
-    "docs/website-blanc-spaces-rename-2026-10-11.json",
-    "docs/website-blanc-spaces-free-2026-10-14.json",
+    "docs/website-gupta-spaces-rename-2026-10-11.json",
+    "docs/website-gupta-spaces-free-2026-10-14.json",
   ].flatMap((file) => JSON.parse(read(file)).supportAnswers);
   for (const { id, before, after } of supportAnswers) {
     const entry = original.find((candidate) => candidate.id === id);
@@ -101,7 +101,7 @@ test("home keeps product limits and links to detailed ownership, licensing and a
     "only after you save",
     "optional Google Analytics mirror",
     "Built by Bananify, an independent software studio.",
-    "MIT for Blanc’s own code",
+    "MIT for Gupta’s own code",
     "Patron unlocks nothing.",
     "Off by default. Needs the 1Password app and account on macOS.",
   ])
@@ -136,7 +136,7 @@ test("a reproducible missed-ad reporting path remains available", () => {
   const guide = read("site/src/components/guides/ad-blocking.astro");
   for (const phrase of [
     "template=ad_blocking.yml",
-    "page URL, Blanc version, operating system, blocker settings",
+    "page URL, Gupta version, operating system, blocker settings",
     "reproduction and verification evidence",
     "support@blanc.day",
   ])

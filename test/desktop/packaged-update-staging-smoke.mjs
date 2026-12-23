@@ -14,11 +14,11 @@ if (process.platform !== 'darwin') {
   throw new Error('the initial N-1 staging update smoke targets signed Squirrel.Mac packages');
 }
 
-const sourceApp = process.env.BLANC_N_MINUS_ONE_APP;
-const feedDir = process.env.BLANC_STAGING_UPDATE_FEED;
+const sourceApp = process.env.GUPTA_N_MINUS_ONE_APP;
+const feedDir = process.env.GUPTA_STAGING_UPDATE_FEED;
 for (const [name, value] of [
-  ['BLANC_N_MINUS_ONE_APP', sourceApp],
-  ['BLANC_STAGING_UPDATE_FEED', feedDir],
+  ['GUPTA_N_MINUS_ONE_APP', sourceApp],
+  ['GUPTA_STAGING_UPDATE_FEED', feedDir],
 ]) {
   if (!value) throw new Error(`${name} is required`);
 }
@@ -31,12 +31,12 @@ if (!fs.statSync(feedDir, { throwIfNoEntry: false })?.isDirectory()) {
 
 const metadataPath = path.join(feedDir, 'staging-mac.yml');
 const metadata = inspectUpdateMetadata(fs.readFileSync(metadataPath, 'utf8'));
-const expectedVersion = process.env.BLANC_EXPECTED_UPDATE_VERSION || metadata.version;
+const expectedVersion = process.env.GUPTA_EXPECTED_UPDATE_VERSION || metadata.version;
 assert.equal(metadata.version, expectedVersion, 'staging metadata version mismatch');
 
-const tempDir = fs.mkdtempSync(path.join(os.tmpdir(), 'blanc-n-minus-one-update-'));
+const tempDir = fs.mkdtempSync(path.join(os.tmpdir(), 'gupta-n-minus-one-update-'));
 const appPath = path.join(tempDir, 'Gupta.app');
-const executablePath = path.join(appPath, 'Contents', 'MacOS', 'Blanc');
+const executablePath = path.join(appPath, 'Contents', 'MacOS', 'Gupta');
 const userDataDir = path.join(tempDir, 'profile');
 const statusFile = path.join(tempDir, 'updater-status.json');
 let packagedApp = null;
@@ -61,7 +61,7 @@ const runningVersion = async (app) => {
   const page = app.pages().find((candidate) => candidate.url().startsWith('gupta://newtab'));
   if (!page) return null;
   try {
-    return await page.evaluate(() => window.bowserPages?.appVersion?.() ?? null);
+    return await page.evaluate(() => window.guptaPages?.appVersion?.() ?? null);
   } catch (error) {
     if (isTargetClosedError(error)) return null;
     throw error;
@@ -162,12 +162,12 @@ try {
     args: [`--user-data-dir=${userDataDir}`],
     env: {
       ...process.env,
-      BLANC_TEST: '0',
-      BLANC_UPDATE_CHANNEL: 'staging',
-      BLANC_UPDATE_STAGING_URL: feedUrl,
-      BLANC_UPDATE_STAGING_ALLOW_HTTP: '1',
-      BLANC_UPDATE_STAGING_AUTO_INSTALL: '1',
-      BLANC_UPDATE_STAGING_STATUS_FILE: statusFile,
+      GUPTA_TEST: '0',
+      GUPTA_UPDATE_CHANNEL: 'staging',
+      GUPTA_UPDATE_STAGING_URL: feedUrl,
+      GUPTA_UPDATE_STAGING_ALLOW_HTTP: '1',
+      GUPTA_UPDATE_STAGING_AUTO_INSTALL: '1',
+      GUPTA_UPDATE_STAGING_STATUS_FILE: statusFile,
     },
   });
   const processExit = new Promise((resolve) => packagedApp.process.once(
@@ -207,7 +207,7 @@ try {
   packagedApp = await launchPackagedOverCdp({
     executablePath,
     args: [`--user-data-dir=${userDataDir}`],
-    env: { ...process.env, BLANC_TEST: '0', BLANC_UPDATE_CHANNEL: 'smoke-complete' },
+    env: { ...process.env, GUPTA_TEST: '0', GUPTA_UPDATE_CHANNEL: 'smoke-complete' },
   });
   const relaunchExit = new Promise((_, reject) => packagedApp.process.once(
     'exit',

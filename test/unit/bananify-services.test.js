@@ -55,7 +55,7 @@ test('blanc.day and its subdomains are Bananify services, and so is the former d
   for (const url of [
     'https://blanc.day/',
     'https://www.blanc.day/mail',
-    'https://downloads.blanc.day/mail/BlancMail-1.0.0.zip',
+    'https://downloads.blanc.day/mail/GuptaMail-1.0.0.zip',
     'https://blancbrowser.com/',
     'https://tabs.blancbrowser.com/v1/handoffs/x',
   ]) assert.equal(isBananifyServiceUrl(url), true, url);
@@ -134,7 +134,7 @@ test('a renamed build refuses a tab handoff before contacting the relay', async 
   const { context, fetched } = claimHarness({ origin: TAB_IMPORT_RELAY_ORIGIN, appName: 'Foo Browser' });
   await assert.rejects(context.claimTabHandoff(handoff), { message: 'service-unavailable' });
   assert.deepEqual(fetched, []);
-  assert.match(context.tabHandoffErrorMessage('service-unavailable'), /official Blanc builds/);
+  assert.match(context.tabHandoffErrorMessage('service-unavailable'), /official Gupta builds/);
 });
 
 test('an official build still claims tab handoffs from the relay', async () => {

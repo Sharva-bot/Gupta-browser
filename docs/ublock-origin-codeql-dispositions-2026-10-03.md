@@ -30,7 +30,7 @@ Source/licensing clearance and installed-platform acceptance remain independent
 release requirements.
 
 The fresh merge-ref scan at `ae991e43` had exactly the baseline alert numbers,
-rules and locations, with no new Blanc alert. The baseline binds each original
+rules and locations, with no new Gupta alert. The baseline binds each original
 file to its digest. Host adaptations are separately generated and byte-checked;
 CodeQL still sees the original upstream source at these locations.
 

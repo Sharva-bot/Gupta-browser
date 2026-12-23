@@ -4,6 +4,15 @@ if (!enforceLinuxSandbox({ app, dialog, shell, clipboard })) return;
 const path = require('path');
 const fs = require('fs');
 const crypto = require('crypto');
+// Gupta rename compat: legacy BLANC_* env vars (old shortcuts, CI caches,
+// acceptance wrappers) map onto their GUPTA_* names when the new name is
+// unset. Runs before any other module reads process.env.
+for (const key of Object.keys(process.env)) {
+  if (key.startsWith('BLANC_')) {
+    const guptaKey = `GUPTA_${key.slice('BLANC_'.length)}`;
+    if (process.env[guptaKey] === undefined) process.env[guptaKey] = process.env[key];
+  }
+}
 const { installMacOSQuitVisibilityGate } = require('./macos-quit');
 const {
   restoredWindowAdjustment,
@@ -19,11 +28,11 @@ const {
 // waits behind an invisible main-process failure. Test runs record the exact
 // stack in their throwaway profile instead; the parent harness turns any entry
 // into a failed scenario. Production keeps Electron's ordinary crash handling.
-if (process.env.BLANC_TEST === '1' && process.env.BLANC_TEST_UNCAUGHT_LOG) {
+if (process.env.GUPTA_TEST === '1' && process.env.GUPTA_TEST_UNCAUGHT_LOG) {
   process.on('uncaughtException', (error, origin) => {
     try {
       fs.appendFileSync(
-        process.env.BLANC_TEST_UNCAUGHT_LOG,
+        process.env.GUPTA_TEST_UNCAUGHT_LOG,
         `${origin || 'uncaughtException'}\n${error?.stack || error}\n\n`,
         { encoding: 'utf8', mode: 0o600 }
       );
@@ -359,7 +368,7 @@ const { scratchSwitchGuardResult, MAX_WORKSPACES } = require('./workspaces-model
 // utility process (macOS's Plugin helper) starts only after an explicit Fill
 // command reaches the controller below.
 const ONE_PASSWORD_AVAILABLE = isOnePasswordAvailable();
-// Windows on Arm runs x64 Blanc translated, where 1Password's Arm64 SDK
+// Windows on Arm runs x64 Gupta translated, where 1Password's Arm64 SDK
 // library can't load: fill, Verify and Settings say so instead of trying.
 const ONE_PASSWORD_DEVICE_SUPPORTED = isOnePasswordDeviceSupported({
   runningUnderARM64Translation: app.runningUnderARM64Translation,
@@ -380,8 +389,8 @@ const certificateExceptions = createCertificateExceptions({
   onEvict: (browsingSession) => { browsingSession.closeAllConnections?.()?.catch?.(() => {}); },
 });
 // Exact, unpackaged-only gate for the Electron acceptance harness. A stray
-// BLANC_TEST=0/false in a real launch must not weaken normal chrome behavior.
-const acceptanceTestMode = !app.isPackaged && process.env.BLANC_TEST === '1';
+// GUPTA_TEST=0/false in a real launch must not weaken normal chrome behavior.
+const acceptanceTestMode = !app.isPackaged && process.env.GUPTA_TEST === '1';
 // Interface language: resolved once at whenReady (first statement) and frozen
 // for this process; a change applies on relaunch through changeUiLanguage().
 // Resolution only returns registry codes, so the dynamic paths are bounded.
@@ -396,7 +405,7 @@ const mainI18n = createMainI18n({
   loadStrings: (code) => require(`../renderer/pages/strings.${code}.js`),
   loadStringsSource: (code) => fs.readFileSync(path.join(__dirname, `../renderer/pages/strings.${code}.js`), 'utf8'),
 });
-const ublockTestMode = acceptanceTestMode && process.env.BLANC_UBLOCK_TEST === '1';
+const ublockTestMode = acceptanceTestMode && process.env.GUPTA_UBLOCK_TEST === '1';
 if (acceptanceTestMode) require('../../scripts/preflight-electron-runtime').verifyElectronRuntime({
   root: app.getAppPath(), runningVersion: process.versions.electron,
 });
@@ -850,9 +859,9 @@ function ownedTabImportSession(sessionId) {
 function tabImportRelayOrigin() {
   // Acceptance may point at a throwaway loopback relay. Packaged builds are
   // permanently pinned to the production origin regardless of environment.
-  if (acceptanceTestMode && process.env.BLANC_TEST_TAB_IMPORT_RELAY) {
+  if (acceptanceTestMode && process.env.GUPTA_TEST_TAB_IMPORT_RELAY) {
     try {
-      const candidate = new URL(process.env.BLANC_TEST_TAB_IMPORT_RELAY);
+      const candidate = new URL(process.env.GUPTA_TEST_TAB_IMPORT_RELAY);
       if (candidate.protocol === 'http:' && ['127.0.0.1', 'localhost', '[::1]'].includes(candidate.hostname)) {
         return candidate.origin;
       }
@@ -1364,8 +1373,8 @@ function runtimeForPageWebContents(wc) {
 // It is deliberately inert in ordinary launches and keeps the acceptance
 // harness's unpackaged-only semantics unchanged.
 const requestedPackagedAdblockFailureTestMode =
-  app.isPackaged && process.env.BLANC_TEST === '1'
-    ? process.env.BLANC_TEST_ADBLOCK_FAILURE
+  app.isPackaged && process.env.GUPTA_TEST === '1'
+    ? process.env.GUPTA_TEST_ADBLOCK_FAILURE
     : null;
 const packagedAdblockFailureTestMode =
   requestedPackagedAdblockFailureTestMode === 'once' ||
@@ -1389,7 +1398,7 @@ if (!app.isPackaged) {
 }
 
 // One-time migration for existing installs: userData's location is
-// derived from productName, so the Bowser -> Blanc rename would otherwise
+// derived from productName, so the Bowser -> Gupta rename would otherwise
 // start every existing user on an empty profile. Copy the old directory
 // forward exactly once, before anything (JsonStores, adblock cache,
 // single-instance lock) touches the new one.
@@ -1401,7 +1410,7 @@ if (app.isPackaged) {
   }
 }
 
-// Snapshot whether this is a genuinely new Blanc profile before Chromium's
+// Snapshot whether this is a genuinely new Gupta profile before Chromium's
 // ready phase creates its own directories. settings.json is not sufficient:
 // old versions did not write it until a setting changed, while session.json
 // and the other product stores still prove the app has run before.
@@ -1422,18 +1431,18 @@ settings.setExistingProfileHint(
 
 const tabImportProtocolRegistration = registerWindowsTabImportProtocol(app);
 if (tabImportProtocolRegistration.attempted && !tabImportProtocolRegistration.registered) {
-  console.warn('[tab-handoff] could not register blanc-import as a Windows protocol client');
+  console.warn('[tab-handoff] could not register gupta-import as a Windows protocol client');
 }
 
 // One production instance per profile: a second launch defers to the first.
 // The unpackaged acceptance harness already has a unique userData directory;
-// do not let a running installed Blanc make isolated test launches impossible.
-// acceptanceTestMode is airtight (`!app.isPackaged && BLANC_TEST === '1'`).
+// do not let a running installed Gupta make isolated test launches impossible.
+// acceptanceTestMode is airtight (`!app.isPackaged && GUPTA_TEST === '1'`).
 const ownsInstanceLock = acceptanceTestMode || app.requestSingleInstanceLock();
 if (!ownsInstanceLock) {
   app.quit();
 } else {
-  // Blanc holds the user-data lock now, so no other instance owns orphan temps.
+  // Gupta holds the user-data lock now, so no other instance owns orphan temps.
   if (!acceptanceTestMode) enableTempSweep();
   diagnostics.start();
   app.on('second-instance', (_e, commandLine) => {
@@ -1728,7 +1737,7 @@ const chromeReducedVersion = chromeMajor ? `${chromeMajor}.0.0.0` : null;
 
 function chromeLikeUserAgent(ua) {
   let next = ua
-    .replace(/\sblanc\/[\d.]+/i, '')
+    .replace(/\sgupta\/[\d.]+/i, '')
     .replace(/\sElectron\/[\d.]+/, '');
   if (chromeReducedVersion) {
     next = next.replace(/Chrome\/[\d.]+/, `Chrome/${chromeReducedVersion}`);
@@ -1936,11 +1945,11 @@ function applyAppIcon({ force = false } = {}) {
   // getSettings() already falls back a stale retired icon id (hand-edited or
   // copied settings.json) to the default — nothing further to validate here.
   const { appIcon } = settings.getSettings();
-  const developmentPreviewPath = !app.isPackaged && process.env.BLANC_DEV_DOCK_ICON_PREVIEW
-    ? path.resolve(process.env.BLANC_DEV_DOCK_ICON_PREVIEW)
+  const developmentPreviewPath = !app.isPackaged && process.env.GUPTA_DEV_DOCK_ICON_PREVIEW
+    ? path.resolve(process.env.GUPTA_DEV_DOCK_ICON_PREVIEW)
     : null;
-  const developmentDarkPreviewPath = !app.isPackaged && process.env.BLANC_DEV_DOCK_ICON_DARK_PREVIEW
-    ? path.resolve(process.env.BLANC_DEV_DOCK_ICON_DARK_PREVIEW)
+  const developmentDarkPreviewPath = !app.isPackaged && process.env.GUPTA_DEV_DOCK_ICON_DARK_PREVIEW
+    ? path.resolve(process.env.GUPTA_DEV_DOCK_ICON_DARK_PREVIEW)
     : null;
   applyDockIcon ??= createDockIconApplier({ app, nativeImage });
   applyDockIcon({
@@ -2102,7 +2111,7 @@ let sleepTeardownInProgress = false;
 /**
  * Release only the renderer process while retaining its WebContents. Chromium
  * keeps sessionStorage and navigation state in the browser process, so waking
- * this same contents is a reload without copying site data into Blanc.
+ * this same contents is a reload without copying site data into Gupta.
  */
 async function discardRendererKeepingStorage(tab, wc, owner, { broadcast, navEpoch }) {
   const rendererIsExclusive = () => {
@@ -2248,7 +2257,7 @@ async function quietTab(id, { broadcast = true } = {}) {
 
   sleepTeardownInProgress = true;
   const wcId = wc.id;
-  // Remove Blanc's stale-document listeners, but preserve Electron's own.
+  // Remove Gupta's stale-document listeners, but preserve Electron's own.
   // Electron can deliver queued visibility work after close() destroys the
   // native object; blanket listener removal turns that into the uncaught
   // BrowserWindow.visibilityChanged "Object has been destroyed" exception.
@@ -2345,7 +2354,7 @@ function downgradeHeldEntry(entry) {
   entry.heldAt = null;
   const wc = view?.webContents;
   if (wc && !wc.isDestroyed()) {
-    // The held firewall is Blanc-owned and recorded exactly. Preserve every
+    // The held firewall is Gupta-owned and recorded exactly. Preserve every
     // Electron-owned listener through close() so queued visibility teardown
     // cannot call BrowserWindow.visibilityChanged on a destroyed object.
     removeHeldFirewall(entry, wc);
@@ -4789,7 +4798,7 @@ function serializeTabs() {
         blockedCount: rest.blockedCount,
         excepted,
         adblockEnabled,
-        provider: !tab.private && blockingProviders?.active === 'ublock-origin' ? 'ublock-origin' : 'blanc',
+        provider: !tab.private && blockingProviders?.active === 'ublock-origin' ? 'ublock-origin' : 'gupta',
         readiness: !tab.private ? blockingProviders?.status(tab.profileId).phase : 'ready',
         t: mainI18n.t,
       });
@@ -4863,7 +4872,7 @@ let isQuitting = false;
 // Set once the last Windows/Linux window's close has saved the session with
 // that window's tabs. Its pages are torn down before window-all-closed starts
 // the quit, and a session write in between would save the window without the
-// pages it lost. A new main window clears it: Blanc did not quit after all.
+// pages it lost. A new main window clears it: Gupta did not quit after all.
 let sessionHeldForQuit = false;
 let sessionPersistenceSuspended = false;
 const restartApp = createAppRestarter({ app, webContents, onCancelled: () => {
@@ -5204,12 +5213,8 @@ function currentTabsPayload() {
     // Every layout is reachable now, so the chrome never hides its layout
     // affordances. The field stays for the chrome payload contract.
     tabLayoutsEnabled: true,
-    chromeAppearance: settings.getSettings().chromeAppearance,
     chromeCustomization: {
-      glassStrength: settings.getSettings().glassStrength,
       chromeRadius: settings.getSettings().chromeRadius,
-      chromeOpacity: settings.getSettings().chromeOpacity,
-      chromeGlow: settings.getSettings().chromeGlow,
       chromeDensity: settings.getSettings().chromeDensity,
     },
     cursorStyle: settings.getSettings().cursorStyle,
@@ -6414,11 +6419,11 @@ const workspaceController = createWorkspaceController({
   },
 });
 
-// F45 Arc Spaces import: one Blanc space per selected Arc Space, in a single
+// F45 Arc Spaces import: one Gupta space per selected Arc Space, in a single
 // durable write. Runs in the Bring Your Tabs sheet's window runtime, so the
 // active profile is the sheet's profile.
 
-// Acceptance runs (unpackaged, BLANC_TEST=1) point Arc discovery at the
+// Acceptance runs (unpackaged, GUPTA_TEST=1) point Arc discovery at the
 // synthetic browser home with a chosen platform layout, stand in for the
 // native file dialog, and count reads. Production uses the real OS home and
 // platform, the real dialog, and never consults these.
@@ -6426,7 +6431,7 @@ let arcTestPlatform = 'darwin';
 let arcTestChosenFile = null;
 let arcSidebarReadCount = 0;
 function arcDiscoveryOptions() {
-  const home = acceptanceTestMode ? process.env.BLANC_TEST_BROWSER_HOME : undefined;
+  const home = acceptanceTestMode ? process.env.GUPTA_TEST_BROWSER_HOME : undefined;
   return home ? { platform: arcTestPlatform, homeDir: home, env: { LOCALAPPDATA: home } } : {};
 }
 
@@ -8349,7 +8354,7 @@ function noteSpaceCreated() {
 
 // Dev-only comparison of how strongly a space tints the chrome (spec §11).
 // Packaged builds always draw the mark alone.
-const spaceTint = !app.isPackaged && ['island', 'frame'].includes(process.env.BLANC_SPACE_TINT) ? process.env.BLANC_SPACE_TINT : 'mark';
+const spaceTint = !app.isPackaged && ['island', 'frame'].includes(process.env.GUPTA_SPACE_TINT) ? process.env.GUPTA_SPACE_TINT : 'mark';
 
 // Workspace IPC contains presentation metadata only. Ownership is derived
 // within the requesting profile; page snapshots, URLs and views stay in main.
@@ -8679,12 +8684,8 @@ function registerIpcHandlers() {
     closed: projectEntries(rt().closedEntries ?? []),
     tabLayout,
     tabLayoutsEnabled: true,
-    chromeAppearance: settings.getSettings().chromeAppearance,
     chromeCustomization: {
-      glassStrength: settings.getSettings().glassStrength,
       chromeRadius: settings.getSettings().chromeRadius,
-      chromeOpacity: settings.getSettings().chromeOpacity,
-      chromeGlow: settings.getSettings().chromeGlow,
       chromeDensity: settings.getSettings().chromeDensity,
     },
     cursorStyle: settings.getSettings().cursorStyle,
@@ -8859,7 +8860,7 @@ function registerIpcHandlers() {
     const tab = tabs.get(rt().activeTabId);
     const status = blockingProviders?.status(rt().profileId);
     if (isQuitting || typeof restart !== 'boolean' || rt().overlayMode !== 'shield' || !tab || tab.private || !status) return false;
-    if (provider !== 'blanc' && provider !== 'ublock-origin') return false;
+    if (provider !== 'gupta' && provider !== 'ublock-origin') return false;
     if (provider === 'ublock-origin' && !status.supported) return false;
     const previous = settings.getSettings().adblockProvider;
     settings.setSettings({ adblockProvider: provider });
@@ -9849,7 +9850,7 @@ function createMainWindowForRuntime(runtime, { ensureStartTab = false } = {}) {
     activateTab: (id) => setActiveTab(id, { dismissUtilitySheet: false }),
     flushExternalUrls,
     // Read at close time, like the rest of this hook. A window that is
-    // already committed to closing does not keep Blanc open.
+    // already committed to closing does not keep Gupta open.
     sessionCloseEffect: () => windowCloseSessionEffect({
       platform: process.platform,
       isPrimaryWindow: runtime === primaryRuntime,
@@ -9859,12 +9860,12 @@ function createMainWindowForRuntime(runtime, { ensureStartTab = false } = {}) {
     // A normal close destroys its pages. Commit the final named capture and
     // the session before Electron can tear those views down: a window that is
     // not the last leaves the session, while the last Windows/Linux window,
-    // whose close quits Blanc, is saved with its tabs and then held for the
+    // whose close quits Gupta, is saved with its tabs and then held for the
     // quit. Primary macOS close retains its runtime for Dock reopen; forced
     // closes mark runtime.closing before reaching this hook.
     // A future session file is intentionally read-only and cannot be made
     // writable by retrying. Preserve that file, but do not trap every scratch
-    // window from a newer Blanc version on screen.
+    // window from a newer Gupta version on screen.
     beforeWindowClose: (effect) => {
       if (sessionReadOnly || effect === 'dock') return { ok: true };
       if (effect === 'quit') {
@@ -9931,7 +9932,7 @@ function createMainWindowForRuntime(runtime, { ensureStartTab = false } = {}) {
       // With no window and no tabs it is no longer saved (savesSessionEntry).
       if (runtime === primaryRuntime) windowRuntimes.detachWindow(runtime);
       else windowRuntimes.discardRuntime(runtime);
-      // This window was intentionally removed from Blanc's saved session.
+      // This window was intentionally removed from Gupta's saved session.
       // Do not accumulate native placement entries for one-off windows; a
       // normal app quit takes the other branch and retains every live window.
       BrowserWindow.clearPersistedState(windowStateName(runtime.id));
@@ -9940,7 +9941,7 @@ function createMainWindowForRuntime(runtime, { ensureStartTab = false } = {}) {
       // The primary window's workspaceId deliberately survives detachWindow,
       // same as its tabs/groups below: dock-reopen recreates the window over
       // the SAME workspace, not a scratch one. See window-runtime-registry.js.
-      // The last Windows/Linux window also lands here: its close quits Blanc,
+      // The last Windows/Linux window also lands here: its close quits Gupta,
       // and like Quit it keeps its saved tabs and native placement.
       for (const entry of runtime.closedEntries ?? []) {
         if (entry.view) downgradeHeldEntry(entry);
@@ -9964,7 +9965,7 @@ function createMainWindowForRuntime(runtime, { ensureStartTab = false } = {}) {
     if (liveRuntimeWindows === 0) iconRaster.dispose();
     // The display-capture helper IS a hidden BrowserWindow, and Electron
     // withholds `window-all-closed` while any BrowserWindow exists. Left
-    // alone it kept Blanc alive in Task Manager after the last visible
+    // alone it kept Gupta alive in Task Manager after the last visible
     // window closed, and a relaunch deferred to that stuck instance (#368).
     // macOS keeps it: dock reopen reuses the broker's helper.
     if (releaseHiddenWindowsOnLastClose({ platform: process.platform, liveRuntimeWindows })
@@ -10672,8 +10673,8 @@ let displayCaptureHelperWindow = null; // hidden BrowserWindow; released on the 
 
 app.whenReady().then(bindWindowRuntime(primaryRuntime, async () => {
   // A launch that lost the single-instance lock has already handed its URLs
-  // to the running Blanc and is quitting. app.quit() doesn't stop this
-  // handler, and it must not start Blanc on that instance's profile (#724).
+  // to the running Gupta and is quitting. app.quit() doesn't stop this
+  // handler, and it must not start Gupta on that instance's profile (#724).
   if (!ownsInstanceLock) return;
   mainI18n.init();
   mcpService = createMcpService({
@@ -10719,7 +10720,7 @@ app.whenReady().then(bindWindowRuntime(primaryRuntime, async () => {
   });
   mcpService.apply(settings.getSettings());
   // Reminders restore their due-time timer from reminders.json; anything that
-  // came due while Blanc was closed is surfaced once at startup.
+  // came due while Gupta was closed is surfaced once at startup.
   reminders.init({ i18n: mainI18n });
   todos.init({ i18n: mainI18n });
   alarms.init({ i18n: mainI18n });
@@ -10730,6 +10731,23 @@ app.whenReady().then(bindWindowRuntime(primaryRuntime, async () => {
   profileSessionRegistry = createProfileSessionRegistry({
     defaultSession: session.defaultSession,
     fromPartition: (partition) => session.fromPartition(partition),
+    migrateLegacyPartition: (profileId) => {
+      // Rename a pre-rename partition directory before Electron creates the
+      // new one. Chromium's on-disk spelling of the partition name varies
+      // by platform, so try the known variants; never merge or delete —
+      // if the target already exists under any spelling, leave both alone.
+      const partitionsDir = path.join(app.getPath('userData'), 'Partitions');
+      const spellings = (name) => [...new Set([name, name.replace(':', '_'), name.replace(':', '%3A')])];
+      const legacyDirs = spellings(`persist:blanc-profile-${profileId}`)
+        .map((name) => path.join(partitionsDir, name))
+        .filter((dir) => fs.existsSync(dir));
+      if (!legacyDirs.length) return false;
+      const targetDirs = spellings(`persist:gupta-profile-${profileId}`)
+        .map((name) => path.join(partitionsDir, name));
+      if (targetDirs.some((dir) => fs.existsSync(dir))) return false;
+      fs.renameSync(legacyDirs[0], targetDirs[0]);
+      return true;
+    },
   });
   configureProfileSessions(profileSessionRegistry);
   const personalSessions = profileSessionRegistry.forProfile(DEFAULT_PROFILE_ID);
@@ -10740,7 +10758,7 @@ app.whenReady().then(bindWindowRuntime(primaryRuntime, async () => {
     settings,
     hooks: {
       startupStatus: () => adblockStartupState,
-      // Blanc's text in uBO's popup and Dashboard follows the interface language.
+      // Gupta's text in uBO's popup and Dashboard follows the interface language.
       interfaceLanguage: () => mainI18n.state(),
       closePopup: (profileId) => {
         for (const [runtimeId, popup] of ublockPopups) if (popup.runtime.profileId === profileId) closeUblockPopup(runtimeId);
@@ -10882,9 +10900,9 @@ app.whenReady().then(bindWindowRuntime(primaryRuntime, async () => {
     console.warn('[extensions] restore failed:', error?.message || error);
   });
   installUploadObserver(profileSessionRegistry.normal(DEFAULT_PROFILE_ID), DEFAULT_PROFILE_ID);
-  const developmentBrandMarkPath = developmentPreviewPath('BLANC_DEV_BRAND_MARK_PREVIEW');
-  const developmentDockIconPath = developmentPreviewPath('BLANC_DEV_DOCK_ICON_PREVIEW');
-  const developmentDarkDockIconPath = developmentPreviewPath('BLANC_DEV_DOCK_ICON_DARK_PREVIEW');
+  const developmentBrandMarkPath = developmentPreviewPath('GUPTA_DEV_BRAND_MARK_PREVIEW');
+  const developmentDockIconPath = developmentPreviewPath('GUPTA_DEV_DOCK_ICON_PREVIEW');
+  const developmentDarkDockIconPath = developmentPreviewPath('GUPTA_DEV_DOCK_ICON_DARK_PREVIEW');
   setupChromeProtocol({
     session: chromeSes,
     net,
@@ -11053,7 +11071,7 @@ app.whenReady().then(bindWindowRuntime(primaryRuntime, async () => {
   lastNativeThemeAppearance = resolvedThemeAppearance();
   applyAppIcon();
   // Unpackaged Electron can restore Electron.app's bundle icon when the first
-  // native window is realized. Reapply Blanc's selected flat icon afterward
+  // native window is realized. Reapply Gupta's selected flat icon afterward
   // so the development Dock tile matches Settings from the first launch.
   if (process.platform === 'darwin' && !app.isPackaged) {
     app.once('browser-window-created', () => applyAppIcon({ force: true }));
@@ -11767,8 +11785,8 @@ app.whenReady().then(bindWindowRuntime(primaryRuntime, async () => {
 
   // The acceptance harness launches offline: skip the network ad-engine build
   // and install the test-only main-process surface instead. Gate is airtight — only an
-  // UNPACKAGED dev run with BLANC_TEST exactly "1"; never a packaged build, and
-  // BLANC_TEST=0/false stays off.
+  // UNPACKAGED dev run with GUPTA_TEST exactly "1"; never a packaged build, and
+  // GUPTA_TEST=0/false stays off.
   if (acceptanceTestMode) {
     require('./test-hook').install({
       i18nState: () => mainI18n.state(),
@@ -11784,7 +11802,7 @@ app.whenReady().then(bindWindowRuntime(primaryRuntime, async () => {
       blockingStallAfterNextDecision: (ms, options) => blockingProviders.forTab({ private: false, profileId: rt().profileId })?.stallAfterNextDecisionForTest?.(ms, options),
       blockingDecisionDeadline: () => blockingProviders.forTab({ private: false, profileId: rt().profileId })?.decisionDeadlineMs?.() ?? null,
       blockingPopup: openUblockPopup,
-      // Playwright calls globalThis.__blanc.* from OUTSIDE any ALS context
+      // Playwright calls globalThis.__gupta.* from OUTSIDE any ALS context
       // (electronApp.evaluate() reaches straight into the main process) —
       // test-hook.js wraps every installed method with this at install time.
       bindRoot: (fn) => bindWindowRuntime(primaryRuntime, fn),
@@ -12228,7 +12246,7 @@ app.whenReady().then(bindWindowRuntime(primaryRuntime, async () => {
     // Profile sync: sync-on-launch if configured, then follow local changes.
     // Failures are swallowed and surfaced only in Settings (never startup).
     sync.init();
-    // Freshness pull when Blanc regains focus (tab-sync spec §6; throttled inside).
+    // Freshness pull when Gupta regains focus (tab-sync spec §6; throttled inside).
     app.on('browser-window-focus', () => sync.refreshSession());
     // Best-effort final push — fire-and-forget, never blocks quit (spec §6).
     app.on('before-quit', bindWindowRuntime(primaryRuntime, () => { sync.syncNow().catch(() => {}); }));
@@ -12240,7 +12258,7 @@ app.whenReady().then(bindWindowRuntime(primaryRuntime, async () => {
 
   // Website sign-in belongs to the website. Never turn an HTTP basic/digest
   // challenge (including navigation, page resource, or proxy challenges) into
-  // a separate Blanc credentials dialog.
+  // a separate Gupta credentials dialog.
   app.on('login', (event, _requestingWc, _details, _authInfo, callback) => {
     event.preventDefault();
     callback();

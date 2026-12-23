@@ -7,7 +7,7 @@
   --bg: #ffffff;
   --surface: #f7f7f7;
   --surface-raised: #ffffff;
-  --island-resting-surface: rgba(255,255,255,.94);
+  --island-resting-surface: #ffffff;
   --border: #dedede;
   --text: #0e0e0e;
   --text-dim: #6b6b6b;
@@ -59,11 +59,11 @@
   --glass-strength: 1;
   --glass-blur: calc(12px * var(--glass-strength));
   --glass-opacity: 1;
-  --glass-glow: 1;
-  --glass-face: rgba(255, 255, 255, calc(0.2 * var(--glass-opacity)));
-  --glass-face-strong: rgba(255, 255, 255, calc(0.28 * var(--glass-opacity)));
-  --glass-edge: rgba(255, 255, 255, 0.4);
-  --glass-edge-strong: rgba(255, 255, 255, 0.55);
+  --glass-glow: 0;
+  --glass-face: #ffffff;
+  --glass-face-strong: #f7f7f7;
+  --glass-edge: #dedede;
+  --glass-edge-strong: #c9c9c9;
   --chrome-radius: 16px;
   --chrome-density: 1;
   --cursor-default: default;
@@ -82,7 +82,7 @@
     --bg: #0e0e0e;
     --surface: #171717;
     --surface-raised: #1f1f1f;
-    --island-resting-surface: rgba(31,31,31,.94);
+    --island-resting-surface: #1f1f1f;
     --border: #2e2e2e;
     --text: #f5f5f5;
     --text-dim: #9c9c9c;
@@ -99,17 +99,17 @@
     --sunrise-accent-dim: rgba(212, 173, 102, 0.2);
     --danger: #ff453a;
     --on-danger: #0e0e0e;
-    --glass-face: rgba(24, 24, 28, calc(0.42 * var(--glass-opacity)));
-    --glass-face-strong: rgba(38, 38, 44, calc(0.5 * var(--glass-opacity)));
-    --glass-edge: rgba(255, 255, 255, 0.4);
-    --glass-edge-strong: rgba(255, 255, 255, 0.55);
+    --glass-face: #1f1f1f;
+    --glass-face-strong: #171717;
+    --glass-edge: #2e2e2e;
+    --glass-edge-strong: #3d3d3d;
   }
 }
 :root[data-theme="private"] {
   --bg: #0a0a0a;
   --surface: #131313;
   --surface-raised: #191919;
-  --island-resting-surface: rgba(25,25,25,.94);
+  --island-resting-surface: #191919;
   --border: #333333;
   --text: #f5f5f5;
   --text-dim: #9c9c9c;
@@ -126,10 +126,10 @@
   --sunrise-accent-dim: rgba(212, 173, 102, 0.2);
   --danger: #ff453a;
   --on-danger: #0a0a0a;
-  --glass-face: rgba(24, 24, 28, calc(0.42 * var(--glass-opacity)));
-  --glass-face-strong: rgba(38, 38, 44, calc(0.5 * var(--glass-opacity)));
-  --glass-edge: rgba(255, 255, 255, 0.4);
-  --glass-edge-strong: rgba(255, 255, 255, 0.55);
+  --glass-face: #191919;
+  --glass-face-strong: #131313;
+  --glass-edge: #333333;
+  --glass-edge-strong: #454545;
 }
 
 /* pages — src/renderer/pages/pages.css */

@@ -18,23 +18,23 @@ test('adaptation preserves upstream filtering engine and rejects another source 
   assert(storage.includes('const success = false'));
   assert(result.get('js/messaging.js').toString().includes('delete hiddenSettings.userResourcesLocation'));
 });
-test('Blanc text reaches the popup and Dashboard in the interface language, beside the formatter only', () => {
+test('Gupta text reaches the popup and Dashboard in the interface language, beside the formatter only', () => {
   const vm = require('node:vm');
   const { files } = readVerifiedPackage(path.join(root, 'ublock'));
   const german = adaptPackage(files, readHostSources(root, { locale: 'de', formatLocale: 'de-DE' }));
   const scope = { Intl };
   scope.self = scope;
-  vm.runInNewContext(german.get('blanc-i18n.js').toString() + german.get('blanc-strings.js').toString(), scope);
-  // The formatter alone: no catalog of Blanc's pages, so it never touches uBO's own data-i18n markup.
-  assert.equal(scope.blancStrings, undefined);
-  assert(Object.keys(scope.BlancUboStrings.messages).every(key => key.startsWith('ublock.')));
-  const t = scope.blancI18n.createTranslator(scope.BlancUboStrings);
+  vm.runInNewContext(german.get('gupta-i18n.js').toString() + german.get('gupta-strings.js').toString(), scope);
+  // The formatter alone: no catalog of Gupta's pages, so it never touches uBO's own data-i18n markup.
+  assert.equal(scope.guptaStrings, undefined);
+  assert(Object.keys(scope.GuptaUboStrings.messages).every(key => key.startsWith('ublock.')));
+  const t = scope.guptaI18n.createTranslator(scope.GuptaUboStrings);
   assert.equal(t('ublock.popup.blocked', { count: 1234 }), '1.234 Anfragen blockiert');
   // English by default, as recorded in ublock/adaptation.json.
-  assert.match(adaptPackage(files, hosts).get('blanc-strings.js').toString(), /"ublock\.popup\.report":"Report an issue"/);
-  const loads = (html, shim) => html.indexOf('blanc-i18n.js') < html.indexOf('blanc-strings.js') && html.indexOf('blanc-strings.js') < html.indexOf(shim);
-  assert(loads(german.get('popup-fenix.html').toString(), 'blanc-popup.js'));
-  assert(loads(german.get('3p-filters.html').toString(), 'blanc-dashboard.js'));
+  assert.match(adaptPackage(files, hosts).get('gupta-strings.js').toString(), /"ublock\.popup\.report":"Report an issue"/);
+  const loads = (html, shim) => html.indexOf('gupta-i18n.js') < html.indexOf('gupta-strings.js') && html.indexOf('gupta-strings.js') < html.indexOf(shim);
+  assert(loads(german.get('popup-fenix.html').toString(), 'gupta-popup.js'));
+  assert(loads(german.get('3p-filters.html').toString(), 'gupta-dashboard.js'));
   assert.throws(() => readHostSources(root, { locale: '../../x' }), /ubo-strings-locale/);
 });
 test('shim text is a recorded host input read from the package root, so the packaged check sees what ships', t => {
@@ -52,7 +52,7 @@ test('shim text is a recorded host input read from the package root, so the pack
   strings.en.messages['ublock.popup.report'] = 'Altered in this root';
   fs.writeFileSync(path.join(copy, 'src/main/ublock-strings.json'), JSON.stringify(strings));
   const { files } = readVerifiedPackage(path.join(root, 'ublock'));
-  assert.match(adaptPackage(files, readHostSources(copy)).get('blanc-strings.js').toString(), /Altered in this root/);
+  assert.match(adaptPackage(files, readHostSources(copy)).get('gupta-strings.js').toString(), /Altered in this root/);
 });
 test('atomic managed install repairs corruption and interruption without changing identity', t => {
   const temporary = fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(), 'ubo-package-test-')));
@@ -162,7 +162,7 @@ test('native inspector waits for the existing cosmetic bootstrap before its filt
   const script = adapted.get('js/scriptlets/dom-inspector.js').toString();
   const prefix = script.slice(script.indexOf('(async ( ) => {'), script.indexOf('const inspectorUniqueId'));
   let ready;
-  const vAPI = { blancBootstrapReady: new Promise(resolve => { ready = resolve; }) };
+  const vAPI = { guptaBootstrapReady: new Promise(resolve => { ready = resolve; }) };
   const context = vm.createContext({ vAPI, Object });
   let settled = false;
   const pending = vm.runInContext(prefix + 'return true; })()', context).then(result => { settled = true; return result; });
@@ -172,7 +172,7 @@ test('native inspector waits for the existing cosmetic bootstrap before its filt
   ready();
   assert.equal(await pending, true);
   for (const domFilterer of [null, undefined]) {
-    assert.equal(await vm.runInNewContext(prefix + 'return true; })()', { vAPI: { domFilterer, blancBootstrapReady: Promise.resolve() }, Object }), undefined,
+    assert.equal(await vm.runInNewContext(prefix + 'return true; })()', { vAPI: { domFilterer, guptaBootstrapReady: Promise.resolve() }, Object }), undefined,
       'completed bootstrap with cosmetic filtering unavailable retains upstream refusal');
   }
 });
@@ -191,7 +191,7 @@ test('content bootstrap completion follows its original response handler without
   const context = vm.createContext({ vAPI, self: {}, onResponseReady: () => { processed = true; } });
   vm.runInContext(bootstrap, context);
   const pending = vAPI.bootstrap();
-  assert.equal(pending, vAPI.blancBootstrapReady);
+  assert.equal(pending, vAPI.guptaBootstrapReady);
   assert.equal(processed, false);
   reply({}); await pending;
   assert.equal(processed, true); assert.equal(sends, 1);

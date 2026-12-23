@@ -67,9 +67,9 @@ function isExcepted(details) {
 function providerForSession(session) {
   if (providers.has(session)) return providers.get(session);
   const provider = {
-    id: 'blanc',
+    id: 'gupta',
     initialize: async () => { attachAdBlockerToSession(session, { enabled: settings.getSettings().adblockEnabled }); return provider.status(); },
-    status: () => ({ id: 'blanc', phase: blocker ? 'ready' : 'initializing', error: null }),
+    status: () => ({ id: 'gupta', phase: blocker ? 'ready' : 'initializing', error: null }),
     setEnabled(value) {
       if (!blocker) return;
       const isEnabled = blocker.isBlockingEnabled(facadeFor(session));
@@ -158,8 +158,8 @@ async function setupAdBlocker(session, { enabled = true } = {}) {
     app.getPath('userData'),
     adblockCacheName(snapshot.digest, snapshot.resourceDigest)
   );
-  const simulateLockedCache = process.env.BLANC_TEST === '1'
-    && process.env.BLANC_TEST_ADBLOCK_CACHE_WRITE_FAILURE === '1';
+  const simulateLockedCache = process.env.GUPTA_TEST === '1'
+    && process.env.GUPTA_TEST_ADBLOCK_CACHE_WRITE_FAILURE === '1';
   const loaded = await loadAdblockEngine({
     cachePath: engineCache,
     snapshot,
@@ -234,7 +234,7 @@ function detachAdBlockerFromSession(session) {
   attachedSessions.delete(session);
   if (blocker?.isBlockingEnabled(facadeFor(session))) blocker.disableBlockingInSession(facadeFor(session));
   // Disabling one cosmetic context removes global handlers; rebind them for
-  // the surviving Blanc/private sessions without changing any native policy.
+  // the surviving Gupta/private sessions without changing any native policy.
   if (blocker) installCosmeticExceptionHandlers(ipcMain, blocker, wc =>
     !wc || !attachedSessions.has(wc.session)
     || !blocker.isBlockingEnabled(facadeFor(wc.session))

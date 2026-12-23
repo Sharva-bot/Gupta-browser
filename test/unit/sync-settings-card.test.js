@@ -9,12 +9,12 @@ const test = require('node:test');
 const root = path.resolve(__dirname, '../..');
 const read = (p) => withoutInterfaceKeys(fs.readFileSync(path.join(root, p), 'utf8'));
 
-test('Sync is the second Settings group in nav and content order', () => {
+test('Sync follows General and Customize in nav and content order', () => {
   const html = read('src/renderer/pages/settings.html');
   const navOrder = [...html.matchAll(/data-group="([a-z]+)"/g)].map((m) => m[1]);
-  assert.deepEqual(navOrder.slice(0, 2), ['general', 'sync']);
+  assert.deepEqual(navOrder.slice(0, 3), ['general', 'customize', 'sync']);
   const sectionOrder = [...html.matchAll(/<section class="settings-group" id="group-([a-z]+)"/g)].map((m) => m[1]);
-  assert.deepEqual(sectionOrder.slice(0, 2), ['general', 'sync']);
+  assert.deepEqual(sectionOrder.slice(0, 3), ['general', 'customize', 'sync']);
 });
 
 test('the off state offers two explicit paths and a not-found choice', () => {
@@ -25,7 +25,7 @@ test('the off state offers two explicit paths and a not-found choice', () => {
   assert.match(html, /<button id="syncStartNew" type="button" class="quiet">Start a new sync with these<\/button>/);
   assert.match(html, /Nothing was found under that name and passphrase\. Check for typos, including capital letters, then try again\./);
   assert.match(html, /Sync your favorites and settings across your devices, and, if you choose, open tabs\.\s+Everything is end-to-end encrypted/);
-  assert.match(html, /Blanc can’t read it/);
+  assert.match(html, /Gupta can’t read it/);
   assert.doesNotMatch(html, /can recover|tamper|never lose/i);
 });
 
@@ -38,7 +38,7 @@ test('the setup form follows the selected three-step visual guide', () => {
   assert.match(html, /id="syncSetupIntro"/);
   assert.match(html, /class="sync-guide"/);
   assert.match(html, /class="sync-guide-step"[\s\S]*?data-step="1"[\s\S]*?data-step="2"[\s\S]*?data-step="3"/);
-  assert.match(html, /Your passphrase stays on your devices\. It’s never sent to Blanc\./);
+  assert.match(html, /Your passphrase stays on your devices\. It’s never sent to Gupta\./);
   assert.match(html, /class="sync-guide-icon"[^>]*aria-hidden="true"/);
   assert.match(css, /\.sync-guide-step::before/);
   assert.match(css, /@media \(max-width: 720px\)[\s\S]*?\.sync-guide-step/);
@@ -84,7 +84,7 @@ test('settings.js drives the flow through the reducer and performs effects once'
   const html = read('src/renderer/pages/settings.html');
   assert.match(html, /<script src="settings-sync-setup-model\.js"><\/script>\s*<script src="settings\.js"><\/script>/);
   const js = read('src/renderer/pages/settings.js');
-  assert.match(js, /const \{ createSyncSetupModel, transition, view, relativeSyncTime \} = window\.blancSyncSetupModel/);
+  assert.match(js, /const \{ createSyncSetupModel, transition, view, relativeSyncTime \} = window\.guptaSyncSetupModel/);
   assert.match(js, /function dispatch\(event\) \{[\s\S]*?const \{ state: next, effect \} = transition\(model, event\)/);
   assert.match(js, /if \(effect\?\.type === 'preflight'\)/);
   assert.match(js, /if \(effect\?\.type === 'enable'\)/);

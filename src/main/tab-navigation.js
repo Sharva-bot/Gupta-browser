@@ -46,7 +46,7 @@ function tabNavigationSuperseded(wc) {
 
 function shouldPresentTabLoadFailure(wc, code, url) {
   return !!url && code !== -3 && !tabNavigationSuperseded(wc) &&
-    !/^blanc:\/\/error(?:[/?#]|$)/i.test(url);
+    !/^gupta:\/\/error(?:[/?#]|$)/i.test(url);
 }
 
 function reloadContents(wc, bypassCache = false) {

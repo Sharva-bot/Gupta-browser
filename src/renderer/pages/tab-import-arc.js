@@ -3,10 +3,10 @@
 // F45 Arc Spaces import on Bring Your Tabs. Main reads Arc's
 // StorableSidebar.json (or a file the person chooses) and keeps it; this page
 // only ever sees Space names, counts and opaque ids. Each Arc Space the person
-// selects becomes one Blanc space.
+// selects becomes one Gupta space.
 (() => {
-  const api = window.bowserPages?.tabImport;
-  const surface = window.bowserPages?.surface;
+  const api = window.guptaPages?.tabImport;
+  const surface = window.guptaPages?.surface;
   const entryEl = document.getElementById('arcImportEntry');
   const previewEl = document.querySelector('[data-arc-panel="preview"]');
   const resultEl = document.querySelector('[data-arc-panel="result"]');
@@ -14,7 +14,7 @@
   const progressEl = document.getElementById('tabImportStepProgress');
   if (!api?.arcDetect || !entryEl || !previewEl || !resultEl) return;
 
-  const t = (key, params) => window.blancI18n.t(key, params);
+  const t = (key, params) => window.guptaI18n.t(key, params);
   const ERROR_KEYS = {
     missing: 'arcImport.error.missing',
     permission: 'arcImport.error.permission',
@@ -221,7 +221,7 @@
     title.tabIndex = -1;
     const lines = [];
     if (result.created.length) {
-      const names = new Intl.ListFormat(window.blancI18n.formatLocale(), { style: 'long', type: 'conjunction' })
+      const names = new Intl.ListFormat(window.guptaI18n.formatLocale(), { style: 'long', type: 'conjunction' })
         .format(result.created);
       lines.push(t('arcImport.done.spaces', { count: result.created.length, names }));
     }

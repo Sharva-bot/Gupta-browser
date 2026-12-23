@@ -6,7 +6,7 @@ const test = require('node:test');
 const { writeDiagnosticsFile } = require('../../src/main/diagnostics-export');
 
 test('diagnostics export atomically writes owner-only JSON and removes its temporary file', async (t) => {
-  const directory = fs.mkdtempSync(path.join(os.tmpdir(), 'blanc-diagnostics-'));
+  const directory = fs.mkdtempSync(path.join(os.tmpdir(), 'gupta-diagnostics-'));
   t.after(() => fs.rmSync(directory, { recursive: true, force: true }));
   const destination = path.join(directory, 'report.json');
   await writeDiagnosticsFile(destination, { schemaVersion: 1 }, { nonce: () => 'fixed' });

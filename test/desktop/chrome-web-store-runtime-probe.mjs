@@ -6,7 +6,7 @@ import { _electron } from 'playwright';
 import runtime from '../../scripts/preflight-electron-runtime.js';
 
 const expected = runtime.verifyElectronRuntime().locked;
-const scratch = fs.mkdtempSync(path.join(os.tmpdir(), 'blanc-store-runtime-'));
+const scratch = fs.mkdtempSync(path.join(os.tmpdir(), 'gupta-store-runtime-'));
 const entry = path.join(scratch, 'probe.cjs');
 fs.writeFileSync(entry, `const { app, BrowserWindow } = require('electron');
 app.setPath('userData', ${JSON.stringify(scratch)});

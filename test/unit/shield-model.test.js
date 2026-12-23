@@ -68,11 +68,11 @@ test('popover global-off variant when not excepted and blocking is off', () => {
   assert.deepEqual(v, { variant: 'global-off', host: 'theverge.com', on: false, countLine: 'Ad blocking is off everywhere', connection: null });
 });
 
-test('failed Blanc filtering shows recovery instead of a site switch or stale successful count', () => {
+test('failed Gupta filtering shows recovery instead of a site switch or stale successful count', () => {
   for (const readiness of ['failed', 'unsupported']) {
     for (const excepted of [true, false]) {
       const model = shieldPopoverModel({
-        url: HTTP, provider: 'blanc', readiness, excepted,
+        url: HTTP, provider: 'gupta', readiness, excepted,
         blockedCount: 23, adblockEnabled: true, connection: 'https',
       });
       assert.equal(model.variant, 'recovery');
@@ -82,7 +82,7 @@ test('failed Blanc filtering shows recovery instead of a site switch or stale su
       assert.match(model.countLine, /settings.*recover/i);
       assert.doesNotMatch(model.countLine, /23|Ads allowed/);
       const disabled = shieldPopoverModel({
-        url: HTTP, provider: 'blanc', readiness, excepted, adblockEnabled: false,
+        url: HTTP, provider: 'gupta', readiness, excepted, adblockEnabled: false,
       });
       assert.equal(disabled.variant, 'recovery');
       assert.equal(disabled.on, false);
@@ -91,7 +91,7 @@ test('failed Blanc filtering shows recovery instead of a site switch or stale su
   }
 });
 
-test('uBO chip and popover count blocked requests without applying Blanc site exceptions', () => {
+test('uBO chip and popover count blocked requests without applying Gupta site exceptions', () => {
   for (const [blockedCount, noun] of [[0, 'requests'], [1, 'request'], [12, 'requests']]) {
     const input = { url: HTTP, blockedCount, adblockEnabled: true, provider: 'ublock-origin', connection: 'https' };
     const chip = shieldChipState({ ...input, excepted: true });
@@ -127,8 +127,8 @@ test('uBO still withholds site controls on internal pages', () => {
 
 test('provider selection remains separate from the active blocker until restart in either direction', () => {
   for (const [active, selected, activeLabel, selectedLabel] of [
-    ['blanc', 'ublock-origin', 'Gupta Blocker', 'uBlock Origin'],
-    ['ublock-origin', 'blanc', 'uBlock Origin', 'Gupta Blocker'],
+    ['gupta', 'ublock-origin', 'Gupta Blocker', 'uBlock Origin'],
+    ['ublock-origin', 'gupta', 'uBlock Origin', 'Gupta Blocker'],
   ]) {
     const model = shieldProviderModel({ active, selected, restartPending: true, phase: 'ready', enabled: true, supported: true });
     assert.equal(model.active, active);
@@ -143,7 +143,7 @@ test('provider selection remains separate from the active blocker until restart 
 });
 
 test('pending restart preserves the running provider failure, disable, or startup state', () => {
-  for (const [active, selected] of [['blanc', 'ublock-origin'], ['ublock-origin', 'blanc']]) {
+  for (const [active, selected] of [['gupta', 'ublock-origin'], ['ublock-origin', 'gupta']]) {
     for (const [phase, enabled, expected] of [
       ['failed', true, /unavailable.*settings.*recover/i],
       ['unsupported', true, /unavailable.*settings.*recover/i],
@@ -162,8 +162,8 @@ test('pending restart preserves the running provider failure, disable, or startu
   }
 });
 
-test('unsupported uBO stays unavailable while the Blanc selection remains usable', () => {
-  const model = shieldProviderModel({ active: 'blanc', selected: 'blanc', phase: 'ready', enabled: true, supported: false });
+test('unsupported uBO stays unavailable while the Gupta selection remains usable', () => {
+  const model = shieldProviderModel({ active: 'gupta', selected: 'gupta', phase: 'ready', enabled: true, supported: false });
   assert.equal(model.disabled, false);
   assert.equal(model.ublockAvailable, false);
   assert.equal(model.canOpenUblock, false);
@@ -173,14 +173,14 @@ test('unsupported uBO stays unavailable while the Blanc selection remains usable
   assert.match(model.scope, /Each blocker keeps its own site settings/);
 });
 
-test('private shield stays with Blanc and cannot open or select the ordinary uBO provider', () => {
+test('private shield stays with Gupta and cannot open or select the ordinary uBO provider', () => {
   for (const phase of ['ready', 'failed', 'unsupported']) {
     const model = shieldProviderModel({
       active: 'ublock-origin', selected: 'ublock-origin', supported: true,
       phase, enabled: true, restartPending: true,
     }, true);
-    assert.equal(model.active, 'blanc');
-    assert.equal(model.selected, 'blanc');
+    assert.equal(model.active, 'gupta');
+    assert.equal(model.selected, 'gupta');
     assert.equal(model.disabled, true);
     assert.equal(model.ublockAvailable, false);
     assert.equal(model.canOpenUblock, false);
@@ -205,8 +205,8 @@ test('original uBO controls require a ready provider but remain reachable when g
 
 test('missing provider status leaves the selector disabled without claiming uBO availability', () => {
   const model = shieldProviderModel(null);
-  assert.equal(model.active, 'blanc');
-  assert.equal(model.selected, 'blanc');
+  assert.equal(model.active, 'gupta');
+  assert.equal(model.selected, 'gupta');
   assert.equal(model.disabled, true);
   assert.equal(model.ublockAvailable, false);
   assert.equal(model.canOpenUblock, false);
@@ -335,10 +335,10 @@ test('the active tab and the popover report the same connection', () => {
 });
 
 for (const fallback of ['manifest-v2-retired', 'ublock-unavailable']) test(`MV2 retirement identifies the effective blocker without a futile restart or loss of the saved choice (${fallback})`, () => {
-  const state = { active: 'blanc', selected: 'ublock-origin', phase: 'ready', enabled: true, supported: false, fallback, restartPending: false };
+  const state = { active: 'gupta', selected: 'ublock-origin', phase: 'ready', enabled: true, supported: false, fallback, restartPending: false };
   const model = shieldProviderModel(state);
-  assert.equal(model.active, 'blanc'); assert.equal(model.selected, 'ublock-origin');
-  assert.equal(model.choice, 'blanc'); assert.equal(model.restartPending, false);
+  assert.equal(model.active, 'gupta'); assert.equal(model.selected, 'ublock-origin');
+  assert.equal(model.choice, 'gupta'); assert.equal(model.restartPending, false);
   assert.match(model.detail, /Gupta Blocker is protecting/);
   assert.match(model.detail, /uBO settings are saved/);
   assert.match(model.detail, fallback === 'manifest-v2-retired' ? /engine can’t run/ : /isn’t available in this build/);
@@ -347,7 +347,7 @@ for (const fallback of ['manifest-v2-retired', 'ublock-unavailable']) test(`MV2 
     assert(!shieldProviderModel({ ...state, ...update }).detail.includes('is protecting'));
   }
   const privateTab = shieldProviderModel(state, true);
-  assert.equal(privateTab.choice, 'blanc'); assert(!privateTab.detail.includes('settings are saved'));
+  assert.equal(privateTab.choice, 'gupta'); assert(!privateTab.detail.includes('settings are saved'));
 });
 
 const RESTARTING = 'uBlock Origin is restarting. New requests are paused.';

@@ -17,7 +17,7 @@ test('a missing placeholder value stays visible instead of vanishing', () => {
 });
 
 test("'' is a literal apostrophe and a single ' stays as typed", () => {
-  assert.equal(tr({ a: "Blanc''s tabs aren't lost" })('a'), "Blanc's tabs aren't lost");
+  assert.equal(tr({ a: "Gupta''s tabs aren't lost" })('a'), "Gupta's tabs aren't lost");
 });
 
 test('English plural categories and # formatting', () => {
@@ -88,6 +88,6 @@ test('maxLiteralLength counts literal text only, taking the longest branch', () 
 
 test('stringifyMessage round-trips', () => {
   for (const s of [
-    "Blanc''s {name}", '{count, plural, =0 {none} one {# tab} other {# tabs}}', 'A <0>b {c}</0> d',
+    "Gupta''s {name}", '{count, plural, =0 {none} one {# tab} other {# tabs}}', 'A <0>b {c}</0> d',
   ]) assert.equal(stringifyMessage(parseMessage(s)), s);
 });

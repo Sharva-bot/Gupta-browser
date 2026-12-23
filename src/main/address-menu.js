@@ -74,7 +74,7 @@ function attachAddressMenu(wc, deps) {
     if (!params.isEditable) return;
 
     // params carries editFlags but not the input's value; read it with one
-    // awaited round-trip into Blanc's own chrome document. (A renderer-side
+    // awaited round-trip into Gupta's own chrome document. (A renderer-side
     // "report value on contextmenu" send would travel a different pipe than
     // this event, with no ordering guarantee between them.) The same
     // round-trip verifies the click actually landed on the address input:

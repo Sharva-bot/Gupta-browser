@@ -5,7 +5,7 @@ const { Given, When, Then } = require('@cucumber/cucumber');
 const ctx = require('../support/context');
 const { waitForValue } = require('../support/poll');
 
-When('I open a new Blanc window', async function () {
+When('I open a new Gupta window', async function () {
   const before = await this.call('windowRuntimes');
   this.primaryRuntimeBefore = before.find((runtime) => runtime.id === 'primary');
   this.secondaryRuntimeId = await this.call('openNewWindow');
@@ -49,7 +49,7 @@ Then('the primary window workspace is unchanged', async function () {
   assert.equal(primary.tabs.some((tab) => tab.id === this.secondaryPageTabId), false);
 });
 
-When('I close the secondary Blanc window', async function () {
+When('I close the secondary Gupta window', async function () {
   assert.equal(await this.call('closeWindowRuntime', this.secondaryRuntimeId), true);
   await waitForValue(
     () => this.call('windowRuntimes'),
@@ -82,7 +82,7 @@ Given('a secondary window with its own page', async function () {
   );
 });
 
-When('I relaunch Blanc with multiple windows', async function () {
+When('I relaunch Gupta with multiple windows', async function () {
   await ctx.relaunch();
 });
 

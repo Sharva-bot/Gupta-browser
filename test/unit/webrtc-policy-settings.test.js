@@ -45,7 +45,7 @@ test.after(() => {
 });
 
 test('the WebRTC policy accepts Compatibility, rejects unknown values, and never syncs', (t) => {
-  const userData = fs.mkdtempSync(path.join(os.tmpdir(), 'blanc-webrtc-policy-'));
+  const userData = fs.mkdtempSync(path.join(os.tmpdir(), 'gupta-webrtc-policy-'));
   t.after(() => removeUserData(userData));
   const settings = loadSettings(userData);
 
@@ -76,13 +76,13 @@ test('the Compatibility policy reaches the schema, generated artifacts, and Sett
 
   const generated = (name) =>
     fs.readFileSync(path.join(__dirname, '../../settings-schema/generated/', name), 'utf8');
-  assert.match(generated('BlancSettings.swift'), /case standard\n    case compatibility\n    case strict/);
+  assert.match(generated('GuptaSettings.swift'), /case standard\n    case compatibility\n    case strict/);
   assert.match(
-    generated('BlancSettings.kt'),
+    generated('GuptaSettings.kt'),
     /STANDARD\("standard"\),\n    COMPATIBILITY\("compatibility"\),\n    STRICT\("strict"\)/
   );
-  assert.match(generated('BlancSettings.swift'), /enum BlancWebrtcAudioBuffer[\s\S]*case automatic\n    case stable\n    case resilient/);
-  assert.match(generated('BlancSettings.kt'), /enum class BlancWebrtcAudioBuffer[\s\S]*AUTOMATIC\("automatic"\),\n    STABLE\("stable"\),\n    RESILIENT\("resilient"\)/);
+  assert.match(generated('GuptaSettings.swift'), /enum GuptaWebrtcAudioBuffer[\s\S]*case automatic\n    case stable\n    case resilient/);
+  assert.match(generated('GuptaSettings.kt'), /enum class GuptaWebrtcAudioBuffer[\s\S]*AUTOMATIC\("automatic"\),\n    STABLE\("stable"\),\n    RESILIENT\("resilient"\)/);
 
   const html = fs.readFileSync(
     path.join(__dirname, '../../src/renderer/pages/settings.html'),

@@ -7,12 +7,12 @@ import { _electron } from 'playwright';
 import poll from './support/poll.js';
 import testHookCall from './support/test-hook-call.js';
 
-// Closing Blanc's last window with its own close button, on Windows and Linux.
+// Closing Gupta's last window with its own close button, on Windows and Linux.
 //
 // 1. It must end the process (github issue #368). Those platforms quit from
 //    `window-all-closed`, which Electron only emits once every BrowserWindow
 //    is closed — the hidden display-capture helper included. Before that fix
-//    the helper outlived the visible window, Blanc stayed in Task Manager, and
+//    the helper outlived the visible window, Gupta stayed in Task Manager, and
 //    a relaunch deferred to the stuck instance through the single-instance
 //    lock. macOS deliberately keeps running without windows, so there the
 //    helper must survive for the next dock reopen.
@@ -36,7 +36,7 @@ const simulated = process.argv.find((a) => a.startsWith('--simulate-platform='))
 const platform = simulated ?? process.platform;
 const { ELECTRON_RUN_AS_NODE: ignored, ...env } = process.env;
 
-const root = fs.mkdtempSync(path.join(os.tmpdir(), 'blanc-window-close-quit-'));
+const root = fs.mkdtempSync(path.join(os.tmpdir(), 'gupta-window-close-quit-'));
 const userData = path.join(root, 'profile');
 const profile = `${userData}-Dev`;
 const uncaughtLog = path.join(root, 'uncaught.log');
@@ -59,7 +59,7 @@ const launch = async (label) => {
   const app = await _electron.launch({
     chromiumSandbox: true,
     args: [repo, `--user-data-dir=${userData}`],
-    env: { ...env, BLANC_TEST: '1', BLANC_TEST_UNCAUGHT_LOG: uncaughtLog },
+    env: { ...env, GUPTA_TEST: '1', GUPTA_TEST_UNCAUGHT_LOG: uncaughtLog },
   });
   await app.firstWindow();
   await waitForValue(() => callTestHook(app, 'startupReady'), Boolean, `${label} startup`, 30_000);
@@ -78,7 +78,7 @@ const describeWindows = (app) => app.evaluate(({ BrowserWindow }) =>
     id: w.id, visible: w.isVisible(), url: w.webContents.getURL(),
   })));
 
-// Exactly what Blanc's close button does (`window:close` → window.close()).
+// Exactly what Gupta's close button does (`window:close` → window.close()).
 const closeWindows = (app, ids) => app.evaluate(({ BrowserWindow }, targets) => {
   for (const id of targets) BrowserWindow.fromId(id)?.close();
 }, ids);
@@ -104,10 +104,10 @@ const waitForExit = async (app, exited, label) => {
   const code = await Promise.race([
     exited,
     new Promise((_, reject) => setTimeout(() => reject(new Error(
-      `${label}: Blanc still running 10s after its last window closed`,
+      `${label}: Gupta still running 10s after its last window closed`,
     )), 10_000)),
   ]);
-  assert.equal(code, 0, `${label}: Blanc exits cleanly after its last window closes`);
+  assert.equal(code, 0, `${label}: Gupta exits cleanly after its last window closes`);
 };
 
 // A clean exit leaves no open run, no pending recovery and no crash events.
@@ -153,7 +153,7 @@ try {
 
   if (platform === 'darwin') {
     await new Promise((resolve) => setTimeout(resolve, 3000));
-    assert.equal(app.process().exitCode, null, 'macOS keeps Blanc running after the last window closes');
+    assert.equal(app.process().exitCode, null, 'macOS keeps Gupta running after the last window closes');
     const after = await describeWindows(app);
     assert.deepEqual(after.map((w) => w.visible), [false], 'macOS keeps the hidden helper for dock reopen');
     const session = await callTestHook(app, 'persistedSessionData');
@@ -201,7 +201,7 @@ try {
     const [primaryWindowId, secondaryWindowId] = await waitForValue(
       () => visibleChromeWindowIds(app),
       (ids) => ids.length === 2,
-      'two visible Blanc windows',
+      'two visible Gupta windows',
       10_000,
     );
 
@@ -229,7 +229,7 @@ try {
       'primary window to close',
       10_000,
     );
-    assert.equal(app.process().exitCode, null, 'closing a window that is not the last keeps Blanc running');
+    assert.equal(app.process().exitCode, null, 'closing a window that is not the last keeps Gupta running');
 
     const secondExit = new Promise((resolve) => app.process().once('exit', (code) => resolve(code)));
     await closeWindows(app, [secondaryWindowId]);

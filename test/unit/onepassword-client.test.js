@@ -41,7 +41,7 @@ test('client forks the Plugin helper on macOS and resolves bounded replies', asy
   assert.deepEqual(await client.findLogins('Account', 'https://example.com'), { candidates: [] });
   assert.equal(captured.options.allowLoadingUnsignedLibraries, true);
   assert.equal(captured.options.stdio, 'ignore');
-  assert.equal(captured.options.serviceName, 'Blanc Credential Broker');
+  assert.equal(captured.options.serviceName, 'Gupta Credential Broker');
   assert.deepEqual(captured.options.execArgv, []);
   assert.equal('revealUsernames' in client, false);
   client.stop();

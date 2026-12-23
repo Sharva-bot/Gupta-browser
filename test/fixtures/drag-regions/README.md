@@ -13,9 +13,9 @@ preload's drag-region guard changes.
 ## Running it
 
 1. `npm run dist:dir`
-2. `open -a "$PWD/dist/mac-arm64/Blanc.app" --args --remote-debugging-port=9999`
+2. `open -a "$PWD/dist/mac-arm64/Gupta.app" --args --remote-debugging-port=9999`
 3. Serve this directory: `python3 -m http.server 8787 --bind 127.0.0.1`
-4. Open `http://127.0.0.1:8787/bands.html` in Blanc, press ⌘L, and click island
+4. Open `http://127.0.0.1:8787/bands.html` in Gupta, press ⌘L, and click island
    rows sitting over each coloured band. The light-DOM band is the release gate.
 5. Repeat with `shadow-cases.html` only when documenting the known shadow-DOM
    limitation or evaluating a future native fix.

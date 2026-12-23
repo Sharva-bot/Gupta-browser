@@ -1,4 +1,4 @@
-// Native UI regression suite for Blanc's presentation of the original uBO Dashboard.
+// Native UI regression suite for Gupta's presentation of the original uBO Dashboard.
 // Real blocking remains enabled; settings/editors are exercised through native handlers.
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -9,7 +9,7 @@ import { _electron } from 'playwright';
 import poll from './support/poll.js';
 import testCalls from './support/test-hook-call.js';
 const { waitForValue } = poll;
-const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'blanc-ubo-dashboard-'));
+const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'gupta-ubo-dashboard-'));
 fs.mkdirSync(dir + '-Dev');
 fs.writeFileSync(path.join(dir + '-Dev', 'settings.json'), JSON.stringify({
   onboardingVersion: 1, adblockProvider: 'ublock-origin', adblockEnabled: true,
@@ -39,9 +39,9 @@ const errors = [];
 const watchdog = setTimeout(() => { console.error('Dashboard suite exceeded 240 seconds at ' + stage); electronProcess?.kill('SIGKILL'); }, 240000);
 async function launch({ settle = true } = {}) {
   electron = await _electron.launch({
-    ...(process.env.BLANC_UBLOCK_ELECTRON ? { executablePath: process.env.BLANC_UBLOCK_ELECTRON } : {}),
+    ...(process.env.GUPTA_UBLOCK_ELECTRON ? { executablePath: process.env.GUPTA_UBLOCK_ELECTRON } : {}),
     args: [path.resolve('.'), `--user-data-dir=${dir}`], chromiumSandbox: true, colorScheme: null,
-    env: { ...env, BLANC_TEST: '1', BLANC_UBLOCK_TEST: '1' }, timeout: 30000,
+    env: { ...env, GUPTA_TEST: '1', GUPTA_UBLOCK_TEST: '1' }, timeout: 30000,
   });
   electronProcess = electron.process();
   electron.context().setDefaultTimeout(8000);
@@ -75,8 +75,8 @@ const call = (method, ...args) => testCalls.callTestHook(electron, method, args)
 // reload resets the engine.
 async function recordEngineEvents() {
   await inBackground(`(async () => {
-    self.blancEngineEvents = [];
-    const log = what => self.blancEngineEvents.push({ what, at: Date.now() });
+    self.guptaEngineEvents = [];
+    const log = what => self.guptaEngineEvents.push({ what, at: Date.now() });
     const load = µBlock.loadFilterLists;
     µBlock.loadFilterLists = function(...args) {
       log('reload start');
@@ -93,7 +93,7 @@ async function recordEngineEvents() {
     return true;
   })()`);
 }
-const engineEvents = since => inBackground('JSON.stringify(self.blancEngineEvents ?? null)')
+const engineEvents = since => inBackground('JSON.stringify(self.guptaEngineEvents ?? null)')
   .then(json => (JSON.parse(json) ?? []).map(event => `${event.what} @${event.at - since}ms`)).catch(String);
 let fixtureOpenedAt = null;
 let dashboard;
@@ -107,14 +107,14 @@ async function openDashboard() {
     return mark?.src === 'gupta://ubo-brand/sunrise.png' && mark.complete && mark.naturalWidth > 0;
   });
   // The restored last pane can still be loading after the outer tab becomes visible.
-  await dashboard.frameLocator('#iframe').locator('#blancPaneHeader h1').waitFor();
-  await dashboard.frameLocator('#iframe').locator('#blancPaneHeader h1').evaluate(node => node.ownerDocument.fonts.ready);
+  await dashboard.frameLocator('#iframe').locator('#guptaPaneHeader h1').waitFor();
+  await dashboard.frameLocator('#iframe').locator('#guptaPaneHeader h1').evaluate(node => node.ownerDocument.fonts.ready);
 }
 async function select(pane) {
   await dashboard.locator(`[data-pane="${pane}"]`).click();
   const frame = await waitForValue(async () => dashboard.frames().find(item => item.url().endsWith('/' + pane)), Boolean, pane);
-  await frame.locator('#blancPaneHeader h1').waitFor();
-  await frame.waitForFunction(() => document.querySelector('#blancPaneHeader h1').textContent.length > 0);
+  await frame.locator('#guptaPaneHeader h1').waitFor();
+  await frame.waitForFunction(() => document.querySelector('#guptaPaneHeader h1').textContent.length > 0);
   if (pane === '1p-filters.html') {
     // Upstream starts with enabled=true but an unchecked DOM input. Its dirty
     // guard remains true until the asynchronous readUserFilters reply hydrates
@@ -162,7 +162,7 @@ try {
   stage = 'native lists and keyboard';
   let lists = await select('3p-filters.html');
   await lists.locator('[data-key="easylist"] input').waitFor();
-  assert.equal(await lists.locator('#blancListOptions input').count(), 4);
+  assert.equal(await lists.locator('#guptaListOptions input').count(), 4);
   const initialAuto = await lists.locator('#autoUpdate').isChecked();
   await setAutoUpdate(lists, !initialAuto);
   await lists.locator('input[type="search"]').fill('EasyPrivacy');
@@ -240,7 +240,7 @@ try {
   await call('setWindowContentSize', 720, 900);
   for (const pane of ['settings.html', '3p-filters.html', '1p-filters.html', 'dyna-rules.html', 'whitelist.html', 'support.html', 'about.html']) await noOverflow(await select(pane));
   lists = await select('3p-filters.html');
-  const positions = await lists.evaluate(() => ({ left: document.getElementById('blancListOptions').getBoundingClientRect().toJSON(), right: document.getElementById('blancSubscriptions').getBoundingClientRect().toJSON() }));
+  const positions = await lists.evaluate(() => ({ left: document.getElementById('guptaListOptions').getBoundingClientRect().toJSON(), right: document.getElementById('guptaSubscriptions').getBoundingClientRect().toJSON() }));
   assert(positions.right.y > positions.left.y + positions.left.height, 'List options stack above subscriptions in small windows');
   // Taller editor toolbars must remain reachable in short desktop windows.
   await call('setWindowContentSize', 720, 600);

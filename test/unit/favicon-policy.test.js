@@ -123,7 +123,7 @@ test('a superseded page event stops before trying another candidate', async () =
   assert.deepEqual(calls, ['https://x.com/favicon.ico']);
 });
 
-test('prefers Blanc’s declared SVG over an earlier ICO mislabeled as sizes=any', () => {
+test('prefers Gupta’s declared SVG over an earlier ICO mislabeled as sizes=any', () => {
   assert.equal(pickBestDeclaredFavicon([
     {
       href: 'https://blanc.day/favicon.ico',
@@ -166,7 +166,7 @@ test('uses an Apple touch icon only when the page declares no ordinary favicon',
 test('document-ready refines a working low-resolution favicon without blanking first', async () => {
   const working = 'data:image/png;base64,working';
   const tab = {
-    id: 'blanc',
+    id: 'gupta',
     url: 'https://blanc.day/changelog',
     favicon: working,
     faviconSource: 'https://blanc.day/favicon.ico',
@@ -236,9 +236,9 @@ test('settled dynamic favicon remains visible over the declared static choice', 
   assert.deepEqual(calls, []);
 });
 
-test('document-ready tries Blanc’s best declared icon before lower-resolution fallbacks', async () => {
+test('document-ready tries Gupta’s best declared icon before lower-resolution fallbacks', async () => {
   const tab = {
-    id: 'blanc',
+    id: 'gupta',
     url: 'https://blanc.day/changelog',
     favicon: null,
     faviconSource: null,

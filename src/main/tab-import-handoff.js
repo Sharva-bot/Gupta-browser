@@ -2,7 +2,8 @@
 
 const crypto = require('node:crypto');
 
-const TAB_IMPORT_PROTOCOL = 'blanc-import:';
+const TAB_IMPORT_PROTOCOL = 'gupta-import:';
+const LEGACY_TAB_IMPORT_PROTOCOL = 'blanc-import:';
 const TAB_IMPORT_HOST = 'tabs';
 const TAB_IMPORT_VERSION = 1;
 const TAB_IMPORT_RELAY_ORIGIN = 'https://tabs.blancbrowser.com';
@@ -38,7 +39,7 @@ function parseTabImportUrl(value) {
     return null;
   }
   if (
-    parsed.protocol !== TAB_IMPORT_PROTOCOL ||
+    (parsed.protocol !== TAB_IMPORT_PROTOCOL && parsed.protocol !== LEGACY_TAB_IMPORT_PROTOCOL) ||
     parsed.hostname !== TAB_IMPORT_HOST ||
     parsed.pathname !== '' && parsed.pathname !== '/' ||
     parsed.username || parsed.password || parsed.port || parsed.hash
@@ -174,14 +175,24 @@ async function decryptTabHandoffEnvelope(rawEnvelope, encodedKey, id, { now = Da
     const key = await crypto.webcrypto.subtle.importKey(
       'raw', keyBytes, { name: 'AES-GCM' }, false, ['decrypt']
     );
-    const result = await crypto.webcrypto.subtle.decrypt(
-      {
-        name: 'AES-GCM', iv: envelope.iv,
-        additionalData: new TextEncoder().encode(JSON.stringify([
-          'blanc-tab-handoff', 2, id, envelope.expiresAt,
-        ])),
-      }, key, envelope.ciphertext
-    );
+    // Envelopes minted before the Gupta rename carry the legacy AAD label;
+    // accept both so in-flight handoffs and not-yet-redeployed encryptors
+    // keep working. New envelopes use the Gupta label.
+    let result = null;
+    for (const aadLabel of ['gupta-tab-handoff', 'blanc-tab-handoff']) {
+      try {
+        result = await crypto.webcrypto.subtle.decrypt(
+          {
+            name: 'AES-GCM', iv: envelope.iv,
+            additionalData: new TextEncoder().encode(JSON.stringify([
+              aadLabel, 2, id, envelope.expiresAt,
+            ])),
+          }, key, envelope.ciphertext
+        );
+        break;
+      } catch {}
+    }
+    if (!result) throw new Error('decryption-failed');
     plaintext = new TextDecoder().decode(result);
   } catch {
     throw new Error('decryption-failed');
@@ -216,6 +227,7 @@ module.exports = {
   MAX_TAB_IMPORT_URL_LENGTH,
   SOURCE_BROWSERS,
   TAB_IMPORT_PROTOCOL,
+  LEGACY_TAB_IMPORT_PROTOCOL,
   TAB_IMPORT_RELAY_ORIGIN,
   TAB_IMPORT_TTL_MS,
   TAB_IMPORT_VERSION,

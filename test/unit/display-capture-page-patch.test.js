@@ -12,7 +12,7 @@ test('trusted abort after readiness ends the original and its clones and closes 
   const clone = track.clone();
   let ended = 0;
   clone.addEventListener('ended', () => { ended++; });
-  w.world.window.dispatchEvent(new w.world.CustomEvent('blanc:display-capture-abort', {
+  w.world.window.dispatchEvent(new w.world.CustomEvent('gupta:display-capture-abort', {
     detail: JSON.stringify({ shareId: 'share-1', reason: 'stop' }),
   }));
   assert.equal(track.readyState, 'ended');
@@ -24,7 +24,7 @@ test('trusted abort after readiness ends the original and its clones and closes 
 test('video false is TypeError before any broker request', async () => {
   const w = makeWorld();
   await assert.rejects(() => w.gdm({ video: false }), (err) => err && err.name === 'TypeError');
-  assert.equal(w.events.some((item) => item.type === 'blanc:display-capture-request'), false);
+  assert.equal(w.events.some((item) => item.type === 'gupta:display-capture-request'), false);
 });
 
 test('muted live ontrack still emits track-ready so startup can clear', async () => {
@@ -32,8 +32,8 @@ test('muted live ontrack still emits track-ready so startup can clear', async ()
   const pending = w.gdm({ video: true, audio: true });
   await new Promise((resolve) => setImmediate(resolve));
   await new Promise((resolve) => setImmediate(resolve));
-  const added = w.events.filter((item) => item.type === 'blanc:display-capture-track-added');
-  const ready = w.events.filter((item) => item.type === 'blanc:display-capture-track-ready');
+  const added = w.events.filter((item) => item.type === 'gupta:display-capture-track-added');
+  const ready = w.events.filter((item) => item.type === 'gupta:display-capture-track-ready');
   assert.ok(added.some((item) => JSON.parse(item.detail).kind === 'video'));
   assert.ok(ready.some((item) => JSON.parse(item.detail).kind === 'video'));
   w.emitAudio();
@@ -59,7 +59,7 @@ test('dimensionless video times out instead of publishing and releases audio pla
   assert.equal(w.pcs[0]._video.readyState, 'ended');
   assert.equal(w.pcs[0]._audio.readyState, 'ended');
   assert.equal(w.audioElements.length, 0);
-  assert.ok(w.events.some((event) => event.type === 'blanc:display-capture-signal'
+  assert.ok(w.events.some((event) => event.type === 'gupta:display-capture-signal'
     && JSON.parse(event.detail).type === 'failed'));
 });
 
@@ -124,7 +124,7 @@ test('required audio ending before video arrives rejects instead of hanging', as
   w.emitAudio();
   await new Promise((resolve) => setImmediate(resolve));
   const readyKinds = w.events
-    .filter((item) => item.type === 'blanc:display-capture-track-ready')
+    .filter((item) => item.type === 'gupta:display-capture-track-ready')
     .map((item) => JSON.parse(item.detail).kind);
   assert.deepEqual(readyKinds, ['audio']);
   // Attach before ending audio — rejection is synchronous with the ended handler.
@@ -134,12 +134,12 @@ test('required audio ending before video arrives rejects instead of hanging', as
   const lateVideo = w.emitVideo();
   await new Promise((resolve) => setImmediate(resolve));
   const readyAfter = w.events
-    .filter((item) => item.type === 'blanc:display-capture-track-ready')
+    .filter((item) => item.type === 'gupta:display-capture-track-ready')
     .map((item) => JSON.parse(item.detail).kind);
   assert.equal(readyAfter.includes('video'), false, 'failed shares must not announce a late track as ready');
   assert.equal(lateVideo.readyState, 'ended');
   await expectAbort;
-  assert.ok(w.events.some((event) => event.type === 'blanc:display-capture-signal'
+  assert.ok(w.events.some((event) => event.type === 'gupta:display-capture-signal'
     && JSON.parse(event.detail).type === 'failed'), 'main receives failure instead of a late ready');
   const elapsed = Date.now() - started;
   assert.ok(elapsed < 500, `expected immediate reject after required audio lost, got ${elapsed}ms`);
@@ -214,7 +214,7 @@ test('page audio handoff emits Meet-boundary page-diag', async () => {
   const w = makeWorld({ computerAudio: true });
   await w.gdm({ video: true, audio: true });
   const handoffs = w.events
-    .filter((item) => item.type === 'blanc:display-capture-page-diag')
+    .filter((item) => item.type === 'gupta:display-capture-page-diag')
     .map((item) => JSON.parse(item.detail))
     .filter((item) => item.event === 'audio-handoff');
   assert.equal(handoffs.length, 1);
@@ -241,7 +241,7 @@ test('energy probe samples page and outbound input in parallel with timestamps',
   meetPc.addTrack(mic, { mic: true });
 
   w.audioSampleLog.length = 0;
-  const probe = await w.world.window.__blancCaptureEnergyProbe(80);
+  const probe = await w.world.window.__guptaCaptureEnergyProbe(80);
 
   assert.equal(probe.outboundAttribution, 'brokered-sender-matched');
   assert.equal(typeof probe.page.peak, 'number');
@@ -281,7 +281,7 @@ test('energy probe samples page and outbound input in parallel with timestamps',
   assert.ok(firstA <= lastB && firstB <= lastA, 'analyser windows must overlap');
 
   const logged = w.events
-    .filter((item) => item.type === 'blanc:display-capture-page-diag')
+    .filter((item) => item.type === 'gupta:display-capture-page-diag')
     .map((item) => JSON.parse(item.detail))
     .filter((item) => item.event === 'energy-probe');
   assert.equal(logged.length, 1);
@@ -299,7 +299,7 @@ test('energy probe is inconclusive when Meet uses a non-brokered transformed tra
   const meetPc = new w.world.window.RTCPeerConnection();
   const transformed = new w.world.MediaStreamTrack('audio');
   meetPc.addTrack(transformed);
-  const probe = await w.world.window.__blancCaptureEnergyProbe(50);
+  const probe = await w.world.window.__guptaCaptureEnergyProbe(50);
   assert.equal(probe.outboundAttribution, 'inconclusive-no-brokered-sender');
   assert.equal(probe.meetOutboundBrokered.length, 0);
   assert.equal(typeof probe.page.peak, 'number');
@@ -337,7 +337,7 @@ test('computer audio starts muted receiver playout before resolving, without add
   assert.equal(sink.hidden, true);
   assert.equal(sink.defaultMuted, true);
   assert.notEqual(sink.playedTrack, w.pcs[0]._audio, 'sink owns an independent clone');
-  assert.equal(w.events.filter((e) => e.type === 'blanc:display-capture-track-added').length, 2);
+  assert.equal(w.events.filter((e) => e.type === 'gupta:display-capture-track-added').length, 2);
   finishPlay();
   const stream = await pending;
   assert.equal(stream.getTracks().includes(sink.playedTrack), false);
@@ -379,7 +379,7 @@ test('trusted Stop removes only the named share sink and leaves independent capt
   const first = await w.gdm({ video: true, audio: true });
   const second = await w.gdm({ video: true, audio: true });
   const [firstSink, secondSink] = w.audioElements;
-  w.world.window.dispatchEvent(new w.world.CustomEvent('blanc:display-capture-abort', {
+  w.world.window.dispatchEvent(new w.world.CustomEvent('gupta:display-capture-abort', {
     detail: JSON.stringify({ shareId: 'share-1', reason: 'stop' }),
   }));
   assert.equal(firstSink.removed, true);
@@ -400,7 +400,7 @@ test('cancel during receiver play startup rejects and disposes a late play compl
   const rejected = assert.rejects(pending, { name: 'AbortError' });
   await new Promise((r) => setImmediate(r));
   const sink = w.audioElements[0];
-  w.world.window.dispatchEvent(new w.world.CustomEvent('blanc:display-capture-abort', {
+  w.world.window.dispatchEvent(new w.world.CustomEvent('gupta:display-capture-abort', {
     detail: JSON.stringify({ shareId: 'share-1', reason: 'navigation' }),
   }));
   await rejected;
@@ -504,7 +504,7 @@ test('track.clone consumers constrain independently and inherit accepted constra
   const video = stream.getVideoTracks()[0];
   await video.applyConstraints({ width: { exact: 800 }, height: { exact: 600 } });
   const clone = video.clone();
-  assert.notEqual(clone.__blancAdapterConsumer.pipeline, video.__blancAdapterConsumer.pipeline);
+  assert.notEqual(clone.__guptaAdapterConsumer.pipeline, video.__guptaAdapterConsumer.pipeline);
   assert.equal(clone.getSettings().width, 800);
   assert.equal(clone.getConstraints().width.exact, 800);
   await clone.applyConstraints({ width: { exact: 640 }, height: { exact: 480 } });
@@ -520,7 +520,7 @@ test('MediaStream.clone consumers constrain independently and inherit accepted c
   const copy = stream.clone();
   const clonedVideo = copy.getVideoTracks()[0];
   assert.notEqual(clonedVideo, video);
-  assert.notEqual(clonedVideo.__blancAdapterConsumer.pipeline, video.__blancAdapterConsumer.pipeline);
+  assert.notEqual(clonedVideo.__guptaAdapterConsumer.pipeline, video.__guptaAdapterConsumer.pipeline);
   assert.equal(clonedVideo.getSettings().width, 800);
   assert.equal(clonedVideo.getConstraints().width.exact, 800);
   await clonedVideo.applyConstraints({ width: { exact: 320 }, height: { exact: 240 } });
@@ -559,7 +559,7 @@ test('remote relay ending ends the dependent canvas output', async () => {
 test('silent relay readyState end is observed by the canvas pump', async () => {
   const w = makeWorld({ canvasAdapter: true, sourceWidth: 1024, sourceHeight: 768 });
   const track = (await w.gdm({ video: true })).getVideoTracks()[0];
-  const relay = track.__blancAdapterConsumer.relayTrack;
+  const relay = track.__guptaAdapterConsumer.relayTrack;
   // Chromium captureStream.stop(): readyState flips, 'ended' does not fire.
   relay.readyState = 'ended';
   w.world.tickAudio();
@@ -574,10 +574,10 @@ test('clone frameRate apply retimes the retained native canvas track', async () 
   const copy = original.clone();
   await copy.applyConstraints({ frameRate: { exact: 30 } });
   assert.equal(copy.getSettings().frameRate, 30);
-  assert.equal(copy.__blancAdapterConsumer.pipeline.getCaptureRate(), 30);
+  assert.equal(copy.__guptaAdapterConsumer.pipeline.getCaptureRate(), 30);
   assert.equal(w.world.MediaStreamTrack.prototype.getSettings.call(copy).frameRate, 30);
   assert.equal(original.getSettings().frameRate, 15);
-  assert.equal(original.__blancAdapterConsumer.pipeline.getCaptureRate(), 15);
+  assert.equal(original.__guptaAdapterConsumer.pipeline.getCaptureRate(), 15);
 });
 
 test('without canvas, required resize is OverconstrainedError and settings stay real', async () => {
@@ -595,7 +595,7 @@ test('without canvas, required resize is OverconstrainedError and settings stay 
 test('silent source end closes every per-consumer AudioContext', async () => {
   const w = makeWorld({ canvasAdapter: true, emitAudioImmediately: false });
   const track = (await w.gdm({ video: true })).getVideoTracks()[0];
-  track.__blancAdapterConsumer.relayTrack.readyState = 'ended';
+  track.__guptaAdapterConsumer.relayTrack.readyState = 'ended';
   w.world.tickAudio();
   assert.equal(track.readyState, 'ended');
   assert.deepEqual(w.world.__audioProcessors.map((ctx) => ctx.state), ['closed']);
@@ -637,7 +637,7 @@ test('Stop aborts pending applyConstraints and late completion does not revive c
   video.__adapterDelay = () => gate;
   const pending = video.applyConstraints({ width: { exact: 320 }, height: { exact: 240 } });
   const rejected = assert.rejects(pending, { name: 'AbortError' });
-  w.world.window.dispatchEvent(new w.world.CustomEvent('blanc:display-capture-abort', {
+  w.world.window.dispatchEvent(new w.world.CustomEvent('gupta:display-capture-abort', {
     detail: JSON.stringify({ shareId: 'share-1', reason: 'stop' }),
   }));
   await rejected;

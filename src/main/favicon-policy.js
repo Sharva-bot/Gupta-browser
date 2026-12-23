@@ -125,7 +125,7 @@ function declaredFaviconSize(sizes) {
 
 /** Prefer an explicit vector, then a regular icon with enough source pixels
  * for the 32px Retina raster. Document order breaks equal-quality ties. The
- * generic `sizes="any"` hint is not proof that an ICO is scalable — Blanc's
+ * generic `sizes="any"` hint is not proof that an ICO is scalable — Gupta's
  * own site exposed exactly that mistake — so only an SVG URL/MIME earns the
  * vector score. */
 function pickBestDeclaredFavicon(rawCandidates) {

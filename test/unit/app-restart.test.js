@@ -88,7 +88,7 @@ test('packaged AppImage restart targets the persistent launcher after irreversib
   app.isPackaged = true;
   app.quit = () => {};
   app.relaunch = options => relaunches.push(options);
-  const args = ['/tmp/.mount_Blanc/blanc', '--user-data-dir=/tmp/disposable', '--remote-debugging-port=1234'];
+  const args = ['/tmp/.mount_Gupta/gupta', '--user-data-dir=/tmp/disposable', '--remote-debugging-port=1234'];
   const restart = createAppRestarter({ app, webContents: { getAllWebContents: () => [page] },
     platform: 'linux', env: { APPIMAGE: '/tmp/Applications/Gupta.appImage' }, argv: args });
   const pending = restart();
@@ -96,7 +96,7 @@ test('packaged AppImage restart targets the persistent launcher after irreversib
   app.emit('quit');
   assert.equal(await pending, true);
   assert.deepEqual(relaunches, [{ execPath: '/tmp/Applications/Gupta.appImage', args: ['--appimage-extract-and-run', ...args.slice(1)] }]);
-  assert.deepEqual(args, ['/tmp/.mount_Blanc/blanc', '--user-data-dir=/tmp/disposable', '--remote-debugging-port=1234']);
+  assert.deepEqual(args, ['/tmp/.mount_Gupta/gupta', '--user-data-dir=/tmp/disposable', '--remote-debugging-port=1234']);
 });
 test('Stay never arms the AppImage launcher', async () => {
   const app = new EventEmitter(); const page = new EventEmitter(); let relaunches = 0;
@@ -130,7 +130,7 @@ test('AppImage restart keeps one extraction switch across repeated restarts', as
   app.relaunch = value => { options = value; };
   const restart = createAppRestarter({ app, webContents: { getAllWebContents: () => [] },
     platform: 'linux', env: { APPIMAGE: '/tmp/Gupta.appImage' },
-    argv: ['/tmp/extracted/blanc', '--appimage-extract-and-run', '--user-data-dir=/tmp/disposable'] });
+    argv: ['/tmp/extracted/gupta', '--appimage-extract-and-run', '--user-data-dir=/tmp/disposable'] });
   assert.equal(await restart(), true);
   assert.deepEqual(options.args, ['--appimage-extract-and-run', '--user-data-dir=/tmp/disposable']);
 });

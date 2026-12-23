@@ -35,7 +35,7 @@ test('retained feature pages preserve their search metadata, prose and anchors f
    reviewedBefore = reviewedBefore.replace(oldCopy, newCopy);
   }
   // The October 13, 2026 move to blanc.day
-  // (docs/superpowers/specs/2026-10-13-blanc-day-domain-design.md) is one
+  // (docs/superpowers/specs/2026-10-13-gupta-day-domain-design.md) is one
   // reviewed replacement of the site's own origin and contact address.
   reviewedBefore = reviewedBefore
    .replaceAll('https://blancbrowser.com', 'https://blanc.day')
@@ -71,7 +71,7 @@ test('primary navigation and footer keep supporting pages and trust one click aw
  assert.match(footer, /Security guide/);
  assert.match(footer, /Privacy &amp; Security/);
  assert.match(footer,/data-consent-open/);assert.match(footer,/Bananify/);
- assert.match(read('site/src/components/NewsletterForm.astro'),/Updates from Blanc\./);
+ assert.match(read('site/src/components/NewsletterForm.astro'),/Updates from Gupta\./);
 });
 test('immutable release note links resolve to current destinations without losing fragments',async()=>{
  const {currentWebsiteLink}=await import(pathToFileURL(path.join(ROOT,'site/src/lib/website-routes.mjs')).href);
@@ -79,5 +79,5 @@ test('immutable release note links resolve to current destinations without losin
  assert.equal(currentWebsiteLink('/features/quiet-tabs'),'/features/quiet-tabs');
  assert.equal(currentWebsiteLink('/faq#bookmark-import'),'/support#bookmark-import');
  assert.equal(currentWebsiteLink('/private'),'/features/private-tabs');
- assert.equal(currentWebsiteLink('https://github.com/bnfy/blanc/releases'),'https://github.com/bnfy/blanc/releases');
+ assert.equal(currentWebsiteLink('https://github.com/bnfy/gupta/releases'),'https://github.com/bnfy/gupta/releases');
 });

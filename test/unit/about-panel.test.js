@@ -29,7 +29,7 @@ test('about panel metadata comes from the running Gupta build', () => {
   assert.equal(ABOUT_WEBSITE, 'https://github.com/Sharva-bot/Gupta-browser');
   assert.match(ABOUT_COPYRIGHT, /Sharva Gavalkar/);
   assert.match(ABOUT_COPYRIGHT, /Bananify Creative/);
-  assert.deepEqual(ABOUT_AUTHORS, ['Sharva Gavalkar', 'Bananify Creative (original Blanc)']);
+  assert.deepEqual(ABOUT_AUTHORS, ['Sharva Gavalkar', 'Bananify Creative (original Gupta)']);
 });
 
 test('showAboutPanel configures metadata before opening the native dialog', () => {
@@ -40,11 +40,11 @@ test('showAboutPanel configures metadata before opening the native dialog', () =
     showAboutPanel: () => calls.push(['show']),
   };
 
-  showAboutPanel({ app, iconPath: '/tmp/blanc-about.png', t });
+  showAboutPanel({ app, iconPath: '/tmp/gupta-about.png', t });
 
   assert.equal(calls[0][0], 'options');
   assert.equal(calls[0][1].applicationVersion, '1.0.2');
-  assert.equal(calls[0][1].iconPath, '/tmp/blanc-about.png');
+  assert.equal(calls[0][1].iconPath, '/tmp/gupta-about.png');
   assert.deepEqual(calls[1], ['show']);
 });
 

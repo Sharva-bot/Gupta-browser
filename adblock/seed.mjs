@@ -1,4 +1,4 @@
-// Reproducible desktop blocker seed generated exclusively from Blanc's
+// Reproducible desktop blocker seed generated exclusively from Gupta's
 // committed, hash-pinned filter lists and Ghostery resource bundle.
 //
 //   node adblock/seed.mjs           regenerate the packaged seed

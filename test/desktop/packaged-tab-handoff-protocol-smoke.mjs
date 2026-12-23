@@ -12,20 +12,20 @@ import { isTransientElectronEvaluationError } from './support/electron-evaluate.
 const execFileAsync = promisify(execFile);
 const pkg = JSON.parse(fs.readFileSync(path.resolve('package.json'), 'utf8'));
 const defaultExecutable = process.platform === 'darwin'
-  ? path.resolve('dist/mac-arm64/Gupta.app/Contents/MacOS/Blanc')
+  ? path.resolve('dist/mac-arm64/Gupta.app/Contents/MacOS/Gupta')
   : process.platform === 'win32'
     ? path.resolve('dist/win-unpacked', `${pkg.productName}.exe`)
     : process.platform === 'linux'
       ? path.resolve('dist', `${pkg.productName}-${pkg.version}.AppImage`)
       : null;
-const executablePath = process.env.BLANC_PACKAGED_EXECUTABLE || defaultExecutable;
+const executablePath = process.env.GUPTA_PACKAGED_EXECUTABLE || defaultExecutable;
 if (!executablePath || !fs.existsSync(executablePath)) {
   throw new Error(
-    'Packaged Blanc executable not found. Set BLANC_PACKAGED_EXECUTABLE or build the current platform first.'
+    'Packaged Gupta executable not found. Set GUPTA_PACKAGED_EXECUTABLE or build the current platform first.'
   );
 }
 
-const runtimeRoot = fs.mkdtempSync(path.join(os.tmpdir(), 'blanc-packaged-tab-handoff-'));
+const runtimeRoot = fs.mkdtempSync(path.join(os.tmpdir(), 'gupta-packaged-tab-handoff-'));
 const delay = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
 const poll = async (read, predicate, message, timeoutMs = 20_000) => {
@@ -75,8 +75,8 @@ const configureLinuxProtocol = async (env) => {
   const desktop = fs.readFileSync(path.join(extractedRoot, desktopName), 'utf8');
   const mimeTypes = desktop.match(/^MimeType=(.*)$/m)?.[1].split(';').filter(Boolean) ?? [];
   assert.ok(
-    mimeTypes.includes('x-scheme-handler/blanc-import'),
-    'AppImage desktop metadata must register blanc-import',
+    mimeTypes.includes('x-scheme-handler/gupta-import'),
+    'AppImage desktop metadata must register gupta-import',
   );
 
   const applicationsDir = path.join(env.XDG_DATA_HOME, 'applications');
@@ -86,20 +86,20 @@ const configureLinuxProtocol = async (env) => {
   // AppImage instead of weakening the test with shell evaluation.
   const registeredExecutable = path.join(runtimeRoot, 'Gupta.appImage');
   fs.symlinkSync(executablePath, registeredExecutable);
-  const registeredName = 'me.bnfy.blanc-tab-handoff-test.desktop';
+  const registeredName = 'me.bnfy.gupta-tab-handoff-test.desktop';
   const registered = desktop
-    .replace(/^Name=.*$/m, 'Name=Blanc Tab Handoff Protocol Test')
+    .replace(/^Name=.*$/m, 'Name=Gupta Tab Handoff Protocol Test')
     .replace(/^Exec=.*$/m, `Exec=${registeredExecutable} %U`);
   fs.writeFileSync(path.join(applicationsDir, registeredName), registered);
   await execFileAsync('update-desktop-database', [applicationsDir], { env });
   await execFileAsync(
     'xdg-mime',
-    ['default', registeredName, 'x-scheme-handler/blanc-import'],
+    ['default', registeredName, 'x-scheme-handler/gupta-import'],
     { env },
   );
   const { stdout } = await execFileAsync(
     'xdg-mime',
-    ['query', 'default', 'x-scheme-handler/blanc-import'],
+    ['query', 'default', 'x-scheme-handler/gupta-import'],
     { env },
   );
   assert.equal(stdout.trim(), registeredName, 'xdg-mime did not retain the isolated handler');
@@ -109,15 +109,15 @@ const invokeInstalledProtocol = async (deepLink, env) => {
   if (process.platform === 'win32') {
     const { stdout } = await execFileAsync(
       'reg.exe',
-      ['query', 'HKEY_CURRENT_USER\\Software\\Classes\\blanc-import\\shell\\open\\command', '/ve'],
+      ['query', 'HKEY_CURRENT_USER\\Software\\Classes\\gupta-import\\shell\\open\\command', '/ve'],
       { env },
     );
-    assert.match(stdout, /blanc\.exe/i, 'installer registry handler must target Gupta.exe');
+    assert.match(stdout, /gupta\.exe/i, 'installer registry handler must target Gupta.exe');
     assert.match(stdout, /%1/, 'installer registry handler must forward the opaque URL');
     await execFileAsync(
       'powershell.exe',
-      ['-NoProfile', '-NonInteractive', '-Command', 'Start-Process -FilePath $env:BLANC_TEST_PROTOCOL_URL'],
-      { env: { ...env, BLANC_TEST_PROTOCOL_URL: deepLink } },
+      ['-NoProfile', '-NonInteractive', '-Command', 'Start-Process -FilePath $env:GUPTA_TEST_PROTOCOL_URL'],
+      { env: { ...env, GUPTA_TEST_PROTOCOL_URL: deepLink } },
     );
     return;
   }
@@ -130,9 +130,9 @@ const invokeInstalledProtocol = async (deepLink, env) => {
 
 const id = randomBytes(16).toString('base64url');
 const key = randomBytes(32).toString('base64url');
-const deepLink = `blanc-import://tabs?v=1&id=${id}&key=${key}`;
+const deepLink = `gupta-import://tabs?v=1&id=${id}&key=${key}`;
 const launchArgs = ['--host-resolver-rules=MAP tabs.blancbrowser.com 127.0.0.1'];
-const isolatedEnv = { ...process.env, BLANC_TEST: '0' };
+const isolatedEnv = { ...process.env, GUPTA_TEST: '0' };
 let userDataDir;
 
 if (process.platform === 'darwin') {
@@ -172,7 +172,7 @@ try {
     env: isolatedEnv,
     launchViaOpen: process.platform === 'darwin',
     // macOS uses a cold LaunchServices delivery. -n plus the explicit app
-    // path prevents another installed Blanc with the stable bundle identifier
+    // path prevents another installed Gupta with the stable bundle identifier
     // from receiving the synthetic URL.
     openUrls: process.platform === 'darwin' ? [deepLink] : [],
   });
@@ -181,7 +181,7 @@ try {
     await poll(
       () => readTabs(app),
       (state) => Array.isArray(state?.tabs) && state.tabs.length > 0,
-      'packaged Blanc did not finish startup before installed-protocol invocation',
+      'packaged Gupta did not finish startup before installed-protocol invocation',
     );
     assert.equal(
       app.pages().some((page) => page.url() === 'gupta://tab-handoff/'),
@@ -205,10 +205,10 @@ try {
   const tabs = await poll(
     () => readTabs(app),
     (state) => Array.isArray(state?.tabs),
-    'packaged Blanc did not expose its ordinary tab state',
+    'packaged Gupta did not expose its ordinary tab state',
   );
   assert.equal(
-    tabs.tabs.some((tab) => String(tab.url).startsWith('blanc-import:')),
+    tabs.tabs.some((tab) => String(tab.url).startsWith('gupta-import:')),
     false,
     'the handoff protocol must never be routed through ordinary tab navigation',
   );

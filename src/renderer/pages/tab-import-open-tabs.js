@@ -27,8 +27,8 @@ const BROWSER_NAME_KEYS = new Map(Object.entries({
   Chromium: 'chromium',
 }));
 
-const { t } = blancI18n;
-const api = window.bowserPages?.tabImport;
+const { t } = guptaI18n;
+const api = window.guptaPages?.tabImport;
 const el = (id) => document.getElementById(id);
 const pageEl = document.querySelector('.tab-import-page');
 const statusEl = el('tabImportStatus');
@@ -375,7 +375,7 @@ async function loadSources() {
   try {
     sourceBrowserGroups = groupedSources(await api.sources());
     if (!sourceBrowserGroups.length) {
-      const browsers = new Intl.ListFormat(blancI18n.formatLocale(), { style: 'long', type: 'conjunction' })
+      const browsers = new Intl.ListFormat(guptaI18n.formatLocale(), { style: 'long', type: 'conjunction' })
         .format(SUPPORTED_BROWSER_NAMES);
       loading.textContent = t('tabImport.source.none', { browsers });
       return;

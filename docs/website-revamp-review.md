@@ -18,7 +18,7 @@ The homepage tells the product story through the Island, tabs, privacy,
 Start Page, everyday tools, the accountable maintainer and Patron. The tagline
 remains **A little less browser.** Newsreader and Inter stay; the website no
 longer loads JetBrains Mono. White navigation hides on downward scrolling and
-returns on upward scrolling or keyboard focus. The background retains Blanc's
+returns on upward scrolling or keyboard focus. The background retains Gupta's
 warm ivory, with the original gold Sunrise mark.
 
 The hero flows directly into the Island. Features links land at that first
@@ -79,7 +79,7 @@ irrelevant redirect destinations. The redesign has not been deployed.
 | Existing element | New placement / guard |
 | --- | --- |
 | Chromium + Electron icons and explanation | Homepage project section, beside licensing and official-download evidence; `/trust#engine` |
-| Who develops Blanc; AI assistance and human accountability | Home closing section, About, existing Support answer |
+| Who develops Gupta; AI assistance and human accountability | Home closing section, About, existing Support answer |
 | No independent external security audit; internal review distinction | Visible Trust introduction and audit section; Home and About |
 | Known Sync account-locator, concurrent-write/deletion issues and undeployed limits | Full original audit-status section, outside disclosures on Trust |
 | Per-platform verification and exact completed release evidence | Full original table, outside disclosures on Trust; direct homepage link |
@@ -135,7 +135,7 @@ public authentication links use the completed post-release evidence revision.
   are visible; these are historical product captures, not new release claims.
 - Glance retains a fixed desktop canvas even on the mobile website. Divider
   keyboard input, swapping, close/reopen and reset work without implying a
-  mobile Blanc application.
+  mobile Gupta application.
 - macOS, Windows and Linux logos in download areas; attribution retained.
 
 Hardware artwork was generated separately. Product pixels were not generated
@@ -186,7 +186,7 @@ External reference URLs:
 
 Built preview: `http://127.0.0.1:4323/`.
 Dev preview: `http://127.0.0.1:4321/`.
-Review images are stored in the task's `blanc-production-review` artifact folder.
+Review images are stored in the task's `gupta-production-review` artifact folder.
 
 ## Delivery boundary
 
@@ -222,7 +222,7 @@ not a claim that Cloudflare redirects or the canonical deployment have shipped.
 ## Horizon Shield and blocking choices — October 3
 
 Privacy and Control features the Sunrise bronze Horizon Shield at a large scale,
-beside Blanc Blocker and uBlock Origin. The original transparent source is
+beside Gupta Blocker and uBlock Origin. The original transparent source is
 exported faithfully to a 960px WebP (139,890 bytes), which remains the fallback.
 A solid relief mesh follows its alpha silhouette: matching front and back
 surfaces use the same original artwork and UVs, turned 180 degrees, with two
@@ -256,7 +256,7 @@ blocking-provider and extension-runtime language. The v1.26 claim ledger does
 not establish that these new capabilities are shipped.
 
 Private-tab behavior, separate provider site settings and the required restart
-remain visible. The concise Blanc Blocker description names Ghostery’s engine,
+remain visible. The concise Gupta Blocker description names Ghostery’s engine,
 EasyList ad filters, EasyPrivacy tracker filters and bundled scriptlets. These
 components were verified against v1.26.0 `adblock.js`, `adblock-snapshot.js`,
 `adblock-scriptlets.js` and the pinned source manifest; the uBO candidate
@@ -318,7 +318,7 @@ hero icon, front/back and bronze side wall were inspected at 855×792, without
 page overflow or console warnings/errors. The native SVG was reviewed through the source-derived hero in light and dark
 appearance; no fresh native launch or packaged app release occurred here.
 
-The owner preferred the original Blanc Blocker icon over the new Horizon
+The owner preferred the original Gupta Blocker icon over the new Horizon
 outline. Its SVG, 1.4-unit stroke and badge styling are restored directly from
 `03621de6^` in app PR #502, and the hero extracts that exact original markup
 and native CSS. The large bronze Horizon illustration remains unchanged.
@@ -333,7 +333,7 @@ colors and blocking behavior remain unchanged.
 ## Bronze Blocker display variant (October 3)
 
 The Privacy section now previews a second bronze 3D shield whose peaked top,
-curved lower sides and diagonal slash follow the original Blanc Blocker icon.
+curved lower sides and diagonal slash follow the original Gupta Blocker icon.
 The existing layered Horizon artwork and model remain available through the
 default HorizonShield component; the homepage selects its blocker variant.
 The new model has raised diagonal relief and closed bronze walls, with identical
@@ -418,7 +418,7 @@ continues to open /download. An offline regression test reads the actual CTA
 markup and exercises site.js with unset, denied and granted consent: only the
 granted case dispatches events. No live analytics event was sent during testing.
 
-Trust and the retained security guide now distinguish Blanc Blocker from the
+Trust and the retained security guide now distinguish Gupta Blocker from the
 optional bundled uBlock Origin provider, without claiming general Chrome Web
 Store support. Their URLs, metadata, anchors and remaining prose are preserved.
 The exact copy corrections are recorded in the preservation ledger; the uBO
@@ -549,7 +549,7 @@ and SEO checks pass (29 pages, 27 sitemap URLs).
 
 ## Glance examples and controls (October 4)
 
-Replaced the self-referential Blanc FAQ/About content with a travel-planning
+Replaced the self-referential Gupta FAQ/About content with a travel-planning
 pair: Visit Copenhagen’s Nyhavn page and Louisiana Museum’s Kusama installation.
 The responsive excerpts use the official pages’ photography and favicons;
 they are labelled as an interactive demo rather than native app footage.
@@ -569,13 +569,13 @@ divider dragging, keyboard End, swap metadata, reset, close/reopen and focus
 return. No browser console errors. All 20 focused native-Island, gesture,
 claim and trust tests pass. Site build and SEO checks pass (29 checked pages,
 27 sitemap URLs); the existing large-chunk advisory remains. Proof images:
-blanc-production-review/glance-vibrant-desktop.png and glance-vibrant-mobile.png.
+gupta-production-review/glance-vibrant-desktop.png and glance-vibrant-mobile.png.
 
 ## Homepage appearance (October 4)
 
 The wallpaper Light/Dark button now sets one homepage appearance on the document
 root. Light remains the default; only an explicit choice is saved under
-`blanc-home-appearance`. A small, self-contained head script restores the choice
+`gupta-home-appearance`. A small, self-contained head script restores the choice
 before paint, with Light as the fallback for invalid values or unavailable
 storage. Glance Island illustrations also initialize their palette inline.
 Other pages do not receive the homepage appearance attribute or bootstrap.
@@ -609,7 +609,7 @@ All 38 focused appearance, wallpaper, native Island, gesture, Mahjong, shield,
 claim-evidence, and trust tests pass (including storage failure, stale decodes,
 failed captures, and reduced-motion controller behavior). Site build and SEO
 verification pass for 29 pages and 27 sitemap URLs. No deployment. Proof images:
-`blanc-production-review/dark-home-hero.png`, `dark-home-mobile.png`,
+`gupta-production-review/dark-home-hero.png`, `dark-home-mobile.png`,
 `dark-home-glance.png`, and `dark-home-footer.png`.
 
 ## Review fixes and hero mark (October 4)
@@ -630,7 +630,7 @@ Mahjong return, both theme colors, and desktop/390px/320px layouts without
 horizontal overflow or console errors. All 43 focused website tests pass,
 including failed and racing image loads and persistent animation pause.
 Site build and SEO verification pass (29 checked pages, 27 sitemap URLs).
-No deployment. Proof: `blanc-production-review/hero-larger-sun-and-pause.png`.
+No deployment. Proof: `gupta-production-review/hero-larger-sun-and-pause.png`.
 
 ## Merge preparation and public release reconciliation (October 4)
 
@@ -671,9 +671,9 @@ The six focused shield checks and lint pass locally after this correction.
 The hero small print now leads with "Free and open source. Ad and tracker
 blocking is on by default." The Patron offer stays in the tab-groups note and
 the Patron card. The privacy section leads with the default: "Ad and tracker
-blocking, on by default." Its lead names Blanc Blocker as on from first launch
+blocking, on by default." Its lead names Gupta Blocker as on from first launch
 and uBlock Origin as the regular-tab option on supported builds. Both match
-public v1.27.0 (`adblockEnabled: true`, `adblockProvider: 'blanc'`).
+public v1.27.0 (`adblockEnabled: true`, `adblockProvider: 'gupta'`).
 
 The wallpaper preview gains a kicker, heading and lead. They explain that
 Time-of-day wallpaper is turned on in Settings → General; it is off by default
@@ -684,14 +684,14 @@ row: play button and time slider.
 Homepage appearance supersedes the earlier note above. Light was the documented
 default; the page now follows `prefers-color-scheme`, including live system
 changes, until the visitor uses the new header Dark mode toggle. A manual choice
-is saved under `blanc-home-appearance` and wins from then on. The toggle replaces
+is saved under `gupta-home-appearance` and wins from then on. The toggle replaces
 the wallpaper Light/Dark button, appears only on the homepage, keeps a stable
 "Dark mode" name, and reports state through `aria-pressed`. If the system theme
 cannot be queried, the page starts light and the toggle still works. Below 380px
 the header tightens its gap and gutter while the toggle is shown, so it fits
 beside the Download pill at 320px.
 
-"Ready to try Blanc?" now precedes the Patron card as an h2. It is the larger
+"Ready to try Gupta?" now precedes the Patron card as an h2. It is the larger
 of the two at every width: 96px against a 68px Patron title and 80px price at
 1440px; 48px against 36px and 48px at 320px. The closing links' inline margin
 moved into CSS. The detailed Patron lapse paragraph remains on the homepage
@@ -720,7 +720,7 @@ captures still accurate, so no recapture is scheduled.
 Round 2, milestone A+B of the homepage audit
 (`docs/superpowers/specs/2026-10-04-homepage-audit-round-2-design.md`).
 
-Phones and tablets: Blanc is desktop-only, so on a phone or tablet the hero
+Phones and tablets: Gupta is desktop-only, so on a phone or tablet the hero
 button reads "Send to my computer". It opens the device's share sheet with the
 `/download` link; if sharing is unavailable or fails it copies the link and
 says "Link copied"; if copying also fails it opens `/download`. Cancelling the
@@ -809,10 +809,10 @@ check keeps the phone rules in place.
 
 Round 2, milestone E, using the wording approved in the round-2 spec (§8):
 the hero lead now says what the Island leaves you (the rest of the window for
-the page); a new "Switching to Blanc" section covers bookmark import, Bring
+the page); a new "Switching to Gupta" section covers bookmark import, Bring
 Your Tabs, vertical tabs and default-browser setup; the closing line names
 Bananify as an independent software studio; the data paragraph becomes a
-"What Blanc sends" list with the same facts plus the search-suggestion detail
+"What Gupta sends" list with the same facts plus the search-suggestion detail
 from the privacy policy; the Patron boundary is two sentences (the
 lifetime-supporter line stays on Support, About, Download and the Workspaces
 guide); the 1Password and Quiet Tabs small print is shorter; and the header's

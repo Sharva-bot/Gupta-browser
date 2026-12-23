@@ -20,7 +20,7 @@ for (const platform of ['darwin', 'win32', 'linux']) {
   });
 }
 test('mutable user-data files cannot supply a capture preload, and damaged app bytes fail verification', t => {
-  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'blanc-preload-'));
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'gupta-preload-'));
   t.after(() => fs.rmSync(root, { recursive: true, force: true }));
   const relativePath = 'src/main/capture-preload.js';
   fs.mkdirSync(path.join(root, 'src/main'), { recursive: true });

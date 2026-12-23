@@ -63,11 +63,6 @@ function normalizeAccentColor(value) {
 
 const THEMES = ['system', 'light', 'dark'];
 const TAB_LAYOUTS = ['island', 'vertical', 'horizontal'];
-// Tab-chrome glass material: 'frosted' — the soft translucent blur material —
-// is the only choice. Device-local (deliberately not in SYNCED_KEYS). The
-// retired 'plain' and 'liquid' values no longer sanitize, so a profile still
-// storing either falls back to frosted glass.
-const CHROME_APPEARANCES = ['frosted'];
 // Header background behind the Island (Settings → General). 'default' keeps
 // the theme and site tint; 'white' and 'black' paint the strip; 'custom' shows
 // the image the user uploaded next to their profile. Device-local.
@@ -76,10 +71,7 @@ const HEADER_BACKGROUNDS = ['default', 'white', 'black', 'custom'];
 // radius); a value outside its range clamps in, so a hand-edited settings.json
 // or a tampered sync blob can never push the chrome material out of bounds.
 const CHROME_CUSTOMIZATION_RANGES = {
-  glassStrength: [0, 100],
   chromeRadius: [0, 40],
-  chromeOpacity: [0, 100],
-  chromeGlow: [0, 100],
   chromeDensity: [80, 120],
 };
 
@@ -148,7 +140,7 @@ const WEBRTC_AUDIO_BUFFERS = ['automatic', 'stable', 'resilient'];
 const SECURE_DNS_OPTIONS = ['auto', 'off', 'cloudflare', 'quad9', 'mullvad', 'custom'];
 const FIRST_RUN_VERSION = 1;
 // One deliberate reset for the release that establishes Sunrise + Billboard
-// as Blanc's new presentation defaults. Existing profiles without this marker
+// as Gupta's new presentation defaults. Existing profiles without this marker
 // are reset once; choices made afterward survive every later update.
 const PRESENTATION_DEFAULTS_RESET_VERSION = 1;
 
@@ -222,7 +214,7 @@ const DEFAULTS = {
   searchSuggestions: true,
   adblockEnabled: true,
   // Provider/configuration are device/profile local, outside Profile Sync.
-  adblockProvider: 'blanc',
+  adblockProvider: 'gupta',
   // Empty string = the built-in gupta://newtab page.
   homePage: '',
   theme: 'system',
@@ -240,15 +232,11 @@ const DEFAULTS = {
   // files round-trip; it no longer gates tabLayout.
   // Device-local, deliberately not Profile Synced.
   betaTabLayouts: false,
-  // Glass material for tab chrome (pill, panels, floating surfaces). Device-local.
-  chromeAppearance: 'frosted',
-  // Customize controls for the chrome glass material (Settings → Customize).
-  // All device-local, deliberately not Profile Synced. Defaults reproduce the
-  // approved frosted material exactly (every factor is 1 at 100).
-  glassStrength: 100,
+  // Customize controls for the solid chrome material (Settings → Customize).
+  // All device-local, deliberately not Profile Synced. (The frosted-glass
+  // material and its strength/opacity/glow factors were removed at the
+  // owner's direction.)
   chromeRadius: 17,
-  chromeOpacity: 100,
-  chromeGlow: 100,
   chromeDensity: 100,
   // Header background behind the Island; 'custom' pairs with the uploaded
   // image file. headerBackgroundVersion changes when a new image is saved so
@@ -290,7 +278,7 @@ const DEFAULTS = {
   presentationDefaultsResetVersion: PRESENTATION_DEFAULTS_RESET_VERSION,
   // Lowercased hostnames, no protocol/path/www. prefix.
   adblockExceptions: [],
-  // Dark websites: darken sites without their own dark mode while Blanc is
+  // Dark websites: darken sites without their own dark mode while Gupta is
   // dark. Off until chosen. Device-local — deliberately NOT in SYNCED_KEYS.
   darkWebsites: false,
   // Sites left as drawn; same normalization as adblockExceptions.
@@ -365,7 +353,7 @@ function canonicalSyncValue(value) {
   return JSON.stringify(value);
 }
 
-// Smaller tokens win so a missing token from an older Blanc version remains
+// Smaller tokens win so a missing token from an older Gupta version remains
 // authoritative on an equal-clock conflict. If both tokens are legacy (or a
 // copied profile duplicated one), the value itself supplies a final stable
 // ordering. This makes the merge commutative instead of "local wins ties".
@@ -474,7 +462,6 @@ function getSettings() {
   if (!UI_FONTS.includes(data.uiFont)) data.uiFont = DEFAULTS.uiFont;
   // Every tab layout is honored; the picker marks the experimental ones Beta.
   // betaTabLayouts stays stored for upgrade compatibility but no longer gates.
-  if (!CHROME_APPEARANCES.includes(data.chromeAppearance)) data.chromeAppearance = DEFAULTS.chromeAppearance;
   if (!HEADER_BACKGROUNDS.includes(data.headerBackground)) data.headerBackground = DEFAULTS.headerBackground;
   if (!Number.isFinite(data.headerBackgroundVersion) || data.headerBackgroundVersion < 0) {
     data.headerBackgroundVersion = DEFAULTS.headerBackgroundVersion;
@@ -505,7 +492,8 @@ function getSettings() {
   if (!NEWTAB_LAYOUTS.includes(data.newtabLayout)) data.newtabLayout = DEFAULTS.newtabLayout;
   if (!TAB_SLEEP_DELAYS.includes(data.tabSleep)) data.tabSleep = DEFAULTS.tabSleep;
   if (!isUiLanguageValue(data.uiLanguage)) data.uiLanguage = DEFAULTS.uiLanguage;
-  if (!['blanc', 'ublock-origin'].includes(data.adblockProvider)) data.adblockProvider = DEFAULTS.adblockProvider;
+  if (data.adblockProvider === 'blanc') data.adblockProvider = 'gupta'; // legacy provider id
+  if (!['gupta', 'ublock-origin'].includes(data.adblockProvider)) data.adblockProvider = DEFAULTS.adblockProvider;
   if (typeof data.mouseGesturesEnabled !== 'boolean') data.mouseGesturesEnabled = false;
   data.mouseGestureMapping = mappingOrDefault(data.mouseGestureMapping);
   if (!WEBRTC_POLICIES.includes(data.webrtcPolicy)) data.webrtcPolicy = DEFAULTS.webrtcPolicy;
@@ -563,7 +551,8 @@ function sanitize(partial) {
     clean.searchSuggestions = partial.searchSuggestions;
   }
   if (typeof partial.adblockEnabled === 'boolean') clean.adblockEnabled = partial.adblockEnabled;
-  if (['blanc', 'ublock-origin'].includes(partial.adblockProvider)) clean.adblockProvider = partial.adblockProvider;
+  const providerValue = partial.adblockProvider === 'blanc' ? 'gupta' : partial.adblockProvider; // legacy id
+  if (['gupta', 'ublock-origin'].includes(providerValue)) clean.adblockProvider = providerValue;
   if (typeof partial.usagePing === 'boolean') clean.usagePing = partial.usagePing;
   if (typeof partial.mcpEnabled === 'boolean') clean.mcpEnabled = partial.mcpEnabled;
   if (typeof partial.mcpToken === 'string') clean.mcpToken = partial.mcpToken.slice(0, 512);
@@ -592,7 +581,6 @@ function sanitize(partial) {
   if (TAB_LAYOUTS.includes(partial.tabLayout)) clean.tabLayout = partial.tabLayout;
   if (UI_FONTS.includes(partial.uiFont)) clean.uiFont = partial.uiFont;
   if (typeof partial.betaTabLayouts === 'boolean') clean.betaTabLayouts = partial.betaTabLayouts;
-  if (CHROME_APPEARANCES.includes(partial.chromeAppearance)) clean.chromeAppearance = partial.chromeAppearance;
   if (HEADER_BACKGROUNDS.includes(partial.headerBackground)) clean.headerBackground = partial.headerBackground;
   if (Number.isFinite(partial.headerBackgroundVersion)
       && partial.headerBackgroundVersion >= 0
@@ -907,7 +895,6 @@ module.exports = {
   SEARCH_PLACE_DEFAULT,
   SEARCH_PLACE_IDS,
   TAB_LAYOUTS,
-  CHROME_APPEARANCES,
   CURSOR_STYLES,
   normalizeAccentColor,
   NEWTAB_LAYOUTS,

@@ -34,7 +34,7 @@ function loadUpdater(fakeUpdater, logsDir) {
 }
 
 test('staging runtime selects the generic feed and records an automated install handoff', (t) => {
-  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'blanc-staging-runtime-'));
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'gupta-staging-runtime-'));
   t.after(() => fs.rmSync(root, { recursive: true, force: true }));
   const statusFile = path.join(root, 'status.json');
   const fake = new EventEmitter();
@@ -45,8 +45,8 @@ test('staging runtime selects the generic feed and records an automated install 
   fake.quitAndInstall = (...args) => { fake.installs.push(args); };
 
   const names = [
-    'BLANC_UPDATE_CHANNEL', 'BLANC_UPDATE_STAGING_URL', 'BLANC_UPDATE_STAGING_ALLOW_HTTP',
-    'BLANC_UPDATE_STAGING_AUTO_INSTALL', 'BLANC_UPDATE_STAGING_STATUS_FILE',
+    'GUPTA_UPDATE_CHANNEL', 'GUPTA_UPDATE_STAGING_URL', 'GUPTA_UPDATE_STAGING_ALLOW_HTTP',
+    'GUPTA_UPDATE_STAGING_AUTO_INSTALL', 'GUPTA_UPDATE_STAGING_STATUS_FILE',
   ];
   const before = Object.fromEntries(names.map((name) => [name, process.env[name]]));
   const originalSetInterval = global.setInterval;
@@ -58,11 +58,11 @@ test('staging runtime selects the generic feed and records an automated install 
     }
   });
   Object.assign(process.env, {
-    BLANC_UPDATE_CHANNEL: 'staging',
-    BLANC_UPDATE_STAGING_URL: 'http://127.0.0.1:4321/feed',
-    BLANC_UPDATE_STAGING_ALLOW_HTTP: '1',
-    BLANC_UPDATE_STAGING_AUTO_INSTALL: '1',
-    BLANC_UPDATE_STAGING_STATUS_FILE: statusFile,
+    GUPTA_UPDATE_CHANNEL: 'staging',
+    GUPTA_UPDATE_STAGING_URL: 'http://127.0.0.1:4321/feed',
+    GUPTA_UPDATE_STAGING_ALLOW_HTTP: '1',
+    GUPTA_UPDATE_STAGING_AUTO_INSTALL: '1',
+    GUPTA_UPDATE_STAGING_STATUS_FILE: statusFile,
   });
   global.setInterval = () => 1;
 

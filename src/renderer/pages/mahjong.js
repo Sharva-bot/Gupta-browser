@@ -2,7 +2,7 @@
 // MahjongEngine; this file owns DOM, timer, best time, and the sound toggle.
 'use strict';
 
-const { t } = blancI18n;
+const { t } = guptaI18n;
 const E = window.MahjongEngine;
 const S = window.MahjongState;
 const sound = window.MahjongSound;
@@ -198,7 +198,7 @@ function bambooStickAsset(count, index, x) {
 
 // One bamboo keeps its special panda emblem. The numbered suit uses bold,
 // segmented lacquer sticks with restrained brass accents, borrowing Mahjong
-// Blast's at-a-glance clarity while keeping Blanc's engraved material finish.
+// Blast's at-a-glance clarity while keeping Gupta's engraved material finish.
 function bambooFace(count) {
   const group = el('g', { class: `mj-bamboo-art mj-bamboo-art-${count}` });
   if (count === 1) {
@@ -254,7 +254,7 @@ const WIND_MOTIFS = {
   w: t('mahjong.tile.motif.moonAndWave'), n: t('mahjong.tile.motif.mountain'),
 };
 const DRAGON_MOTIFS = {
-  c: t('mahjong.tile.motif.flame'), f: t('mahjong.tile.motif.flourish'), p: t('mahjong.tile.motif.blancMark'),
+  c: t('mahjong.tile.motif.flame'), f: t('mahjong.tile.motif.flourish'), p: t('mahjong.tile.motif.guptaMark'),
 };
 function tileName(kind) {
   const [family, id, rawVariant] = kind.split('-');
@@ -290,7 +290,7 @@ const modeName = (mode) => (mode === 'tray' ? t('mahjong.mode.burst') : t('mahjo
 const rulesName = (mode, burstRules, zen) => (mode === 'tray'
   ? (burstRules === E.BURST_RULES.MANUAL ? t('mahjong.rulesName.manual') : t('mahjong.rulesName.auto'))
   : (zen ? t('mahjong.rulesName.zen') : t('mahjong.rulesName.ranked')));
-const numberFormat = new Intl.NumberFormat(blancI18n.formatLocale());
+const numberFormat = new Intl.NumberFormat(guptaI18n.formatLocale());
 
 function faceSVG(kind) {
   const svg = el('svg', { viewBox: '0 0 44 60', 'aria-hidden': 'true' });
@@ -336,7 +336,7 @@ function scoreElements() {
 }
 
 function setDisplayedScore(value) {
-  const label = Number(value || 0).toLocaleString(blancI18n.formatLocale());
+  const label = Number(value || 0).toLocaleString(guptaI18n.formatLocale());
   for (const element of scoreElements()) element.textContent = label;
 }
 
@@ -523,7 +523,7 @@ let playReported = false;
 function reportPlayOnce() {
   if (playReported) return;
   playReported = true;
-  window.bowserPages?.mahjong?.played?.().catch(() => {});
+  window.guptaPages?.mahjong?.played?.().catch(() => {});
 }
 
 function announce(message) {
@@ -1145,7 +1145,7 @@ soundButton.addEventListener('click', () => {
 
 // --- timer + best ---------------------------------------------------------
 // Elapsed time is checkpointed into the serializable state. Hidden pages,
-// quiet tabs, rescue dialogs, and a closed Blanc window never accrue time.
+// quiet tabs, rescue dialogs, and a closed Gupta window never accrue time.
 
 let runningSince = null;
 let hasStarted = false;
@@ -1321,7 +1321,7 @@ function renderWinScore(target, { isBurst, score, time }) {
   }
 
   target.replaceChildren();
-  for (const part of new Intl.NumberFormat(blancI18n.formatLocale()).formatToParts(score)) {
+  for (const part of new Intl.NumberFormat(guptaI18n.formatLocale()).formatToParts(score)) {
     if (part.type !== 'group') {
       target.append(part.value);
       continue;
@@ -1694,7 +1694,7 @@ function paintRecords() {
     layoutIds: S.LAYOUT_IDS,
     currentLayoutId: game?.layoutId || null,
   });
-  document.getElementById('mjRecordsCleared').textContent = summary.overview.cleared.toLocaleString(blancI18n.formatLocale());
+  document.getElementById('mjRecordsCleared').textContent = summary.overview.cleared.toLocaleString(guptaI18n.formatLocale());
   document.getElementById('mjRecordsStreak').textContent = String(summary.overview.streak);
   document.getElementById('mjRecordsLongest').textContent = String(summary.overview.longest);
   document.getElementById('mjRecordsDailies').textContent = String(summary.overview.dailies);
@@ -1738,7 +1738,7 @@ function paintRecords() {
   const clearedDays = summary.days.filter((day) => day.cleared);
   strip.setAttribute('aria-label', clearedDays.length
     ? t('mahjong.records.clearedOn', {
-      dates: new Intl.ListFormat(blancI18n.formatLocale(), { type: 'conjunction' }).format(clearedDays.map((day) => day.key)),
+      dates: new Intl.ListFormat(guptaI18n.formatLocale(), { type: 'conjunction' }).format(clearedDays.map((day) => day.key)),
     })
     : t('mahjong.records.noDailiesLabel'));
   document.getElementById('mjRecordsDaysCaption').textContent = clearedDays.length
@@ -1837,7 +1837,7 @@ freeHighlight?.addEventListener('change', () => setFreeHighlight(freeHighlight.c
 
 function installDuplicateGuard() {
   if (duplicateGuard || typeof BroadcastChannel !== 'function') return;
-  duplicateChannel = new BroadcastChannel('blanc-mahjong-v3-live');
+  duplicateChannel = new BroadcastChannel('gupta-mahjong-v3-live');
   duplicateGuard = S.createDuplicateGuard({
     channel: duplicateChannel,
     gameId,

@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Dark websites: generate the session preload from the pinned Dark Reader
-// engine and Blanc's templates.
+// engine and Gupta's templates.
 //
 //   node dark-reader/build.mjs           write src/main/dark-websites-preload.js
 //   node dark-reader/build.mjs --check   verify the pinned bytes and that the

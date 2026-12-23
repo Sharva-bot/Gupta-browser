@@ -44,7 +44,7 @@ function makeWorld() {
     events, world, FakeTrack, FakeStream,
     setNext: (v) => { nextStream = v; },
     gum: (constraints) => world.navigator.mediaDevices.getUserMedia(constraints),
-    stopRequest: () => listeners.get('blanc:capture-stop-request')({}),
+    stopRequest: () => listeners.get('gupta:capture-stop-request')({}),
   };
 }
 

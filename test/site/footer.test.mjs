@@ -1,15 +1,15 @@
-// BLANC_SITE_URL=http://127.0.0.1:4322 node --test test/site/footer.test.mjs
+// GUPTA_SITE_URL=http://127.0.0.1:4322 node --test test/site/footer.test.mjs
 import assert from 'node:assert/strict';
 import { after, before, test } from 'node:test';
 import { mkdir } from 'node:fs/promises';
 import { chromium, webkit } from 'playwright';
 
-const baseURL = process.env.BLANC_SITE_URL || 'http://127.0.0.1:4322';
-const endpoint = 'https://blanc-newsletter.bnfy-441.workers.dev/subscribe';
-const screenshotDir = process.env.BLANC_FOOTER_SCREENSHOTS;
+const baseURL = process.env.GUPTA_SITE_URL || 'http://127.0.0.1:4322';
+const endpoint = 'https://gupta-newsletter.bnfy-441.workers.dev/subscribe';
+const screenshotDir = process.env.GUPTA_FOOTER_SCREENSHOTS;
 let browser;
 before(async () => {
-  browser = await (process.env.BLANC_SITE_BROWSER === 'webkit' ? webkit : chromium).launch();
+  browser = await (process.env.GUPTA_SITE_BROWSER === 'webkit' ? webkit : chromium).launch();
   if (screenshotDir) await mkdir(screenshotDir, { recursive: true });
 });
 after(async () => { await browser?.close(); });
@@ -26,13 +26,13 @@ async function openPage(width = 1440, path = '/', scale = 1) {
 }
 
 // The footer since the website revamp (#491): the Sunrise mark, tagline and
-// newsletter form; Explore, Resources and Blanc link groups; and a bottom row
+// newsletter form; Explore, Resources and Gupta link groups; and a bottom row
 // with the Bananify credit, legal links, privacy choices (only where the page
 // runs measurement) and social links.
 const groups = {
-  'Explore Blanc': [['Feature guides', '/features'], ['Download', '/download'], ['What’s new', '/changelog'], ['Feature roadmap', '/roadmap'], ['Blanc Patron', '/#patron'], ['Switching from Arc', '/arc-alternative'], ['Blanc Mail', '/mail']],
-  'Blanc resources': [['Support', '/support'], ['Security guide', '/features/security'], ['Privacy & Security', '/trust'], ['Source code', 'https://github.com/bnfy/blanc'], ['Contact', 'mailto:support@blanc.day']],
-  'About Blanc': [['About', '/about'], ['Media', '/media'], ['Ambassadors', '/ambassadors']],
+  'Explore Gupta': [['Feature guides', '/features'], ['Download', '/download'], ['What’s new', '/changelog'], ['Feature roadmap', '/roadmap'], ['Gupta Patron', '/#patron'], ['Switching from Arc', '/arc-alternative'], ['Gupta Mail', '/mail']],
+  'Gupta resources': [['Support', '/support'], ['Security guide', '/features/security'], ['Privacy & Security', '/trust'], ['Source code', 'https://github.com/bnfy/gupta'], ['Contact', 'mailto:support@blanc.day']],
+  'About Gupta': [['About', '/about'], ['Media', '/media'], ['Ambassadors', '/ambassadors']],
 };
 const social = [
   'https://blancbrowser.substack.com/', 'https://www.instagram.com/blancbrowser/', 'https://www.threads.net/@blancbrowser',
@@ -45,15 +45,15 @@ test('footer groups, legal links and conditional privacy choices render on every
     for (const [path, privacy] of [['/', true], ['/features/island', true], ['/media', false], ['/privacy', false], ['/terms', false]]) {
       await page.goto(`${baseURL}${path}`);
       const footer = page.locator('#site-footer');
-      assert.deepEqual(await footer.locator('h2').allTextContents(), ['Explore', 'Resources', 'Blanc'], path);
+      assert.deepEqual(await footer.locator('h2').allTextContents(), ['Explore', 'Resources', 'Gupta'], path);
       for (const [label, links] of Object.entries(groups)) {
         const found = await footer.locator(`nav[aria-label="${label}"] a`).evaluateAll(as => as.map(a => [a.textContent.trim(), a.getAttribute('href')]));
         assert.deepEqual(found, links, `${path}: ${label}`);
       }
       assert.deepEqual(await footer.locator('nav[aria-label="Legal"] a').evaluateAll(as => as.map(a => [a.textContent.trim(), a.getAttribute('href')])), [['Privacy Policy', '/privacy'], ['Terms', '/terms']], path);
-      assert.deepEqual(await footer.locator('nav[aria-label="Follow Blanc"] a').evaluateAll(as => as.map(a => a.getAttribute('href'))), social, path);
+      assert.deepEqual(await footer.locator('nav[aria-label="Follow Gupta"] a').evaluateAll(as => as.map(a => a.getAttribute('href'))), social, path);
       assert.equal(await footer.locator('a[href="https://bnfy.me"]').textContent(), 'Bananify', path);
-      assert.equal(await footer.locator('a[aria-label="Blanc home"]').getAttribute('href'), '/#opening', path);
+      assert.equal(await footer.locator('a[aria-label="Gupta home"]').getAttribute('href'), '/#opening', path);
       assert.equal((await footer.locator('.website-footer-identity p').textContent()).trim(), 'A little less browser.', path);
       assert.equal(await footer.getByRole('button', { name: 'Privacy choices' }).count(), privacy ? 1 : 0, `${path}: privacy choices`);
       if (privacy) {
@@ -138,7 +138,7 @@ test('the newsletter field keeps its label for screen readers only', async () =>
   try {
     const label = page.locator('label[for="newsletterEmail"]');
     assert.equal(await label.evaluate(el => el.getBoundingClientRect().width <= 1 && getComputedStyle(el).clip !== 'auto'), true);
-    assert.equal(await page.getByRole('textbox', { name: 'Updates from Blanc. Email address' }).count(), 1);
+    assert.equal(await page.getByRole('textbox', { name: 'Updates from Gupta. Email address' }).count(), 1);
   } finally { await page.close(); }
 });
 

@@ -79,10 +79,10 @@ function setupPages(hooks = {}) {
   const developmentDockIconPath = hooks.developmentDockIconPath ?? null;
   const developmentDarkDockIconPath = hooks.developmentDarkDockIconPath ?? null;
   // Test runs may point discovery at a throwaway synthetic home, but only in
-  // an unpackaged BLANC_TEST process. Production always uses the real OS home.
+  // an unpackaged GUPTA_TEST process. Production always uses the real OS home.
   const testBrowserHome =
-    !app.isPackaged && process.env.BLANC_TEST === '1'
-      ? process.env.BLANC_TEST_BROWSER_HOME
+    !app.isPackaged && process.env.GUPTA_TEST === '1'
+      ? process.env.GUPTA_TEST_BROWSER_HOME
       : undefined;
   const browserImport = hooks.browserImport ?? createBrowserDataImportService({
     t,
@@ -114,7 +114,7 @@ function setupPages(hooks = {}) {
     const value = ['system', 'ink', 'snow', 'sunrise'].includes(style) ? style : 'system';
     return [
       `document.documentElement.dataset.cursor = ${JSON.stringify(value)};`,
-      'window.bowserPages?.settings?.onCursorStyle?.((style) => {',
+      'window.guptaPages?.settings?.onCursorStyle?.((style) => {',
       `  if (['system', 'ink', 'snow', 'sunrise'].includes(style)) document.documentElement.dataset.cursor = style;`,
       '});',
     ].join('\n');
@@ -734,7 +734,7 @@ function setupPages(hooks = {}) {
     if (defaultBrowserStatus().canSet) {
       if (process.platform === 'win32') {
         // Windows 10+ ignores a programmatic http/https handler change: the
-        // user must pick the browser in Settings > Default apps, where Blanc
+        // user must pick the browser in Settings > Default apps, where Gupta
         // is listed by the installer's StartMenuInternet registration
         // (build/installer.nsh). Hand off to that page instead of writing a
         // protocol handler that would only fool isDefaultProtocolClient.

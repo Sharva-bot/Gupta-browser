@@ -9,7 +9,7 @@ the uBO distribution gate remain disabled. The PR remains draft.
 ## Confirmed findings and changes
 
 - **Release availability:** the uncleared distribution check blocked ordinary
-  Blanc builds. Ordinary packages now exclude all upstream uBO assets and their
+  Gupta builds. Ordinary packages now exclude all upstream uBO assets and their
   adaptation-build scripts. Native after-pack inventory checks enforce absence;
   metadata, packaged notices, license inventory and SBOM describe the included
   baseline. Internal candidates still include exact verified assets and cannot
@@ -24,12 +24,12 @@ the uBO distribution gate remain disabled. The PR remains draft.
   rejected before Electron decodes them. A pinned public manifest key gives every profile/platform
   the same extension identity; user folder paths no longer influence it.
 - **Unsupported runtime recovery:** the unsupported provider's fail-closed
-  request handler cancelled internal recovery assets too. It now admits Blanc's
+  request handler cancelled internal recovery assets too. It now admits Gupta's
   internal schemes and bundled renderer files while keeping remote requests
   gated until explicit continuation without blocking. Runtime mismatch tests
   exercise settings/error documents and remote/file controls. This historical
   unavailable-build policy is superseded by the October 3 startup fallback
-  extension: unavailable builds now use Blanc Blocker automatically. Available
+  extension: unavailable builds now use Gupta Blocker automatically. Available
   uBO runtime failures continue to use fail-closed recovery.
 - **Cancelled restart:** destructive Quiet/Reopen cleanup moved from
   `before-quit` to `will-quit`. Stay cancels relaunch and restores the surviving
@@ -71,7 +71,7 @@ cleanup retains the crash-resumable deletion marker. A baseline without bundled
 uBO does not attempt to load missing extension assets; deletion still clears the
 entire native sessions. The live suite verifies native extension storage is
 absent after named-profile deletion. Async site actions are awaited at their IPC
-callers; private/unknown provider results use the existing Blanc branch. No
+callers; private/unknown provider results use the existing Gupta branch. No
 private tab/query/log records are admitted to the uBO registry.
 
 ## Validation and limits
@@ -123,7 +123,7 @@ initial HTML as loaded settings. Neither fix injects records or changes uBO
 filtering/updates. A fresh hosted run is required to verify these diagnoses.
 
 Public release entry points also explicitly reject an inherited
-`BLANC_UBLOCK_INTERNAL_BUILD=1`, even after legal clearance; the fast release
+`GUPTA_UBLOCK_INTERNAL_BUILD=1`, even after legal clearance; the fast release
 check runs before authentication. Both exclusion/enablement and internal/public
 boundary tests passed (13 targeted release tests).
 
@@ -279,7 +279,7 @@ exclusion matcher triggered electron-builder's default `**/*` inclusion.
   Concurrent attachments await the same initialization. The real uBO suite now
   opens a new named profile with an HTTP home page and proves its first page
   reaches the fixture server once, rather than landing on a blocked error page.
-- Blanc sessions retain the three request/header callbacks required by filtering,
+- Gupta sessions retain the three request/header callbacks required by filtering,
   CSP and independent browser policies. The five observation listeners are now
   registered only for uBO, and removed by their coordinator on provider teardown.
   Browser policies survive. Three nested tab-query lookups in main were replaced
@@ -314,7 +314,7 @@ commit above and this follow-up. Every public platform flag and distribution
 clearance field remains false; no signed uBO installer has been distributed.
 
 - All profile sessions receive a normal-session failure gate and their private
-  Blanc Blocker before initialization yields. One failed background no longer
+  Gupta Blocker before initialization yields. One failed background no longer
   stops initialization of other profiles. The real provider factory regression
   verifies a failing first profile, ready second profile, and both private
   sessions attached before the first asynchronous initialization.
@@ -338,7 +338,7 @@ clearance field remains false; no signed uBO installer has been distributed.
   documents the behavior being controlled.
 - Ordinary excluded packages hide the provider selector and shield chooser,
   including uBO-specific private-tab text. A previous uBO selection still shows
-  recovery. Blanc startup failures expose Retry and Continue in a separate
+  recovery. Gupta startup failures expose Retry and Continue in a separate
   recovery row, independent of the uBO tools row.
 - Private Windows/Linux validation defaults to the ordinary release payload.
   An explicit uBO candidate input is valid only in validation mode and requires
@@ -376,7 +376,7 @@ suite, including delayed CSS, WebSockets and tool cold restore. Its Dashboard
 fixture then timed out switching from My filters to My rules. Upstream starts
 `originalState.enabled` true while the DOM checkbox is unchecked, so its dirty
 predicate stays true until `readUserFilters` hydrates and remembers state. The
-fixture was waiting for Blanc's earlier heading, then clicking the next tab
+fixture was waiting for Gupta's earlier heading, then clicking the next tab
 before hydration. It now waits for the native clean predicate for this pane and
 before its initial edit. The unsaved guard remains unchanged and is still tested
 with an actual dirty edit and Stay. Failure diagnostics report fixed panel names
@@ -407,7 +407,7 @@ remote fetch was in flight; that fetch returned and scheduled a 120,000 ms
 timer at 1791037243965; the manual fixture update started at 1791037244002, then
 its 100 ms timer was refused because the old timer was still pending. The new
 list reached cache but the cycle could not finish inside the 30 second fixture
-wait. Upstream uses `updateStop()` during shutdown; Blanc's production code does
+wait. Upstream uses `updateStop()` during shutdown; Gupta's production code does
 not call it. The fixture now waits for the dashboard-started cycle's native
 completion, then its filter reload, before clicking the original list clock.
 No updater, filtering, timer or production network-policy code is changed.
@@ -454,7 +454,7 @@ the queue-capacity part of the profile-failure finding.
   uBO is failed, unsupported, initializing, or rejects a site change, the command
   opens the existing Privacy & Security settings; a failed navigation's internal
   error document can reach recovery without becoming a trusted-site exception.
-  No Blanc exception is substituted for a failed uBO write.
+  No Gupta exception is substituted for a failed uBO write.
 - At the bounded 256-operation ceiling, excess operations reject and their
   network requests are cancelled. Already admitted decisions retain their
   deadlines and the healthy provider stays ready. A real 300-request burst
@@ -504,7 +504,7 @@ backup import; the original diagnostics could not identify a native exit. The
 fixture-only follow-up at `62934f66` adds process exit code/signal and fixed
 window lifecycle records. Its Linux run `37131781153` instead reproduced the
 older premature popup dismissal: the ready picker popup blurred when the active
-webpage took focus again, then Blanc's blur callback closed it before its picker
+webpage took focus again, then Gupta's blur callback closed it before its picker
 click. The trace also records that webpage's load finishing. The test process
 exited normally only during cleanup, so that run is not native-crash evidence.
 The earlier backup/import connection loss still needs confirmation.

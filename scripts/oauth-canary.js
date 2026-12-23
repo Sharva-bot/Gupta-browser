@@ -212,14 +212,14 @@ async function main() {
     throw new Error(`Unknown canary ${missing.join(', ')}; choose ${CANARIES.map(({ name }) => name.toLowerCase()).join(', ')}`);
   }
 
-  const userDataDir = fs.mkdtempSync(path.join(os.tmpdir(), 'blanc-oauth-live-'));
+  const userDataDir = fs.mkdtempSync(path.join(os.tmpdir(), 'gupta-oauth-live-'));
   let app;
   try {
     for (const canary of canaries) {
-      process.stdout.write(`Launching Blanc for ${canary.name} with an isolated profile and normal ad blocking…\n`);
+      process.stdout.write(`Launching Gupta for ${canary.name} with an isolated profile and normal ad blocking…\n`);
       app = await _electron.launch({ chromiumSandbox: true,
         args: [REPO_ROOT, `--user-data-dir=${userDataDir}`, canary.url],
-        env: { ...process.env, BLANC_TEST: '0' },
+        env: { ...process.env, GUPTA_TEST: '0' },
         timeout: 120_000,
       });
       process.stdout.write(`Checking ${canary.name} → Google…\n`);
@@ -233,7 +233,7 @@ async function main() {
     }
   } finally {
     if (app) await app.close();
-    if (process.env.BLANC_OAUTH_KEEP_PROFILE === '1') {
+    if (process.env.GUPTA_OAUTH_KEEP_PROFILE === '1') {
       process.stdout.write(`Kept temporary profile at ${userDataDir}-Dev\n`);
     } else {
       fs.rmSync(userDataDir, { recursive: true, force: true });

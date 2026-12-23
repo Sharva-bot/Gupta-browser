@@ -9,20 +9,20 @@ import { launchPackagedOverCdp } from '../test/desktop/support/packaged-cdp.mjs'
 if (process.platform !== 'darwin') throw new Error('The installed-public capture helper currently requires macOS.');
 
 const run = promisify(execFile);
-const executablePath = path.resolve(process.env.BLANC_PACKAGED_EXECUTABLE
-  || '/Applications/Blanc.app/Contents/MacOS/Blanc');
+const executablePath = path.resolve(process.env.GUPTA_PACKAGED_EXECUTABLE
+  || '/Applications/Gupta.app/Contents/MacOS/Gupta');
 const appPath = executablePath.slice(0, executablePath.lastIndexOf('.app/') + 4);
-const expectedVersion = process.env.BLANC_CAPTURE_VERSION || '1.21.0';
-const outputPath = path.resolve(process.env.BLANC_CAPTURE_OUTPUT
+const expectedVersion = process.env.GUPTA_CAPTURE_VERSION || '1.21.0';
+const outputPath = path.resolve(process.env.GUPTA_CAPTURE_OUTPUT
   || `output/playwright/mahjong-installed-v${expectedVersion}.png`);
 
-assert.ok(fs.existsSync(executablePath) && appPath.endsWith('.app'), 'An installed Blanc.app executable is required.');
+assert.ok(fs.existsSync(executablePath) && appPath.endsWith('.app'), 'An installed Gupta.app executable is required.');
 const plist = path.join(appPath, 'Contents/Info.plist');
 const version = (await run('/usr/libexec/PlistBuddy', ['-c', 'Print :CFBundleShortVersionString', plist])).stdout.trim();
 const build = (await run('/usr/libexec/PlistBuddy', ['-c', 'Print :CFBundleVersion', plist])).stdout.trim();
-assert.equal(version, expectedVersion, `Installed Blanc must be ${expectedVersion}; found ${version}`);
+assert.equal(version, expectedVersion, `Installed Gupta must be ${expectedVersion}; found ${version}`);
 
-const profile = fs.mkdtempSync(path.join(os.tmpdir(), 'blanc-installed-mahjong-'));
+const profile = fs.mkdtempSync(path.join(os.tmpdir(), 'gupta-installed-mahjong-'));
 fs.writeFileSync(path.join(profile, 'settings.json'), JSON.stringify({
   onboardingVersion: 1,
   adblockEnabled: false,
@@ -47,7 +47,7 @@ try {
   app = await launchPackagedOverCdp({
     executablePath,
     args: [`--user-data-dir=${profile}`],
-    env: { ...process.env, BLANC_TEST: '0' },
+    env: { ...process.env, GUPTA_TEST: '0' },
     launchViaOpen: true,
   });
   const startPage = await poll(
@@ -65,7 +65,7 @@ try {
   await mahjong.setViewportSize({ width: 1440, height: 900 });
   fs.mkdirSync(path.dirname(outputPath), { recursive: true });
   await mahjong.screenshot({ path: outputPath, animations: 'disabled' });
-  process.stdout.write(`Captured installed Blanc ${version} (${build}) Mahjong to ${outputPath}\n`);
+  process.stdout.write(`Captured installed Gupta ${version} (${build}) Mahjong to ${outputPath}\n`);
 } finally {
   await app?.close().catch(() => {});
   fs.rmSync(profile, { recursive: true, force: true });

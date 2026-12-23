@@ -42,12 +42,12 @@ function formattingLocale(locale, systemLocale) {
 }
 
 function testOverrides({ isPackaged, env }) {
-  if (isPackaged || env.BLANC_TEST !== '1') return { status: {} };
+  if (isPackaged || env.GUPTA_TEST !== '1') return { status: {} };
   const out = { status: {} };
-  if (env.BLANC_TEST_SYSTEM_LANGUAGES) {
-    out.preferred = env.BLANC_TEST_SYSTEM_LANGUAGES.split(',').map((s) => s.trim()).filter(Boolean);
+  if (env.GUPTA_TEST_SYSTEM_LANGUAGES) {
+    out.preferred = env.GUPTA_TEST_SYSTEM_LANGUAGES.split(',').map((s) => s.trim()).filter(Boolean);
   }
-  for (const pair of String(env.BLANC_TEST_LOCALE_STATUS ?? '').split(',')) {
+  for (const pair of String(env.GUPTA_TEST_LOCALE_STATUS ?? '').split(',')) {
     const [code, status] = pair.split('=').map((s) => s?.trim());
     if (code && status) out.status[code] = status;
   }
@@ -56,7 +56,7 @@ function testOverrides({ isPackaged, env }) {
 
 function stringsScriptFor({ source, formatLocale, strict }) {
   if (!LOCALE_TAG.test(formatLocale)) throw new Error(`invalid formatting locale ${formatLocale}`);
-  return `${source}\nself.blancStrings.formatLocale=${JSON.stringify(formatLocale)};self.blancStrings.strict=${strict === true};\n`;
+  return `${source}\nself.guptaStrings.formatLocale=${JSON.stringify(formatLocale)};self.guptaStrings.strict=${strict === true};\n`;
 }
 
 function createMainI18n({

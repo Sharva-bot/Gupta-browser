@@ -1,6 +1,6 @@
 'use strict';
 
-// Blanc Spaces identity: the preset palette, the 16 symbols, default
+// Gupta Spaces identity: the preset palette, the 16 symbols, default
 // assignment, and how a space's colour is drawn. Pure and DOM-free — the strip
 // and overlay documents load it as window.SpaceIdentity; main and Node tests
 // require it. A space's tile is filled with exactly the colour chosen, in every

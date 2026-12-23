@@ -69,7 +69,7 @@ function resolveDependencyPath(packages, parentPath, name) {
 function componentProperties(values) {
   return Object.entries(values)
     .filter(([, value]) => value !== undefined && value !== null && value !== '')
-    .map(([name, value]) => ({ name: `blanc:${name}`, value: String(value) }))
+    .map(([name, value]) => ({ name: `gupta:${name}`, value: String(value) }))
     .sort((a, b) => a.name.localeCompare(b.name));
 }
 
@@ -136,13 +136,13 @@ function lockModel({ workspace, packageFile, lockFile, policy }) {
         JSON.stringify(existing.licenses) === JSON.stringify(component.licenses);
       if (!same) throw new Error(`${lockFile}: conflicting copies of ${component['bom-ref']}`);
       const lockPaths = new Set(
-        existing.properties.find((item) => item.name === 'blanc:lockPaths')?.value.split(',') ||
-        [existing.properties.find((item) => item.name === 'blanc:lockPath').value]
+        existing.properties.find((item) => item.name === 'gupta:lockPaths')?.value.split(',') ||
+        [existing.properties.find((item) => item.name === 'gupta:lockPath').value]
       );
       lockPaths.add(lockPath);
       existing.properties = existing.properties.filter((item) =>
-        item.name !== 'blanc:lockPath' && item.name !== 'blanc:lockPaths');
-      existing.properties.push({ name: 'blanc:lockPaths', value: [...lockPaths].sort().join(',') });
+        item.name !== 'gupta:lockPath' && item.name !== 'gupta:lockPaths');
+      existing.properties.push({ name: 'gupta:lockPaths', value: [...lockPaths].sort().join(',') });
       existing.properties.sort((a, b) => a.name.localeCompare(b.name));
     } else {
       components.set(component['bom-ref'], component);
@@ -287,7 +287,7 @@ function bom({ name, version, rootRef, components, dependencies, description }) 
         version,
         description,
       },
-      properties: [{ name: 'blanc:generated-from', value: 'committed lockfiles and compliance/policy.json' }],
+      properties: [{ name: 'gupta:generated-from', value: 'committed lockfiles and compliance/policy.json' }],
     },
     components: [...components].sort((a, b) => a['bom-ref'].localeCompare(b['bom-ref'])),
     dependencies: [...dependencies.entries()]
@@ -360,7 +360,7 @@ function runtimeSbom(model, policy) {
     'asset:jetbrains-mono-font',
     'asset:caveat-font',
     'asset:newsreader-font',
-    'asset:blanc-adblock-seed',
+    'asset:gupta-adblock-seed',
   ]);
   for (const name of closure.directNames) {
     const lockPath = resolveDependencyPath(model.lock.packages, '', name);
@@ -389,11 +389,11 @@ function runtimeSbom(model, policy) {
 
 function notices(runtime, policy, application) {
   const lines = [
-    'BLANC THIRD-PARTY NOTICES',
+    'GUPTA THIRD-PARTY NOTICES',
     '',
     'Generated from package-lock.json and compliance/policy.json. Do not edit by hand.',
-    `Blanc itself is released under the ${application.license} License; LICENSE.blanc.txt is copied beside this notice.`,
-    'The notices below cover third-party material distributed with Blanc.',
+    `Gupta itself is released under the ${application.license} License; LICENSE.gupta.txt is copied beside this notice.`,
+    'The notices below cover third-party material distributed with Gupta.',
     '',
     'RUNTIME NPM COMPONENTS',
     '',
@@ -429,8 +429,8 @@ function notices(runtime, policy, application) {
     '',
     'MPL SOURCE AVAILABILITY',
     '',
-    'Blanc uses unmodified npm releases from the Ghostery adblocker project under MPL-2.0.',
-    'The corresponding source is linked above and Blanc source is available at https://github.com/sharvagavalkar/gupta.',
+    'Gupta uses unmodified npm releases from the Ghostery adblocker project under MPL-2.0.',
+    'The corresponding source is linked above and Gupta source is available at https://github.com/sharvagavalkar/gupta.',
     '',
     'Full license texts shipped by runtime npm packages are copied into ThirdPartyLicenses/.',
     ''

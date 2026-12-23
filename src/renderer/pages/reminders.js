@@ -1,13 +1,13 @@
 (async () => {
-  const { t } = blancI18n;
+  const { t } = guptaI18n;
   const form = document.getElementById('addForm');
   const textInput = document.getElementById('text');
   const whenInput = document.getElementById('when');
   const clearDone = document.getElementById('clearDone');
   const list = document.getElementById('list');
-  const api = window.bowserPages.reminders;
+  const api = window.guptaPages.reminders;
 
-  const dateTimeFormat = new Intl.DateTimeFormat(blancI18n.formatLocale(), {
+  const dateTimeFormat = new Intl.DateTimeFormat(guptaI18n.formatLocale(), {
     dateStyle: 'medium',
     timeStyle: 'short',
   });

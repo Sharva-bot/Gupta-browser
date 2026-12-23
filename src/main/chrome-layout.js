@@ -1,4 +1,4 @@
-// Pure child-view geometry for Blanc's two desktop tab layouts. Keeping this
+// Pure child-view geometry for Gupta's two desktop tab layouts. Keeping this
 // outside main.js makes the 640px minimum-window edge case testable without
 // Electron and gives the renderer one authoritative rail-width constant.
 

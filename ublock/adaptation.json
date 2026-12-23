@@ -1,7 +1,7 @@
 {
   "format": 1,
   "version": "1.75.0",
-  "modifiedBy": "Blanc, 2026-10-02",
+  "modifiedBy": "Gupta, 2026-10-02",
   "host": [
     {
       "path": "src/main/ublock-host-mainworld.js",
@@ -65,7 +65,7 @@
     },
     {
       "path": "src/renderer/pages/i18n.js",
-      "sha256": "59dcef2a9e7ceadcc12400c99114fbf8b885cc15b5db3f04ebc9cc1b0a4d55cc"
+      "sha256": "1d463eb3dcdf29902bf0da93217fc4027d4f8603d6c29dec37fb7d7ab2d1c2af"
     },
     {
       "path": "src/main/ublock-strings.json",
@@ -433,7 +433,7 @@
     {
       "path": "blanc-i18n.js",
       "upstreamSha256": null,
-      "adaptedSha256": "59dcef2a9e7ceadcc12400c99114fbf8b885cc15b5db3f04ebc9cc1b0a4d55cc"
+      "adaptedSha256": "1d463eb3dcdf29902bf0da93217fc4027d4f8603d6c29dec37fb7d7ab2d1c2af"
     },
     {
       "path": "blanc-strings.js",
@@ -581,5 +581,5 @@
       "adaptedSha256": "8b215d90d69f4ec0dd1d0e9f8d7f8d51e1be5111762d1db2f1b0496d19e2a128"
     }
   ],
-  "patchSha256": "e520889de611fc8a023026184ef7f4f4b2146b668effd4b3db8cdf274a2e62c5"
+  "patchSha256": "f1582c456d406940d791a387d2a8b1c4d9685ffeab7cad37915959aff7a2d289"
 }

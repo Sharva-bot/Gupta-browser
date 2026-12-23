@@ -4,7 +4,7 @@
 (function (root, factory) {
   const api = factory();
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
-  else root.blancDownloadsRow = api;
+  else root.guptaDownloadsRow = api;
 })(typeof self !== 'undefined' ? self : this, function () {
   function sourceLabel(url) {
     try {

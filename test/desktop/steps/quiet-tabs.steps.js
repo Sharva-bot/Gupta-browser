@@ -242,7 +242,7 @@ When('every quiet path is asked to quiet the active tab', async function () {
   this.sweepResult = await this.call('runSleepSweep');
 });
 
-When('I ask Blanc to quiet the protected tab', async function () {
+When('I ask Gupta to quiet the protected tab', async function () {
   this.protectedQuieted = await this.call('sleepBackgroundTabsNow');
 });
 

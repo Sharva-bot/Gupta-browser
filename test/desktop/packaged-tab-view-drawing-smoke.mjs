@@ -18,15 +18,15 @@ import { createRequire } from 'node:module';
 // about 42 at 60 Hz; a stuck one never drew more than 17), and move at least
 // 350 px for a 400 px wheel scroll.
 //
-//   BLANC_PACKAGED_EXECUTABLE=<AppImage or unpacked binary> \
+//   GUPTA_PACKAGED_EXECUTABLE=<AppImage or unpacked binary> \
 //     xvfb-run -a node test/desktop/packaged-tab-view-drawing-smoke.mjs
 
 const require = createRequire(import.meta.url);
 const fixtures = require('./support/fixtures-server.js');
 
-const executable = process.env.BLANC_PACKAGED_EXECUTABLE;
+const executable = process.env.GUPTA_PACKAGED_EXECUTABLE;
 if (!executable || !fs.existsSync(executable)) {
-  console.error('Set BLANC_PACKAGED_EXECUTABLE to a packaged Blanc binary or AppImage.');
+  console.error('Set GUPTA_PACKAGED_EXECUTABLE to a packaged Gupta binary or AppImage.');
   process.exit(1);
 }
 
@@ -51,13 +51,13 @@ const pageA = `http://127.0.0.1:${port}/site/drawing-a`;
 const pageB = `http://localhost:${port}/site/drawing-b`;
 const hostOf = (url) => new URL(url).hostname;
 
-const profile = fs.mkdtempSync(path.join(os.tmpdir(), 'blanc-packaged-drawing-'));
+const profile = fs.mkdtempSync(path.join(os.tmpdir(), 'gupta-packaged-drawing-'));
 fs.writeFileSync(path.join(profile, 'settings.json'), JSON.stringify({
   adblockEnabled: false, onboardingVersion: 1, searchSuggestions: false, usagePing: false,
 }, null, 2));
 const { ELECTRON_RUN_AS_NODE: ignored, ...env } = process.env;
 const child = spawn(executable, ['--remote-debugging-port=0', `--user-data-dir=${profile}`, pageA, pageB], {
-  env: { ...env, BLANC_TEST: '0' },
+  env: { ...env, GUPTA_TEST: '0' },
   detached: true,
   stdio: ['ignore', 'pipe', 'pipe'],
 });
@@ -77,7 +77,7 @@ function send(method, params = {}, sessionId) {
     setTimeout(() => { if (pending.delete(id)) reject(new Error(`${method} timed out`)); }, 8000);
   });
 }
-// Blanc consumes its shortcuts in the main process, and a tab switch can hide
+// Gupta consumes its shortcuts in the main process, and a tab switch can hide
 // the page an event was sent to, so input events are never awaited; callers
 // check the effect instead.
 const dispatch = (method, params, sessionId) => { send(method, params, sessionId).catch(() => {}); };
@@ -108,7 +108,7 @@ async function key(sessionId, keyName, code, keyCode, modifiers = 0) {
   await sleep(50);
   dispatch('Input.dispatchKeyEvent', { type: 'keyUp', ...event }, sessionId);
 }
-// The page that has the keyboard: one of the two, or the blank tab Blanc
+// The page that has the keyboard: one of the two, or the blank tab Gupta
 // opens next to the launch URLs.
 async function activeSession() {
   const host = await activeHost();

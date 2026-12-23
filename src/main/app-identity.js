@@ -1,7 +1,7 @@
 // Stable application identity shared by runtime integrations. Keep package.json
 // build.appId aligned; unit coverage fails if packaging and runtime ever drift.
 // The historical Bowser id is intentional so updates and OS identity survive
-// the Blanc rename.
+// the Gupta rename.
 const APP_ID = 'com.sharva.gupta';
 
 module.exports = { APP_ID };

@@ -49,7 +49,7 @@ async function hasBeforeUnloadListener(contents, { contextWaitMs = 50 } = {}) {
       attachedHere = true;
     }
 
-    // Re-enable so Chromium reports every context that already exists. Blanc
+    // Re-enable so Chromium reports every context that already exists. Gupta
     // also uses this debugger client for UA metadata, but not the Runtime
     // domain; resetting this domain does not disturb that override.
     await client.sendCommand('Runtime.disable').catch(() => {});
@@ -94,8 +94,8 @@ async function hasBeforeUnloadListener(contents, { contextWaitMs = 50 } = {}) {
  * Windows, but on Linux it only sends the renderer an IPC asking it to crash
  * itself, and a sandboxed renderer may never act on it: on GitHub's Ubuntu
  * runners the process was still there five seconds later, so no
- * storage-bearing tab ever became quiet. On Linux, Blanc instead sends SIGKILL
- * to the process itself, once /proc shows that pid is one of Blanc's own
+ * storage-bearing tab ever became quiet. On Linux, Gupta instead sends SIGKILL
+ * to the process itself, once /proc shows that pid is one of Gupta's own
  * renderer processes (the pid Chromium reports, never one it could have
  * recycled). SIGKILL cannot be caught, writes no core dump, and reports as
  * render-process-gone with reason "killed", which the quiet path accepts like

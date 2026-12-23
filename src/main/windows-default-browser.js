@@ -5,10 +5,10 @@
 // isDefaultProtocolClient never looks there: it compares
 // HKCU\Software\Classes\<protocol>\shell\open\command with our own exe,
 // i.e. it reads back whatever setAsDefaultProtocolClient last wrote, so it
-// would report "default" the moment Blanc asked to be. The truth is the
+// would report "default" the moment Gupta asked to be. The truth is the
 // UserChoice ProgIds, which equal the ProgId build/installer.nsh registers
-// when the user actually picked Blanc for both web schemes.
-const WINDOWS_URL_PROGID = 'BlancURL';
+// when the user actually picked Gupta for both web schemes.
+const WINDOWS_URL_PROGID = 'GuptaURL';
 const USER_CHOICE_KEY = (scheme) =>
   `HKCU\\Software\\Microsoft\\Windows\\Shell\\Associations\\UrlAssociations\\${scheme}\\UserChoice`;
 

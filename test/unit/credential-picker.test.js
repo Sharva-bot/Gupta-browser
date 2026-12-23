@@ -31,23 +31,23 @@ test('the picker resolves the chosen row', async () => {
   assert.equal(await pickCredential({ Menu, window: fakeWindow(), rows: ROWS }), 1);
 });
 
-test('closing the picker while Blanc keeps focus is a cancel', async () => {
+test('closing the picker while Gupta keeps focus is a cancel', async () => {
   const Menu = fakeMenu(() => {});
   assert.equal(await pickCredential({ Menu, window: fakeWindow(), rows: ROWS }), null);
 });
 
 // #693: on Linux, 1Password's approval dialog closing moves focus away from
-// Blanc a moment after the picker opens, and the native menu closes with it.
+// Gupta a moment after the picker opens, and the native menu closes with it.
 // That close is not the user's answer.
-test('a picker closed because Blanc lost focus reports focus lost, not a cancel', async () => {
+test('a picker closed because Gupta lost focus reports focus lost, not a cancel', async () => {
   const Menu = fakeMenu((_template, window) => { window.focused = false; });
   assert.equal(await pickCredential({ Menu, window: fakeWindow(), rows: ROWS }), PICKER_FOCUS_LOST);
 });
 
-// #739: on Windows the menu can close before Blanc's window reports the
+// #739: on Windows the menu can close before Gupta's window reports the
 // focus change, so the close callback still sees isFocused() === true and
 // the blur arrives a moment later. That is still a focus loss.
-test('a picker closed just before Blanc reports losing focus reports focus lost', async () => {
+test('a picker closed just before Gupta reports losing focus reports focus lost', async () => {
   const Menu = fakeMenu((_template, window) => {
     setTimeout(() => { window.focused = false; window.emit('blur'); }, 5);
   });
@@ -62,7 +62,7 @@ test('a window closed while the picker settles is a cancel, not an error', async
   assert.equal(await pickCredential({ Menu, window: fakeWindow(), rows: ROWS, focusSettleMs: 5 }), null);
 });
 
-test('a choice made just as Blanc loses focus still counts', async () => {
+test('a choice made just as Gupta loses focus still counts', async () => {
   const Menu = fakeMenu((template, window) => { template[0].click(); window.focused = false; });
   assert.equal(await pickCredential({ Menu, window: fakeWindow(), rows: ROWS }), 0);
 });

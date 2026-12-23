@@ -9,7 +9,7 @@ import poll from './support/poll.js';
 import windowState from '../../src/main/window-state-persistence.js';
 
 // Native integration proof for Electron's cross-platform persistence. It uses
-// the real Blanc multi-window/session lifecycle across three process launches:
+// the real Gupta multi-window/session lifecycle across three process launches:
 // save two distinct geometries, restore them (including maximized state),
 // forget an explicitly closed secondary, then restore fullscreen on primary.
 
@@ -17,7 +17,7 @@ const { callTestHook } = testHookCall;
 const { waitForValue } = poll;
 const { windowStateName } = windowState;
 const repo = path.resolve('.');
-const root = fs.mkdtempSync(path.join(os.tmpdir(), 'blanc-window-state-'));
+const root = fs.mkdtempSync(path.join(os.tmpdir(), 'gupta-window-state-'));
 const userData = path.join(root, 'profile');
 const profile = `${userData}-Dev`;
 const uncaughtLog = path.join(root, 'uncaught.log');
@@ -33,7 +33,7 @@ fs.writeFileSync(path.join(profile, 'settings.json'), JSON.stringify({
 
 const launch = () => _electron.launch({ chromiumSandbox: true,
   args: [repo, `--user-data-dir=${userData}`],
-  env: { ...env, BLANC_TEST: '1', BLANC_TEST_UNCAUGHT_LOG: uncaughtLog },
+  env: { ...env, GUPTA_TEST: '1', GUPTA_TEST_UNCAUGHT_LOG: uncaughtLog },
 });
 
 const startup = async (app, label) => {
@@ -73,7 +73,7 @@ try {
   app = await launch();
   await startup(app, 'first launch');
   const initialWindows = await chromeWindowStates(app);
-  assert.equal(initialWindows.length, 1, 'first launch has one Blanc window');
+  assert.equal(initialWindows.length, 1, 'first launch has one Gupta window');
   const primaryNativeId = initialWindows[0].id;
   const secondaryRuntimeId = await callTestHook(app, 'openNewWindow');
   const twoWindows = await waitForValue(
@@ -89,7 +89,7 @@ try {
     const area = screen.getPrimaryDisplay().workArea;
     const primary = BrowserWindow.fromId(ids.primary);
     const secondary = BrowserWindow.fromId(ids.secondary);
-    if (!primary || !secondary) throw new Error('Blanc windows disappeared during layout');
+    if (!primary || !secondary) throw new Error('Gupta windows disappeared during layout');
     primary.setBounds({
       x: area.x + 24,
       y: area.y + 24,
@@ -141,7 +141,7 @@ try {
   await waitForValue(
     () => callTestHook(app, 'windowRuntimes'),
     (runtimes) => runtimes.length === 2 && runtimes.every((runtime) => runtime.attached),
-    'two restored Blanc runtimes',
+    'two restored Gupta runtimes',
     10_000,
   );
   const restored = await waitForValue(

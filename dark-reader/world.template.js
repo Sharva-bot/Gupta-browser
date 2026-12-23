@@ -1,10 +1,10 @@
-// Runs inside Blanc's Dark websites isolated world (DARK_WEBSITES_WORLD_ID),
+// Runs inside Gupta's Dark websites isolated world (DARK_WEBSITES_WORLD_ID),
 // never in the page's own world, so pages cannot see or call the engine.
 // dark-reader/build.mjs replaces the engine marker below with the pinned
 // Dark Reader API build and embeds the result in the generated preload.
 (function () {
   'use strict';
-  if (globalThis.__blancDarkWebsites) return;
+  if (globalThis.__guptaDarkWebsites) return;
 
   var DarkReader = (function () {
     // Hide CommonJS/AMD so the UMD build attaches to this world's global.
@@ -14,7 +14,7 @@
   })();
 
   // The preload exposes only this one-method bridge into this world.
-  var bridge = globalThis.__blancDarkWebsitesBridge;
+  var bridge = globalThis.__guptaDarkWebsitesBridge;
 
   // Dark Reader reads cross-origin stylesheets through this hook, ahead of
   // its extension messaging path. Only stylesheet text is ever requested.
@@ -54,7 +54,7 @@
     render();
   }
 
-  globalThis.__blancDarkWebsites = Object.freeze({ apply: apply });
+  globalThis.__guptaDarkWebsites = Object.freeze({ apply: apply });
 
   if (document.head) {
     start();

@@ -71,7 +71,7 @@ function activeConnection(serializedTabs, activeTabId) {
 const providerName = (id) => (id === 'ublock-origin' ? 'uBlock Origin' : 'Gupta Blocker');
 
 // Each text-producing function takes `t`, the interface translator.
-function shieldChipState({ url, blockedCount, excepted, adblockEnabled, provider = 'blanc', readiness = 'ready', t }) {
+function shieldChipState({ url, blockedCount, excepted, adblockEnabled, provider = 'gupta', readiness = 'ready', t }) {
   if (provider === 'ublock-origin') {
     if (!blockableHostname(url)) return { mode: 'hidden', count: 0, title: '' };
     // Requests are held while uBO restarts: neither protected nor off.
@@ -102,7 +102,7 @@ function shieldChipState({ url, blockedCount, excepted, adblockEnabled, provider
 // `connection` arrives already derived (main.js does it once per broadcast) and
 // is only carried through. Re-deriving it here would reintroduce the second
 // source of truth this design exists to remove.
-function shieldPopoverModel({ url, blockedCount, excepted, adblockEnabled, connection = null, provider = 'blanc', readiness = 'ready', t }) {
+function shieldPopoverModel({ url, blockedCount, excepted, adblockEnabled, connection = null, provider = 'gupta', readiness = 'ready', t }) {
   const host = blockableHostname(url);
   if (!host) return null;
   if (provider === 'ublock-origin') {
@@ -111,7 +111,7 @@ function shieldPopoverModel({ url, blockedCount, excepted, adblockEnabled, conne
       : readiness === 'recovering' ? t('shield.uboRestarting')
         : readiness !== 'ready' ? t('shield.count.needsAttention')
           : t('shield.count.uboRequests', { count: blocked });
-    // uBO owns its exceptions. Never infer its site switch from Blanc's list
+    // uBO owns its exceptions. Never infer its site switch from Gupta's list
     // or label a trusted uBO site as protected without querying its popup.
     return { variant: 'ublock', host, on: adblockEnabled, countLine, connection };
   }
@@ -133,8 +133,8 @@ function shieldPopoverModel({ url, blockedCount, excepted, adblockEnabled, conne
 }
 
 function shieldProviderModel(status, privateTab, t) {
-  const active = privateTab ? 'blanc' : status?.active ?? 'blanc';
-  const selected = privateTab ? 'blanc' : status?.selected ?? active;
+  const active = privateTab ? 'gupta' : status?.active ?? 'gupta';
+  const selected = privateTab ? 'gupta' : status?.selected ?? active;
   let detail = t('shield.provider.active');
   if (privateTab) detail = t(status?.exposed === false ? 'shield.provider.privateProtects' : 'shield.provider.privateNoUbo');
   else {

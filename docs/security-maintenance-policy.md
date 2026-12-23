@@ -2,8 +2,8 @@
 
 Last reviewed: September 13, 2026
 
-This policy covers the Blanc desktop application, website, Workers, companion
-extension sources, build tooling, and release pipeline in `bnfy/blanc`.
+This policy covers the Gupta desktop application, website, Workers, companion
+extension sources, build tooling, and release pipeline in `bnfy/gupta`.
 
 ## Secrets and credentials
 
@@ -32,7 +32,7 @@ separate blocking check for missing, stale, or disallowed dependency-license
 evidence in the shipped desktop and website inventories.
 
 Fix a violation by updating, replacing, or removing the component. A finding
-may be suppressed only after a maintainer documents why Blanc is not affected
+may be suppressed only after a maintainer documents why Gupta is not affected
 in [the OpenVEX document](../security/openvex.json). The audit gate reads that
 document directly, so an undocumented exception cannot pass. Low and moderate
 findings are reviewed before release; a non-affecting finding is added to the
@@ -49,7 +49,7 @@ analysis is not evidence that the alert list is empty.
 
 The CodeQL workflow is required by branch protection. Level 3 additionally
 requires code-scanning merge protection to enforce the severity threshold;
-until that rule is active and the existing alert inventory is triaged, Blanc
+until that rule is active and the existing alert inventory is triaged, Gupta
 does not claim that every SAST violation blocks a merge.
 
 ## Review and release enforcement

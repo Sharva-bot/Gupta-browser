@@ -6,7 +6,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 test('unrelated settings preserve the one-broadcast batch boundary while provider changes notify', () => {
   const source = fs.readFileSync(path.join(__dirname, '../../src/main/blocking-providers.js'), 'utf8');
-  const preferences = { adblockProvider: 'blanc', adblockEnabled: true };
+  const preferences = { adblockProvider: 'gupta', adblockEnabled: true };
   const toggles = []; let changes = 0;
   const builtin = { setAdBlockEnabled: value => toggles.push(value) };
   const startup = { phase: 'initializing' };
@@ -25,7 +25,7 @@ test('unrelated settings preserve the one-broadcast batch boundary while provide
   assert.equal(providers.status('personal').phase, 'initializing');
   startup.phase = 'failed'; startup.error = 'sensitive exception detail';
   assert.equal(providers.status('personal').phase, 'failed');
-  assert.equal(providers.status('personal').error, 'blanc-initialization-failed');
+  assert.equal(providers.status('personal').error, 'gupta-initialization-failed');
   assert(!JSON.stringify(providers.status('personal')).includes('sensitive exception detail'));
   startup.phase = 'ready';
   assert.equal(providers.status('personal').phase, 'ready');
@@ -39,7 +39,7 @@ test('unrelated settings preserve the one-broadcast batch boundary while provide
   preferences.adblockProvider = 'ublock-origin'; providers.setEnabled(false);
   assert.equal(changes, 2); assert.deepEqual(toggles, [false]);
   assert.equal(providers.status('personal').restartPending, true);
-  assert.equal(providers.status('personal').active, 'blanc');
+  assert.equal(providers.status('personal').active, 'gupta');
 });
 
 test('a private session attached after initialization honors a global disable that arrived during the build', () => {
@@ -65,7 +65,7 @@ test('a private session attached after initialization honors a global disable th
   assert.equal(operations.at(-1), 'enable');
 });
 
-test('profile deletion after switching to Blanc erases the prior native principal and preserves failed cleanup for retry', async () => {
+test('profile deletion after switching to Gupta erases the prior native principal and preserves failed cleanup for retry', async () => {
   const source = fs.readFileSync(path.join(__dirname, '../../src/main/blocking-providers.js'), 'utf8');
   const operations = []; const owned = { normal: {}, private: {} }; let fail = true;
   const provider = { setEnabled: value => { assert.equal(value, false); }, eraseStorage: async () => { operations.push('erase'); if (fail) throw new Error('native storage unavailable'); }, dispose: () => operations.push('unload') };
@@ -81,7 +81,7 @@ test('profile deletion after switching to Blanc erases the prior native principa
       return require(name);
     },
   });
-  const manager = module.exports.createBlockingProviders({ settings: { getSettings: () => ({ adblockProvider: 'blanc', adblockEnabled: true }) }, hooks: {} });
+  const manager = module.exports.createBlockingProviders({ settings: { getSettings: () => ({ adblockProvider: 'gupta', adblockEnabled: true }) }, hooks: {} });
   await assert.rejects(manager.dispose('profile_to_delete', owned), /native storage unavailable/);
   assert.deepEqual(operations, ['erase']);
   fail = false; await manager.dispose('profile_to_delete', owned);
@@ -93,7 +93,7 @@ test('one failing profile leaves all sessions protected and still initializes th
   const attached = new Set(), gates = new Map(), initialized = [];
   const module = { exports: {} };
   vm.runInNewContext(fs.readFileSync(path.join(__dirname, '../../src/main/blocking-providers.js'), 'utf8'), {
-    module, process: { env: { BLANC_UBLOCK_TEST: '1' }, platform: 'darwin', arch: 'arm64', versions: { electron: '44.5.1' } },
+    module, process: { env: { GUPTA_UBLOCK_TEST: '1' }, platform: 'darwin', arch: 'arm64', versions: { electron: '44.5.1' } },
     require: name => {
       if (name === 'electron') return { app: { isPackaged: false, getAppPath: () => '/app' } };
       if (name === './adblock') return { attachAdBlockerToSession: session => attached.add(session), detachAdBlockerFromSession() {}, coordinator: { setProvider: (session, provider) => gates.set(session, provider) } };
@@ -115,14 +115,14 @@ test('one failing profile leaves all sessions protected and still initializes th
   await assert.rejects(manager.attachAll(['first', 'second'], id => owned[id]), /blocking-profile-initialization-failed/);
   assert.deepEqual(initialized, ['first', 'second']);
   assert.equal(manager.active, 'ublock-origin');
-  assert.equal(manager.status('first').fallback, null, 'an available provider failure must never substitute Blanc');
+  assert.equal(manager.status('first').fallback, null, 'an available provider failure must never substitute Gupta');
   assert.equal(manager.status('first').phase, 'failed'); assert.equal(manager.status('second').phase, 'ready');
   assert.equal(gates.get(owned.first.normal).decide().cancel, true);
   assert.equal(gates.get(owned.second.normal).decide().cancel, undefined);
 });
 
 test('ordinary packages hide uBO unless a prior selection needs recovery', () => {
-  const preferences = { adblockProvider: 'blanc', adblockEnabled: true };
+  const preferences = { adblockProvider: 'gupta', adblockEnabled: true };
   const module = { exports: {} };
   vm.runInNewContext(fs.readFileSync(path.join(__dirname, '../../src/main/blocking-providers.js'), 'utf8'), {
     module, process: { env: {}, platform: 'linux', arch: 'x64', versions: { electron: '44.5.1' } },
@@ -151,11 +151,11 @@ function unavailableManager({ runtime = '44.5.1', enabled = true, manifestV2 = '
     setAdBlockEnabled: value => operations.push({ enabled: value }), coordinator: { setProvider() {} },
   };
   vm.runInNewContext(fs.readFileSync(path.join(__dirname, '../../src/main/blocking-providers.js'), 'utf8'), {
-    module, process: { env: { BLANC_UBLOCK_TEST: '1' }, platform: 'darwin', arch: architecture, versions: { electron: runtime } },
+    module, process: { env: { GUPTA_UBLOCK_TEST: '1' }, platform: 'darwin', arch: architecture, versions: { electron: runtime } },
     require: name => {
       if (name === 'electron') return { app: { isPackaged: true, runningUnderARM64Translation: translated, getAppPath: () => '/fixture', getPath: () => '/fixture-profile' } };
       if (name === 'node:fs') return { existsSync: () => true, rmSync: value => operations.push({ removed: value }) };
-      if (name === '../../package.json') return { blancUblockBundled: bundled };
+      if (name === '../../package.json') return { guptaUblockBundled: bundled };
       if (name === './adblock') return builtin;
       if (name === './ublock-platforms.json') return { electron: '44.5.1', manifestV2, platforms: platform ? { ['darwin-' + architecture]: platform } : {} };
       if (name === './ublock-provider') return { createUblockProvider() { throw new Error('unavailable build must not load uBO'); } };
@@ -165,16 +165,16 @@ function unavailableManager({ runtime = '44.5.1', enabled = true, manifestV2 = '
   const manager = module.exports.createBlockingProviders({ settings: { getSettings: () => preferences }, hooks: { startupStatus: () => startup } });
   return { manager, preferences, operations, startup };
 }
-test('reviewed MV2 retirement attaches Blanc to every session while preserving the saved uBO selection', async () => {
+test('reviewed MV2 retirement attaches Gupta to every session while preserving the saved uBO selection', async () => {
   const { manager, preferences, operations, startup } = unavailableManager();
   const sessions = { personal: { normal: {}, private: {} }, work: { normal: {}, private: {} } };
   await manager.attachAll(Object.keys(sessions), id => sessions[id]);
-  assert.equal(manager.active, 'blanc');
+  assert.equal(manager.active, 'gupta');
   assert.equal(manager.status('personal').phase, 'initializing');
   startup.phase = 'ready';
   const state = manager.status('personal');
   assert.equal(state.fallback, 'manifest-v2-retired');
-  assert.equal(state.selected, 'ublock-origin'); assert.equal(state.active, 'blanc');
+  assert.equal(state.selected, 'ublock-origin'); assert.equal(state.active, 'gupta');
   assert.equal(state.restartPending, false); assert.equal(state.supported, false);
   assert.equal(state.phase, 'ready');
   assert.equal(preferences.adblockProvider, 'ublock-origin');
@@ -187,16 +187,16 @@ test('reviewed MV2 retirement attaches Blanc to every session while preserving t
     assert.equal(manager.forTab({ profileId, private: false }), null);
   }
   startup.phase = 'failed';
-  assert.equal(manager.status('personal').phase, 'failed', 'Blanc startup failure is not presented as protection');
+  assert.equal(manager.status('personal').phase, 'failed', 'Gupta startup failure is not presented as protection');
 });
-for (const manifestV2 of ['retired', 'supported']) test(`unavailable uBO honors global-off and switching permanently to Blanc (${manifestV2})`, async () => {
+for (const manifestV2 of ['retired', 'supported']) test(`unavailable uBO honors global-off and switching permanently to Gupta (${manifestV2})`, async () => {
   const { manager, preferences, operations, startup } = unavailableManager({ enabled: false, manifestV2 });
   await manager.attach('personal', { normal: {}, private: {} });
   assert(operations.every(op => op.enabled === false));
   assert.equal(manager.status('personal').enabled, false);
   startup.phase = 'disabled';
   assert.equal(manager.status('personal').phase, 'disabled');
-  preferences.adblockProvider = 'blanc';
+  preferences.adblockProvider = 'gupta';
   manager.setEnabled(false);
   assert.equal(manager.status('personal').restartPending, false);
   assert.equal(manager.status('personal').fallback, null);
@@ -210,13 +210,13 @@ for (const [scenario, options] of [
   ['payload omitted from an approved platform', { manifestV2: 'supported', platform: { enabled: true } }],
   ['unreviewed Electron version', { manifestV2: 'supported', bundled: true, platform: { enabled: true }, runtime: '99.0.0' }],
   ['retirement record for a different runtime', { runtime: '99.0.0' }],
-]) test(`${scenario} starts Blanc automatically without losing the selected uBO configuration`, async () => {
+]) test(`${scenario} starts Gupta automatically without losing the selected uBO configuration`, async () => {
   const { manager, preferences, operations, startup } = unavailableManager(options);
   const owned = { normal: {}, private: {} };
   await manager.attach('personal', owned);
   startup.phase = 'ready';
   const state = manager.status('personal');
-  assert.equal(state.active, 'blanc'); assert.equal(state.selected, 'ublock-origin');
+  assert.equal(state.active, 'gupta'); assert.equal(state.selected, 'ublock-origin');
   assert.equal(state.fallback, 'ublock-unavailable'); assert.equal(state.phase, 'ready');
   assert.equal(state.supported, false); assert.equal(state.restartPending, false);
   assert.equal(preferences.adblockProvider, 'ublock-origin');
@@ -243,7 +243,7 @@ test('approved native Intel remains selectable without the Rosetta fallback', ()
 test('a provider failure keeps its startup stage and stage timings in the bounded diagnostics', async () => {
   const module = { exports: {} };
   vm.runInNewContext(fs.readFileSync(path.join(__dirname, '../../src/main/blocking-providers.js'), 'utf8'), {
-    module, process: { env: { BLANC_UBLOCK_TEST: '1' }, platform: 'darwin', arch: 'arm64', versions: { electron: '44.5.1' } },
+    module, process: { env: { GUPTA_UBLOCK_TEST: '1' }, platform: 'darwin', arch: 'arm64', versions: { electron: '44.5.1' } },
     require: name => {
       if (name === 'electron') return { app: { isPackaged: false, getAppPath: () => '/app' } };
       if (name === './adblock') return { attachAdBlockerToSession() {}, detachAdBlockerFromSession() {}, coordinator: { setProvider() {} } };

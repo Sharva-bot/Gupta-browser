@@ -44,15 +44,15 @@ test('runtime SBOM covers npm closure, Electron, fonts, and blocker provenance',
   assert.ok(refs.has('asset:easylist-data'));
   assert.ok(refs.has('asset:easyprivacy-data'));
   assert.ok(refs.has('asset:ghostery-resources'));
-  assert.ok(refs.has('asset:blanc-adblock-seed'));
+  assert.ok(refs.has('asset:gupta-adblock-seed'));
   assert.ok(refs.has('asset:dark-reader-engine'));
   assert.equal([...refs].some((ref) => ref.includes('playwright')), false);
   assert.equal([...refs].some((ref) => ref.includes('electron-builder@')), false);
 
   const root = sbom.dependencies.find((item) => item.ref.startsWith('application:runtime:'));
   assert.ok(root.dependsOn.includes('pkg:npm/electron@44.5.1'));
-  assert.ok(root.dependsOn.includes('asset:blanc-adblock-seed'));
-  const seed = sbom.dependencies.find((item) => item.ref === 'asset:blanc-adblock-seed');
+  assert.ok(root.dependsOn.includes('asset:gupta-adblock-seed'));
+  const seed = sbom.dependencies.find((item) => item.ref === 'asset:gupta-adblock-seed');
   assert.deepEqual(seed.dependsOn, [
     'asset:easylist-data',
     'asset:easyprivacy-data',
@@ -133,7 +133,7 @@ test('both lock SBOMs include every unique locked name/version with audited lice
   assert.deepEqual(onePassword.licenses, [{ license: { id: 'MIT' } }]);
   const zod = site.components.find((component) => component.name === 'zod');
   assert.deepEqual(zod.licenses, [{ license: { id: 'MIT' } }]);
-  assert.equal(zod.properties.some((item) => item.name === 'blanc:licenseOverride'), false);
+  assert.equal(zod.properties.some((item) => item.name === 'gupta:licenseOverride'), false);
   const three = site.components.find((component) => component.name === 'three');
   assert.deepEqual(three.licenses, [{ license: { id: 'MIT' } }]);
 });
@@ -164,7 +164,7 @@ test('packaging helpers use platform resource roots and find only legal notice f
   );
   assert.equal(safeLicenseFilename('@scope/pkg', '1.2.3'), 'scope__pkg--1.2.3.txt');
 
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'blanc-license-files-'));
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'gupta-license-files-'));
   t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
   fs.writeFileSync(path.join(dir, 'LICENSE'), 'a');
   fs.writeFileSync(path.join(dir, 'NOTICE.txt'), 'b');
@@ -176,12 +176,12 @@ test('packaging helpers use platform resource roots and find only legal notice f
 });
 
 test('after-pack compliance payload contains SBOM, framework notices, and every runtime license', async (t) => {
-  const appOutDir = fs.mkdtempSync(path.join(os.tmpdir(), 'blanc-packaged-compliance-'));
+  const appOutDir = fs.mkdtempSync(path.join(os.tmpdir(), 'gupta-packaged-compliance-'));
   t.after(() => fs.rmSync(appOutDir, { recursive: true, force: true }));
   const context = {
     electronPlatformName: 'darwin',
     appOutDir,
-    packager: { appInfo: { productFilename: 'Blanc' } },
+    packager: { appInfo: { productFilename: 'Gupta' } },
   };
   // Electron-builder places these beside the unpacked app on Windows/Linux
   // and may already place them in Resources on macOS. The compliance hook
@@ -193,7 +193,7 @@ test('after-pack compliance payload contains SBOM, framework notices, and every 
   const resources = resourcesDirectory(context);
   assert.match(fs.readFileSync(path.join(resources, 'THIRD_PARTY_NOTICES.txt'), 'utf8'), /EasyPrivacy/);
   assert.equal(
-    fs.readFileSync(path.join(resources, 'LICENSE.blanc.txt'), 'utf8'),
+    fs.readFileSync(path.join(resources, 'LICENSE.gupta.txt'), 'utf8'),
     fs.readFileSync(path.join(ROOT, 'LICENSE'), 'utf8')
   );
   assert.equal(JSON.parse(fs.readFileSync(path.join(resources, 'runtime-sbom.cdx.json'))).components.length, 44);
@@ -216,7 +216,7 @@ test('after-pack compliance payload contains SBOM, framework notices, and every 
   const { createPackage } = require('@electron/asar');
   const payload = path.join(appOutDir, 'fixture-source');
   fs.mkdirSync(payload);
-  fs.writeFileSync(path.join(payload, 'package.json'), JSON.stringify({ blancUblockBundled: true }));
+  fs.writeFileSync(path.join(payload, 'package.json'), JSON.stringify({ guptaUblockBundled: true }));
   await createPackage(payload, path.join(resources, 'app.asar'));
   assert.doesNotThrow(() => verifyPackagedCompliance(resources));
   const lgpl = path.join(resources, 'ThirdPartyLicenses/LGPL-3.0.txt');
@@ -229,16 +229,16 @@ test('after-pack compliance payload contains SBOM, framework notices, and every 
 });
 
 test('ordinary packaging records only distributed components when uBO is excluded', async (t) => {
-  const appOutDir = fs.mkdtempSync(path.join(os.tmpdir(), 'blanc-excluded-ubo-compliance-'));
+  const appOutDir = fs.mkdtempSync(path.join(os.tmpdir(), 'gupta-excluded-ubo-compliance-'));
   t.after(() => fs.rmSync(appOutDir, { recursive: true, force: true }));
-  const context = { electronPlatformName: 'win32', appOutDir, packager: { appInfo: { productFilename: 'Blanc' }, info: { metadata: { blancUblockBundled: false } } } };
+  const context = { electronPlatformName: 'win32', appOutDir, packager: { appInfo: { productFilename: 'Gupta' }, info: { metadata: { guptaUblockBundled: false } } } };
   fs.writeFileSync(path.join(appOutDir, 'LICENSE.electron.txt'), 'Electron MIT fixture');
   fs.writeFileSync(path.join(appOutDir, 'LICENSES.chromium.html'), 'Chromium fixture');
   await packageCompliance(context);
   const resources = resourcesDirectory(context);
   const payload = path.join(appOutDir, 'fixture-source');
   fs.mkdirSync(payload);
-  fs.writeFileSync(path.join(payload, 'package.json'), JSON.stringify({ blancUblockBundled: false }));
+  fs.writeFileSync(path.join(payload, 'package.json'), JSON.stringify({ guptaUblockBundled: false }));
   await require('@electron/asar').createPackage(payload, path.join(resources, 'app.asar'));
   const sbom = JSON.parse(fs.readFileSync(path.join(resources, 'runtime-sbom.cdx.json')));
   assert(!sbom.components.some(item => /uBlock Origin/.test(item.name)));

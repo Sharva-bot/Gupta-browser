@@ -7,19 +7,19 @@ import MailShot from '../components/MailShot.astro';
 import MailWaitlistForm from '../components/MailWaitlistForm.astro';
 import '../styles/mail.css';
 ---
-<BaseLayout title="Blanc Mail — A little less inbox" description="Blanc Mail is a native Gmail client for macOS, coming soon from the makers of Blanc Browser." path="/mail" header="solid" ogImageAlt="The Blanc Sunrise mark on a warm ivory background">
+<BaseLayout title="Gupta Mail — A little less inbox" description="Gupta Mail is a native Gmail client for macOS, coming soon from the makers of Gupta Browser." path="/mail" header="solid" ogImageAlt="The Gupta Sunrise mark on a warm ivory background">
   <MailBar />
   <main id="main-content" class="mail-page mail-home">
     <section class="mail-home-hero" aria-labelledby="mail-home-title">
       <MailIcon class="mail-home-icon" />
       <h1 id="mail-home-title">A little less inbox.</h1>
-      <p class="mail-lead">Blanc Mail brings a careful, native Gmail experience to your Mac.</p>
+      <p class="mail-lead">Gupta Mail brings a careful, native Gmail experience to your Mac.</p>
       <MailWaitlistForm />
     </section>
 
     <!-- The real window, from the preview build's demo inbox, wider than the
          text column and unframed. MailShot always carries the preview label. -->
-    <MailShot name="main" class="mail-wide mail-hero-shot mail-crop-phone" eager sizes="(max-width: 1392px) 100vw, 1360px" width={2200} height={1342} alt="Blanc Mail's main window in the preview build: the sidebar, the inbox, and a photo newsletter open in the reader." />
+    <MailShot name="main" class="mail-wide mail-hero-shot mail-crop-phone" eager sizes="(max-width: 1392px) 100vw, 1360px" width={2200} height={1342} alt="Gupta Mail's main window in the preview build: the sidebar, the inbox, and a photo newsletter open in the reader." />
 
     <!-- An open row, not cards: a quick overview before the feature bento. -->
     <section class="mail-home-section mail-strip-section" aria-labelledby="mail-home-mac">
@@ -75,7 +75,7 @@ import '../styles/mail.css';
           </div>
           <div class="mail-bento-copy">
             <h3>Later, on your terms</h3>
-            <p>Snooze a conversation until you need it, or write now and send later. Scheduled mail goes out the next time Blanc Mail is running and online on your Mac.</p>
+            <p>Snooze a conversation until you need it, or write now and send later. Scheduled mail goes out the next time Gupta Mail is running and online on your Mac.</p>
           </div>
         </article>
         <article class="mail-bento-tile is-wide">
@@ -112,7 +112,7 @@ import '../styles/mail.css';
       <h2 id="mail-home-clear">An empty inbox, kept that way.</h2>
       <div class="mail-feature-head">
         <h3>Inbox Zero</h3>
-        <p>When your inbox is empty, Blanc Mail clears the list and reader for a quiet Sunrise view and one line: “Nothing here needs you right now.” Small chips show when your next snoozed conversation returns and when a set you put aside is due, and one click opens it.</p>
+        <p>When your inbox is empty, Gupta Mail clears the list and reader for a quiet Sunrise view and one line: “Nothing here needs you right now.” Small chips show when your next snoozed conversation returns and when a set you put aside is due, and one click opens it.</p>
         <p class="mail-feature-note">Turn on “Change wallpapers with the time of day” in Settings › Appearance and the art follows your Mac’s clock, from dawn to night.</p>
         <fieldset class="mail-segmented">
           <legend class="mail-visually-hidden">Wallpaper</legend>
@@ -126,7 +126,7 @@ import '../styles/mail.css';
       </div>
       <div class="mail-feature-head">
         <h3>Rules that read like sentences</h3>
-        <p>Your Gmail filters, written out in plain words. Rules run in Gmail, so new mail keeps getting sorted even while Blanc Mail is closed, and rules you made in Gmail on the web appear too.</p>
+        <p>Your Gmail filters, written out in plain words. Rules run in Gmail, so new mail keeps getting sorted even while Gupta Mail is closed, and rules you made in Gmail on the web appear too.</p>
       </div>
       <MailShot name="rules" class="mail-rules-shot" sizes="(max-width: 1100px) 100vw, 1060px" width={2200} height={1964} alt="Settings › Rules in the preview build: three Gmail rules written as sentences, such as “When a message is from trailclub.example, label it Trips.”" />
     </section>
@@ -135,7 +135,7 @@ import '../styles/mail.css';
     <section class="mail-home-section mail-modes" aria-labelledby="mail-home-modes">
       <h2 id="mail-home-modes">At home in light and dark.</h2>
       <div class="mail-compare mail-wide" data-mail-compare>
-        <MailShot name="main" class="mail-compare-light" sizes="(max-width: 1392px) 100vw, 1360px" width={2200} height={1342} alt="Blanc Mail's main window in the light appearance, from the preview build." />
+        <MailShot name="main" class="mail-compare-light" sizes="(max-width: 1392px) 100vw, 1360px" width={2200} height={1342} alt="Gupta Mail's main window in the light appearance, from the preview build." />
         <MailShot name="dark" class="mail-compare-dark" sizes="(max-width: 1392px) 100vw, 1360px" width={2200} height={1342} alt="The same window in the dark appearance." />
         <span class="mail-compare-handle" aria-hidden="true"></span>
         <input class="mail-compare-range" type="range" min="0" max="100" value="50" aria-label="Compare the light and dark appearance" />
@@ -154,12 +154,12 @@ import '../styles/mail.css';
         <article>
           <svg class="mail-glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="m21 3-7 18-4-7-7-4 18-7Z" /><path d="M21 3 10 14" /></svg>
           <h3>No accidental double sends</h3>
-          <p>If a send fails and Gmail’s answer is unclear, Blanc Mail never retries it on its own.</p>
+          <p>If a send fails and Gmail’s answer is unclear, Gupta Mail never retries it on its own.</p>
         </article>
         <article>
           <svg class="mail-glyph" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2.5" /><path d="m3.5 7 8.5 6 8.5-6" /><path d="m4 20 16-16" /></svg>
           <h3>Nothing added to your mail</h3>
-          <p>Blanc Mail adds no read receipts and no open or click tracking to the mail you send.</p>
+          <p>Gupta Mail adds no read receipts and no open or click tracking to the mail you send.</p>
         </article>
       </div>
     </section>
@@ -171,12 +171,12 @@ import '../styles/mail.css';
     </section>
 
     <section class="mail-home-section" aria-labelledby="mail-home-family">
-      <h2 id="mail-home-family">One Blanc family.</h2>
+      <h2 id="mail-home-family">One Gupta family.</h2>
       <div class="mail-home-family">
         <a class="mail-home-app" href="/download">
           <span class="mail-home-app-icon is-browser"><BrandMark /></span>
           <span class="mail-home-app-text">
-            <strong>Blanc Browser</strong>
+            <strong>Gupta Browser</strong>
             <span>Available now on macOS, Windows, and Linux.</span>
           </span>
           <span class="mail-home-app-chevron" aria-hidden="true">›</span>
@@ -184,14 +184,14 @@ import '../styles/mail.css';
         <a class="mail-home-app" href="/mail/download">
           <MailIcon class="mail-home-app-icon" decorative />
           <span class="mail-home-app-text">
-            <strong>Blanc Mail</strong>
+            <strong>Gupta Mail</strong>
             <span>A separate macOS app, coming soon.</span>
           </span>
           <span class="mail-home-app-chevron" aria-hidden="true">›</span>
         </a>
       </div>
-      <p class="mail-home-suite">At launch, a Blanc Suite subscription will include Browser Patron benefits on Browser's supported platforms and Mail on macOS.</p>
-      <p class="mail-muted mail-home-suite">Blanc Mail remains in development. The download and checkout will appear after its macOS release checks are complete.</p>
+      <p class="mail-home-suite">At launch, a Gupta Suite subscription will include Browser Patron benefits on Browser's supported platforms and Mail on macOS.</p>
+      <p class="mail-muted mail-home-suite">Gupta Mail remains in development. The download and checkout will appear after its macOS release checks are complete.</p>
     </section>
   </main>
 </BaseLayout>

@@ -66,9 +66,9 @@ test('public site ships baseline browser security headers and disclosure metadat
   ]) assert.match(headers, new RegExp(required.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')));
 
   const securityTxt = read('site/public/.well-known/security.txt');
-  assert.match(securityTxt, /^Contact: mailto:support@blanc\.day$/m);
+  assert.match(securityTxt, /^Contact: mailto:support@gupta\.day$/m);
   assert.match(securityTxt, /^Expires: 20\d\d-/m);
-  assert.match(securityTxt, /^Policy: https:\/\/github\.com\/bnfy\/blanc\/security\/policy$/m);
+  assert.match(securityTxt, /^Policy: https:\/\/github\.com\/bnfy\/gupta\/security\/policy$/m);
 });
 
 test('privacy-facing defaults, hardened Electron fuses, and dependency surface do not regress', () => {
@@ -158,7 +158,7 @@ test('public claims describe explicit website consent, 1Password boundaries, bun
   assert.match(privacy, /bounded check in an isolated world/i);
   assert.match(privacy, /reads form structure only—never field values, page text, or content/i);
   assert.match(privacy, /does not contact the 1Password SDK or credential broker/i);
-  assert.match(privacy, /Blanc never fills automatically/i);
+  assert.match(privacy, /Gupta never fills automatically/i);
   assert.match(privacy, /chooser of at most ten items/);
   assert.match(privacy, /one selected Login item/);
   assert.doesNotMatch(privacy, /built-in usernames of at most ten candidates/);

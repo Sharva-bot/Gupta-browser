@@ -21,7 +21,7 @@ const targetFor = (mode) => (
 // >>> mainworld
 function installWebrtcAudioBuffer(targetMs, scope) {
   const root = scope || globalThis;
-  const stateKey = Symbol.for('blanc.webrtcAudioBuffer.v2');
+  const stateKey = Symbol.for('gupta.webrtcAudioBuffer.v2');
   const existing = root[stateKey];
   if (existing?.version === 2) {
     if (targetMs == null && typeof existing.uninstall === 'function') {
@@ -164,7 +164,7 @@ function installWebrtcAudioBuffer(targetMs, scope) {
   const uninstall = () => {
     currentTarget = null;
     forEachPeer(apply);
-    // Never overwrite a site's own wrapper if it layered one after Blanc.
+    // Never overwrite a site's own wrapper if it layered one after Gupta.
     // In that rare case the observer stays inert until the next navigation.
     const canRestore = patches.every(({ name, replacement }) =>
       Object.getOwnPropertyDescriptor(proto, name)?.value === replacement);

@@ -210,7 +210,7 @@ test('Google OAuth compatibility holds across popup and tab-style flows', { time
   });
   relyingBase = relying.base;
 
-  const userDataDir = fs.mkdtempSync(path.join(os.tmpdir(), 'blanc-oauth-'));
+  const userDataDir = fs.mkdtempSync(path.join(os.tmpdir(), 'gupta-oauth-'));
   let app;
   t.after(async () => {
     if (app) await app.close();
@@ -222,7 +222,7 @@ test('Google OAuth compatibility holds across popup and tab-style flows', { time
 
   app = await _electron.launch({ chromiumSandbox: true,
     args: [REPO_ROOT, `--user-data-dir=${userDataDir}`, `${relying.base}/relying`],
-    env: { ...process.env, BLANC_TEST: '1' },
+    env: { ...process.env, GUPTA_TEST: '1' },
   });
 
   const relyingUrl = new URL(relying.base);
@@ -251,7 +251,7 @@ test('Google OAuth compatibility holds across popup and tab-style flows', { time
     assert.equal(result.openerAtProvider, true, `${mode} provider should retain window.opener`);
     assert.equal(result.openerAtCallback, true, `${mode} callback should retain window.opener`);
     assert.equal(result.callbackOrigin, relying.base);
-    assert.doesNotMatch(result.userAgent, /Electron|blanc/i);
+    assert.doesNotMatch(result.userAgent, /Electron|gupta/i);
     assert.ok(
       result.brands.some(({ brand }) => brand === 'Google Chrome'),
       `${mode} navigator.userAgentData should advertise Google Chrome`
@@ -304,7 +304,7 @@ test('external app login callbacks from tabs, redirects, frames and OAuth popups
       <button id="close-after-callback" onclick="location.href='claude://callback?code=test-only&state=opaque'; setTimeout(close, 20)">Close after callback</button>
       <iframe></iframe>`);
   });
-  const userDataDir = fs.mkdtempSync(path.join(os.tmpdir(), 'blanc-app-login-'));
+  const userDataDir = fs.mkdtempSync(path.join(os.tmpdir(), 'gupta-app-login-'));
   let app;
   t.after(async () => {
     if (app) await app.close();
@@ -314,7 +314,7 @@ test('external app login callbacks from tabs, redirects, frames and OAuth popups
   });
   app = await _electron.launch({ chromiumSandbox: true,
     args: [REPO_ROOT, `--user-data-dir=${userDataDir}`, `${server.base}/login`],
-    env: { ...process.env, BLANC_TEST: '1' },
+    env: { ...process.env, GUPTA_TEST: '1' },
   });
   const root = await waitForWebContents(app, { pathname: '/login' });
   assert.ok(root);

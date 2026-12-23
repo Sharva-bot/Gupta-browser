@@ -24,7 +24,7 @@ capabilities, and this is non-negotiable — you cannot ship a common engine.
 - **iOS:** `WKContentRuleList` — **declarative JSON, ~150k-rule cap per list, no
   programmatic per-request logic.** Requires curating EasyList+EasyPrivacy down to
   fit and compiling to Apple's format. This is structurally the same constraint as
-  Manifest V3's `declarativeNetRequest` — the very thing desktop Blanc was built to
+  Manifest V3's `declarativeNetRequest` — the very thing desktop Gupta was built to
   escape. Accept it; it is the platform ceiling.
 
 **Parity contract that still holds:** blocking is on by default; a per-tab shield
@@ -95,7 +95,7 @@ cap** are identical; only where the bytes land and how you re-open them differ.
 - **Android:** intent filters + the default-browser role; hand-off via `Intent`.
 
 **Parity contract:** a bare `mailto:`/`tel:`/etc. is handed to the OS (never
-treated as a search query), unknown schemes do not reach an OS handler, and Blanc
+treated as a search query), unknown schemes do not reach an OS handler, and Gupta
 can be set as the default browser, on every platform that allows it. Desktop app
 callbacks are an accepted platform-specific extension.
 
@@ -257,7 +257,7 @@ OS credential system.
 - **Android:** Autofill framework / Credential Manager + passkeys work in `WebView`.
 
 **Parity contract:** on mobile, saved credentials and passkeys are offered on login
-forms inside Blanc tabs. This is a feature **mobile gains** over desktop — track it
+forms inside Gupta tabs. This is a feature **mobile gains** over desktop — track it
 as such, not as desktop being behind.
 
 **Status:** Accepted; an intentional *positive* divergence.
@@ -341,11 +341,11 @@ requested: [electron/electron#52302](https://github.com/electron/electron/issues
 - **Desktop:** private tabs never see the normal profile's passkeys (consistent
   with the session isolation in F4), and a passkey *created* in a private tab is
   **ephemeral**: it works for the rest of the run, then becomes permanently
-  unusable after Blanc quits (its Secure Enclave keychain item is orphaned). The
+  unusable after Gupta quits (its Secure Enclave keychain item is orphaned). The
   private newtab copy states this.
 - **iOS / Android:** passkeys go through the OS credential provider, which owns
   persistence (iCloud Keychain etc.) — a passkey created in a private tab
-  persists like any other; the OS, not Blanc, is the source of truth.
+  persists like any other; the OS, not Gupta, is the source of truth.
 
 **Parity contract:** passkey sign-in works in private tabs on every platform
 *within a session*; private tabs never leak credentials into the normal
@@ -409,7 +409,7 @@ content area and fight the platform's native navigation model.
   the sole address, search, and command surface. The rail is another
   presentation of the canonical tab/group model.
 - **iOS:** no reserved rail. Use the native full-screen tab overview while
-  preserving Blanc's tab identity, private state, pinning, and named groups.
+  preserving Gupta's tab identity, private state, pinning, and named groups.
 - **Android:** no reserved rail. Use the native full-screen tab overview while
   preserving the same tab identity, private state, pinning, and named groups.
 
@@ -515,13 +515,13 @@ on the OS's schedule cannot make that promise for feeds and must not claim it.
 **Features:** F13
 
 **Why:** Electron exposes no browser-process capture-state API, so desktop
-Blanc assembles live mic/camera state itself: the permission grant is the
+Gupta assembles live mic/camera state itself: the permission grant is the
 only off→on signal, and page-world instrumentation refines toward off
 (fail-safe: a defeated patch reads stuck-on, never silently-off; the macOS
 system indicator remains the malicious-page backstop). Mobile OSes already
 draw an authoritative capture indicator at system level.
 
-- **Desktop:** Blanc draws its own window-wide capture chip in the island
+- **Desktop:** Gupta draws its own window-wide capture chip in the island
   pill plus a popover listing each capturing tab/popup with focus and stop
   controls.
 - **iOS/Android:** defer to the OS/WebView capture indicator; no in-chrome
@@ -539,7 +539,7 @@ identical, and capture state is never persisted or synced anywhere.
 ## D25 — Desktop local profiles vs. mobile app containers
 **Features:** F33, F18, F9, F10, F11, F13
 
-**Why:** Blanc’s desktop profile model is a multi-window browser capability:
+**Why:** Gupta’s desktop profile model is a multi-window browser capability:
 each identity owns persistent and private Electron session partitions plus its
 own browser windows. Phone operating systems already place the app in one
 strongly isolated container and do not expose the same simultaneous
@@ -562,15 +562,15 @@ no platform silently expands Profile Sync’s approved data scope.
 ## D26 — Desktop 1Password SDK bridge vs. mobile
 **Features:** F38, F24
 
-**Why:** Desktop Blanc cannot participate in third-party credential providers'
+**Why:** Desktop Gupta cannot participate in third-party credential providers'
 browser allowlists, but 1Password's user-authorized SDK provides a separate,
 explicit way to retrieve a matching Login item from the installed desktop app.
 Mobile web views already participate in the operating system's credential
-provider surface (F24), where adding a second Blanc-specific picker would be
+provider surface (F24), where adding a second Gupta-specific picker would be
 duplicative and less native.
 
 - **macOS, Windows, Linux:** an off-by-default, explicit Fill command uses the
-  installed 1Password desktop app and the user's configured account. Blanc
+  installed 1Password desktop app and the user's configured account. Gupta
   applies the item's saved-website policy, offers a bounded native chooser, and
   fills only the revalidated active login form. It never becomes a credential
   store. The shortcut is ⌥⌘P on macOS and Ctrl+Shift+P on Windows and Linux.
@@ -581,7 +581,7 @@ duplicative and less native.
 
 **Parity contract that still holds:** credentials are offered only through a
 user-controlled provider surface, fill only into the intended login page, and
-are never added to Blanc persistence, Profile Sync, telemetry, or browsing
+are never added to Gupta persistence, Profile Sync, telemetry, or browsing
 records. The provider-specific setup and picker are platform-native.
 
 **Tagging:** the live-account SDK scenario tags `@D26`, and the drivable fill
@@ -602,7 +602,7 @@ it and disagree with it. Desktop has no such OS facility for Electron apps.
 
 - **Desktop:** Settings → General → Language with System plus supported
   languages by endonym; the choice is device-local and applies after a relaunch.
-- **iOS:** Settings → Blanc → Language (the system per-app language screen).
+- **iOS:** Settings → Gupta → Language (the system per-app language screen).
 - **Android 13+:** per-app language preferences (`LocaleManager`).
 
 **Parity contract that still holds:** the same catalog, the same fixed terms,

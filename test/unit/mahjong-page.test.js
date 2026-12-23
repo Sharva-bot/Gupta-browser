@@ -91,7 +91,7 @@ test('mahjong provides static hint feedback and suppresses shake for reduced mot
 });
 
 test('bonus families keep their full-scale artwork and hints clear stale emphasis', () => {
-  assert.doesNotMatch(controller, /BLANC_GLYPHS/);
+  assert.doesNotMatch(controller, /GUPTA_GLYPHS/);
   assert.match(controller, /function bonusFace\(family\)/);
   assert.match(controller, /flower:\s*'mahjong-flower\.png'/);
   assert.match(controller, /season:\s*'mahjong-season\.png'/);
@@ -164,8 +164,8 @@ test('winds and dragons unite all motif and compass-seal designs at their intend
   assert.match(controller, /svg\.append\(windFace\(id, variant\)\)/);
   assert.match(controller, /svg\.append\(dragonFace\(id, variant\)\)/);
   assert.doesNotMatch(controller, /family === 'drg'[\s\S]{0,240}id\.toUpperCase\(\)/);
-  assert.doesNotMatch(controller, /const BLANC_MARK_PATHS/);
-  assert.doesNotMatch(controller, /for \(const d of BLANC_MARK_PATHS\)/);
+  assert.doesNotMatch(controller, /const GUPTA_MARK_PATHS/);
+  assert.doesNotMatch(controller, /for \(const d of GUPTA_MARK_PATHS\)/);
   assert.match(styles, /\.mj-wind-source,\s*\.mj-dragon-source,\s*\.mj-bonus-source\s*\{[^}]*image-rendering:\s*auto;[^}]*drop-shadow/);
   assert.match(styles, /\.mj-wind-direction-label\s*\{[^}]*fill:\s*#fff8e6;[^}]*font-weight:\s*820/);
   for (const direction of ['n', 'e', 's', 'w']) {
@@ -176,8 +176,8 @@ test('winds and dragons unite all motif and compass-seal designs at their intend
     ['sunrise', 'sun', 'moon and wave', 'mountain']);
   assert.match(controller, /const motif = variant === 'seal' \? t\('mahjong\.tile\.motif\.compass'\) : WIND_MOTIFS\[id\];/);
   assert.equal(english('mahjong.tile.windEast'), 'east wind, {motif}');
-  assert.match(controller, /const DRAGON_MOTIFS = \{\s*c: t\('mahjong\.tile\.motif\.flame'\), f: t\('mahjong\.tile\.motif\.flourish'\), p: t\('mahjong\.tile\.motif\.blancMark'\),/);
-  assert.equal(english('mahjong.tile.motif.blancMark'), 'Gupta mark');
+  assert.match(controller, /const DRAGON_MOTIFS = \{\s*c: t\('mahjong\.tile\.motif\.flame'\), f: t\('mahjong\.tile\.motif\.flourish'\), p: t\('mahjong\.tile\.motif\.guptaMark'\),/);
+  assert.equal(english('mahjong.tile.motif.guptaMark'), 'Gupta mark');
   assert.match(controller, /const motif = variant === 'seal' \? t\('mahjong\.tile\.motif\.seal'\) : DRAGON_MOTIFS\[id\];/);
 
   const expected = new Map([
@@ -340,7 +340,7 @@ test('v3 exposes setup, Tray rescue, local restoration, and keyboard affordances
   assert.match(controller, /pagehide/);
   assert.match(controller, /S\.createGameStore/);
   assert.match(controller, /S\.createDuplicateGuard/);
-  assert.match(controller, /new BroadcastChannel\('blanc-mahjong-v3-live'\)/);
+  assert.match(controller, /new BroadcastChannel\('gupta-mahjong-v3-live'\)/);
   for (const id of ['mjCombo', 'mjComboBar', 'mjComboFill', 'mjComboFx', 'mjWinCombo', 'mjWinAutoClears']) {
     assert.match(html, new RegExp(`id="${id}"`), `missing ${id}`);
   }
@@ -541,7 +541,7 @@ test('completion results promote the score and separate time from Burst performa
   assert.match(html, /class="mj-win-glint" src="mahjong-combo-glint\.png"/);
   assert.match(controller, /win\.dataset\.mode = isBurst \? 'burst' : 'classic'/);
   assert.match(controller, /renderWinScore\(document\.getElementById\('mjWinScore'\), \{ isBurst, score: game\.score, time \}\)/);
-  assert.match(controller, /new Intl\.NumberFormat\(blancI18n\.formatLocale\(\)\)\.formatToParts\(score\)/);
+  assert.match(controller, /new Intl\.NumberFormat\(guptaI18n\.formatLocale\(\)\)\.formatToParts\(score\)/);
   assert.match(controller, /separator\.className = 'mj-win-score-separator'/);
   assert.match(controller, /getElementById\('mjWinTime'\)\.textContent = time/);
   assert.match(controller, /record\.classList\.toggle\('is-record', game\._outcome === 'record' \|\| game\._outcome === 'first'\)/);
@@ -718,7 +718,7 @@ test('the Records dock action and sheet are wired with accessible semantics', ()
   assert.match(mahjongStyles, /\.mj-records-table tr\[aria-current="true"\] th\s*\{/);
   assert.match(mahjongStyles, /\.mj-records-strip i\.is-cleared\s*\{/);
   assert.match(mahjongStyles, /\.mj-records-strip i\.is-today\s*\{/);
-  // The rail is sized from the standalone tab viewport below Blanc's Island
+  // The rail is sized from the standalone tab viewport below Gupta's Island
   // strip, in tiers measured against the Burst table:
   // 611–659 → 52/10, 660–720 → 56/14, ≥721 → the desktop block's 64/16.
   assert.match(mahjongStyles, /@media \(min-width: 1000px\) and \(min-height: 611px\) and \(max-height: 659px\)\s*\{[^@]*\.mj-dock\s*\{[^}]*grid-template-rows:\s*repeat\(6, 52px\);[^}]*gap:\s*10px;/);

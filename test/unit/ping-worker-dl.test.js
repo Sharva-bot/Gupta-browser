@@ -15,10 +15,10 @@ test('ping-worker dl pure logic', async (t) => {
     await import('../../cloudflare/ping-worker/src/dl.js');
 
   const v191 = [
-    { name: 'Blanc-1.9.1-arm64-mac.zip', browser_download_url: 'u1' },
-    { name: 'Blanc-1.9.1-arm64.dmg', browser_download_url: 'u2' },
-    { name: 'Blanc-1.9.1-arm64.dmg.blockmap', browser_download_url: 'u3' },
-    { name: 'Blanc-1.9.1.AppImage', browser_download_url: 'u4' },
+    { name: 'Gupta-1.9.1-arm64-mac.zip', browser_download_url: 'u1' },
+    { name: 'Gupta-1.9.1-arm64.dmg', browser_download_url: 'u2' },
+    { name: 'Gupta-1.9.1-arm64.dmg.blockmap', browser_download_url: 'u3' },
+    { name: 'Gupta-1.9.1.AppImage', browser_download_url: 'u4' },
     { name: 'Gupta-Setup-1.9.1.exe', browser_download_url: 'u5' },
     { name: 'SHA256SUMS', browser_download_url: 'u6' },
   ];

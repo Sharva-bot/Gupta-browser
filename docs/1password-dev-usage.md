@@ -1,6 +1,6 @@
 # Historical: retired 1Password fill spike
 
-> **Retired August 12, 2026.** Blanc no longer contains this spike's
+> **Retired August 12, 2026.** Gupta no longer contains this spike's
 > `src/main/onepassword.js`, environment-only runtime switch, logging behavior,
 > or broad signing approach. The instructions below apply only to an old
 > experimental branch and must not be used as current product documentation.
@@ -9,9 +9,9 @@
 > [`1password-integration.md`](1password-integration.md); it does not use the
 > environment-gated setup described below.
 
-How to run Blanc's built-in 1Password fill on this branch (`feature/1password-fill`). This is the spike implementation — dev/personal use only; see [`1password-legal-inquiry.md`](1password-legal-inquiry.md) before anything ships.
+How to run Gupta's built-in 1Password fill on this branch (`feature/1password-fill`). This is the spike implementation — dev/personal use only; see [`1password-legal-inquiry.md`](1password-legal-inquiry.md) before anything ships.
 
-In a dev build the fill is **on by default** (`ONE_PASSWORD_SPIKE_ENABLED = !app.isPackaged || BLANC_1P_SPIKE === '1'`), so no flag is needed — the one required input is your 1Password **account identifier** via `BLANC_1P_ACCOUNT`.
+In a dev build the fill is **on by default** (`ONE_PASSWORD_SPIKE_ENABLED = !app.isPackaged || GUPTA_1P_SPIKE === '1'`), so no flag is needed — the one required input is your 1Password **account identifier** via `GUPTA_1P_ACCOUNT`.
 
 ## 1. Be on this branch
 
@@ -40,13 +40,13 @@ Use whichever value worked previously, or start with the email.
 ## 4. Run
 
 ```bash
-BLANC_1P_ACCOUNT="you@example.com" npm start
+GUPTA_1P_ACCOUNT="you@example.com" npm start
 ```
 
 Optional — export it so plain `npm start` works (it's an identifier, not a secret, but keep it out of git):
 
 ```bash
-echo 'export BLANC_1P_ACCOUNT="you@example.com"' >> ~/.zshrc
+echo 'export GUPTA_1P_ACCOUNT="you@example.com"' >> ~/.zshrc
 ```
 
 ## 5. Use it
@@ -54,7 +54,7 @@ echo 'export BLANC_1P_ACCOUNT="you@example.com"' >> ~/.zshrc
 1. Open a **login page** (http/https) that has a matching Login item in your vault.
 2. Press **⌥⌘P** (Option-Command-P).
 3. First trigger per ~10-minute SDK session: approve the 1Password prompt (Touch ID or password).
-   **In dev the prompt names "Electron," not "Blanc"** — expected, because the dev binary is unsigned. A signed build names Blanc.
+   **In dev the prompt names "Electron," not "Gupta"** — expected, because the dev binary is unsigned. A signed build names Gupta.
 4. Username + password fill; the terminal logs `[1p-spike] filled user+pass`.
 
 ## Troubleshooting — read the `[1p-spike]` line in the terminal
@@ -65,7 +65,7 @@ echo 'export BLANC_1P_ACCOUNT="you@example.com"' >> ~/.zshrc
 | `no-match <host>` | No Login item whose website host matches. Add/fix the item's website in 1Password (exact host; leading `www.` is fine). |
 | `non-http-noop` | Active tab isn't http/https (internal page, `file://`, blank tab). Go to the login page. |
 | `chooser-cancel` | You dismissed the multi-match chooser. |
-| `setup-error BLANC_1P_ACCOUNT is not set` | Env var missing — pass it or export it. |
+| `setup-error GUPTA_1P_ACCOUNT is not set` | Env var missing — pass it or export it. |
 | `fill-error` / an SDK or auth error | 1Password app not running/unlocked, or the Developer "integrate" toggle is off. |
 | `abort-navigated` / `abort-url-changed` / `abort-tab-changed` / `abort-window-changed` | The page navigated, or you switched tab/window, during approval — the fill aborts for safety. Retry. |
 | `origin-or-focus-mismatch` | The page changed or lost focus between trigger and injection. Retry. |

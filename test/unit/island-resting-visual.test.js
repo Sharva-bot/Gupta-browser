@@ -22,11 +22,13 @@ function cssBlock(selector) {
   return match[1];
 }
 
-test('resting island tokens preserve the website material and canonical geometry', () => {
+test('resting island tokens preserve the solid material and canonical geometry', () => {
+  // Solid faces (surface-raised per theme): the frosted translucent material
+  // was removed at the owner's direction, so no alpha/blur remains.
   assert.deepEqual(token('island-resting-surface'), {
-    light: 'rgba(255,255,255,.94)',
-    dark: 'rgba(31,31,31,.94)',
-    private: 'rgba(25,25,25,.94)',
+    light: '#ffffff',
+    dark: '#1f1f1f',
+    private: '#191919',
   });
   assert.deepEqual(token('shadow-island-resting'), {
     common: 'inset 0 1px 0 rgba(255,255,255,.72), inset 0 -1px 0 rgba(14,14,14,.035), 0 5px 18px -12px rgba(14,14,14,.24)',
@@ -44,7 +46,8 @@ test('resting island counter-scales fixed geometry and grows every element toget
   assert.match(pill, /border-radius:\s*calc\(var\(--island-resting-radius\) \/ var\(--pill-zoom\)\)/);
   assert.match(pill, /transform:\s*none/);
   assert.match(face, /background:\s*var\(--island-resting-surface\)/);
-  assert.match(face, /backdrop-filter:\s*blur\(var\(--glass-blur\)\)/);
+  assert.match(face, /border:\s*1px solid var\(--border\)/);
+  assert.doesNotMatch(face, /backdrop-filter/);
   assert.match(face, /box-shadow:\s*var\(--shadow-island-resting\)/);
   assert.doesNotMatch(face, /box-shadow:[^;]*--island-k/);
   // The swell pauses while a popover hangs from the pill (the shield or the Spaces menu).

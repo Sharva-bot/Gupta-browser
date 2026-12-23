@@ -10,7 +10,7 @@ const {
   buildAdapterCapabilities,
 } = require('./display-capture-adapter-constraints');
 
-const HELPER_PARTITION = 'blanc-display-capture-helper';
+const HELPER_PARTITION = 'gupta-display-capture-helper';
 
 // Page-facing getDisplayMedia names the helper may surface. Unknown reasons
 // stay AbortError so callers never see free-form strings as error names.

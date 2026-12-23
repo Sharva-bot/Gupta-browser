@@ -3,13 +3,13 @@ const fs = require('node:fs');
 const path = require('node:path');
 const test = require('node:test');
 
-// Blanc Spaces was called Named Workspaces, and its command was /workspace.
+// Gupta Spaces was called Named Workspaces, and its command was /workspace.
 // /space is the documented command; /workspace must keep working for
 // everyone who learned it.
 const overlay = fs.readFileSync(path.join(__dirname, '../../src/renderer/overlay.js'), 'utf8');
 
 test('/space is the command and /workspace stays an alias', () => {
-  assert.match(overlay, /\{ cmd: '\/space', hint: blancI18n\.t\('slash\.space\.hint'\), aliases: \['\/workspace'\]/);
+  assert.match(overlay, /\{ cmd: '\/space', hint: guptaI18n\.t\('slash\.space\.hint'\), aliases: \['\/workspace'\]/);
   assert.doesNotMatch(overlay, /cmd: '\/workspace'/);
 });
 

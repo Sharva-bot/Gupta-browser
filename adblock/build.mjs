@@ -1,4 +1,4 @@
-// Blanc ad-block converter: pinned EasyList + EasyPrivacy -> WKContentRuleList
+// Gupta ad-block converter: pinned EasyList + EasyPrivacy -> WKContentRuleList
 // JSON for the iOS/WebKit backend (see spec/blocking-backends.md).
 //
 //   node adblock/build.mjs           regenerate generated/{blocklist.json,blocklist.meta.json}

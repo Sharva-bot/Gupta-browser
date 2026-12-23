@@ -1,5 +1,5 @@
 // Packaged persistence acceptance for async routine saves (PR #606). Drives a
-// signed, packaged Blanc over Chromium's remote debugging endpoint (no test
+// signed, packaged Gupta over Chromium's remote debugging endpoint (no test
 // hook, production fuses intact) with a scratch profile on the real disk:
 //
 // 1. settings, Favorites, history and a Named Workspace survive a HARD KILL
@@ -7,9 +7,9 @@
 // 2. the same survive a graceful quit right after the change (quit flush);
 // 3. a deleted named profile's folder is removed and never recreated;
 // 4. optionally, main-thread responsiveness under a browsing + autosave
-//    workload, compared with a baseline build (BLANC_BASELINE_EXECUTABLE).
+//    workload, compared with a baseline build (GUPTA_BASELINE_EXECUTABLE).
 //
-// BLANC_SEED_FROM=<real userData dir> copies that profile's history.json and
+// GUPTA_SEED_FROM=<real userData dir> copies that profile's history.json and
 // bookmarks.json into each scratch profile so saves run at real sizes. The
 // copies stay in the temp directory and are deleted afterwards.
 import assert from 'node:assert/strict';
@@ -22,18 +22,18 @@ import polling from './support/poll.js';
 
 const { waitForValue: wait } = polling;
 const defaultExecutable = process.platform === 'win32'
-  ? path.join(process.env.LOCALAPPDATA || '', 'Programs', 'blanc', 'Gupta.exe')
-  : path.resolve('dist/mac-arm64/Gupta.app/Contents/MacOS/Blanc');
-const executable = process.env.BLANC_PACKAGED_EXECUTABLE || defaultExecutable;
-const baseline = process.env.BLANC_BASELINE_EXECUTABLE || '';
-const seedFrom = process.env.BLANC_SEED_FROM || '';
-const workloadSeconds = Number(process.env.BLANC_WORKLOAD_SECONDS || 60);
-// BLANC_WORKLOAD_ONLY=1 skips the persistence checks; BLANC_WORKLOAD_ROUNDS
+  ? path.join(process.env.LOCALAPPDATA || '', 'Programs', 'gupta', 'Gupta.exe')
+  : path.resolve('dist/mac-arm64/Gupta.app/Contents/MacOS/Gupta');
+const executable = process.env.GUPTA_PACKAGED_EXECUTABLE || defaultExecutable;
+const baseline = process.env.GUPTA_BASELINE_EXECUTABLE || '';
+const seedFrom = process.env.GUPTA_SEED_FROM || '';
+const workloadSeconds = Number(process.env.GUPTA_WORKLOAD_SECONDS || 60);
+// GUPTA_WORKLOAD_ONLY=1 skips the persistence checks; GUPTA_WORKLOAD_ROUNDS
 // alternates candidate and baseline workloads to average out machine noise.
-const workloadOnly = process.env.BLANC_WORKLOAD_ONLY === '1';
-const workloadRounds = Math.max(1, Number(process.env.BLANC_WORKLOAD_ROUNDS || 1));
-assert.ok(fs.existsSync(executable), `Packaged Blanc not found: ${executable}`);
-if (baseline) assert.ok(fs.existsSync(baseline), `Baseline Blanc not found: ${baseline}`);
+const workloadOnly = process.env.GUPTA_WORKLOAD_ONLY === '1';
+const workloadRounds = Math.max(1, Number(process.env.GUPTA_WORKLOAD_ROUNDS || 1));
+assert.ok(fs.existsSync(executable), `Packaged Gupta not found: ${executable}`);
+if (baseline) assert.ok(fs.existsSync(baseline), `Baseline Gupta not found: ${baseline}`);
 const { ELECTRON_RUN_AS_NODE: _ignored, ...cleanEnv } = process.env;
 void _ignored;
 
@@ -48,7 +48,7 @@ const page = name => `${base}/p/${name}`;
 
 const profiles = [];
 function scratchProfile() {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'blanc-persistence-'));
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'gupta-persistence-'));
   profiles.push(dir);
   fs.writeFileSync(path.join(dir, 'settings.json'), JSON.stringify({
     onboardingVersion: 1, usagePing: false, searchSuggestions: false,
@@ -68,7 +68,7 @@ let chrome = null;
 async function launch(exe, dir) {
   app = await launchPackagedOverCdp({ executablePath: exe,
     args: [`--user-data-dir=${dir}`, '--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1, EXCLUDE localhost'],
-    env: { ...cleanEnv, BLANC_TEST: '0' }, timeoutMs: 40_000 });
+    env: { ...cleanEnv, GUPTA_TEST: '0' }, timeoutMs: 40_000 });
   app.context.setDefaultTimeout(15_000);
   chrome = await wait(() => Promise.resolve(app.pages().find(p => p.url() === 'gupta-chrome://index/')), Boolean, 'packaged chrome', 30_000);
   await settle();
@@ -79,7 +79,7 @@ async function settingsPage() {
   await chrome.evaluate(() => window.browserAPI.openPage('settings'));
   return wait(() => Promise.resolve(app.pages().find(p => p.url().startsWith('gupta://settings/'))), Boolean, 'settings page');
 }
-async function closeSettings(settings) { await settings.evaluate(() => window.bowserPages.surface.close()).catch(() => {}); }
+async function closeSettings(settings) { await settings.evaluate(() => window.guptaPages.surface.close()).catch(() => {}); }
 async function open(url) { const id = await chrome.evaluate(u => window.browserAPI.createTab(u), url); await settle(); return id; }
 async function quit() {
   const owned = app;
@@ -120,7 +120,7 @@ async function persistenceChecks(exe) {
   await launch(exe, dir);
   const initial = (await tabs()).tabs.map(tab => tab.id);
   let settings = await settingsPage();
-  await settings.evaluate(() => window.bowserPages.settings.set({ searchEngine: 'brave', theme: 'dark' }));
+  await settings.evaluate(() => window.guptaPages.settings.set({ searchEngine: 'brave', theme: 'dark' }));
   await closeSettings(settings);
   await open(page('alpha'));
   await chrome.evaluate(() => window.browserAPI.saveFavorite());
@@ -131,8 +131,8 @@ async function persistenceChecks(exe) {
   assert.equal(saved.ok, true, JSON.stringify(saved));
   await open(page('gamma')); // a tab change after Save As: autosave only
   // Debounce + async write, well under any human pause. Positive control:
-  // BLANC_KILL_DELAY_MS=0 kills before the save and must fail this phase.
-  await new Promise(resolve => setTimeout(resolve, Number(process.env.BLANC_KILL_DELAY_MS ?? 2_000)));
+  // GUPTA_KILL_DELAY_MS=0 kills before the save and must fail this phase.
+  await new Promise(resolve => setTimeout(resolve, Number(process.env.GUPTA_KILL_DELAY_MS ?? 2_000)));
   await hardKill();
   const workspace = () => readJson(dir, 'workspaces.json').workspaces.find(w => w.name === 'Persistence probe');
   assert.equal(readJson(dir, 'settings.json').searchEngine, 'brave', 'setting after hard kill');
@@ -148,7 +148,7 @@ async function persistenceChecks(exe) {
   await launch(exe, dir);
   const prompt = await wait(() => Promise.resolve(app.pages().find(p => p.url().startsWith('gupta://newtab'))), Boolean, 'recovery prompt');
   // Restoring replaces the prompt page, which can close under the call.
-  const recovered = await prompt.evaluate(() => window.bowserPages.start.recoverSession('restore'))
+  const recovered = await prompt.evaluate(() => window.guptaPages.start.recoverSession('restore'))
     .catch(error => { if (!/closed/i.test(error.message)) throw error; return { closed: true }; });
   assert.notEqual(recovered?.ok, false, `restore after unclean exit: ${JSON.stringify(recovered)}`);
   // Restoring replaces the recovery window too: pick up the restored one.
@@ -160,9 +160,9 @@ async function persistenceChecks(exe) {
   }, Boolean, 'restored window after unclean exit', 30_000);
   await settle();
   settings = await settingsPage();
-  const loaded = await settings.evaluate(() => window.bowserPages.settings.get());
+  const loaded = await settings.evaluate(() => window.guptaPages.settings.get());
   assert.equal(loaded.searchEngine ?? loaded.settings?.searchEngine, 'brave', 'app reads the setting back');
-  await settings.evaluate(() => window.bowserPages.settings.set({ theme: 'light' }));
+  await settings.evaluate(() => window.guptaPages.settings.set({ theme: 'light' }));
   await closeSettings(settings);
   assert.ok(has(await chrome.evaluate(() => window.browserAPI.listFavorites()), page('alpha')), 'app lists the Favorite');
   const listed = await chrome.evaluate(() => window.browserAPI.listWorkspaces());
@@ -184,15 +184,15 @@ async function persistenceChecks(exe) {
   await launch(exe, dir);
   settings = await settingsPage();
   const before = new Set(app.pages());
-  const created = await settings.evaluate(() => window.bowserPages.profiles.create('Persistence Probe'));
-  const id = (await settings.evaluate(() => window.bowserPages.profiles.list())).profiles?.find?.(p => p.name === 'Persistence Probe')?.id
-    ?? (await settings.evaluate(() => window.bowserPages.profiles.list())).find?.(p => p.name === 'Persistence Probe')?.id;
+  const created = await settings.evaluate(() => window.guptaPages.profiles.create('Persistence Probe'));
+  const id = (await settings.evaluate(() => window.guptaPages.profiles.list())).profiles?.find?.(p => p.name === 'Persistence Probe')?.id
+    ?? (await settings.evaluate(() => window.guptaPages.profiles.list())).find?.(p => p.name === 'Persistence Probe')?.id;
   assert.ok(id, `profile created: ${JSON.stringify(created)}`);
   const profileChrome = await wait(() => Promise.resolve(app.pages().find(p => !before.has(p) && p.url() === 'gupta-chrome://index/')), Boolean, 'profile window');
   await profileChrome.evaluate(u => window.browserAPI.createTab(u), page('profile-page'));
   const profileDir = path.join(dir, 'profiles', id);
   await wait(() => Promise.resolve(fs.existsSync(path.join(profileDir, 'history.json')) && has(readJson(profileDir, 'history.json'), page('profile-page'))), Boolean, 'profile history on disk', 15_000);
-  const removed = await settings.evaluate(id => window.bowserPages.profiles.remove(id, 'Persistence Probe'), id);
+  const removed = await settings.evaluate(id => window.guptaPages.profiles.remove(id, 'Persistence Probe'), id);
   assert.equal(removed.ok, true, JSON.stringify(removed));
   await wait(() => Promise.resolve(!fs.existsSync(profileDir)), Boolean, 'profile folder removed', 15_000);
   await new Promise(resolve => setTimeout(resolve, 3_000));

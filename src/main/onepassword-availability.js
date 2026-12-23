@@ -10,7 +10,7 @@ function isOnePasswordAvailable(platform = process.platform) {
   return SUPPORTED_PLATFORMS.includes(platform);
 }
 
-// Blanc ships x64 only on Windows. On Windows on Arm it runs translated, and
+// Gupta ships x64 only on Windows. On Windows on Arm it runs translated, and
 // the Arm version of 1Password installs an Arm64 SDK library that an x64
 // process can't load, so fill there says so instead of trying. macOS
 // translation (Rosetta) loads 1Password's universal library and stays

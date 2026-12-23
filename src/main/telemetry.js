@@ -3,8 +3,8 @@ const { bananifyServiceAllowed } = require('./bananify-services');
 
 // The collector Worker in cloudflare/ping-worker — accepts a JSON POST,
 // returns 204.
-const PING_ENDPOINT = 'https://blanc-ping.bnfy-441.workers.dev/ping';
-const EVENT_ENDPOINT = 'https://blanc-ping.bnfy-441.workers.dev/event';
+const PING_ENDPOINT = 'https://gupta-ping.bnfy-441.workers.dev/ping';
+const EVENT_ENDPOINT = 'https://gupta-ping.bnfy-441.workers.dev/event';
 
 // A stable, random per-install id — generated once, stored device-locally in
 // install.json, and sent with the launch ping so the collector can dedupe

@@ -1,5 +1,5 @@
 (() => {
-  const { t } = blancI18n;
+  const { t } = guptaI18n;
   const params = new URL(location.href).searchParams;
   const url = params.get('url') || '';
   const code = params.get('code') || '';
@@ -29,7 +29,7 @@
     for (const [kind, valueId, rowId, key] of fields) {
       const raw = params.get(key);
       if (!raw) continue;
-      const value = kind === 'date' ? new Date(Number(raw)).toLocaleDateString(blancI18n.formatLocale()) : raw;
+      const value = kind === 'date' ? new Date(Number(raw)).toLocaleDateString(guptaI18n.formatLocale()) : raw;
       if (!value || value === 'Invalid Date') continue;
       document.getElementById(valueId).textContent = value;
       document.getElementById(rowId).hidden = false;
@@ -62,7 +62,7 @@
       proceed.textContent = t('error.certificate.continue', { host: label });
       proceed.addEventListener('click', async () => {
         proceed.disabled = true;
-        const result = await window.bowserPages?.errorPage?.continueUnsafe?.().catch(() => null);
+        const result = await window.guptaPages?.errorPage?.continueUnsafe?.().catch(() => null);
         if (!result?.ok) proceed.disabled = false;
       });
       panel.append(warning, proceed);

@@ -46,7 +46,7 @@ test.after(() => {
 });
 
 test('the quiet-tabs delay defaults to 1h, validates its enum, and never syncs', (t) => {
-  const userData = fs.mkdtempSync(path.join(os.tmpdir(), 'blanc-tab-sleep-'));
+  const userData = fs.mkdtempSync(path.join(os.tmpdir(), 'gupta-tab-sleep-'));
   t.after(() => removeUserData(userData));
   const settings = loadSettings(userData);
 
@@ -75,19 +75,19 @@ test('the delay enum reaches the schema and both generated mobile artifacts', ()
 
   const generated = (name) =>
     fs.readFileSync(path.join(__dirname, '../../settings-schema/generated/', name), 'utf8');
-  const swift = generated('BlancSettings.swift');
-  const kotlin = generated('BlancSettings.kt');
+  const swift = generated('GuptaSettings.swift');
+  const kotlin = generated('GuptaSettings.kt');
 
   assert.match(
     swift,
-    /public enum BlancTabSleepDelay: String, CaseIterable \{ case off, m30 = "30m", h1 = "1h", h6 = "6h" \}/
+    /public enum GuptaTabSleepDelay: String, CaseIterable \{ case off, m30 = "30m", h1 = "1h", h6 = "6h" \}/
   );
-  assert.match(swift, /public static let tabSleep: BlancTabSleepDelay = \.h1/);
+  assert.match(swift, /public static let tabSleep: GuptaTabSleepDelay = \.h1/);
   assert.match(
     kotlin,
-    /enum class BlancTabSleepDelay\(val id: String\) \{ OFF\("off"\), M30\("30m"\), H1\("1h"\), H6\("6h"\) \}/
+    /enum class GuptaTabSleepDelay\(val id: String\) \{ OFF\("off"\), M30\("30m"\), H1\("1h"\), H6\("6h"\) \}/
   );
-  assert.match(kotlin, /val tabSleep = BlancTabSleepDelay\.H1/);
+  assert.match(kotlin, /val tabSleep = GuptaTabSleepDelay\.H1/);
 });
 
 test('the Settings row exposes exactly the delay enum and removes itself when unsupported', () => {

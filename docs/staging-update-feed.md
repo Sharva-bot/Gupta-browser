@@ -1,19 +1,19 @@
 # N-1 staging update feed
 
-Blanc can exercise its real packaged updater without exposing a candidate to
+Gupta can exercise its real packaged updater without exposing a candidate to
 the production GitHub Releases channel. Ordinary packaged launches continue to
 read the embedded GitHub `app-update.yml` exactly as before.
 
 The alternate feed activates only with:
 
 ```text
-BLANC_UPDATE_CHANNEL=staging
-BLANC_UPDATE_STAGING_URL=https://updates.example/blanc/
+GUPTA_UPDATE_CHANNEL=staging
+GUPTA_UPDATE_STAGING_URL=https://updates.example/gupta/
 ```
 
 The URL must be absolute HTTPS with no credentials, query, or fragment. Local
 smokes may use loopback HTTP only with
-`BLANC_UPDATE_STAGING_ALLOW_HTTP=1`. Invalid staging configuration disables the
+`GUPTA_UPDATE_STAGING_ALLOW_HTTP=1`. Invalid staging configuration disables the
 updater for that launch and never falls back to production.
 
 ## Prepare a candidate
@@ -37,9 +37,9 @@ Production clients request the `latest` channel names and cannot discover it.
 The first automated replacement smoke targets signed Squirrel.Mac packages:
 
 ```bash
-BLANC_N_MINUS_ONE_APP=/absolute/path/to/old/Blanc.app \
-BLANC_STAGING_UPDATE_FEED=/absolute/path/to/empty-feed \
-BLANC_EXPECTED_UPDATE_VERSION=1.11.0-staging.1 \
+GUPTA_N_MINUS_ONE_APP=/absolute/path/to/old/Gupta.app \
+GUPTA_STAGING_UPDATE_FEED=/absolute/path/to/empty-feed \
+GUPTA_EXPECTED_UPDATE_VERSION=1.11.0-staging.1 \
 npm run test:packaged:update-staging
 ```
 
@@ -48,7 +48,7 @@ loopback, waits for discovery and download, lets Squirrel replace the bundle,
 waits for the installed version and deep signature to stabilize, and relaunches
 the replacement to confirm its running version. Hardened packages are launched
 through Chromium CDP rather than Playwright's Electron inspector, because
-Blanc's production NodeCliInspect fuse is deliberately disabled.
+Gupta's production NodeCliInspect fuse is deliberately disabled.
 
 Squirrel.Mac's privileged ShipIt service installs the replacement as
 `root:wheel`, matching an update under `/Applications`. The smoke removes its
@@ -103,7 +103,7 @@ stable feed.
 
 ### macOS — PASS 2026-08-31
 
-- N-1 was `/Applications/Blanc.app` at `1.11.0`, the public release the owner had
+- N-1 was `/Applications/Gupta.app` at `1.11.0`, the public release the owner had
   reached through the real v1.10.0 -> v1.11.0 updater handoff.
 - N was built locally with `npm run dist -- --mac zip`, signed by the pinned
   identity `55283A84…`; `after-sign-verify` confirmed the embedded provisioning
@@ -122,7 +122,7 @@ stable feed.
 ### Windows — PASS 2026-08-31
 
 - The automated smoke refuses to run off darwin, so this run was manual.
-- N was `Blanc-Setup-1.12.0-staging.1.exe` from private validation run
+- N was `Gupta-Setup-1.12.0-staging.1.exe` from private validation run
   <https://github.com/bnfy/blanc/actions/runs/33437365977>, built from the
   throwaway branch `staging/win-update-rehearsal`. Its recorded Authenticode
   status was `Valid` with publisher `CN=Bananify Creative` and a Microsoft
@@ -135,12 +135,12 @@ stable feed.
   the real **Restart Now** action, and the relaunched app reported
   `1.12.0-staging.1` in the new-tab footer, confirmed by screenshot.
 - The host was Windows 11 under Parallels Desktop. Parallels is unreliable for
-  Blanc's Linux runtime checks, but it served this Windows updater run without
+  Gupta's Linux runtime checks, but it served this Windows updater run without
   trouble.
 
 ### Linux — PASS 2026-10-01
 
-- N-1 was public v1.23.0: the published `Blanc-1.23.0.AppImage`,
+- N-1 was public v1.23.0: the published `Gupta-1.23.0.AppImage`,
   checksum-verified against its release `SHA256SUMS`.
 - N was the static-runtime AppImage from draft PR #443, built twice in the
   runner as `1.24.0-staging.1` and `1.24.0-staging.2` so the relaunched copy

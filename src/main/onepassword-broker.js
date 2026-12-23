@@ -3,7 +3,7 @@
 // Runs only in Electron's utility-process Plugin helper. This is the sole
 // module allowed to import @1password/sdk, own its account-wide client handle,
 // or see decrypted Item objects. Replies are bounded projections; SDK errors
-// are reduced to fixed codes before crossing back to Blanc's main process.
+// are reduced to fixed codes before crossing back to Gupta's main process.
 
 const { rankMatches, parseWebUrl } = require('./onepassword-policy');
 const { version } = require('../../package.json');

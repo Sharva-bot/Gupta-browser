@@ -31,7 +31,7 @@
     if (altGraph) return true;
 
     if (event.ctrlKey) return false;
-    // Bare Option on macOS is text entry (ø, ∑). Blanc reserves nothing under
+    // Bare Option on macOS is text entry (ø, ∑). Gupta reserves nothing under
     // it: every Alt accelerator it registers is CmdOrCtrl+Alt+… and metaKey
     // already rejects those. Off macOS, bare Alt is command intent.
     if (event.altKey && !isMac) return false;
@@ -39,5 +39,5 @@
     return true;
   }
 
-  globalThis.blancTypeToOpen = { isTypeToOpenKey };
+  globalThis.guptaTypeToOpen = { isTypeToOpenKey };
 })();

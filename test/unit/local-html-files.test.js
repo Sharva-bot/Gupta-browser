@@ -23,7 +23,7 @@ test('declared HTML and XHTML extensions are accepted case-insensitively', () =>
 });
 
 test('a saved local document must still be the same canonical HTML file', () => {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'blanc-restore-html-'));
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'gupta-restore-html-'));
   const file = path.join(dir, 'opened.html');
   const alias = path.join(dir, 'alias.html');
   try {
@@ -42,7 +42,7 @@ test('a saved local document must still be the same canonical HTML file', () => 
 });
 
 test('macOS document paths must be absolute existing regular HTML files', () => {
-  const target = path.resolve('/tmp/blanc local page.html');
+  const target = path.resolve('/tmp/gupta local page.html');
   const deps = {
     realpath: (value) => value,
     stat: () => ({ isFile: () => true }),

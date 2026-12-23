@@ -1,6 +1,6 @@
 # Settings schema (substrate S5)
 
-One source of truth for Blanc's settings schema — keys, defaults, and the
+One source of truth for Gupta's settings schema — keys, defaults, and the
 enumerations (search engines, appearance themes, and app-icon colorways). This
 is [substrate S5](../spec/shared-substrate.md#s5-settings-schema--validation)
 made real: the desktop `src/main/settings.js` is **guarded** against drifting from
@@ -14,8 +14,8 @@ settings-schema/
   schema.json        the source of truth — edit HERE
   build.mjs          generator + drift checker
   generated/
-    BlancSettings.swift   iOS: BlancSearchEngine / BlancThemePreference / BlancAppIcon + defaults
-    BlancSettings.kt      Android: the same enums + defaults
+    GuptaSettings.swift   iOS: GuptaSearchEngine / GuptaThemePreference / GuptaAppIcon + defaults
+    GuptaSettings.kt      Android: the same enums + defaults
 ```
 
 ## Commands

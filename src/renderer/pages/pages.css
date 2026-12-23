@@ -336,6 +336,7 @@ textarea, [contenteditable="true"] {
   font-size: 12px;
   letter-spacing: 0.04em;
   text-transform: uppercase;
+  transition: color 120ms ease, background-color 120ms ease;
 }
 .page-nav a:hover { color: var(--text); }
 .page-nav a.current { color: var(--accent); }
@@ -400,6 +401,7 @@ input[type="text"], input[type="url"], input[type="password"], select {
   font-family: var(--font-ui);
   font-size: 12.5px;
   padding: 6px 10px;
+  transition: border-color 120ms ease, background-color 120ms ease;
 }
 /* Chromium's built-in caret drifts off-center once the control is custom-
    styled — draw our own, centered against the right edge. */
@@ -426,6 +428,7 @@ button {
   border-radius: var(--radius);
   padding: 5px 12px;
   cursor: var(--cursor-pointer);
+  transition: background-color 120ms ease, border-color 120ms ease, color 120ms ease, transform 120ms ease;
 }
 button:hover { color: var(--text); border-color: var(--text-dim); }
 button.danger:hover { color: var(--on-danger); background: var(--danger); border-color: var(--danger); }
@@ -444,6 +447,7 @@ button.danger:hover { color: var(--on-danger); background: var(--danger); border
   cursor: var(--cursor-pointer);
   text-decoration: none;
   display: inline-block;
+  transition: background-color 120ms ease, border-color 120ms ease, color 120ms ease, transform 120ms ease;
 }
 .link-button:hover { color: var(--text); border-color: var(--text-dim); }
 /* Warm sheets: secondary controls read at full contrast, never dimmed
@@ -556,6 +560,7 @@ body.sheet .row .actions button {
   gap: 12px;
   padding: 9px 10px;
   border-radius: var(--radius);
+  transition: background-color 120ms ease;
 }
 .row:hover { background: var(--surface); }
 .row:focus-within { background: var(--surface); }
@@ -907,7 +912,7 @@ body.sheet .page > .row-list > .empty {
 .site-list .site-list-add > input:focus-visible { outline: none; }
 .site-list .site-list-add > button:not([class]) { min-height: 28px; padding: 0 12px; border-radius: var(--radius-sm); }
 
-/* Default-browser row: quiet confirmation once Blanc holds the role. */
+/* Default-browser row: quiet confirmation once Gupta holds the role. */
 #defaultBrowserState {
   color: var(--accent);
   font-size: 12px;
@@ -973,9 +978,10 @@ body.sheet .page > .row-list > .empty {
   border-radius: 999px;
   background: var(--surface-raised);
   border: 1px solid var(--border);
-  transition: background 140ms ease;
+  transition: background 140ms ease, transform 120ms ease;
   pointer-events: none;
 }
+.toggle input:active + .track { transform: scale(.94); }
 .toggle .track::after {
   content: "";
   position: absolute;
@@ -1043,6 +1049,7 @@ body.sheet .toggle input:checked + .track::after { background: var(--surface-rai
   text-transform: uppercase;
   padding: 7px 0 7px 10px;
   border-left: 2px solid transparent;
+  transition: color 120ms ease, border-color 120ms ease, background-color 120ms ease;
 }
 .settings-nav a:hover { color: var(--text); }
 .settings-nav a.current { color: var(--accent); border-left-color: var(--accent); }
@@ -1059,7 +1066,7 @@ body.sheet .settings-nav a.current { color: var(--text); background: var(--accen
 
 .settings-content { flex: 1 1 auto; min-width: 0; }
 
-/* Settings fields use the same Inter face as the rest of Blanc. */
+/* Settings fields use the same Inter face as the rest of Gupta. */
 .settings-content input[type="text"],
 .settings-content input[type="url"],
 .settings-content input[type="password"],
@@ -4798,14 +4805,12 @@ body.sheet:has(.settings-shell) ::selection {
   color: var(--text);
 }
 body.sheet:has(.settings-shell) .page-nav {
-  background: color-mix(in srgb, var(--bg) 80%, transparent);
-  backdrop-filter: blur(16px) saturate(1.35);
-  -webkit-backdrop-filter: blur(16px) saturate(1.35);
-  border-bottom-color: color-mix(in srgb, var(--border) 70%, transparent);
+  background: var(--bg);
+  border-bottom-color: var(--border);
 }
 body.sheet:has(.settings-shell) .page-nav-links {
-  background: color-mix(in srgb, var(--surface) 72%, transparent);
-  border: 1px solid color-mix(in srgb, var(--border) 65%, transparent);
+  background: var(--surface);
+  border: 1px solid var(--border);
   box-shadow: inset 0 1px 0 color-mix(in srgb, var(--text) 5%, transparent), 0 4px 14px -8px color-mix(in srgb, var(--text) 25%, transparent);
 }
 body.sheet:has(.settings-shell) .page > h1 {
@@ -4819,11 +4824,9 @@ body.sheet:has(.settings-shell) .page > h1 {
 body.sheet:has(.settings-shell) .settings-nav {
   padding: 8px;
   border-radius: var(--radius-xl);
-  background: color-mix(in srgb, var(--surface) 62%, transparent);
-  border: 1px solid color-mix(in srgb, var(--border) 70%, transparent);
+  background: var(--surface);
+  border: 1px solid var(--border);
   box-shadow: inset 0 1px 0 color-mix(in srgb, var(--text) 5%, transparent), 0 12px 28px -18px color-mix(in srgb, var(--text) 35%, transparent);
-  backdrop-filter: blur(12px) saturate(1.3);
-  -webkit-backdrop-filter: blur(12px) saturate(1.3);
 }
 body.sheet:has(.settings-shell) .settings-nav a {
   padding: 8px 12px;
@@ -4832,7 +4835,7 @@ body.sheet:has(.settings-shell) .settings-nav a {
   transition: background 140ms ease, color 140ms ease, transform 140ms ease, box-shadow 140ms ease;
 }
 body.sheet:has(.settings-shell) .settings-nav a:hover {
-  background: color-mix(in srgb, var(--surface-raised) 65%, transparent);
+  background: var(--surface-raised);
   transform: translateX(2px);
 }
 body.sheet:has(.settings-shell) .settings-nav a.current {
@@ -5041,4 +5044,36 @@ body.sheet:has(.settings-shell) .range-row input[type="range"] {
 :root[data-theme="private"] body.sheet:has(.settings-shell) button.danger,
 :root[data-theme="private"] body.sheet:has(.settings-shell) .field-error {
   color: color-mix(in srgb, var(--danger) 80%, #ffffff);
+}
+
+/* ---------- Motion pass (internal pages): entrances + press feedback ----------
+   Every internal page shares this stylesheet, so one layer animates them all:
+   generic utility sheets (history/bookmarks/downloads/todos/weather popups)
+   gain the entrance the Settings sheet already had, buttons acknowledge
+   presses, and toggles compress while held. Settings keeps its own longer
+   settings-open (higher specificity above). Bounded to ≤240ms on
+   transform/opacity; reduced motion keeps opacity-only entrances. */
+@keyframes sheet-open {
+  from { opacity: 0; transform: translateY(10px); }
+}
+@keyframes sheet-scrim-in {
+  from { background-color: rgba(18, 16, 11, 0); }
+}
+@keyframes page-fade-in {
+  from { opacity: 0; }
+}
+body.sheet {
+  animation: sheet-scrim-in 200ms ease-out both;
+}
+body.sheet .page {
+  animation: sheet-open 240ms cubic-bezier(.16, 1, .3, 1) both;
+}
+@media (prefers-reduced-motion: no-preference) {
+  button:active,
+  .link-button:active { transform: scale(.97); }
+}
+@media (prefers-reduced-motion: reduce) {
+  body.sheet { animation: none; }
+  body.sheet .page { animation-name: page-fade-in; }
+  .toggle input:active + .track { transform: none; }
 }

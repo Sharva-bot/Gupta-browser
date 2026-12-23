@@ -1,7 +1,7 @@
 /* Shared local-clock policy; the browser adapter only loads bundled artwork. */
 (function (root, factory) {
   if (typeof module !== 'undefined' && module.exports) module.exports = factory();
-  else root.blancNewtabWallpaper = factory();
+  else root.guptaNewtabWallpaper = factory();
 })(typeof self !== 'undefined' ? self : this, () => {
   'use strict';
   const ARTWORK = Object.freeze({

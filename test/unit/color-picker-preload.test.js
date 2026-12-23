@@ -51,7 +51,7 @@ test('web pages receive themed native controls and the Gupta color picker', () =
 });
 
 test('the chrome and internal pages keep their own pickers', () => {
-  for (const protocol of ['file:', 'blanc-chrome:', 'blanc:', 'chrome-extension:', 'devtools:']) {
+  for (const protocol of ['file:', 'gupta-chrome:', 'gupta:', 'chrome-extension:', 'devtools:']) {
     const { inserted, executed } = runPreload(protocol);
     assert.equal(inserted.length, 0);
     assert.equal(executed.length, 0);

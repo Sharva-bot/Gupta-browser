@@ -6,7 +6,7 @@ const fs = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');
 
-// A renamed build (product name other than Blanc) must not store data on
+// A renamed build (product name other than Gupta) must not store data on
 // Bananify's sync server, but may still erase a copy it already put there.
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'blanc-sync-official-'));
 let fetchCalls = [];
@@ -37,7 +37,7 @@ require.cache[electronId] = {
   },
 };
 
-// Simulate a build whose product name was changed from Blanc.
+// Simulate a build whose product name was changed from Gupta.
 const servicesId = require.resolve('../../src/main/bananify-services');
 const realServices = require(servicesId);
 require.cache[servicesId].exports = {
@@ -70,21 +70,21 @@ test('preflight explains sync is unavailable without contacting the server', asy
   const res = await sync.preflight(creds);
   assert.equal(res.ok, false);
   assert.equal(res.outcome, 'error');
-  assert.match(syncErrorText(res.error, t), /official Blanc builds/);
+  assert.match(syncErrorText(res.error, t), /official Gupta builds/);
   assert.deepEqual(fetchCalls, []);
 });
 
 test('a sync pass on an already-enabled profile makes no requests', async () => {
   const res = await sync.syncNow();
   assert.equal(res.ok, false);
-  assert.match(syncErrorText(res.error, t), /official Blanc builds/);
+  assert.match(syncErrorText(res.error, t), /official Gupta builds/);
   assert.deepEqual(fetchCalls, []);
 });
 
 test('enable refuses without protecting a key or contacting the server', async () => {
   const res = await sync.enable(creds);
   assert.equal(res.ok, false);
-  assert.match(syncErrorText(res.error, t), /official Blanc builds/);
+  assert.match(syncErrorText(res.error, t), /official Gupta builds/);
   assert.equal(encryptCalls, 0);
   assert.deepEqual(fetchCalls, []);
   assert.equal(sync.status().handle, 'copied-profile');

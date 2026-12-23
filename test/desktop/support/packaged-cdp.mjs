@@ -16,7 +16,7 @@ const availableLoopbackPort = () => new Promise((resolve, reject) => {
 
 /**
  * Launch a hardened packaged Electron binary without Playwright's Electron
- * driver. That driver requires `--inspect=0` in the main process, which Blanc
+ * driver. That driver requires `--inspect=0` in the main process, which Gupta
  * deliberately disables with the NodeCliInspect fuse. Chromium's remote
  * debugging endpoint is sufficient for visible WebContents smoke coverage and
  * leaves the production fuse policy intact.
@@ -115,7 +115,7 @@ export async function launchPackagedOverCdp({
       if (launchViaOpen) {
         // A CDP connection created by connectOverCDP can disconnect without
         // terminating Electron. Send the protocol's explicit close command so
-        // a LaunchServices smoke never strands a second signed Blanc process.
+        // a LaunchServices smoke never strands a second signed Gupta process.
         try {
           await Promise.race([
             (async () => {

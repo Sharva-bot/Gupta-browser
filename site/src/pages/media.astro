@@ -10,7 +10,7 @@ const TAG = `v${VERSION}`;
 /* Wherever this page states a version and a date together, the date is that
    version's own ship date — read from the generated changelog data rather than
    typed in. Hardcoding it means the pair silently goes wrong the moment the
-   version pin moves: the fact sheet read "Blanc 1.1.0, released August 2, 2026"
+   version pin moves: the fact sheet read "Gupta 1.1.0, released August 2, 2026"
    for exactly that reason, August 2 being 1.0's launch. The dateline on the
    announcement below is a different thing — it dates the 1.0 announcement
    itself, and stays put. */
@@ -38,10 +38,10 @@ const RELEASE_BASE = 'https://github.com/bnfy/blanc/releases';
 const RELEASE_URL = `${RELEASE_BASE}/tag/${TAG}`;
 const CHECKSUM_URL = `${RELEASE_BASE}/download/${TAG}/SHA256SUMS`;
 const MEDIA_EMAIL = 'support@blanc.day';
-const MEDIA_REQUEST_URL = `mailto:${MEDIA_EMAIL}?subject=Blanc%20media%20request`;
+const MEDIA_REQUEST_URL = `mailto:${MEDIA_EMAIL}?subject=Gupta%20media%20request`;
 
 /* The island index: each dot is a section of this page, the way each dot in
-   Blanc's resting island is a tab. Order follows the page. */
+   Gupta's resting island is a tab. Order follows the page. */
 const sections = [
   { id: 'kit', label: 'Media kit', icon: 'image' },
   { id: 'describe', label: 'Description', icon: 'text' },
@@ -52,8 +52,8 @@ const sections = [
 
 /* Ready-to-paste descriptions. Each sentence restates a key fact below, so a
    reporter can quote either length without re-checking it. */
-const shortDescription = 'Blanc is a free independent browser from Bananify that replaces the permanent tab strip and toolbar with one expandable island, leaving the page at center stage.';
-const longDescription = `${shortDescription} It blocks ads, trackers, and fingerprinting requests at the network layer, with no extension required. There is no required account and no built-in AI agent, and sync is optional and end-to-end encrypted. Blanc runs on macOS, Windows, and Linux. An optional Blanc Patron subscription supports development; every feature, including device-local Blanc Spaces, is free.`;
+const shortDescription = 'Gupta is a free independent browser from Bananify that replaces the permanent tab strip and toolbar with one expandable island, leaving the page at center stage.';
+const longDescription = `${shortDescription} It blocks ads, trackers, and fingerprinting requests at the network layer, with no extension required. There is no required account and no built-in AI agent, and sync is optional and end-to-end encrypted. Gupta runs on macOS, Windows, and Linux. An optional Gupta Patron subscription supports development; every feature, including device-local Gupta Spaces, is free.`;
 const descriptions = [
   { id: 'short', label: 'Short', text: shortDescription },
   { id: 'long', label: 'Long', text: longDescription },
@@ -62,16 +62,16 @@ const descriptions = [
 const ANNOUNCEMENT_URL = 'https://github.com/bnfy/blanc/blob/main/docs/press/press-release.md';
 ---
 <BaseLayout
-  title="Blanc Browser Media Kit — Images, Facts, and Press Contact"
-  description="Download Blanc Browser product images and the Blanc mark, copy a ready-made description, check the current release facts, and contact the team behind Blanc."
+  title="Gupta Browser Media Kit — Images, Facts, and Press Contact"
+  description="Download Gupta Browser product images and the Gupta mark, copy a ready-made description, check the current release facts, and contact the team behind Gupta."
   path="/media"
   page="media"
   header="legal"
   analytics={false}
-  ogTitle="Blanc replaces browser clutter with one small island"
-  ogDescription="No permanent tab row, no required account, and no built-in AI agent. Blanc is free for macOS, Windows, and Linux."
-  ogImage="/press/blanc-press-card.png"
-  ogImageAlt="Blanc media kit: the browser in one small island."
+  ogTitle="Gupta replaces browser clutter with one small island"
+  ogDescription="No permanent tab row, no required account, and no built-in AI agent. Gupta is free for macOS, Windows, and Linux."
+  ogImage="/press/gupta-press-card.png"
+  ogImageAlt="Gupta media kit: the browser in one small island."
 >
 <main id="main-content" class="media-page">
   <section class="media-hero" aria-labelledby="media-title">
@@ -81,7 +81,7 @@ const ANNOUNCEMENT_URL = 'https://github.com/bnfy/blanc/blob/main/docs/press/pre
       <li>
         <a class="media-path" href="#kit">
           <span class="media-path-title">Media kit</span>
-          <span class="media-path-body">Native captures of the current release, the Sunrise mark, and the Blanc Mail app icon, ready to download.</span>
+          <span class="media-path-body">Native captures of the current release, the Sunrise mark, and the Gupta Mail app icon, ready to download.</span>
           <span class="media-path-go" aria-hidden="true">↓</span>
         </a>
       </li>
@@ -99,7 +99,7 @@ const ANNOUNCEMENT_URL = 'https://github.com/bnfy/blanc/blob/main/docs/press/pre
         <a class="media-path" href="#facts">
           <span class="media-path-title">Key facts</span>
           <dl class="media-path-facts">
-            <div><dt>current release</dt><dd>Blanc {RELEASE_VERSION}</dd></div>
+            <div><dt>current release</dt><dd>Gupta {RELEASE_VERSION}</dd></div>
             <div><dt>date</dt><dd><time datetime={RELEASED_MACHINE}>{RELEASED_HUMAN}</time></dd></div>
           </dl>
           <span class="media-path-go" aria-hidden="true">↓</span>
@@ -139,63 +139,63 @@ const ANNOUNCEMENT_URL = 'https://github.com/bnfy/blanc/blob/main/docs/press/pre
   <section class="media-section media-kit" id="kit" aria-labelledby="media-kit-title">
     <header class="media-section-head">
       <h2 id="media-kit-title">Make the island the lead image.</h2>
-      <p>Native captures of public Blanc 1.31.0 with a sample profile. The page shown is The Met’s public-domain collection.</p>
+      <p>Native captures of public Gupta 1.31.0 with a sample profile. The page shown is The Met’s public-domain collection.</p>
     </header>
 
     <figure class="media-lead">
-      <a href="/press/blanc-island-resting-v1.31.0.png" download>
-        <img src="/press/blanc-island-resting-v1.31.0-1280.webp" srcset="/press/blanc-island-resting-v1.31.0-1280.webp 1280w, /press/blanc-island-resting-v1.31.0.webp 2560w" sizes="(max-width: 1192px) calc(100vw - 56px), 1104px" width="2560" height="1600" alt="A Blanc window with the resting island above The Met’s page for Van Gogh’s Wheat Field with Cypresses." />
+      <a href="/press/gupta-island-resting-v1.31.0.png" download>
+        <img src="/press/gupta-island-resting-v1.31.0-1280.webp" srcset="/press/gupta-island-resting-v1.31.0-1280.webp 1280w, /press/gupta-island-resting-v1.31.0.webp 2560w" sizes="(max-width: 1192px) calc(100vw - 56px), 1104px" width="2560" height="1600" alt="A Gupta window with the resting island above The Met’s page for Van Gogh’s Wheat Field with Cypresses." />
       </a>
       <figcaption>
         <span><strong>The island at rest.</strong> Back, forward, the current group’s tabs as dots, and the page’s domain, in one pill above the page.</span>
-        <a href="/press/blanc-island-resting-v1.31.0.png" download>Download PNG · 2560&nbsp;×&nbsp;1600</a>
+        <a href="/press/gupta-island-resting-v1.31.0.png" download>Download PNG · 2560&nbsp;×&nbsp;1600</a>
       </figcaption>
     </figure>
 
     <div class="media-kit-row">
       <figure class="media-tile">
-        <a href="/press/blanc-island-expanded-v1.31.0.png" download>
-          <img src="/press/blanc-island-expanded-v1.31.0-1280.webp" srcset="/press/blanc-island-expanded-v1.31.0-1280.webp 1280w, /press/blanc-island-expanded-v1.31.0.webp 2560w" sizes="(max-width: 1192px) calc(100vw - 56px), 1104px" width="2560" height="1600" loading="lazy" decoding="async" alt="The expanded Blanc island listing tabs under the named groups inspiration and reading, open over the page." />
+        <a href="/press/gupta-island-expanded-v1.31.0.png" download>
+          <img src="/press/gupta-island-expanded-v1.31.0-1280.webp" srcset="/press/gupta-island-expanded-v1.31.0-1280.webp 1280w, /press/gupta-island-expanded-v1.31.0.webp 2560w" sizes="(max-width: 1192px) calc(100vw - 56px), 1104px" width="2560" height="1600" loading="lazy" decoding="async" alt="The expanded Gupta island listing tabs under the named groups inspiration and reading, open over the page." />
         </a>
         <figcaption>
           <span><strong>The island expanded.</strong> Search, tabs, and named groups in one panel.</span>
-          <a href="/press/blanc-island-expanded-v1.31.0.png" download>Download PNG · 2560&nbsp;×&nbsp;1600</a>
+          <a href="/press/gupta-island-expanded-v1.31.0.png" download>Download PNG · 2560&nbsp;×&nbsp;1600</a>
         </figcaption>
       </figure>
       <figure class="media-tile media-tile--mark">
-        <a href="/press/blanc-sunrise-mark-4096.png" download>
-          <img src="/press/blanc-sunrise-mark-4096-600.webp" srcset="/press/blanc-sunrise-mark-4096-600.webp 600w, /press/blanc-sunrise-mark-4096.webp 1200w" sizes="(max-width: 1192px) calc(50vw - 40px), 540px" width="4096" height="4096" loading="lazy" decoding="async" alt="The Sunrise mark in full color: a gold half-sun with rays over stepped water lines, on ivory." />
+        <a href="/press/gupta-sunrise-mark-4096.png" download>
+          <img src="/press/gupta-sunrise-mark-4096-600.webp" srcset="/press/gupta-sunrise-mark-4096-600.webp 600w, /press/gupta-sunrise-mark-4096.webp 1200w" sizes="(max-width: 1192px) calc(50vw - 40px), 540px" width="4096" height="4096" loading="lazy" decoding="async" alt="The Sunrise mark in full color: a gold half-sun with rays over stepped water lines, on ivory." />
         </a>
         <figcaption>
           <span><strong>Sunrise mark, full color.</strong> Gold on ivory.</span>
-          <a href="/press/blanc-sunrise-mark-4096.png" download>Download PNG · 4096&nbsp;×&nbsp;4096</a>
+          <a href="/press/gupta-sunrise-mark-4096.png" download>Download PNG · 4096&nbsp;×&nbsp;4096</a>
         </figcaption>
       </figure>
       <figure class="media-tile media-tile--mark">
-        <a href="/press/blanc-sunrise-mark-black-4096.png" download>
-          <img src="/press/blanc-sunrise-mark-black-4096-600.webp" srcset="/press/blanc-sunrise-mark-black-4096-600.webp 600w, /press/blanc-sunrise-mark-black-4096.webp 1200w" sizes="(max-width: 1192px) calc(50vw - 40px), 540px" width="4096" height="4096" loading="lazy" decoding="async" alt="The Sunrise mark in black on ivory." />
+        <a href="/press/gupta-sunrise-mark-black-4096.png" download>
+          <img src="/press/gupta-sunrise-mark-black-4096-600.webp" srcset="/press/gupta-sunrise-mark-black-4096-600.webp 600w, /press/gupta-sunrise-mark-black-4096.webp 1200w" sizes="(max-width: 1192px) calc(50vw - 40px), 540px" width="4096" height="4096" loading="lazy" decoding="async" alt="The Sunrise mark in black on ivory." />
         </a>
         <figcaption>
           <span><strong>Sunrise mark, black.</strong> On ivory.</span>
-          <a href="/press/blanc-sunrise-mark-black-4096.png" download>Download PNG · 4096&nbsp;×&nbsp;4096</a>
+          <a href="/press/gupta-sunrise-mark-black-4096.png" download>Download PNG · 4096&nbsp;×&nbsp;4096</a>
         </figcaption>
       </figure>
       <figure class="media-tile media-tile--mark">
-        <a href="/press/blanc-mail-icon-1024.png" download>
-          <img src="/press/blanc-mail-icon-1024-600.webp" srcset="/press/blanc-mail-icon-1024-600.webp 600w, /press/blanc-mail-icon-1024.webp 1200w" sizes="(max-width: 1192px) calc(50vw - 40px), 540px" width="1200" height="1200" loading="lazy" decoding="async" alt="The Blanc Mail app icon: the Sunrise peeking out of a gold envelope, on ivory." />
+        <a href="/press/gupta-mail-icon-1024.png" download>
+          <img src="/press/gupta-mail-icon-1024-600.webp" srcset="/press/gupta-mail-icon-1024-600.webp 600w, /press/gupta-mail-icon-1024.webp 1200w" sizes="(max-width: 1192px) calc(50vw - 40px), 540px" width="1200" height="1200" loading="lazy" decoding="async" alt="The Gupta Mail app icon: the Sunrise peeking out of a gold envelope, on ivory." />
         </a>
         <figcaption>
-          <span><strong>Blanc Mail app icon.</strong> Light appearance.</span>
-          <a href="/press/blanc-mail-icon-1024.png" download>Download PNG · 1024&nbsp;×&nbsp;1024</a>
+          <span><strong>Gupta Mail app icon.</strong> Light appearance.</span>
+          <a href="/press/gupta-mail-icon-1024.png" download>Download PNG · 1024&nbsp;×&nbsp;1024</a>
         </figcaption>
       </figure>
       <figure class="media-tile media-tile--mark">
-        <a href="/press/blanc-mail-icon-dark-1024.png" download>
-          <img src="/press/blanc-mail-icon-dark-1024-600.webp" srcset="/press/blanc-mail-icon-dark-1024-600.webp 600w, /press/blanc-mail-icon-dark-1024.webp 1200w" sizes="(max-width: 1192px) calc(50vw - 40px), 540px" width="1200" height="1200" loading="lazy" decoding="async" alt="The Blanc Mail app icon in its dark appearance: a near-black envelope with the gold Sunrise peeking out." />
+        <a href="/press/gupta-mail-icon-dark-1024.png" download>
+          <img src="/press/gupta-mail-icon-dark-1024-600.webp" srcset="/press/gupta-mail-icon-dark-1024-600.webp 600w, /press/gupta-mail-icon-dark-1024.webp 1200w" sizes="(max-width: 1192px) calc(50vw - 40px), 540px" width="1200" height="1200" loading="lazy" decoding="async" alt="The Gupta Mail app icon in its dark appearance: a near-black envelope with the gold Sunrise peeking out." />
         </a>
         <figcaption>
-          <span><strong>Blanc Mail app icon.</strong> Dark appearance.</span>
-          <a href="/press/blanc-mail-icon-dark-1024.png" download>Download PNG · 1024&nbsp;×&nbsp;1024</a>
+          <span><strong>Gupta Mail app icon.</strong> Dark appearance.</span>
+          <a href="/press/gupta-mail-icon-dark-1024.png" download>Download PNG · 1024&nbsp;×&nbsp;1024</a>
         </figcaption>
       </figure>
     </div>
@@ -239,15 +239,15 @@ const ANNOUNCEMENT_URL = 'https://github.com/bnfy/blanc/blob/main/docs/press/pre
 
   <section class="media-section media-facts" id="facts" aria-labelledby="media-facts-title">
     <header class="media-section-head">
-      <h2 id="media-facts-title">Blanc, at a glance.</h2>
+      <h2 id="media-facts-title">Gupta, at a glance.</h2>
       <p>Version and date follow the current public release.</p>
     </header>
-    <!-- Six tiles, two rows: the release and what it costs, then what Blanc
+    <!-- Six tiles, two rows: the release and what it costs, then what Gupta
          does by default. Values lead; notes qualify them. -->
     <dl class="media-fact-grid">
-      <div><dt>version</dt><dd>Blanc {RELEASE_VERSION} <span class="media-fact-note">Released <time datetime={RELEASED_MACHINE}>{RELEASED_HUMAN}</time></span></dd></div>
+      <div><dt>version</dt><dd>Gupta {RELEASE_VERSION} <span class="media-fact-note">Released <time datetime={RELEASED_MACHINE}>{RELEASED_HUMAN}</time></span></dd></div>
       <div><dt>platforms</dt><dd>macOS · Windows · Linux <span class="media-fact-note">Chromium through Electron</span></dd></div>
-      <div><dt>price</dt><dd>Free <span class="media-fact-note">Optional Blanc Patron: US$30/year or $4/month, plus tax; supports development and unlocks nothing</span></dd></div>
+      <div><dt>price</dt><dd>Free <span class="media-fact-note">Optional Gupta Patron: US$30/year or $4/month, plus tax; supports development and unlocks nothing</span></dd></div>
       <div><dt>blocking</dt><dd>Built in <span class="media-fact-note">At the network layer; no extension required</span></dd></div>
       <div><dt>account</dt><dd>Not required</dd></div>
       <div><dt>built-in AI agent</dt><dd>None</dd></div>
@@ -262,28 +262,28 @@ const ANNOUNCEMENT_URL = 'https://github.com/bnfy/blanc/blob/main/docs/press/pre
       <li>
         <article aria-labelledby="justgeek-title">
           <p class="media-news-meta">JustGeek <span aria-hidden="true">·</span> <time datetime="2026-10-07">October 7, 2026</time> <span aria-hidden="true">·</span> Article in French</p>
-          <h3 id="justgeek-title"><a href="https://www.justgeek.fr/blanc-navigateur-open-source-159317/" hreflang="fr">Blanc: an open-source browser unlike any other</a></h3>
+          <h3 id="justgeek-title"><a href="https://www.justgeek.fr/gupta-navigateur-open-source-159317/" hreflang="fr">Gupta: an open-source browser unlike any other</a></h3>
           <p>A hands-on tour on Windows 11 of the Island, Glance, Quiet Tabs, private tabs, and the built-in blocker. Headline translated from French.</p>
         </article>
       </li>
       <li>
         <article aria-labelledby="omg-ubuntu-title">
           <p class="media-news-meta">OMG! Ubuntu <span aria-hidden="true">·</span> <time datetime="2026-09-30">September 30, 2026</time></p>
-          <h3 id="omg-ubuntu-title"><a href="https://www.omgubuntu.co.uk/2026/09/blanc-web-browser-new">New FOSS web browser Blanc opts for a different kind of UI</a></h3>
-          <p>A look at Blanc’s floating Island interface and how it approaches everyday browsing.</p>
+          <h3 id="omg-ubuntu-title"><a href="https://www.omgubuntu.co.uk/2026/09/gupta-web-browser-new">New FOSS web browser Gupta opts for a different kind of UI</a></h3>
+          <p>A look at Gupta’s floating Island interface and how it approaches everyday browsing.</p>
         </article>
       </li>
     </ul>
   </section>
 
   <section class="media-contact" id="contact" aria-labelledby="media-contact-title">
-    <h2 id="media-contact-title">Write to the team behind Blanc.</h2>
-    <p>Request an interview, fact-check a claim, or ask for a custom product capture. One inbox, read by the people who make Blanc.</p>
+    <h2 id="media-contact-title">Write to the team behind Gupta.</h2>
+    <p>Request an interview, fact-check a claim, or ask for a custom product capture. One inbox, read by the people who make Gupta.</p>
     <p class="media-contact-address">
       <!--email_off--><a href={MEDIA_REQUEST_URL}>{MEDIA_EMAIL}</a><!--/email_off-->
       <button class="media-copy media-copy--on-dark" type="button" data-copy={MEDIA_EMAIL} data-copied-label="Email address copied">Copy</button>
     </p>
-    <p class="media-contact-org">Bananify · Publisher of Blanc Browser</p>
+    <p class="media-contact-org">Bananify · Publisher of Gupta Browser</p>
     <ul class="media-contact-links">
       <li><a href={RELEASE_URL}>Release notes</a></li>
       <li><a href={CHECKSUM_URL}>SHA-256 manifest</a></li>

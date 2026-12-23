@@ -7,8 +7,8 @@ const { CAPTURE_MAINWORLD_SOURCE } = require('../../src/main/capture-mainworld')
 
 // vm harness for the permissions.query patch that ships inside the capture
 // main-world source. The bridge is simulated: the isolated-world side is a
-// window listener for 'blanc:permission-query' that answers (or doesn't) with
-// 'blanc:permission-state'.
+// window listener for 'gupta:permission-query' that answers (or doesn't) with
+// 'gupta:permission-state'.
 function makeWorld({ answer } = {}) {
   const queries = [];
   const listeners = new Map();
@@ -32,13 +32,13 @@ function makeWorld({ answer } = {}) {
   world.window = {
     addEventListener: (name, fn) => listeners.set(name, fn),
     dispatchEvent: (ev) => {
-      if (ev.type !== 'blanc:permission-query') return;
+      if (ev.type !== 'gupta:permission-query') return;
       const payload = JSON.parse(ev.detail);
       queries.push(payload);
       if (!answer) return;
       const state = answer(payload);
       if (state === undefined) return; // simulate a bridge that never replies
-      listeners.get('blanc:permission-state')?.({
+      listeners.get('gupta:permission-state')?.({
         detail: JSON.stringify({ id: payload.id, state }),
       });
     },
@@ -48,7 +48,7 @@ function makeWorld({ answer } = {}) {
   return { world, queries, listeners };
 }
 
-test('microphone and camera queries bridge to Blanc truth with the right media types', async () => {
+test('microphone and camera queries bridge to Gupta truth with the right media types', async () => {
   const { world, queries } = makeWorld({ answer: (q) => (q.mediaType === 'audio' ? 'prompt' : 'granted') });
   const mic = await world.navigator.permissions.query({ name: 'microphone' });
   assert.equal(mic.state, 'prompt');
@@ -101,7 +101,7 @@ test('a retained status object goes live: state updates and change fires on deci
   };
 
   // Main pushes a decision change for audio only.
-  listeners.get('blanc:permission-changed')({
+  listeners.get('gupta:permission-changed')({
     detail: JSON.stringify({ mediaType: 'audio', state: 'granted' }),
   });
   assert.equal(mic.state, 'granted', 'the retained object must reflect the new state');
@@ -112,13 +112,13 @@ test('a retained status object goes live: state updates and change fires on deci
   assert.equal(cam.state, 'prompt', 'a video status must not move on an audio change');
 
   // Same state again → no spurious change event.
-  listeners.get('blanc:permission-changed')({
+  listeners.get('gupta:permission-changed')({
     detail: JSON.stringify({ mediaType: 'audio', state: 'granted' }),
   });
   assert.equal(seen.length, 2);
 
   // Garbage states are ignored outright.
-  listeners.get('blanc:permission-changed')({
+  listeners.get('gupta:permission-changed')({
     detail: JSON.stringify({ mediaType: 'audio', state: 'weird' }),
   });
   assert.equal(mic.state, 'granted');
@@ -133,7 +133,7 @@ test('every handed-out status stays live after more than the former 64-object ca
 
   let firstChanges = 0;
   held[0].addEventListener('change', () => { firstChanges += 1; });
-  listeners.get('blanc:permission-changed')({
+  listeners.get('gupta:permission-changed')({
     detail: JSON.stringify({ mediaType: 'audio', state: 'granted' }),
   });
 
@@ -153,10 +153,10 @@ test('concurrent queries resolve by id even when answers arrive out of order', a
   const second = world.navigator.permissions.query({ name: 'camera' });
   assert.equal(pendingAnswers.length, 2);
   // Answer the SECOND query first.
-  listeners.get('blanc:permission-state')({
+  listeners.get('gupta:permission-state')({
     detail: JSON.stringify({ id: pendingAnswers[1].id, state: 'denied' }),
   });
-  listeners.get('blanc:permission-state')({
+  listeners.get('gupta:permission-state')({
     detail: JSON.stringify({ id: pendingAnswers[0].id, state: 'granted' }),
   });
   assert.equal((await second).state, 'denied');

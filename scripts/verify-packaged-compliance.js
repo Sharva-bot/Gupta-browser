@@ -10,16 +10,16 @@ function verifyPackagedCompliance(resourcesDir) {
   if (!resourcesDir) throw new Error('packaged resources directory is required');
   const { extractFile } = require('@electron/asar');
   const metadata = JSON.parse(extractFile(path.join(resourcesDir, 'app.asar'), 'package.json'));
-  const includeUblock = metadata.blancUblockBundled !== false;
+  const includeUblock = metadata.guptaUblockBundled !== false;
   const generated = createComplianceArtifacts({ includeUblock });
   const notice = fs.readFileSync(path.join(resourcesDir, 'THIRD_PARTY_NOTICES.txt'), 'utf8');
   const sbom = fs.readFileSync(path.join(resourcesDir, 'runtime-sbom.cdx.json'), 'utf8');
   assert.equal(notice, generated.files['compliance/THIRD_PARTY_NOTICES.txt'], 'packaged notices are stale');
   assert.equal(sbom, generated.files['compliance/runtime-sbom.cdx.json'], 'packaged runtime SBOM is stale');
   assert.equal(
-    fs.readFileSync(path.join(resourcesDir, 'LICENSE.blanc.txt'), 'utf8'),
+    fs.readFileSync(path.join(resourcesDir, 'LICENSE.gupta.txt'), 'utf8'),
     fs.readFileSync(path.join(ROOT, 'LICENSE'), 'utf8'),
-    'packaged Blanc license is stale'
+    'packaged Gupta license is stale'
   );
 
   const parsed = JSON.parse(sbom);

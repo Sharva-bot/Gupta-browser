@@ -4,7 +4,7 @@
 original licensing hold below. Signed installed build 1272 and actual Mac and
 Windows updater handoffs now pass; the Windows owner confirmed close, Start-menu
 relaunch at v1.27.0 and a second close. The proposed release enables Apple Silicon
-and Windows x64, retaining Blanc Blocker on Intel Mac and Linux. See the
+and Windows x64, retaining Gupta Blocker on Intel Mac and Linux. See the
 [current support matrix](ublock-origin-support-matrix-2026-10-03.md) and
 [durable installed evidence](evidence/ublock-installed-acceptance-2026-10-03/README.md).
 Final exact-head CI and owner release confirmation remain; all 39 approved
@@ -13,7 +13,7 @@ below are historical and do not reinstate the superseded distribution hold.
 
 This is the review package for PR #490, not distribution clearance. The owner
 requested completion toward shipping on October 3. The implementation remains
-full uBO 1.75.0 on official Electron 44.5.1, with Blanc Blocker as the default and
+full uBO 1.75.0 on official Electron 44.5.1, with Gupta Blocker as the default and
 private-session provider. No runtime fork, automatic Lite substitution, sandbox
 change, public platform enablement, bulk CodeQL dismissal or scanning exclusion
 is authorized by this record.
@@ -109,7 +109,7 @@ Electron's [extension documentation](https://www.electronjs.org/docs/latest/api/
 explicitly lists MV2 background support today; no durable retention commitment
 has been found. Any Electron update must update the reviewed runtime record and
 pass the real blocking/tools suite on every enabled platform before release.
-A build where uBO is unavailable must activate Blanc Blocker for existing uBO
+A build where uBO is unavailable must activate Gupta Blocker for existing uBO
 selections while preserving their saved settings and explaining the switch.
 This covers reviewed MV2 retirement, disabled/unlisted platforms, unreviewed
 runtimes and intentionally omitted payloads. Failures while initializing or
@@ -169,7 +169,7 @@ The shield run retained real window deactivation dismissal; fixture actions
 explicitly restore the native foreground window instead of disabling that policy.
 An unsigned Linux x64 `--dir --publish never` package, created exclusively for
 local owner inspection with the internal marker, passed actual ASAR upstream,
-preferred-source/host/adaptation, Blanc Blocker, capture-runtime, SBOM/notices and
+preferred-source/host/adaptation, Gupta Blocker, capture-runtime, SBOM/notices and
 packaged compliance checks. Its Linux renderer was not launched on this Mac;
 this supplies payload evidence only and is not Linux installed/sandbox acceptance.
 
@@ -247,7 +247,7 @@ corrected native focus precondition and all three suites; the earlier failure
 record remains above. These are hosted, unpackaged desktop and ordinary-payload
 results, not signed installed uBO candidate acceptance.
 
-The current main-branch repository direction also requires an automatic Blanc
+The current main-branch repository direction also requires an automatic Gupta
 Blocker fallback when Electron ceases to support MV2. That retirement path still
 needs implementation and verification before public uBO enablement. It is
 separate from the two-second background-decision failure policy, which remains
@@ -266,11 +266,11 @@ automated acknowledgment as of this check.
 The official-runtime matrix now explicitly records `manifestV2: supported`.
 A future reviewed runtime can declare `retired` only with all uBO platform
 flags disabled. The build excludes the obsolete extension, and an existing uBO
-selection starts Blanc Blocker for normal and private tabs. The stored uBO
+selection starts Gupta Blocker for normal and private tabs. The stored uBO
 selection and configuration stay intact; no page reload, POST replay or site
 exception migration occurs. The global blocking-off setting is respected.
 Shield and Settings explain the effective provider, and the chooser does not
-ask for a futile restart. Blanc initialization failures retain Retry/Continue.
+ask for a futile restart. Gupta initialization failures retain Retry/Continue.
 This fallback is never inferred from a request timeout, package corruption,
 background failure or mismatched runtime record; those keep their existing
 failure/recovery behavior. Electron 44.5.1 remains marked supported.
@@ -278,7 +278,7 @@ failure/recovery behavior. Electron 44.5.1 remains marked supported.
 The new `test:ublock-retirement:desktop` suite launches the complete app in a
 fresh profile with a process-local retired matrix, without adding a production
 test override. On official Electron 44.5.1/macOS arm64 it proved startup-gate
-release, real Blanc request cancellation before fixture-server receipt in both
+release, real Gupta request cancellation before fixture-server receipt in both
 normal and private tabs, no native uBO background, the shield explanation and
 Done button, unchanged saved uBO selection, and a successful network control
 after explicitly turning global blocking off. The same suite is wired into all
@@ -386,7 +386,7 @@ changes no alert disposition. It is wired into the four-platform desktop job.
 The owner requested extending the retirement path after review identified three
 other unavailable-build cases: disabling a platform, omitting the uBO payload,
 and returning from an internal candidate to an ordinary public build.
-`blocking-providers.js` now selects Blanc Blocker at startup whenever uBO is
+`blocking-providers.js` now selects Gupta Blocker at startup whenever uBO is
 saved but `supported` is false. This also covers an unlisted platform or a
 runtime/matrix mismatch. Unsupported builds never install the uBO failure stub
 or attempt to initialize uBO. Profile deletion likewise avoids loading an
@@ -395,11 +395,11 @@ unsupported native extension and uses the existing entire-session cleanup.
 This is a build-availability decision made once before attaching sessions.
 An available uBO's initialization, package-integrity, crash and request-timeout
 failures do not trigger substitution. Its two-second decision policy remains
-unchanged apart from the post-ready warm-up window added October 5. Blanc startup failures still surface Retry/Continue, rather than
+unchanged apart from the post-ready warm-up window added October 5. Gupta startup failures still surface Retry/Continue, rather than
 claiming protection or silently permitting traffic.
 
 The saved uBO selection/configuration remain intact. Shield and Settings say
-“uBlock Origin isn’t available in this build,” identify Blanc as the effective
+“uBlock Origin isn’t available in this build,” identify Gupta as the effective
 provider, and retain the saved-settings notice. Known MV2 retirement keeps its
 specific explanation. The chooser shows the effective provider with Done,
 without a futile restart. Global blocking-off and independent provider site
@@ -411,7 +411,7 @@ Electron, retirement metadata for a different runtime, global-off, effective
 provider/restart state, profile deletion and available-provider failure.
 `test:ublock-unavailable:desktop` launches the complete app with its platform
 disabled in the child process, suppressing only the manager's usual development
-test bypass. No production test override is added. The real Blanc engine blocks
+test bypass. No production test override is added. The real Gupta engine blocks
 fixture ad requests before server receipt in ordinary/private tabs; allowed
 pages load, no uBO background exists, the notice/Done state is correct, the saved
 selection survives and explicit global-off permits the control request. This
@@ -520,10 +520,10 @@ This source/notice improvement does not itself assert distribution clearance.
 
 ## Reserved artwork packaging boundary
 
-The adapted uBO package no longer contains `blanc-sunrise.png` or any copy of
-Blanc's reserved Sunrise image bytes. Its existing popup/dashboard image elements
-reference an exact first-party `blanc://ubo-brand/sunrise.png` endpoint served
-from the signed Blanc resources. Only that PNG is exposed: no HTML, script,
+The adapted uBO package no longer contains `gupta-sunrise.png` or any copy of
+Gupta's reserved Sunrise image bytes. Its existing popup/dashboard image elements
+reference an exact first-party `gupta://ubo-brand/sunrise.png` endpoint served
+from the signed Gupta resources. Only that PNG is exposed: no HTML, script,
 query-bearing path or IPC surface. The image layout and appearance are unchanged.
 The native dashboard test and popup regression check that the actual image loads.
 
@@ -537,7 +537,7 @@ as engineering release requirements, rather than an awaited FSF permission.
 
 The [packaged-input evidence](evidence/ublock-brand-packaging-2026-10-03/README.md)
 confirms actual ASAR delivery of all pinned source inputs and full GPL/LGPL
-license copies, with the Sunrise retained in Blanc resources and absent from
+license copies, with the Sunrise retained in Gupta resources and absent from
 the adapted extension. This unsigned Linux directory package was inspected on
 macOS; it is not Linux installed acceptance. Lint, substrate and all 2,180 unit
 tests passed. The native Dashboard suite and actual popup image assertion passed.
@@ -703,7 +703,7 @@ Fix the next one from its diagnostics rather than by raising timeouts.
 
 An available uBO that fails after it has been ready now restarts automatically
 instead of waiting for Settings → Retry. It stays fail closed: requests are
-held, never sent unfiltered; Blanc Blocker is never substituted. At most three
+held, never sent unfiltered; Gupta Blocker is never substituted. At most three
 restarts per profile in 10 minutes, each episode bounded to 30 s, then manual
 recovery as before. Only main-frame GET loads the outage cancelled reload,
 bound to their own token; POST is never replayed. Startup failures, private
@@ -713,7 +713,7 @@ tabs and security-posture failures are unchanged. Design:
 ## Decision-deadline grace (2026-10-06)
 
 A critical uBO decision whose timeout callback runs at least 100 ms late,
-meaning Blanc's main process was frozen when it was due, gets up to eight
+meaning Gupta's main process was frozen when it was due, gets up to eight
 250 ms grace periods for answers already queued behind the freeze. An
 on-time timeout still fails closed exactly as before; no request is sent
 undecided during grace. Under a coincident freeze a genuinely late answer can

@@ -40,7 +40,7 @@ test('vmmap summary reads current footprint, never the peak line beneath it', ()
 
 test('footprint output skips peak/lifetime lines and prefers exact bytes', () => {
   const stdout = [
-    'Blanc [456]:',
+    'Gupta [456]:',
     '  peak footprint: 900M',
     '  phys_footprint: 220.5M (231211008 bytes)',
   ].join('\n');
@@ -188,7 +188,7 @@ test('the browser process set excludes pre-existing processes but never the root
 
 test('a re-parented helper is still attributed via the bundle path', () => {
   const rows = [
-    { pid: 100, ppid: 1, command: '/Applications/Gupta.app/Contents/MacOS/Blanc' },
+    { pid: 100, ppid: 1, command: '/Applications/Gupta.app/Contents/MacOS/Gupta' },
     // Parent died, launchd adopted it — no longer a descendant of the root.
     { pid: 105, ppid: 1, command: '/Applications/Gupta.app/Contents/MacOS/Gupta Helper' },
   ];
@@ -301,7 +301,7 @@ test('sampleUntilSettled honours the minimum duration before declaring a flat se
   assert.ok(climbing.elapsedMs >= 100_000);
 });
 
-test('chromium and blanc launches pass URLs positionally with an isolated profile', () => {
+test('chromium and gupta launches pass URLs positionally with an isolated profile', () => {
   const plan = launch.buildLaunchPlan(
     { id: 'chrome', family: 'chromium' },
     { profileDir: '/tmp/p', urls: ['https://a.test', 'https://b.test'] }
@@ -312,13 +312,13 @@ test('chromium and blanc launches pass URLs positionally with an isolated profil
   assert.equal(plan.tabCount, 2);
   assert.deepEqual(plan.files, []);
 
-  // Blanc opens one extra blank tab of its own at startup; the plan must say so
+  // Gupta opens one extra blank tab of its own at startup; the plan must say so
   // rather than let the report compare 2 tabs against 3.
-  const blanc = launch.buildLaunchPlan(
-    { id: 'blanc', family: 'blanc', extraBlankTabs: 1 },
+  const gupta = launch.buildLaunchPlan(
+    { id: 'gupta', family: 'gupta', extraBlankTabs: 1 },
     { profileDir: '/tmp/p', urls: ['https://a.test', 'https://b.test'] }
   );
-  assert.equal(blanc.tabCount, 3);
+  assert.equal(gupta.tabCount, 3);
 });
 
 test('gecko launches seed tabs through the profile rather than positional URLs', () => {
@@ -445,13 +445,13 @@ test('the shipped registry is internally consistent', () => {
       assert.ok(b.unsupportedReason, `${b.id} must say why it is unsupported`);
     } else {
       assert.ok(
-        ['chromium', 'gecko', 'blanc'].includes(b.family),
+        ['chromium', 'gecko', 'gupta'].includes(b.family),
         `${b.id} has family ${b.family}, which has no launch driver`
       );
     }
   }
-  // Blanc must declare its startup blank tab, or every Blanc row is off by one.
-  assert.equal(browsers.find((b) => b.id === 'blanc').extraBlankTabs, 1);
+  // Gupta must declare its startup blank tab, or every Gupta row is off by one.
+  assert.equal(browsers.find((b) => b.id === 'gupta').extraBlankTabs, 1);
 });
 
 test('rotation spreads first-position bias across repetitions', () => {
@@ -472,8 +472,8 @@ test('the plan covers every cell and rotates browser order per repetition', () =
 });
 
 test('argument parsing rejects unknown flags and bad repetition counts', () => {
-  const parsed = run.parseArgs(['--browsers=blanc,chrome', '--reps=5', '--dry-run']);
-  assert.deepEqual(parsed.browsers, ['blanc', 'chrome']);
+  const parsed = run.parseArgs(['--browsers=gupta,chrome', '--reps=5', '--dry-run']);
+  assert.deepEqual(parsed.browsers, ['gupta', 'chrome']);
   assert.equal(parsed.reps, 5);
   assert.equal(parsed.dryRun, true);
   assert.throws(() => run.parseArgs(['--nope']), /Unknown option/);
@@ -507,17 +507,17 @@ test('the report ranks by median, marks unsettled rows, and warns loudly on RSS'
       skipped: [],
     },
     results: [
-      makeResult('blanc', 'Blanc', 300 * MiB, 'mixed', {
+      makeResult('gupta', 'Gupta', 300 * MiB, 'mixed', {
         repetitions: [{ totalBytes: 300 * MiB, processCount: 4, settled: false }],
       }),
       makeResult('chrome', 'Chrome', 200 * MiB, 'mixed'),
-      makeResult('blanc', 'Blanc', 100 * MiB, 'baseline'),
+      makeResult('gupta', 'Gupta', 100 * MiB, 'baseline'),
     ],
   });
 
   assert.match(markdown, /These numbers are RSS, not phys_footprint/);
   // Lower median ranks first.
-  assert.ok(markdown.indexOf('| Chrome |') < markdown.indexOf('| Blanc ⚠️1 |'));
+  assert.ok(markdown.indexOf('| Chrome |') < markdown.indexOf('| Gupta ⚠️1 |'));
   assert.match(markdown, /⚠️1/);
   // Per-tab column: (300 MiB loaded - 100 MiB idle) / 2 tabs.
   assert.match(markdown, /\| 100 MiB \| 4 \|/);
@@ -646,10 +646,10 @@ test('a real zombie row from ps is classified, not mis-parsed as a command', () 
 });
 
 test('state-less ps output still parses, so the parser tolerates both column sets', () => {
-  const rows = proctree.parsePsSnapshot('  100     1 /Applications/Gupta.app/Contents/MacOS/Blanc\n');
+  const rows = proctree.parsePsSnapshot('  100     1 /Applications/Gupta.app/Contents/MacOS/Gupta\n');
   assert.equal(rows.length, 1);
   assert.equal(rows[0].state, null);
-  assert.equal(rows[0].command, '/Applications/Gupta.app/Contents/MacOS/Blanc');
+  assert.equal(rows[0].command, '/Applications/Gupta.app/Contents/MacOS/Gupta');
 });
 
 test('a process that exited mid-sample is churn, not an undercount', () => {
@@ -740,9 +740,9 @@ test('each repetition verifies against its own baseline, not repetition 1\'s', (
   // against an idle figure from the start of the run — and if rep 1's baseline
   // came out low, every later repetition's growth ratio is inflated and
   // understated cells sail through.
-  assert.notEqual(run.baselineKey('blanc', 0), run.baselineKey('blanc', 1));
-  assert.equal(run.baselineKey('blanc', 2), run.baselineKey('blanc', 2));
-  assert.notEqual(run.baselineKey('blanc', 0), run.baselineKey('chrome', 0));
+  assert.notEqual(run.baselineKey('gupta', 0), run.baselineKey('gupta', 1));
+  assert.equal(run.baselineKey('gupta', 2), run.baselineKey('gupta', 2));
+  assert.notEqual(run.baselineKey('gupta', 0), run.baselineKey('chrome', 0));
 });
 
 test('page keys identify a page, not a site, and tolerate query strings', () => {
@@ -761,7 +761,7 @@ test('page keys identify a page, not a site, and tolerate query strings', () => 
 
 test('a single-page host matches on host, so a redirect is not a false failure', () => {
   // dailymail.co.uk/home/index.html geo-redirects to /ushome/index.html, which
-  // failed every adheavy cell for BOTH Blanc variants identically — proof it
+  // failed every adheavy cell for BOTH Gupta variants identically — proof it
   // was the URL, not the browser. Where a host is requested once, the host
   // identifies the page and the path must not be insisted on.
   const observed = new Set(['dailymail.co.uk/ushome/index.html', 'cnn.com']);
@@ -800,7 +800,7 @@ test('several pages on one host are several checks, not one', () => {
   assert.ok(compared.missing.every((u) => u.startsWith('https://')));
 });
 
-test('Blanc visit logs are read from its own history store, filtered by cell start', () => {
+test('Gupta visit logs are read from its own history store, filtered by cell start', () => {
   const now = 1_000_000;
   const log = JSON.stringify({
     entries: [
@@ -811,7 +811,7 @@ test('Blanc visit logs are read from its own history store, filtered by cell sta
       { url: 'not-a-url', visitedAt: now + 100 },
     ],
   });
-  const keys = pageload.keysFromBlancHistory(log, now);
+  const keys = pageload.keysFromGuptaHistory(log, now);
   assert.ok(keys.has('news.ycombinator.com'));
   assert.ok(keys.has('en.wikipedia.org/wiki/Web_browser'));
   // A stale warm-up visit must not satisfy this cell.
@@ -820,7 +820,7 @@ test('Blanc visit logs are read from its own history store, filtered by cell sta
 
   // A corrupt or absent log yields nothing rather than throwing — the caller
   // treats "no evidence" as failure, which is the safe direction.
-  assert.equal(pageload.keysFromBlancHistory('{broken').size, 0);
+  assert.equal(pageload.keysFromGuptaHistory('{broken').size, 0);
 });
 
 test('history artifacts include SQLite sidecars so a -wal cannot replay warm-up visits', () => {
@@ -828,13 +828,13 @@ test('history artifacts include SQLite sidecars so a -wal cannot replay warm-up 
   assert.ok(gecko.some((f) => f.endsWith('places.sqlite')));
   assert.ok(gecko.some((f) => f.endsWith('places.sqlite-wal')));
   assert.ok(gecko.some((f) => f.endsWith('places.sqlite-shm')));
-  const blanc = pageload.historyArtifacts({ family: 'blanc' }, '/p');
-  assert.deepEqual(blanc.map((f) => path.basename(f)), ['history.json']);
+  const gupta = pageload.historyArtifacts({ family: 'gupta' }, '/p');
+  assert.deepEqual(gupta.map((f) => path.basename(f)), ['history.json']);
   assert.deepEqual(pageload.historyArtifacts({ family: 'webkit' }, '/p'), []);
 });
 
 test('each browser family has a known visit-log location', () => {
-  assert.equal(pageload.historyLocation({ family: 'blanc' }, '/p').file, path.join('/p', 'history.json'));
+  assert.equal(pageload.historyLocation({ family: 'gupta' }, '/p').file, path.join('/p', 'history.json'));
   assert.equal(pageload.historyLocation({ family: 'chromium' }, '/p').file, path.join('/p', 'Default', 'History'));
   assert.equal(pageload.historyLocation({ family: 'gecko' }, '/p').file, path.join('/p', 'places.sqlite'));
   assert.equal(pageload.historyLocation({ family: 'webkit' }, '/p'), null);
@@ -842,7 +842,7 @@ test('each browser family has a known visit-log location', () => {
 
 test('an absent visit log is evidence of failure, not a reason to skip the check', () => {
   const result = pageload.observeLoadedPages(
-    { family: 'blanc' }, '/nonexistent-profile', ['https://a.test/']
+    { family: 'gupta' }, '/nonexistent-profile', ['https://a.test/']
   );
   assert.equal(result.ok, false);
   assert.match(result.reason, /recorded no navigation at all/);
@@ -856,10 +856,10 @@ test('an absent visit log is evidence of failure, not a reason to skip the check
   assert.match(unknown.reason, /no visit-log location known/);
 
   // The idle workload requests nothing, so there is nothing to confirm.
-  assert.equal(pageload.observeLoadedPages({ family: 'blanc' }, '/nope', []).ok, true);
+  assert.equal(pageload.observeLoadedPages({ family: 'gupta' }, '/nope', []).ok, true);
 });
 
-test('Blanc page observation reads a real profile end to end', () => {
+test('Gupta page observation reads a real profile end to end', () => {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'bench-pageload-'));
   try {
     fs.writeFileSync(path.join(dir, 'history.json'), JSON.stringify({
@@ -870,17 +870,17 @@ test('Blanc page observation reads a real profile end to end', () => {
     }));
     const urls = ['https://news.ycombinator.com/', 'https://en.wikipedia.org/wiki/Web_browser'];
     assert.equal(
-      pageload.observeLoadedPages({ family: 'blanc' }, dir, urls, { sinceMs: 1000 }).ok, true
+      pageload.observeLoadedPages({ family: 'gupta' }, dir, urls, { sinceMs: 1000 }).ok, true
     );
 
     const short = pageload.observeLoadedPages(
-      { family: 'blanc' }, dir, [...urls, 'https://www.forbes.com/'], { sinceMs: 1000 }
+      { family: 'gupta' }, dir, [...urls, 'https://www.forbes.com/'], { sinceMs: 1000 }
     );
     assert.equal(short.ok, false);
     assert.deepEqual(short.missing, ['https://www.forbes.com/']);
 
     // Everything predates the cell, so nothing counts toward it.
-    const stale = pageload.observeLoadedPages({ family: 'blanc' }, dir, urls, { sinceMs: 9999 });
+    const stale = pageload.observeLoadedPages({ family: 'gupta' }, dir, urls, { sinceMs: 9999 });
     assert.equal(stale.ok, false);
   } finally {
     fs.rmSync(dir, { recursive: true, force: true });
@@ -979,8 +979,8 @@ test('an unreadable schema fails the cell rather than falling back to a weaker q
 test('visit-log readability is checked before any browser is launched', () => {
   // node:sqlite is experimental; discovering it is missing per-cell would mean
   // launching browsers for the whole matrix and failing every one of them.
-  assert.equal(pageload.checkReadable([{ family: 'blanc' }]).ok, true);
-  assert.equal(pageload.checkReadable([{ family: 'blanc' }, { family: 'gecko' }]).ok, true);
+  assert.equal(pageload.checkReadable([{ family: 'gupta' }]).ok, true);
+  assert.equal(pageload.checkReadable([{ family: 'gupta' }, { family: 'gecko' }]).ok, true);
 
   const unknown = pageload.checkReadable([{ family: 'webkit' }]);
   assert.equal(unknown.ok, false);
@@ -1019,10 +1019,10 @@ test('the report groups by blocking class and anchors percentages to the referen
       skipped: [], failures: [],
     },
     results: [
-      cell('blanc', 'Blanc', 400 * MiB, 'mixed', 'ads+trackers'),
+      cell('gupta', 'Gupta', 400 * MiB, 'mixed', 'ads+trackers'),
       cell('chrome', 'Google Chrome', 800 * MiB, 'mixed', 'none'),
       cell('zen', 'Zen Browser', 600 * MiB, 'mixed', 'trackers'),
-      cell('blanc', 'Blanc', 200 * MiB, 'baseline', 'ads+trackers'),
+      cell('gupta', 'Gupta', 200 * MiB, 'baseline', 'ads+trackers'),
     ],
   });
 
@@ -1034,21 +1034,21 @@ test('the report groups by blocking class and anchors percentages to the referen
   // Percentages anchor to Chrome, not to the lowest row.
   assert.match(markdown, /relative to \*\*Google Chrome\*\*/);
   assert.match(markdown, /\| reference \|/);
-  // Blanc is half of Chrome, so it reads -50% rather than being the "baseline".
+  // Gupta is half of Chrome, so it reads -50% rather than being the "baseline".
   assert.match(markdown, /-50%/);
 });
 
 test('per-page cost divides by workload pages, never by a browser-inflated tab count', () => {
   const row = report.buildRow(
     {
-      browserId: 'blanc', label: 'Blanc', workload: 'mixed',
+      browserId: 'gupta', label: 'Gupta', workload: 'mixed',
       workloadPages: 10, tabCount: 11, extraBlankTabs: 1,
       repetitions: [{ totalBytes: 1200 * MiB, processCount: 12, settled: true }],
     },
     { repetitions: [{ totalBytes: 200 * MiB, processCount: 3, settled: true }] }
   );
   // (1200 - 200) / 10 pages = 100 MiB. Dividing by 11 tabs would report ~91 MiB
-  // and understate Blanc's per-page cost against browsers that divide by 10.
+  // and understate Gupta's per-page cost against browsers that divide by 10.
   assert.equal(row.perTabBytes, 100 * MiB);
 });
 
@@ -1097,8 +1097,8 @@ test('every runnable registry entry declares a blocking class the report can gro
   // Vivaldi blocks trackers only out of the box; classing it with the ad
   // blockers would put it in the wrong comparison group.
   assert.equal(browsers.find((b) => b.id === 'vivaldi').blockingClass, 'trackers');
-  assert.equal(browsers.find((b) => b.id === 'blanc').blockingClass, 'ads+trackers');
-  assert.equal(browsers.find((b) => b.id === 'blanc-noblock').blockingClass, 'none');
+  assert.equal(browsers.find((b) => b.id === 'gupta').blockingClass, 'ads+trackers');
+  assert.equal(browsers.find((b) => b.id === 'gupta-noblock').blockingClass, 'none');
   // Brave's in-bundle Sparkle updater must be suppressed or it can download an
   // update inside the sampling window.
   assert.ok(browsers.find((b) => b.id === 'brave').extraArgs.includes('--disable-brave-update'));

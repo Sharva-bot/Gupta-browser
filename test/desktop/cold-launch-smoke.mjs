@@ -9,7 +9,7 @@
 //
 // Split from packaged-first-run-smoke.mjs deliberately. That file drives a
 // PACKAGED build over CDP, which proves the affordance's whole chain survives
-// packaging (the blanc: preload bridge, type-to-open.js served out of the
+// packaging (the gupta: preload bridge, type-to-open.js served out of the
 // asar) — but it cannot see which view holds focus: document.hasFocus() in a
 // renderer reports WINDOW activation, so every document in the active window
 // reads as focused, and a CDP key event is delivered straight to its target's
@@ -39,10 +39,10 @@ const CHROME_INDEX_URL = 'gupta-chrome://index/';
 // Continue button moves focus within that document, not between views. (The
 // packaged smoke seeds a completed marker instead, because its keystroke does
 // have to get past the modal.)
-const userDataDir = fs.mkdtempSync(path.join(os.tmpdir(), 'blanc-cold-launch-'));
+const userDataDir = fs.mkdtempSync(path.join(os.tmpdir(), 'gupta-cold-launch-'));
 const app = await _electron.launch({ chromiumSandbox: true,
   args: [path.resolve('.'), `--user-data-dir=${userDataDir}`],
-  env: { ...process.env, BLANC_TEST: '1' },
+  env: { ...process.env, GUPTA_TEST: '1' },
 });
 
 /**

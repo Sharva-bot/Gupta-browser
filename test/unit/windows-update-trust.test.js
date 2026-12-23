@@ -8,7 +8,7 @@ const { BaseUpdater } = require('electron-updater/out/BaseUpdater');
 const { createWindowsUpdateTrustGate, installerDigest, installerDigestSync } = require('../../src/main/windows-update-trust');
 
 function fixture(t, options = {}) {
-  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'blanc-installer-trust-'));
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'gupta-installer-trust-'));
   t.after(() => fs.rmSync(root, { recursive: true, force: true }));
   const file = path.join(root, 'installer.exe');
   fs.writeFileSync(file, 'synthetic installer bytes');

@@ -7,9 +7,9 @@
   const isMac = platform === 'darwin';
   // Lowercase key words in the mono voice; Windows/Linux names come from the
   // catalog (German keyboards print Strg).
-  const keyWord = (key) => key.toLocaleLowerCase(blancI18n.formatLocale());
-  const modKey = isMac ? '⌘' : `${keyWord(blancI18n.t('key.ctrl'))}+`;
-  const modShiftKey = isMac ? '⌘⇧' : `${keyWord(blancI18n.t('key.ctrl'))}+${keyWord(blancI18n.t('key.shift'))}+`;
+  const keyWord = (key) => key.toLocaleLowerCase(guptaI18n.formatLocale());
+  const modKey = isMac ? '⌘' : `${keyWord(guptaI18n.t('key.ctrl'))}+`;
+  const modShiftKey = isMac ? '⌘⇧' : `${keyWord(guptaI18n.t('key.ctrl'))}+${keyWord(guptaI18n.t('key.shift'))}+`;
 
   const backdrop = document.getElementById('backdrop');
   const contextMenuEl = document.getElementById('contextMenu');
@@ -69,9 +69,9 @@
   let displayShareModel = null;
   let displayShareSelection = null;
   const CONNECTION_LABEL = {
-    https: blancI18n.t('connection.https'),
-    http: blancI18n.t('connection.http'),
-    local: blancI18n.t('connection.local'),
+    https: guptaI18n.t('connection.https'),
+    http: guptaI18n.t('connection.http'),
+    local: guptaI18n.t('connection.local'),
   };
   const findInput = document.getElementById('findInput');
   const findCount = document.getElementById('findCount');
@@ -195,7 +195,7 @@
   // -1 means no explicit ArrowUp/ArrowDown choice; renderList still highlights
   // the result that bare Enter would choose.
   let selectedResultIndex = -1;
-  // Workspaces (Blanc Spaces). Populated from listWorkspaces() when the
+  // Workspaces (Gupta Spaces). Populated from listWorkspaces() when the
   // panel opens (refreshSwitcherData) and kept fresh via onWorkspacesUpdated —
   // a pull-once list would keep showing a stale "active" row after a switch
   // that happened elsewhere (another window, or this window's own command).
@@ -224,7 +224,7 @@
   });
 
   // --- Drag to reorder (tab-drag.js; spec 2026-10-07) ---
-  const dragApi = window.blancTabDrag;
+  const dragApi = window.guptaTabDrag;
   const islandDragLive = document.getElementById('islandDragLive');
   function announceIsland(message) {
     islandDragLive.textContent = '';
@@ -278,7 +278,7 @@
     event.preventDefault();
     event.stopPropagation();
     if (result.stop) {
-      announceIsland(result.stop === 'top' ? blancI18n.t('rail.move.top') : blancI18n.t('rail.move.bottom'));
+      announceIsland(result.stop === 'top' ? guptaI18n.t('rail.move.top') : guptaI18n.t('rail.move.bottom'));
       return;
     }
     islandMove(result.intent);
@@ -444,12 +444,12 @@
     glancePickerBusy = false;
     if (selected) {
       glancePickerLive.textContent = tab.title
-        ? blancI18n.t('glance.opened', { title: tab.title })
-        : blancI18n.t('glance.openedUntitled');
+        ? guptaI18n.t('glance.opened', { title: tab.title })
+        : guptaI18n.t('glance.openedUntitled');
       window.browserAPI.closeOverlay('selected');
       return;
     }
-    glancePickerError = blancI18n.t('glance.openFailed');
+    glancePickerError = guptaI18n.t('glance.openFailed');
     renderGlancePicker({ announce: true });
     glancePickerInput.focus();
   }
@@ -483,22 +483,22 @@
       // Keep an already-known title visible while a tab continues loading.
       // Replacing useful identity with a generic spinner label makes the
       // picker impossible to use on a slow or long-lived navigation.
-      title.textContent = tab.title || (tab.isLoading ? blancI18n.t('tab.loading') : blancI18n.t('tab.new'));
+      title.textContent = tab.title || (tab.isLoading ? guptaI18n.t('tab.loading') : guptaI18n.t('tab.new'));
       if (tab.title) title.dataset.i18nIgnore = ''; // a page title is data
       const metadata = [
         tabDomain(tab),
         groupById(tab.groupId)?.name,
-        tab.private ? blancI18n.t('rail.state.private') : '',
-        tab.asleep ? blancI18n.t('rail.state.quiet') : '',
+        tab.private ? guptaI18n.t('rail.state.private') : '',
+        tab.asleep ? guptaI18n.t('rail.state.quiet') : '',
       ].filter(Boolean);
       const sub = document.createElement('span');
       sub.className = 'glance-picker-option-sub';
-      sub.textContent = metadata.join(' · ') || blancI18n.t('glance.picker.openTab');
+      sub.textContent = metadata.join(' · ') || guptaI18n.t('glance.picker.openTab');
       // Host and group name are data; the state words are translated.
       if (tabDomain(tab) || tab.groupId) sub.dataset.i18nIgnore = '';
       copy.append(title, sub);
       row.append(favicon, copy);
-      row.setAttribute('aria-label', blancI18n.t('glance.picker.optionLabel', { title: title.textContent, details: sub.textContent }));
+      row.setAttribute('aria-label', guptaI18n.t('glance.picker.optionLabel', { title: title.textContent, details: sub.textContent }));
       row.addEventListener('pointerdown', (event) => event.preventDefault());
       row.addEventListener('mousemove', () => {
         if (glancePickerSelectedId !== tab.id) selectGlanceResult(tab.id);
@@ -516,8 +516,8 @@
     glancePickerInput.setAttribute('aria-busy', String(glancePickerBusy));
 
     const emptyMessage = eligible.length
-      ? blancI18n.t('glance.picker.noMatches')
-      : blancI18n.t('glance.picker.noTabs');
+      ? guptaI18n.t('glance.picker.noMatches')
+      : guptaI18n.t('glance.picker.noTabs');
     const message = glancePickerError || (!results.length ? emptyMessage : '');
     glancePickerState.hidden = !message;
     glancePickerState.textContent = message;
@@ -526,7 +526,7 @@
     if (announce) {
       glancePickerLive.textContent = glancePickerError || (
         results.length
-          ? blancI18n.t('glance.picker.available', { count: results.length })
+          ? guptaI18n.t('glance.picker.available', { count: results.length })
           : emptyMessage
       );
     }
@@ -569,11 +569,11 @@
     if (reloadBtn.dataset.mode !== (wantStop ? 'stop' : 'reload')) {
       reloadBtn.dataset.mode = wantStop ? 'stop' : 'reload';
       reloadBtn.innerHTML = wantStop ? ICONS.stop : ICONS.reload;
-      reloadBtn.title = wantStop ? blancI18n.t('pill.stop') : blancI18n.t('pill.reload');
+      reloadBtn.title = wantStop ? guptaI18n.t('pill.stop') : guptaI18n.t('pill.reload');
     }
     heartBtn.disabled = !tab || !isFavoritable(tab.url);
     heartBtn.classList.toggle('favorited', !!tab?.bookmarked);
-    heartBtn.title = tab?.bookmarked ? blancI18n.t('pill.unfavorite') : blancI18n.t('panel.favoriteShortcut');
+    heartBtn.title = tab?.bookmarked ? guptaI18n.t('pill.unfavorite') : guptaI18n.t('panel.favoriteShortcut');
     const siteInfo = tab?.siteInfo;
     const visible = !!siteInfo && !tab?.isLoading && !['internal', 'neutral'].includes(siteInfo.state);
     panelSiteInfo.hidden = !visible;
@@ -581,8 +581,8 @@
     panelSiteInfo.innerHTML = ['insecure', 'certificate-error', 'certificate-exception'].includes(siteInfo?.state)
       ? ICONS.insecure
       : siteInfo?.state === 'local' ? ICONS.local : ICONS.secure;
-    panelSiteInfo.title = siteInfo?.title ?? blancI18n.t('panel.siteInfo');
-    panelSiteInfo.setAttribute('aria-label', siteInfo?.title ?? blancI18n.t('panel.siteInfo'));
+    panelSiteInfo.title = siteInfo?.title ?? guptaI18n.t('panel.siteInfo');
+    panelSiteInfo.setAttribute('aria-label', siteInfo?.title ?? guptaI18n.t('panel.siteInfo'));
     panelSiteInfo.setAttribute('aria-expanded', String(visible && siteInfoOpen));
     if (!visible) siteInfoOpen = false;
 
@@ -590,8 +590,8 @@
     footerTabLayout.hidden = !layoutsEnabled;
     const verticalTabsActive = state.tabLayout === 'vertical';
     footerTabLayout.title = verticalTabsActive
-      ? blancI18n.t('rail.islandLayout')
-      : blancI18n.t('footer.tabLayoutOn');
+      ? guptaI18n.t('rail.islandLayout')
+      : guptaI18n.t('footer.tabLayoutOn');
     footerTabLayout.setAttribute('aria-pressed', String(verticalTabsActive));
   }
 
@@ -607,7 +607,7 @@
     row.dataset.dragTab = '';
     row.dataset.pinned = String(!!tab.pinned);
     row.dataset.groupId = tab.groupId ?? '';
-    row.dataset.dragTitle = tab.title || blancI18n.t('tab.untitled');
+    row.dataset.dragTitle = tab.title || guptaI18n.t('tab.untitled');
     // A row contains multiple real buttons, so it is a labelled group—not an
     // option/button, whose children would become presentational.
     row.setAttribute('role', 'group');
@@ -624,7 +624,7 @@
       faviconWrap.append(muteBadge);
     }
 
-    const label = tab.isLoading ? blancI18n.t('tab.loading') : tab.title || blancI18n.t('tab.untitled');
+    const label = tab.isLoading ? guptaI18n.t('tab.loading') : tab.title || guptaI18n.t('tab.untitled');
     const title = document.createElement('span');
     title.className = 'row-title';
     title.textContent = label;
@@ -641,10 +641,10 @@
     const parts = [
       label,
       tabDomain(tab),
-      tab.asleep ? blancI18n.t('rail.state.quiet') : '',
-      tab.private ? blancI18n.t('rail.state.private') : '',
+      tab.asleep ? guptaI18n.t('rail.state.quiet') : '',
+      tab.private ? guptaI18n.t('rail.state.private') : '',
     ].filter(Boolean);
-    primary.setAttribute('aria-label', blancI18n.t('dot.switchTo', { title: parts.join(', ') }));
+    primary.setAttribute('aria-label', guptaI18n.t('dot.switchTo', { title: parts.join(', ') }));
     if (tab.title) primary.dataset.i18nIgnore = 'aria-label'; // carries the page title
     primary.append(faviconWrap, title);
     primary.addEventListener('click', () => {
@@ -660,7 +660,7 @@
     const pin = document.createElement('button');
     pin.className = 'row-pin' + (tab.pinned ? ' on' : '');
     pin.dataset.noDrag = '';
-    pin.title = tab.pinned ? blancI18n.t('row.unpin') : blancI18n.t('row.pin');
+    pin.title = tab.pinned ? guptaI18n.t('row.unpin') : guptaI18n.t('row.pin');
     pin.setAttribute('aria-label', pin.title);
     pin.innerHTML = ICONS.pin;
     pin.addEventListener('click', (e) => {
@@ -673,7 +673,7 @@
       const mute = document.createElement('button');
       mute.className = 'row-mute' + (tab.muted ? ' on' : '');
       mute.dataset.noDrag = '';
-      mute.title = tab.muted ? blancI18n.t('row.unmute') : blancI18n.t('row.mute');
+      mute.title = tab.muted ? guptaI18n.t('row.unmute') : guptaI18n.t('row.mute');
       mute.setAttribute('aria-label', mute.title);
       mute.innerHTML = ICONS.mute;
       mute.addEventListener('click', (e) => {
@@ -688,9 +688,9 @@
       const isGlance = tab.id === state.glanceTabId;
       glance.className = 'row-glance' + (isGlance ? ' on' : '');
       glance.dataset.noDrag = '';
-      glance.textContent = blancI18n.t('row.glance');
-      glance.title = isGlance ? blancI18n.t('glance.close') : blancI18n.t('row.glanceOpen');
-      glance.setAttribute('aria-label', blancI18n.t('row.actionLabel', { action: glance.title, title: label }));
+      glance.textContent = guptaI18n.t('row.glance');
+      glance.title = isGlance ? guptaI18n.t('glance.close') : guptaI18n.t('row.glanceOpen');
+      glance.setAttribute('aria-label', guptaI18n.t('row.actionLabel', { action: glance.title, title: label }));
       if (tab.title) glance.dataset.i18nIgnore = 'aria-label'; // carries the page title
       glance.setAttribute('aria-pressed', String(isGlance));
       glance.addEventListener('click', async (e) => {
@@ -708,7 +708,7 @@
     if (tab.private) {
       const tag = document.createElement('span');
       tag.className = 'row-private';
-      tag.textContent = blancI18n.t('rail.private.marker');
+      tag.textContent = guptaI18n.t('rail.private.marker');
       tag.setAttribute('aria-hidden', 'true');
       row.append(tag);
     }
@@ -716,7 +716,7 @@
     const close = document.createElement('button');
     close.className = 'row-close';
     close.dataset.noDrag = '';
-    close.title = blancI18n.t('pill.closeTab');
+    close.title = guptaI18n.t('pill.closeTab');
     close.setAttribute('aria-label', close.title);
     close.innerHTML = ICONS.close;
     close.addEventListener('click', (e) => {
@@ -744,12 +744,12 @@
   // Lowercase kind tags on Quick Switcher results (search rows show the
   // provider name instead).
   const RESULT_TAGS = {
-    tab: blancI18n.t('result.tag.tab'),
-    favorite: blancI18n.t('result.tag.favorite'),
-    history: blancI18n.t('result.tag.history'),
-    group: blancI18n.t('result.tag.group'),
-    remote: blancI18n.t('result.tag.remote'),
-    space: blancI18n.t('result.tag.space'),
+    tab: guptaI18n.t('result.tag.tab'),
+    favorite: guptaI18n.t('result.tag.favorite'),
+    history: guptaI18n.t('result.tag.history'),
+    group: guptaI18n.t('result.tag.group'),
+    remote: guptaI18n.t('result.tag.remote'),
+    space: guptaI18n.t('result.tag.space'),
   };
 
   /** Named-group band: present --surface tint behind header + member tabs.
@@ -789,7 +789,7 @@
     row.className = 'island-ghead static';
     const name = document.createElement('span');
     name.className = 'ghead-name';
-    name.textContent = blancI18n.t('rail.section.pinned');
+    name.textContent = guptaI18n.t('rail.section.pinned');
     const n = document.createElement('span');
     n.className = 'ghead-n';
     n.textContent = String(count);
@@ -810,7 +810,7 @@
     row.querySelector('.ghead-name').textContent = group.name;
     row.querySelector('.ghead-name').dataset.i18nIgnore = ''; // a user-chosen group name
     row.querySelector('.ghead-n').textContent = String(count);
-    row.title = group.collapsed ? blancI18n.t('group.unfold') : blancI18n.t('group.fold');
+    row.title = group.collapsed ? guptaI18n.t('group.unfold') : guptaI18n.t('group.fold');
     row.dataset.dragHeader = '';
     row.dataset.groupId = group.id;
     row.dataset.dragTitle = group.name;
@@ -828,7 +828,7 @@
     return row;
   }
 
-  // --- Workspaces (Blanc Spaces) ---
+  // --- Workspaces (Gupta Spaces) ---
   //
   // Identity, switching, and every name/confirm editor live in the island
   // footer popover. The tab list never hosts workspace chrome — only the
@@ -871,7 +871,7 @@
 
   // Narrow relative time in the interface formatting locale: "5m ago" in
   // English, "vor 5 m" in German.
-  const relativeTime = new Intl.RelativeTimeFormat(blancI18n.formatLocale(), { style: 'narrow', numeric: 'always' });
+  const relativeTime = new Intl.RelativeTimeFormat(guptaI18n.formatLocale(), { style: 'narrow', numeric: 'always' });
   function timeAgo(ts) {
     const mins = Math.max(1, Math.round((Date.now() - ts) / 60000));
     if (mins < 60) return relativeTime.format(-mins, 'minute');
@@ -907,7 +907,7 @@
     ns[0].textContent = String(device.tabs.length);
     ns[1].textContent = timeAgo(device.updatedAt);
     ns[1].style.marginLeft = 'auto';
-    row.title = open ? blancI18n.t('device.fold') : blancI18n.t('device.unfold');
+    row.title = open ? guptaI18n.t('device.fold') : guptaI18n.t('device.unfold');
     row.addEventListener('click', () => {
       if (open) unfoldedDevices.delete(device.deviceId);
       else unfoldedDevices.add(device.deviceId);
@@ -959,25 +959,25 @@
   const COMMANDS = [
     // Also listed on gupta://shortcuts/ — update SLASH_COMMANDS in
     // pages/shortcuts.js when adding or changing a command here.
-    { cmd: '/favorites', hint: blancI18n.t('slash.favorites.hint'), run: () => window.browserAPI.openPage('bookmarks') },
-    { cmd: '/bring-tabs', hint: blancI18n.t('slash.bringTabs.hint'), run: () => window.browserAPI.openPage('tab-import') },
-    { cmd: '/save', hint: blancI18n.t('slash.save.hint'), run: (input) => {
+    { cmd: '/favorites', hint: guptaI18n.t('slash.favorites.hint'), run: () => window.browserAPI.openPage('bookmarks') },
+    { cmd: '/bring-tabs', hint: guptaI18n.t('slash.bringTabs.hint'), run: () => window.browserAPI.openPage('tab-import') },
+    { cmd: '/save', hint: guptaI18n.t('slash.save.hint'), run: (input) => {
       const folder = (input ?? '').replace(/^\/save\s*/, '').trim();
       window.browserAPI.saveFavorite(folder || null);
     } },
-    { cmd: '/history', hint: blancI18n.t('slash.history.hint'), run: () => window.browserAPI.openPage('history') },
-    { cmd: '/downloads', hint: blancI18n.t('slash.downloads.hint'), run: () => window.browserAPI.openPage('downloads') },
-    { cmd: '/settings', hint: blancI18n.t('slash.settings.hint'), run: () => window.browserAPI.openPage('settings') },
-    { cmd: '/sync', hint: blancI18n.t('slash.sync.hint'), run: () => window.browserAPI.openPage('settings', 'sync') },
-    { cmd: '/clear', hint: blancI18n.t('slash.clear.hint'), run: () => window.browserAPI.clearHistory() },
-    { cmd: '/new', hint: blancI18n.t('slash.new.hint'), run: () => window.browserAPI.createTab(null, { focusAddress: false }) },
-    { cmd: '/private', hint: blancI18n.t('slash.private.hint'), run: () => window.browserAPI.createTab(null, { private: true, focusAddress: false }) },
-    { cmd: '/close', hint: blancI18n.t('slash.close.hint'), run: () => state.activeTabId && window.browserAPI.closeTab(state.activeTabId) },
-    { cmd: '/reopen', hint: blancI18n.t('slash.reopen.hint'), run: () => window.browserAPI.reopenClosedTab() },
-    { cmd: '/pin', hint: blancI18n.t('slash.pin.hint'), run: () => state.activeTabId && window.browserAPI.toggleTabPinned(state.activeTabId) },
-    { cmd: '/mute', hint: blancI18n.t('slash.mute.hint'), run: () => state.activeTabId && window.browserAPI.toggleTabMuted(state.activeTabId) },
-    { cmd: '/sleep', hint: blancI18n.t('slash.sleep.hint'), run: () => window.browserAPI.sleepBackgroundTabs(), keepOverlay: true, clearInput: true, resultNotice: (quieted) => Array.isArray(quieted) && quieted.length === 0 ? blancI18n.t('slash.sleep.none') : '' },
-    { cmd: '/group', hint: blancI18n.t('slash.group.hint'), run: (input) => {
+    { cmd: '/history', hint: guptaI18n.t('slash.history.hint'), run: () => window.browserAPI.openPage('history') },
+    { cmd: '/downloads', hint: guptaI18n.t('slash.downloads.hint'), run: () => window.browserAPI.openPage('downloads') },
+    { cmd: '/settings', hint: guptaI18n.t('slash.settings.hint'), run: () => window.browserAPI.openPage('settings') },
+    { cmd: '/sync', hint: guptaI18n.t('slash.sync.hint'), run: () => window.browserAPI.openPage('settings', 'sync') },
+    { cmd: '/clear', hint: guptaI18n.t('slash.clear.hint'), run: () => window.browserAPI.clearHistory() },
+    { cmd: '/new', hint: guptaI18n.t('slash.new.hint'), run: () => window.browserAPI.createTab(null, { focusAddress: false }) },
+    { cmd: '/private', hint: guptaI18n.t('slash.private.hint'), run: () => window.browserAPI.createTab(null, { private: true, focusAddress: false }) },
+    { cmd: '/close', hint: guptaI18n.t('slash.close.hint'), run: () => state.activeTabId && window.browserAPI.closeTab(state.activeTabId) },
+    { cmd: '/reopen', hint: guptaI18n.t('slash.reopen.hint'), run: () => window.browserAPI.reopenClosedTab() },
+    { cmd: '/pin', hint: guptaI18n.t('slash.pin.hint'), run: () => state.activeTabId && window.browserAPI.toggleTabPinned(state.activeTabId) },
+    { cmd: '/mute', hint: guptaI18n.t('slash.mute.hint'), run: () => state.activeTabId && window.browserAPI.toggleTabMuted(state.activeTabId) },
+    { cmd: '/sleep', hint: guptaI18n.t('slash.sleep.hint'), run: () => window.browserAPI.sleepBackgroundTabs(), keepOverlay: true, clearInput: true, resultNotice: (quieted) => Array.isArray(quieted) && quieted.length === 0 ? guptaI18n.t('slash.sleep.none') : '' },
+    { cmd: '/group', hint: guptaI18n.t('slash.group.hint'), run: (input) => {
       const name = (input ?? '').replace(/^\/group\s*/, '').trim();
       // A context-menu "New Group…" targets the right-clicked tab, not the
       // active one (overlay:show's purpose payload sets the pending target).
@@ -985,24 +985,24 @@
       if (name && target) window.browserAPI.groupTabByName(target, name);
       pendingGroupTabId = null;
     } },
-    { cmd: '/ungroup', hint: blancI18n.t('slash.ungroup.hint'), run: () => state.activeTabId && window.browserAPI.setTabGroup(state.activeTabId, null) },
-    { cmd: '/close-group', hint: blancI18n.t('slash.closeGroup.hint'), run: () => {
+    { cmd: '/ungroup', hint: guptaI18n.t('slash.ungroup.hint'), run: () => state.activeTabId && window.browserAPI.setTabGroup(state.activeTabId, null) },
+    { cmd: '/close-group', hint: guptaI18n.t('slash.closeGroup.hint'), run: () => {
       const groupId = activeTab()?.groupId;
       if (groupId) window.browserAPI.closeGroup(groupId);
     } },
-    { cmd: '/find', hint: blancI18n.t('slash.find.hint'), run: () => window.browserAPI.openFindBar(), keepOverlay: true },
-    { cmd: '/block-ads', hint: blancI18n.t('slash.blockAds.hint'), run: () => window.browserAPI.toggleAdblock() },
-    { cmd: '/allow-ads', hint: blancI18n.t('slash.allowAds.hint'), run: () => window.browserAPI.allowAdsOnActiveSite() },
-    { cmd: '/dark-site', hint: blancI18n.t('slash.darkSite.hint'), run: () => window.browserAPI.toggleDarkSiteOnActiveSite() },
-    { cmd: '/1password', hint: blancI18n.t('slash.1password.hint'),
+    { cmd: '/find', hint: guptaI18n.t('slash.find.hint'), run: () => window.browserAPI.openFindBar(), keepOverlay: true },
+    { cmd: '/block-ads', hint: guptaI18n.t('slash.blockAds.hint'), run: () => window.browserAPI.toggleAdblock() },
+    { cmd: '/allow-ads', hint: guptaI18n.t('slash.allowAds.hint'), run: () => window.browserAPI.allowAdsOnActiveSite() },
+    { cmd: '/dark-site', hint: guptaI18n.t('slash.darkSite.hint'), run: () => window.browserAPI.toggleDarkSiteOnActiveSite() },
+    { cmd: '/1password', hint: guptaI18n.t('slash.1password.hint'),
       available: typeof window.browserAPI.fillLoginFromOnePassword === 'function',
       run: () => window.browserAPI.fillLoginFromOnePassword() },
-    { cmd: '/theme', hint: blancI18n.t('slash.theme.hint'), run: (input) => {
+    { cmd: '/theme', hint: guptaI18n.t('slash.theme.hint'), run: (input) => {
       const requested = (input ?? '').replace(/^\/theme\s*/, '').trim();
       window.browserAPI.cycleTheme(requested || null);
     } },
-    // /workspace was the command before the Blanc Spaces rename; it still works.
-    { cmd: '/space', hint: blancI18n.t('slash.space.hint'), aliases: ['/workspace'], keepOverlay: true, clearInput: true, run: runWorkspaceCommand },
+    // /workspace was the command before the Gupta Spaces rename; it still works.
+    { cmd: '/space', hint: guptaI18n.t('slash.space.hint'), aliases: ['/workspace'], keepOverlay: true, clearInput: true, run: runWorkspaceCommand },
   ];
 
   function runCommand(command) {
@@ -1033,7 +1033,7 @@
       }, () => {
         if (resultGeneration !== commandResultGeneration) return;
         islandDrag.cancel();
-        commandNotice = blancI18n.t('slash.sleep.failed');
+        commandNotice = guptaI18n.t('slash.sleep.failed');
         renderList();
       });
     }
@@ -1077,10 +1077,10 @@
     const row = document.createElement('div');
     row.className = 'island-ghead';
     row.innerHTML = `${CARET}<span class="ghead-name dim"></span><span class="ghead-n"></span>`;
-    row.querySelector('.ghead-name').textContent = blancI18n.t('closed.header');
+    row.querySelector('.ghead-name').textContent = guptaI18n.t('closed.header');
     row.querySelector('.caret').classList.toggle('open', closedSectionOpen);
     row.querySelector('.ghead-n').textContent = String(count);
-    row.title = closedSectionOpen ? blancI18n.t('closed.fold') : blancI18n.t('closed.unfold');
+    row.title = closedSectionOpen ? guptaI18n.t('closed.fold') : guptaI18n.t('closed.unfold');
     row.addEventListener('click', (e) => {
       if (e.target.closest('button')) return;
       closedSectionOpen = !closedSectionOpen;
@@ -1090,8 +1090,8 @@
       const clear = document.createElement('button');
       clear.type = 'button';
       clear.className = 'closed-clear';
-      clear.textContent = blancI18n.t('closed.clear');
-      clear.title = blancI18n.t('closed.clearAll');
+      clear.textContent = guptaI18n.t('closed.clear');
+      clear.title = guptaI18n.t('closed.clearAll');
       clear.setAttribute('aria-label', clear.title);
       clear.addEventListener('click', (e) => {
         e.stopPropagation();
@@ -1110,21 +1110,21 @@
     const row = document.createElement('div');
     row.className = 'island-row closed-row';
     row.setAttribute('role', 'button');
-    row.title = blancI18n.t('closed.reopen');
+    row.title = guptaI18n.t('closed.reopen');
     const glyph = document.createElement('span');
     glyph.className = 'closed-glyph';
     glyph.innerHTML = ICONS.reopen;
     const title = document.createElement('span');
     title.className = 'row-title';
     title.textContent = entry.tabCount > 1
-      ? blancI18n.t('closed.groupTitle', { title: entry.title, count: entry.tabCount })
+      ? guptaI18n.t('closed.groupTitle', { title: entry.title, count: entry.tabCount })
       : entry.title;
     title.dataset.i18nIgnore = ''; // a closed page or group title is data
     const forget = document.createElement('button');
     forget.type = 'button';
     forget.className = 'row-close closed-forget';
-    forget.title = blancI18n.t('closed.forget');
-    forget.setAttribute('aria-label', blancI18n.t('row.actionLabel', { action: forget.title, title: title.textContent }));
+    forget.title = guptaI18n.t('closed.forget');
+    forget.setAttribute('aria-label', guptaI18n.t('row.actionLabel', { action: forget.title, title: title.textContent }));
     forget.dataset.i18nIgnore = 'aria-label'; // carries the closed page title
     forget.innerHTML = ICONS.close;
     forget.addEventListener('click', (event) => {
@@ -1219,7 +1219,7 @@
     for (const w of wsWorkspaces) {
       if (w.active) continue;
       const s = matchScore(query, w.name);
-      if (s) results.push({ kind: 'space', title: w.name, sub: blancI18n.t('result.groupCount', { count: w.tabCount }), workspace: w, score: s + 0.3 });
+      if (s) results.push({ kind: 'space', title: w.name, sub: guptaI18n.t('result.groupCount', { count: w.tabCount }), workspace: w, score: s + 0.3 });
     }
     // Group names rank above their member tabs — "wor" jumps to the whole
     // work cluster, not one tab in it.
@@ -1227,14 +1227,14 @@
       const count = state.tabs.filter((t) => t.groupId === g.id).length;
       if (!count) continue;
       const s = matchScore(query, g.name);
-      if (s) results.push({ kind: 'group', title: g.name, sub: blancI18n.t('result.groupCount', { count }), group: g, count, score: s + 0.3 });
+      if (s) results.push({ kind: 'group', title: g.name, sub: guptaI18n.t('result.groupCount', { count }), group: g, count, score: s + 0.3 });
     }
     for (const t of state.tabs) {
       const s = matchScore(query, matchableText(t.title, t.url));
       // Quiet is not shown here: it lives only on the row-level dim (panel row
       // and rail). The switcher sub is just the tab's domain.
       const sub = tabDomain(t);
-      if (s) results.push({ kind: 'tab', title: t.title || blancI18n.t('tab.untitled'), sub, tab: t, score: s + 0.2 });
+      if (s) results.push({ kind: 'tab', title: t.title || guptaI18n.t('tab.untitled'), sub, tab: t, score: s + 0.2 });
     }
     for (const f of favorites) {
       const s = matchScore(query, matchableText(f.title, f.url));
@@ -1398,7 +1398,7 @@
     const tag = document.createElement('span');
     tag.className = 'row-tag';
     tag.textContent = result.kind === 'search'
-      ? result.providerLabel ?? blancI18n.t('result.tag.search')
+      ? result.providerLabel ?? guptaI18n.t('result.tag.search')
       : RESULT_TAGS[result.kind];
     // A search engine's name from the suggestions response is data; the
     // generic tag is interface text.
@@ -1454,7 +1454,7 @@
     }
     const card = document.createElement('section');
     card.className = `site-info-card ${info.state}`;
-    card.setAttribute('aria-label', blancI18n.t('panel.siteInfo'));
+    card.setAttribute('aria-label', guptaI18n.t('panel.siteInfo'));
     const head = document.createElement('div');
     head.className = 'site-info-head';
     const stateDot = document.createElement('span');
@@ -1466,7 +1466,7 @@
     title.textContent = info.title;
     const origin = document.createElement('div');
     origin.className = 'site-info-origin';
-    origin.textContent = info.origin || info.host || blancI18n.t('siteInfo.localPage');
+    origin.textContent = info.origin || info.host || guptaI18n.t('siteInfo.localPage');
     if (info.origin || info.host) origin.dataset.i18nIgnore = ''; // an origin is data
     copy.append(title, origin);
     head.append(stateDot, copy);
@@ -1489,11 +1489,11 @@
         row.append(dt, dd);
         details.append(row);
       };
-      add(blancI18n.t('siteInfo.cert.subject'), info.certificate.subject);
-      add(blancI18n.t('siteInfo.cert.issuer'), info.certificate.issuer);
-      add(blancI18n.t('siteInfo.cert.validFrom'), info.certificate.validFrom ? new Date(info.certificate.validFrom).toLocaleDateString(blancI18n.formatLocale()) : null);
-      add(blancI18n.t('siteInfo.cert.validUntil'), info.certificate.validTo ? new Date(info.certificate.validTo).toLocaleDateString(blancI18n.formatLocale()) : null);
-      add(blancI18n.t('siteInfo.cert.fingerprint'), info.certificate.fingerprint);
+      add(guptaI18n.t('siteInfo.cert.subject'), info.certificate.subject);
+      add(guptaI18n.t('siteInfo.cert.issuer'), info.certificate.issuer);
+      add(guptaI18n.t('siteInfo.cert.validFrom'), info.certificate.validFrom ? new Date(info.certificate.validFrom).toLocaleDateString(guptaI18n.formatLocale()) : null);
+      add(guptaI18n.t('siteInfo.cert.validUntil'), info.certificate.validTo ? new Date(info.certificate.validTo).toLocaleDateString(guptaI18n.formatLocale()) : null);
+      add(guptaI18n.t('siteInfo.cert.fingerprint'), info.certificate.fingerprint);
       if (details.children.length) card.append(details);
     }
 
@@ -1503,12 +1503,12 @@
     const protection = document.createElement('span');
     protection.className = 'site-info-protection';
     protection.textContent = blocked
-      ? blancI18n.t('siteInfo.blocked', { count: blocked })
-      : blancI18n.t('siteInfo.noneBlocked');
+      ? guptaI18n.t('siteInfo.blocked', { count: blocked })
+      : guptaI18n.t('siteInfo.noneBlocked');
     const settingsButton = document.createElement('button');
     settingsButton.type = 'button';
     settingsButton.className = 'site-info-settings';
-    settingsButton.textContent = blancI18n.t('siteInfo.privacySettings');
+    settingsButton.textContent = guptaI18n.t('siteInfo.privacySettings');
     settingsButton.addEventListener('click', () => {
       window.browserAPI.closeOverlay();
       window.browserAPI.openPage('settings');
@@ -1518,7 +1518,7 @@
       const stopButton = document.createElement('button');
       stopButton.type = 'button';
       stopButton.className = 'site-info-settings site-info-stop-allowing';
-      stopButton.textContent = blancI18n.t('siteInfo.stopAllowing');
+      stopButton.textContent = guptaI18n.t('siteInfo.stopAllowing');
       stopButton.addEventListener('click', () => {
         window.browserAPI.closeOverlay();
         window.browserAPI.siteInfoForgetCertificateException();
@@ -1530,10 +1530,10 @@
     card.append(footer);
     islandList.replaceChildren(card);
     islandHint.textContent = info.state === 'certificate-error'
-      ? blancI18n.t('siteInfo.hint.certError')
+      ? guptaI18n.t('siteInfo.hint.certError')
       : info.state === 'certificate-exception'
-        ? blancI18n.t('siteInfo.hint.certException')
-        : blancI18n.t('siteInfo.hint.chromium');
+        ? guptaI18n.t('siteInfo.hint.certException')
+        : guptaI18n.t('siteInfo.hint.chromium');
   }
 
   function renderList() {
@@ -1560,7 +1560,7 @@
       islandList.replaceChildren(
         ...(visibleCommands.length
           ? visibleCommands.map((c, i) => commandRow(c, i === 0))
-          : [emptyRow(blancI18n.t('list.noCommand'))])
+          : [emptyRow(guptaI18n.t('list.noCommand'))])
       );
     } else if (inputTouched && value.trim()) {
       const query = value.trim();
@@ -1589,7 +1589,7 @@
       islandList.replaceChildren(
         ...(visibleResults.length
           ? visibleResults.map((r, i) => resultRow(r, i === activeIndex, i === enterIndex))
-          : [emptyRow(blancI18n.t('list.noMatches'))])
+          : [emptyRow(guptaI18n.t('list.noMatches'))])
       );
     } else {
       selectedResultIndex = -1;
@@ -1653,10 +1653,10 @@
 
     if (!siteInfoOpen) {
       islandHint.textContent = activeTab()?.private
-        ? blancI18n.t('hint.private')
+        ? guptaI18n.t('hint.private')
         : state.groups.length
-          ? blancI18n.t('hint.groups', { mod: modKey })
-          : blancI18n.t('hint.default', { mod: modKey });
+          ? guptaI18n.t('hint.groups', { mod: modKey })
+          : guptaI18n.t('hint.default', { mod: modKey });
     }
   }
 
@@ -1728,10 +1728,10 @@
     displayShareAudioLabel.hidden = !model.audioRequested;
     displayShareAudio.disabled = model.loading;
     displayShareStatus.textContent = model.loading
-      ? (model.portal ? blancI18n.t('share.status.portalLoading') : blancI18n.t('share.status.loading'))
-      : model.portal ? blancI18n.t('share.status.portal')
-        : blancI18n.t('share.status.choose');
-    displayShareAllow.textContent = model.portal ? blancI18n.t('share.picker.continue') : blancI18n.t('share.picker.share');
+      ? (model.portal ? guptaI18n.t('share.status.portalLoading') : guptaI18n.t('share.status.loading'))
+      : model.portal ? guptaI18n.t('share.status.portal')
+        : guptaI18n.t('share.status.choose');
+    displayShareAllow.textContent = model.portal ? guptaI18n.t('share.picker.continue') : guptaI18n.t('share.picker.share');
     displayShareAllow.disabled = model.loading || (!model.portal && !displayShareSelection);
     displayShareSources.replaceChildren(...model.sources.map((source) => {
       const button = document.createElement('button');
@@ -1879,7 +1879,7 @@
     mediaEmpty.hidden = present;
     mediaBody.hidden = !present;
     if (!present) return;
-    mediaTitle.textContent = snapshot.title || snapshot.src || blancI18n.t('media.title');
+    mediaTitle.textContent = snapshot.title || snapshot.src || guptaI18n.t('media.title');
     mediaArtist.textContent = snapshot.artist || '';
     if (!mediaBuffering) {
       mediaSeek.max = String(snapshot.duration || 100);
@@ -1889,7 +1889,7 @@
     }
     mediaDuration.textContent = formatMediaTime(snapshot.duration);
     mediaToggle.innerHTML = snapshot.paused ? MEDIA_PLAY_ICON : MEDIA_PAUSE_ICON;
-    const label = blancI18n.t(snapshot.paused ? 'media.play' : 'media.pause');
+    const label = guptaI18n.t(snapshot.paused ? 'media.play' : 'media.pause');
     mediaToggle.setAttribute('aria-label', label);
     mediaToggle.title = label;
   }
@@ -2044,7 +2044,7 @@
       mediaTimer = setInterval(refreshMedia, 500);
       mediaToggle.focus();
     } else if (next === 'extensions') {
-      window.blancExtensionsPanel?.render();
+      window.guptaExtensionsPanel?.render();
     }
   }
 
@@ -2074,7 +2074,7 @@
       const favicon = document.createElement('span');
       setFavicon(favicon, tab);
       faviconWrap.append(favicon);
-      const label = tab.isLoading ? blancI18n.t('tab.loading') : tab.title || blancI18n.t('tab.untitled');
+      const label = tab.isLoading ? guptaI18n.t('tab.loading') : tab.title || guptaI18n.t('tab.untitled');
       const title = document.createElement('span');
       title.className = 'row-title';
       title.textContent = label;
@@ -2112,7 +2112,7 @@
       a.setAttribute('aria-hidden', 'true');
     } else if (entry.error) {
       a.className = 'assistant-a error';
-      a.textContent = blancI18n.t('assistant.error');
+      a.textContent = guptaI18n.t('assistant.error');
     } else {
       a.className = 'assistant-a';
       a.textContent = entry.a;
@@ -2211,8 +2211,8 @@
     const rows = state.capturePopover?.rows ?? [];
     const shares = state.displayShares ?? [];
     capturePopHead.textContent = rows.length === 0 && shares.length > 0
-      ? blancI18n.t('capture.pop.sharing')
-      : blancI18n.t('capture.pop.inUse');
+      ? guptaI18n.t('capture.pop.sharing')
+      : guptaI18n.t('capture.pop.inUse');
     const micItems = rows.map((row) => {
       // Two REAL sibling buttons in a plain list item — a role=button row
       // wrapping the Stop button would be an invalid accessibility tree
@@ -2220,12 +2220,12 @@
       // Enter/Space handling for free.
       const li = document.createElement('li');
       li.className = 'capture-pop-row';
-      const hostLabel = row.host || blancI18n.t('capture.popupWindow');
+      const hostLabel = row.host || guptaI18n.t('capture.popupWindow');
       const go = document.createElement('button');
       go.className = 'capture-pop-go';
-      go.setAttribute('aria-label', row.audio && row.video ? blancI18n.t('capture.row.goBoth', { host: hostLabel })
-        : row.video ? blancI18n.t('capture.row.goCamera', { host: hostLabel })
-          : blancI18n.t('capture.row.goMicrophone', { host: hostLabel }));
+      go.setAttribute('aria-label', row.audio && row.video ? guptaI18n.t('capture.row.goBoth', { host: hostLabel })
+        : row.video ? guptaI18n.t('capture.row.goCamera', { host: hostLabel })
+          : guptaI18n.t('capture.row.goMicrophone', { host: hostLabel }));
       go.dataset.i18nIgnore = 'aria-label'; // carries the host
       const glyphs = document.createElement('span');
       glyphs.className = 'capture-pop-glyphs';
@@ -2239,10 +2239,10 @@
       go.addEventListener('click', () => window.browserAPI.captureFocus(row.surfaceId));
       const stop = document.createElement('button');
       stop.className = 'capture-pop-stop';
-      stop.textContent = blancI18n.t('capture.stop');
-      stop.setAttribute('aria-label', row.audio && row.video ? blancI18n.t('capture.row.stopBoth', { host: hostLabel })
-        : row.video ? blancI18n.t('capture.row.stopCamera', { host: hostLabel })
-          : blancI18n.t('capture.row.stopMicrophone', { host: hostLabel }));
+      stop.textContent = guptaI18n.t('capture.stop');
+      stop.setAttribute('aria-label', row.audio && row.video ? guptaI18n.t('capture.row.stopBoth', { host: hostLabel })
+        : row.video ? guptaI18n.t('capture.row.stopCamera', { host: hostLabel })
+          : guptaI18n.t('capture.row.stopMicrophone', { host: hostLabel }));
       stop.dataset.i18nIgnore = 'aria-label'; // carries the host
       stop.addEventListener('click', () => window.browserAPI.captureStop(row.surfaceId));
       li.append(go, stop);
@@ -2251,14 +2251,14 @@
     const shareItems = shares.map((row) => {
       const li = document.createElement('li');
       li.className = 'display-share-row';
-      const titleText = row.pending ? blancI18n.t('share.row.pending')
-        : row.surfaceLabel ? blancI18n.t('share.row.sharing', { surface: row.surfaceLabel })
-          : blancI18n.t('share.row.sharingScreen');
-      const audioText = row.computerAudio ? blancI18n.t('share.audioOn') : blancI18n.t('share.audioOff');
+      const titleText = row.pending ? guptaI18n.t('share.row.pending')
+        : row.surfaceLabel ? guptaI18n.t('share.row.sharing', { surface: row.surfaceLabel })
+          : guptaI18n.t('share.row.sharingScreen');
+      const audioText = row.computerAudio ? guptaI18n.t('share.audioOn') : guptaI18n.t('share.audioOff');
       const go = document.createElement('button');
       go.type = 'button';
       go.className = 'display-share-go';
-      go.setAttribute('aria-label', blancI18n.t('share.row.label', { title: titleText, audio: audioText }));
+      go.setAttribute('aria-label', guptaI18n.t('share.row.label', { title: titleText, audio: audioText }));
       const title = document.createElement('span');
       title.className = 'display-share-title';
       title.textContent = titleText;
@@ -2272,10 +2272,10 @@
       const stop = document.createElement('button');
       stop.type = 'button';
       stop.className = 'display-share-stop';
-      stop.textContent = blancI18n.t('share.stop');
+      stop.textContent = guptaI18n.t('share.stop');
       stop.setAttribute('aria-label', row.surfaceLabel
-        ? blancI18n.t('share.stopLabel', { surface: row.surfaceLabel })
-        : blancI18n.t('share.stopLabelScreen'));
+        ? guptaI18n.t('share.stopLabel', { surface: row.surfaceLabel })
+        : guptaI18n.t('share.stopLabelScreen'));
       stop.addEventListener('click', () => window.browserAPI.stopDisplayShare(row.shareId));
       li.append(go, stop);
       return li;
@@ -2291,16 +2291,16 @@
     if (!v) { window.browserAPI.closeOverlay(); return; }
     if (activeTab()?.private) document.documentElement.dataset.theme = 'private';
     else delete document.documentElement.dataset.theme;
-    shieldPopHost.textContent = shieldChoosing ? blancI18n.t('shield.scopeRegular') : v.host;
+    shieldPopHost.textContent = shieldChoosing ? guptaI18n.t('shield.scopeRegular') : v.host;
     shieldPopHost.toggleAttribute('data-i18n-ignore', !shieldChoosing); // a host name
-    shieldPopTitle.textContent = shieldChoosing ? blancI18n.t('shield.chooseBlocker') : blancI18n.t('shield.title');
+    shieldPopTitle.textContent = shieldChoosing ? guptaI18n.t('shield.chooseBlocker') : guptaI18n.t('shield.title');
     shieldPopSummary.hidden = shieldChoosing;
     shieldPopChooser.hidden = !shieldChoosing;
     shieldPopBack.hidden = !shieldChoosing;
     shieldPop.dataset.step = shieldChoosing ? 'chooser' : 'summary';
     document.getElementById('shieldPopSiteControl').hidden = v.variant === 'ublock';
-    shieldPopLabel.textContent = blancI18n.t('shield.adBlocking');
-    shieldPopOnOff.textContent = v.variant === 'ublock' ? '' : v.on ? blancI18n.t('shield.on') : blancI18n.t('shield.off');
+    shieldPopLabel.textContent = guptaI18n.t('shield.adBlocking');
+    shieldPopOnOff.textContent = v.variant === 'ublock' ? '' : v.on ? guptaI18n.t('shield.on') : guptaI18n.t('shield.off');
     const controls = v.controls;
     shieldPop.dataset.restartPending = String(controls.restartPending);
     for (const input of shieldPopProvider.querySelectorAll('input')) input.checked = input.value === (shieldChoosing ? shieldDraft : controls.choice);
@@ -2315,10 +2315,10 @@
     const needsRestart = shieldDraft !== controls.active;
     shieldPopApply.disabled = shieldSaving || controls.disabled || (needsRestart && shieldDraft === 'ublock-origin' && !controls.ublockAvailable);
     shieldPopApply.textContent = shieldSaving
-      ? (needsRestart ? blancI18n.t('shield.restarting') : blancI18n.t('shield.saving'))
-      : needsRestart ? blancI18n.t('shield.restart') : blancI18n.t('shield.done');
+      ? (needsRestart ? guptaI18n.t('shield.restarting') : guptaI18n.t('shield.saving'))
+      : needsRestart ? guptaI18n.t('shield.restart') : guptaI18n.t('shield.done');
     document.getElementById('shieldPopRestartNote').textContent = needsRestart
-      ? blancI18n.t('shield.restartNeeded') : blancI18n.t('shield.restartNote');
+      ? guptaI18n.t('shield.restartNeeded') : guptaI18n.t('shield.restartNote');
     shieldPopProvider.querySelector('[value="ublock-origin"]').disabled = !controls.ublockAvailable;
     if (shieldPopProviderStatus.textContent !== controls.detail) shieldPopProviderStatus.textContent = controls.detail;
     shieldPopProviderScope.textContent = controls.scope;
@@ -2340,11 +2340,11 @@
     shieldPopCount.textContent = v.countLine;
     shieldPopNote.hidden = v.variant !== 'site';
     // Dark websites (F42): the same flip as /dark-site. `on` describes the
-    // site while Blanc is dark, so the switch keeps meaning while it's light.
+    // site while Gupta is dark, so the switch keeps meaning while it's light.
     const dark = v.darkSite;
     shieldPopDark.hidden = !dark;
     if (dark) {
-      document.getElementById('shieldPopDarkOnOff').textContent = dark.on ? blancI18n.t('shield.on') : blancI18n.t('shield.off');
+      document.getElementById('shieldPopDarkOnOff').textContent = dark.on ? guptaI18n.t('shield.on') : guptaI18n.t('shield.off');
       shieldPopDarkToggle.classList.toggle('on', dark.on);
       shieldPopDarkToggle.setAttribute('aria-checked', String(dark.on));
       document.getElementById('shieldPopDarkNote').hidden = dark.appliesNow;
@@ -2389,7 +2389,7 @@
   });
   shieldPopBack.addEventListener('click', cancelShieldChoice);
   shieldPopProvider.addEventListener('change', (event) => {
-    if (!shieldChoosing || shieldSaving || !['blanc', 'ublock-origin'].includes(event.target.value)) return;
+    if (!shieldChoosing || shieldSaving || !['gupta', 'ublock-origin'].includes(event.target.value)) return;
     shieldDraft = event.target.value;
     shieldPopChooserError.hidden = true;
     renderShieldPop();
@@ -2409,7 +2409,7 @@
       if (generation !== shieldSaveGeneration || mode !== 'shield') return;
       shieldSaving = false;
       renderShieldPop();
-      shieldPopChooserError.textContent = blancI18n.t('shield.error');
+      shieldPopChooserError.textContent = guptaI18n.t('shield.error');
       shieldPopChooserError.hidden = false;
     }
   });
@@ -2791,8 +2791,8 @@
   // slash commands or Quick-Switcher results. Platform-correct shortcut hints.
   document.getElementById('footerNewTabKbd').textContent = `${modKey}T`;
   document.getElementById('footerNewPrivateKbd').textContent = `${modShiftKey}N`;
-  footerNewTab.title = blancI18n.t('pill.newTab.title', { shortcut: `${modKey}T` });
-  footerNewPrivate.title = blancI18n.t('footer.newPrivate.title', { shortcut: `${modShiftKey}N` });
+  footerNewTab.title = guptaI18n.t('pill.newTab.title', { shortcut: `${modKey}T` });
+  footerNewPrivate.title = guptaI18n.t('footer.newPrivate.title', { shortcut: `${modShiftKey}N` });
 
   // focusAddress:false keeps the panel closed and lands the user on the fresh
   // tab, rather than main re-summoning the launchpad (its default for ⌘T).
@@ -2986,7 +2986,7 @@
   window.browserAPI.onTabsUpdated((payload) => {
     const activeTabChanged = payload.activeTabId !== state.activeTabId;
     state = payload;
-    window.blancChromeAppearance?.apply(payload);
+    window.guptaChromeAppearance?.apply(payload);
     islandDrag.notePayload(payload);
     if (mode === 'panel' || mode === 'palette') {
       if (!inputTouched) addressInput.value = addressDisplayValue(activeTab());
@@ -3048,8 +3048,8 @@
     // of the two ids is ever set per right-click, since a row is either a
     // tab row or a workspace row, never both.
     const workspaceRowEl = tabRowEl ? null : e.target.closest('.workspace-row[data-workspace-id]');
-    window.__blancCtxRowTabId = tabRowEl?.dataset.tabId ?? null;
-    window.__blancCtxWorkspaceId = workspaceRowEl?.dataset.workspaceId ?? null;
+    window.__guptaCtxRowTabId = tabRowEl?.dataset.tabId ?? null;
+    window.__guptaCtxWorkspaceId = workspaceRowEl?.dataset.workspaceId ?? null;
     // A context-menu press never completes as a click, and a native menu
     // swallows its pointerup — macOS menus even keep key-window status, so
     // the blur fallback never fires either. Without this release, the
@@ -3059,8 +3059,8 @@
     releasePointerHold();
     if (
       !e.target.closest('#addressInput')
-      && window.__blancCtxRowTabId == null
-      && window.__blancCtxWorkspaceId == null
+      && window.__guptaCtxRowTabId == null
+      && window.__guptaCtxWorkspaceId == null
     ) {
       e.preventDefault();
     }

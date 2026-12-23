@@ -4,9 +4,9 @@ import os from 'node:os';
 import path from 'node:path';
 import sharp from 'sharp';
 import { launchPackagedOverCdp } from '../test/desktop/support/packaged-cdp.mjs';
-import { captureOutputDirectory, installedBlanc, poll, run, settle, sha256, writeProfileJson } from '../test/desktop/support/installed-capture.mjs';
+import { captureOutputDirectory, installedGupta, poll, run, settle, sha256, writeProfileJson } from '../test/desktop/support/installed-capture.mjs';
 
-// Captures the Media page's two island images from the installed public Blanc,
+// Captures the Media page's two island images from the installed public Gupta,
 // in a disposable profile: The Met's public-domain Van Gogh as the active page,
 // with six sample tabs in the named groups "inspiration" and "reading".
 //   island-resting   the resting island over the page
@@ -16,7 +16,7 @@ import { captureOutputDirectory, installedBlanc, poll, run, settle, sha256, writ
 // 1280 × 800 window at 2x), with 2560px and 1280px WebP display copies
 // (quality 90). CDP only calls shipped preload actions; nothing is patched.
 //
-// Output goes to a temporary directory unless BLANC_CAPTURE_OUTPUT_DIR is set
+// Output goes to a temporary directory unless GUPTA_CAPTURE_OUTPUT_DIR is set
 // (captures carry live page content, so a rerun never matches a ledger's hashes).
 
 const tabs = [
@@ -28,11 +28,11 @@ const tabs = [
   ['reading', 'https://archive.org/'],
 ];
 
-const expectedVersion = process.env.BLANC_CAPTURE_VERSION || '1.31.0';
-const { executablePath, version, build } = await installedBlanc(expectedVersion);
+const expectedVersion = process.env.GUPTA_CAPTURE_VERSION || '1.31.0';
+const { executablePath, version, build } = await installedGupta(expectedVersion);
 const outputDirectory = captureOutputDirectory('media');
-const profile = fs.mkdtempSync(path.join(os.tmpdir(), 'blanc-installed-media-'));
-const scratch = fs.mkdtempSync(path.join(os.tmpdir(), 'blanc-installed-media-raw-'));
+const profile = fs.mkdtempSync(path.join(os.tmpdir(), 'gupta-installed-media-'));
+const scratch = fs.mkdtempSync(path.join(os.tmpdir(), 'gupta-installed-media-raw-'));
 const writeJson = (name, value) => writeProfileJson(profile, name, value);
 
 writeJson('settings', {
@@ -65,14 +65,14 @@ async function captureWindow(name, page) {
   await settle(500);
   const { stdout } = await run('/bin/ps', ['-axo', 'pid=,command=']);
   const line = stdout.split('\n').find((item) => item.includes(`--user-data-dir=${profile}`) && !item.includes('--type='));
-  assert.ok(line, 'isolated Blanc main process not found');
+  assert.ok(line, 'isolated Gupta main process not found');
   const windowId = (await run('/usr/bin/swift', [windowIdScript, line.trim().split(/\s+/, 1)[0]])).stdout.trim();
-  assert.match(windowId, /^\d+$/, 'Blanc window id not found');
+  assert.match(windowId, /^\d+$/, 'Gupta window id not found');
   const raw = path.join(scratch, `${name}-raw.png`);
   await run('/usr/sbin/screencapture', ['-o', '-x', `-l${windowId}`, raw]);
   const { width, height } = await sharp(raw).metadata();
   assert.deepEqual([width, height], [2560, 1600], `expected a 1280 × 800 window at 2x, got ${width}×${height}`);
-  const png = path.join(outputDirectory, `blanc-${name}-v${expectedVersion}.png`);
+  const png = path.join(outputDirectory, `gupta-${name}-v${expectedVersion}.png`);
   fs.copyFileSync(raw, png);
   await sharp(png).webp({ quality: 90 }).toFile(png.replace(/\.png$/, '.webp'));
   await sharp(png).resize(1280).webp({ quality: 90 }).toFile(png.replace(/\.png$/, '-1280.webp'));
@@ -84,7 +84,7 @@ try {
   app = await launchPackagedOverCdp({
     executablePath,
     args: [`--user-data-dir=${profile}`],
-    env: { ...process.env, BLANC_TEST: '0' },
+    env: { ...process.env, GUPTA_TEST: '0' },
     launchViaOpen: true,
   });
   await settle(2_000);
@@ -93,7 +93,7 @@ try {
     return null;
   }, Boolean, label, timeoutMs);
   const chrome = await findPage(async (page) => page.url().startsWith('gupta-chrome://')
-    && await page.evaluate(() => typeof window.browserAPI?.openIsland === 'function'), 'Blanc chrome document did not appear');
+    && await page.evaluate(() => typeof window.browserAPI?.openIsland === 'function'), 'Gupta chrome document did not appear');
 
   // Tab ids come from the shipped tabs:updated broadcast.
   await chrome.evaluate(() => { window.browserAPI.onTabsUpdated((payload) => { window.__captureTabs = payload; }); });
@@ -126,7 +126,7 @@ try {
   assert.ok(overlay, 'Island panel did not open');
   await settle(600);
   await captureWindow('island-expanded', overlay);
-  process.stdout.write(`Captured installed Blanc ${version} (${build}) media set to ${outputDirectory}.\n`);
+  process.stdout.write(`Captured installed Gupta ${version} (${build}) media set to ${outputDirectory}.\n`);
 } finally {
   await app?.close().catch(() => {});
   fs.rmSync(profile, { recursive: true, force: true });

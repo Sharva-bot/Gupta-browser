@@ -1,4 +1,4 @@
-# Contributing to Blanc
+# Contributing to Gupta
 
 Public contributions are welcome: bug reports, documentation corrections,
 tests, and focused code changes. Start a [GitHub issue](https://github.com/bnfy/blanc/issues)
@@ -23,7 +23,7 @@ contribution.
 
 ## Reports and questions
 
-For a bug, use the bug-report template and include the Blanc version, operating
+For a bug, use the bug-report template and include the Gupta version, operating
 system, steps to reproduce, expected behavior, and actual behavior. For a
 feature request, describe the problem and the smallest useful outcome. Keep
 credentials, browsing history, and other private data out of public reports.
@@ -110,7 +110,7 @@ Submit only material you have the right to contribute. Contributions to
 Bananify Creative-owned software use the repository's [MIT License](LICENSE);
 third-party files retain their existing terms. Preserve notices and consult
 [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md) and
-[ASSET-LICENSE.md](ASSET-LICENSE.md). The Blanc name and identity artwork remain
+[ASSET-LICENSE.md](ASSET-LICENSE.md). The Gupta name and identity artwork remain
 reserved; the software license does not grant trademark rights. See
 [TRADEMARKS.md](TRADEMARKS.md).
 

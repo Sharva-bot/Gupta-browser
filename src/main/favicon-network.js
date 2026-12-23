@@ -13,7 +13,7 @@ const FAVICON_REQUEST_HEADERS = Object.freeze({
   Accept: 'image/png,image/*;q=0.8',
   'Cache-Control': 'no-store',
   // Several public CDNs reject HTTP/1.1 requests unless the identity has the
-  // ordinary browser shape. Keep it static and generic: no Blanc/Electron
+  // ordinary browser shape. Keep it static and generic: no Gupta/Electron
   // version fingerprint, cookies, referrer, or page/session state.
   'User-Agent': 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36',
 });

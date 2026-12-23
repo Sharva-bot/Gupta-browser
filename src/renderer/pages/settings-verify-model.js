@@ -10,7 +10,7 @@
 (function (root, factory) {
   const api = factory();
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
-  else root.blancVerifyModel = api;
+  else root.guptaVerifyModel = api;
 })(typeof self !== 'undefined' ? self : this, function () {
   const trimmed = (value) => String(value ?? '').trim();
 

@@ -69,7 +69,7 @@ async function measure(H, id, path) {
 app.whenReady().then(async () => {
   let error = null;
   try {
-    const H = await waitFor(() => globalThis.__blanc, 'the test hook', 30000);
+    const H = await waitFor(() => globalThis.__gupta, 'the test hook', 30000);
     await waitFor(() => H.startupReady(), 'startup', 30000);
     const loaded = (id) => waitFor(() => {
       const tab = H.state().tabs.find((candidate) => candidate.id === id);

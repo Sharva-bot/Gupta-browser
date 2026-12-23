@@ -6,7 +6,7 @@ let lib;
 test.before(async () => { lib = await import('../../copy/lib/catalog.mjs'); });
 
 const glossary = {
-  fixed: ['Blanc', '1Password'],
+  fixed: ['Gupta', '1Password'],
   fixedPatterns: ['(?<![\\w/:])/[a-z][a-z0-9-]*', '⌘'],
   terms: { 'Quiet Tabs': { de: { form: 'Ruhende Tabs', stem: 'uhend' } } },
   sameAsSource: { de: ['ok.same'] },
@@ -35,7 +35,7 @@ test('validateSource rejects bad keys, missing notes, unparseable messages and E
 });
 
 test('a correct translation has no problems', () => {
-  assert.deepEqual(problemsFor(en('Open {site} in Blanc'), '{site} in Blanc öffnen'), []);
+  assert.deepEqual(problemsFor(en('Open {site} in Gupta'), '{site} in Gupta öffnen'), []);
 });
 
 test('dropped placeholder fails', () => {
@@ -94,11 +94,11 @@ test('missing fixed term fails', () => {
 });
 
 test('a fixed term counts only as a whole word', () => {
-  // "Arch" (a Mahjong layout) is not "Arc"; "Blanc’s" still names Blanc, and
+  // "Arch" (a Mahjong layout) is not "Arc"; "Gupta’s" still names Gupta, and
   // a translation may inflect it.
   assert.deepEqual(problemsFor(en('Arch board'), 'Spielfeld Bogen'), []);
-  assert.match(problemsFor(en('Blanc’s settings'), 'Die Einstellungen').join(), /Blanc/);
-  assert.deepEqual(problemsFor(en('Blanc’s settings'), 'Blancs Einstellungen'), []);
+  assert.match(problemsFor(en('Gupta’s settings'), 'Die Einstellungen').join(), /Gupta/);
+  assert.deepEqual(problemsFor(en('Gupta’s settings'), 'Guptas Einstellungen'), []);
 });
 
 test('missing fixed pattern (slash command) fails, but a URL path does not count', () => {
@@ -119,7 +119,7 @@ test('maxLength overflow fails, placeholders count as zero', () => {
 test('identical to English fails unless exempt', () => {
   assert.match(problemsFor(en('Download'), 'Download').join(), /identical/);
   assert.deepEqual(problemsFor(en('{site} · ⌘'), '{site} · ⌘'), []);
-  assert.deepEqual(problemsFor(en('Blanc'), 'Blanc'), []);
+  assert.deepEqual(problemsFor(en('Gupta'), 'Gupta'), []);
   assert.deepEqual(problemsFor(en('System'), 'System', 'ok.same'), []);
 });
 

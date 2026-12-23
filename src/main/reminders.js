@@ -136,7 +136,7 @@ function tick() {
   reschedule();
 }
 
-/** Call once at app-ready. Fires anything that came due while Blanc was closed. */
+/** Call once at app-ready. Fires anything that came due while Gupta was closed. */
 function init(options = {}) {
   if (typeof options.i18n?.t === 'function') translate = options.i18n.t.bind(options.i18n);
   started = true;

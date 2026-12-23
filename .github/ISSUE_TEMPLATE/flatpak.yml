@@ -1,5 +1,5 @@
 name: Flatpak (FlatPark) problem
-description: Something goes wrong in the community Flatpak of Blanc from FlatPark
+description: Something goes wrong in the community Flatpak of Gupta from FlatPark
 labels: ["flatpak"]
 body:
   - type: markdown
@@ -19,7 +19,7 @@ body:
     id: what-happened
     attributes:
       label: What happened?
-      description: What you expected, and what Blanc did instead.
+      description: What you expected, and what Gupta did instead.
     validations:
       required: true
 
@@ -28,7 +28,7 @@ body:
     attributes:
       label: Steps to reproduce
       placeholder: |
-        1. flatpak run com.blancbrowser.Blanc
+        1. flatpak run com.blancbrowser.Gupta
         2. …
     validations:
       required: true
@@ -36,8 +36,8 @@ body:
   - type: input
     id: version
     attributes:
-      label: Blanc version
-      description: "Find it under **Help → About Blanc**, or run `flatpak info com.blancbrowser.Blanc`."
+      label: Gupta version
+      description: "Find it under **Help → About Gupta**, or run `flatpak info com.blancbrowser.Gupta`."
       placeholder: "1.28.0"
     validations:
       required: true
@@ -65,6 +65,6 @@ body:
     id: extra
     attributes:
       label: Anything else
-      description: Output of `flatpak run com.blancbrowser.Blanc` from a terminal, screenshots, or permission overrides you've set (Flatseal etc.).
+      description: Output of `flatpak run com.blancbrowser.Gupta` from a terminal, screenshots, or permission overrides you've set (Flatseal etc.).
     validations:
       required: false

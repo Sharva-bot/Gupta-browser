@@ -4,9 +4,9 @@ import os from 'node:os';
 import path from 'node:path';
 import sharp from 'sharp';
 import { launchPackagedOverCdp } from '../test/desktop/support/packaged-cdp.mjs';
-import { captureOutputDirectory, installedBlanc, poll, run, settle, sha256, writeProfileJson } from '../test/desktop/support/installed-capture.mjs';
+import { captureOutputDirectory, installedGupta, poll, run, settle, sha256, writeProfileJson } from '../test/desktop/support/installed-capture.mjs';
 
-// Captures the Blanc Spaces page's images from the installed public Blanc, in a
+// Captures the Gupta Spaces page's images from the installed public Gupta, in a
 // disposable profile seeded with four sample spaces, each with its colour and
 // symbol (space-identity.js presets): Work, Home, Painting class and Lisbon
 // trip. The window opens in Painting class with The Met's public-domain Van
@@ -19,14 +19,14 @@ import { captureOutputDirectory, installedBlanc, poll, run, settle, sha256, writ
 // .webp companion for inline use. CDP only clicks shipped controls and calls
 // shipped preload actions; nothing is patched or retouched.
 //
-// Output goes to a temporary directory unless BLANC_CAPTURE_OUTPUT_DIR is set
+// Output goes to a temporary directory unless GUPTA_CAPTURE_OUTPUT_DIR is set
 // (captures carry live page content, so a rerun never matches a ledger's hashes).
 
-const expectedVersion = process.env.BLANC_CAPTURE_VERSION || '1.33.0';
-const { executablePath, version, build } = await installedBlanc(expectedVersion);
+const expectedVersion = process.env.GUPTA_CAPTURE_VERSION || '1.33.0';
+const { executablePath, version, build } = await installedGupta(expectedVersion);
 const outputDirectory = captureOutputDirectory('spaces');
-const profile = fs.mkdtempSync(path.join(os.tmpdir(), 'blanc-installed-spaces-'));
-const scratch = fs.mkdtempSync(path.join(os.tmpdir(), 'blanc-installed-spaces-raw-'));
+const profile = fs.mkdtempSync(path.join(os.tmpdir(), 'gupta-installed-spaces-'));
+const scratch = fs.mkdtempSync(path.join(os.tmpdir(), 'gupta-installed-spaces-raw-'));
 const writeJson = (name, value) => writeProfileJson(profile, name, value);
 const now = Date.now();
 
@@ -90,9 +90,9 @@ async function captureWindow(name, page) {
   await settle(400);
   const { stdout } = await run('/bin/ps', ['-axo', 'pid=,command=']);
   const line = stdout.split('\n').find((item) => item.includes(`--user-data-dir=${profile}`) && !item.includes('--type='));
-  assert.ok(line, 'isolated Blanc main process not found');
+  assert.ok(line, 'isolated Gupta main process not found');
   const windowId = (await run('/usr/bin/swift', [windowIdScript, line.trim().split(/\s+/, 1)[0]])).stdout.trim();
-  assert.match(windowId, /^\d+$/, 'Blanc window id not found');
+  assert.match(windowId, /^\d+$/, 'Gupta window id not found');
   const raw = path.join(scratch, `${name}-raw.png`);
   await run('/usr/sbin/screencapture', ['-o', '-x', `-l${windowId}`, raw]);
   const { width, height } = await sharp(raw).metadata();
@@ -111,7 +111,7 @@ try {
   app = await launchPackagedOverCdp({
     executablePath,
     args: [`--user-data-dir=${profile}`],
-    env: { ...process.env, BLANC_TEST: '0' },
+    env: { ...process.env, GUPTA_TEST: '0' },
     launchViaOpen: true,
   });
   await settle(2_000);
@@ -121,7 +121,7 @@ try {
   }, Boolean, label, timeoutMs);
   // The strip document is the one whose shipped preload exposes openIsland.
   const chrome = await findPage(async (page) => page.url().startsWith('gupta-chrome://')
-    && await page.evaluate(() => typeof window.browserAPI?.openIsland === 'function'), 'Blanc chrome document did not appear');
+    && await page.evaluate(() => typeof window.browserAPI?.openIsland === 'function'), 'Gupta chrome document did not appear');
 
   // The window restored into Painting class: its mark shows that space.
   await poll(() => chrome.evaluate(() => {
@@ -196,7 +196,7 @@ try {
   assert.deepEqual(editorState, { mode: 'spaces', name: 'Painting class', title: 'Edit space', focusInEditor: false }, 'the editor must be open on Painting class with no control focused');
   await settle();
   await captureWindow('workspaces-edit', overlay);
-  process.stdout.write(`Captured installed Blanc ${version} (${build}) Spaces set to ${outputDirectory}.\n`);
+  process.stdout.write(`Captured installed Gupta ${version} (${build}) Spaces set to ${outputDirectory}.\n`);
 } finally {
   await app?.close().catch(() => {});
   fs.rmSync(profile, { recursive: true, force: true });

@@ -34,7 +34,7 @@ test.after(() => {
 });
 
 test('checklist state defaults false, validates, persists, and never syncs', (t) => {
-  const userData = fs.mkdtempSync(path.join(os.tmpdir(), 'blanc-migration-checklist-'));
+  const userData = fs.mkdtempSync(path.join(os.tmpdir(), 'gupta-migration-checklist-'));
   t.after(() => fs.rmSync(userData, { recursive: true, force: true }));
 
   let settings = loadSettings(userData);

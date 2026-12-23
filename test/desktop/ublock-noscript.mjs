@@ -10,7 +10,7 @@ import { _electron } from 'playwright';
 import poll from './support/poll.js';
 import hooks from './support/test-hook-call.js';
 const { waitForValue } = poll;
-const temp = fs.mkdtempSync(path.join(os.tmpdir(), 'blanc-ubo-noscript-'));
+const temp = fs.mkdtempSync(path.join(os.tmpdir(), 'gupta-ubo-noscript-'));
 const profile = path.join(temp, 'profile');
 fs.mkdirSync(profile); fs.mkdirSync(profile + '-Dev');
 fs.writeFileSync(path.join(profile + '-Dev', 'settings.json'), JSON.stringify({
@@ -47,7 +47,7 @@ const watchdog = setTimeout(() => electronProcess?.kill('SIGKILL'), 90000);
 try {
   electron = await _electron.launch({
     args: [path.resolve('.'), `--user-data-dir=${profile}`, '--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1, EXCLUDE localhost'],
-    chromiumSandbox: true, env: { ...env, BLANC_TEST: '1', BLANC_UBLOCK_TEST: '1' }, timeout: 30000,
+    chromiumSandbox: true, env: { ...env, GUPTA_TEST: '1', GUPTA_UBLOCK_TEST: '1' }, timeout: 30000,
   });
   electronProcess = electron.process();
   electron.context().setDefaultTimeout(10000);

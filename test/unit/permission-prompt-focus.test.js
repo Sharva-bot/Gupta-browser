@@ -60,7 +60,7 @@ function loadPromptDocument() {
   const { createTranslator } = require('../../src/renderer/pages/i18n.js');
   const strings = require('../../src/renderer/pages/strings.en.js');
   const t = createTranslator({ locale: 'en', messages: strings.messages });
-  vm.runInNewContext(promptSource, { document, window, URL, blancI18n: { t, parts: t.parts } });
+  vm.runInNewContext(promptSource, { document, window, URL, guptaI18n: { t, parts: t.parts } });
   assert.ok(deliver, 'permission.js did not subscribe to prompts');
   return { elements, document, answers, deliver };
 }
@@ -133,7 +133,7 @@ function createPromptView(focused) {
   const sandbox = {
     rt: () => runtime,
     WebContentsView: class { constructor() { this.webContents = fakeWebContents(99); } setBackgroundColor() {} },
-    CHROME_PARTITION: 'blanc-chrome',
+    CHROME_PARTITION: 'gupta-chrome',
     CHROME_PERMISSION_URL: 'gupta-chrome://permission/',
     path,
     __dirname: path.join(ROOT, 'src/main'),

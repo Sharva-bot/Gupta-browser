@@ -1,5 +1,5 @@
 'use strict';
-// Pseudo-locale (en-XA) sweep: in en-XA every Blanc-authored string carries
+// Pseudo-locale (en-XA) sweep: in en-XA every Gupta-authored string carries
 // ⟦ or ⟧, so any visible letter-bearing text without them is unextracted.
 
 const LETTER = /\p{L}/u;

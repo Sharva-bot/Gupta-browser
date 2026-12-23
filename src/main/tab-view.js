@@ -453,7 +453,7 @@ function wireTabView(tab, view, { owner, adopted }) {
       event.preventDefault();
       return;
     }
-    if (/^blanc:/i.test(targetUrl) && !wc.getURL().startsWith('gupta://')) event.preventDefault();
+    if (/^gupta:/i.test(targetUrl) && !wc.getURL().startsWith('gupta://')) event.preventDefault();
   }));
   wc.on('will-redirect', boundToTab((event, targetUrl, _isInPlace, isMainFrame) => {
     if (tab.sleeping || tab.view?.webContents !== wc) return;
@@ -570,7 +570,7 @@ function wireTabView(tab, view, { owner, adopted }) {
         if (targetWc.getURL().startsWith('gupta://')) openInternalPage(targetUrl);
         return { action: 'deny' };
       }
-      if (/^blanc:/i.test(targetUrl) && !targetWc.getURL().startsWith('gupta://')) return { action: 'deny' };
+      if (/^gupta:/i.test(targetUrl) && !targetWc.getURL().startsWith('gupta://')) return { action: 'deny' };
       const source = targetWc.getURL();
       const managedExtension = /^chrome-extension:/i.test(targetUrl) && deps.allowManagedExtensionNavigation?.(tab, targetWc, targetUrl, source, { isMainFrame: true }) === true;
       if (!managedExtension && handOffToOs(targetUrl, { source })) return { action: 'deny' };

@@ -8,7 +8,7 @@ const NATIVE_MEDIA_TYPES = {
 const terminalDenials = new Set(['denied', 'restricted']);
 
 /**
- * Bridge Blanc's per-site media decision to the separate macOS TCC decision.
+ * Bridge Gupta's per-site media decision to the separate macOS TCC decision.
  * The returned surface is deliberately tiny so permission policy tests can
  * inject it without loading Electron under plain `node --test`.
  */

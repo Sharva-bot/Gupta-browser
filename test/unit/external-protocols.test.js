@@ -66,7 +66,7 @@ test('installed-app candidates need confirmation without a service whitelist', (
 
 test('dangerous OS schemes and privileged internals are consumed without launch', () => {
   for (const url of ['shell:AppsFolder', 'ms-msdt:/x', 'ms-appinstaller:?source=x',
-    'search-ms:query=x', 'powershell:run', 'blanc-import://x',
+    'search-ms:query=x', 'powershell:run', 'gupta-import://x',
     'chrome://settings', 'view-source:https://example.com', 'file:///etc/passwd',
     'ssh://host', 'smb://host', 'x-apple.systempreferences://settings']) {
     assert.equal(classifyExternalNavigation(url, { trusted: false }).action, 'deny', url);
@@ -103,7 +103,7 @@ function harness(options = {}) {
 test('web-initiated OS-control links are consumed without prompting or launching', async () => {
   const h = harness();
   assert.equal(h.handOff('shell:AppsFolder', { source: 'https://example.com' }), true);
-  assert.equal(h.handOff('blanc-import://payload', { source: 'https://example.com' }), true);
+  assert.equal(h.handOff('gupta-import://payload', { source: 'https://example.com' }), true);
   assert.equal(h.handOff('shell:AppsFolder', { trusted: true }), false);
   await settle();
   assert.deepEqual(h.lookups, []);

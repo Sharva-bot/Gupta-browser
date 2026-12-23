@@ -41,7 +41,7 @@ Given('a detected browser profile is offered on the Favorites page', async funct
   const source = dom.options.find((option) => option.label === 'Google Chrome — Acceptance profile');
   assert.ok(source, 'the existing F30 acceptance profile should remain discoverable');
   assert.match(source.value, /^[A-Za-z0-9_-]{24}$/);
-  assert.equal(JSON.stringify(dom).includes('blanc-browser-home-'), false);
+  assert.equal(JSON.stringify(dom).includes('gupta-browser-home-'), false);
 });
 
 When(/^I import Favorites from that browser profile(?: again)?$/, async function () {
@@ -53,7 +53,7 @@ When(/^I import Favorites from that browser profile(?: again)?$/, async function
   );
 });
 
-Then('its supported web Favorites are copied into Blanc', async function () {
+Then('its supported web Favorites are copied into Gupta', async function () {
   const records = await this.call('bookmarkRecords');
   assert.deepEqual(records.map((record) => record.url).sort(), [
     'https://migration-one.example/',

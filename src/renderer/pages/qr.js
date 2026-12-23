@@ -1,6 +1,6 @@
 (async () => {
-  const { t } = blancI18n;
-  const qrApi = window.bowserPages.qr;
+  const { t } = guptaI18n;
+  const qrApi = window.guptaPages.qr;
   const canvas = document.getElementById('qrCanvas');
   const layout = document.getElementById('qrLayout');
   const empty = document.getElementById('qrEmpty');

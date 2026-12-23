@@ -21,7 +21,7 @@ test('pseudo-marked, symbol-only, ignored and allowlisted text passes; plain Eng
     { text: '✕', ignored: false },
     { text: '12', ignored: false },
     { text: 'example.com', ignored: true },
-    { text: 'Blanc', ignored: false },
+    { text: 'Gupta', ignored: false },
     { text: 'Close tab', ignored: false },
-  ], { allow: ['Blanc'] }), ['Close tab']);
+  ], { allow: ['Gupta'] }), ['Close tab']);
 });

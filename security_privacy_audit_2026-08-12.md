@@ -1,4 +1,4 @@
-# Blanc Security & Privacy Audit — Remediation Record
+# Gupta Security & Privacy Audit — Remediation Record
 
 **Original audit date:** August 12, 2026  
 **Remediation date:** August 12, 2026  
@@ -70,7 +70,7 @@ Current verification during remediation:
 - bundled blocker hash check: passing;
 - shell/Node syntax checks for release tooling: passing.
 - a fresh untouched Developer-ID-signed directory package: Island chrome
-  loaded from `blanc-chrome://`, with no missing-renderer or V8-snapshot
+  loaded from `gupta-chrome://`, with no missing-renderer or V8-snapshot
   failure;
 - actual packaged executable fuse verification: all eight expected states;
 - strict deep signature verification: valid on the finished package;
@@ -94,7 +94,7 @@ remediation pass. Both were reproduced before correction:
 The V8 fuse is now off and the actual packaged executable passes the eight-state
 fuse verifier. Disabling extra `file://` privileges also exposed that the strip
 and overlay still loaded through `file://`; they now load from a separate
-`blanc-chrome://` handler that serves an exact per-host resource allowlist. Sync
+`gupta-chrome://` handler that serves an exact per-host resource allowlist. Sync
 now releases its guard in the whole-pass `finally`, including early
 credential-store errors, and defers a coalesced rerun until after that release.
 Regression tests cover credential retry and the queued follow-up pass. The
@@ -120,7 +120,7 @@ scan because that result is time-sensitive.
 - Disabled Electron's `GrantFileProtocolExtraPrivileges` fuse.
 - Added startup and top-level policy regression suites.
 
-Blanc does not currently offer arbitrary local HTML viewing. Reintroducing it
+Gupta does not currently offer arbitrary local HTML viewing. Reintroducing it
 requires a capability-scoped custom protocol and a new threat model.
 
 ### 2. High — Desktop blocker formed an unpinned page-script supply chain
@@ -238,8 +238,8 @@ The build now sets and verifies this exact fuse policy:
 - extra `file://` privileges: off.
 
 `scripts/verify-electron-fuses.mjs` inspects packaged macOS, Windows, and Linux
-executables; configuration alone is not accepted as evidence. Blanc's strip
-and overlay use the tightly allowlisted `blanc-chrome://` scheme, so this fuse
+executables; configuration alone is not accepted as evidence. Gupta's strip
+and overlay use the tightly allowlisted `gupta-chrome://` scheme, so this fuse
 policy does not depend on privileged `file://` documents.
 
 The macOS `afterSign` hook now also runs strict deep `codesign` verification on
@@ -324,7 +324,7 @@ require a production test before publishing the new newsletter claim.
 Jurisdiction-specific legal review remains advisable; this engineering audit
 is not legal advice.
 
-### 12. Medium — Private downloads left a persistent Blanc activity ledger
+### 12. Medium — Private downloads left a persistent Gupta activity ledger
 
 **Status: remediated.**
 
@@ -350,7 +350,7 @@ is not legal advice.
   independent authentication.
 
 The expected Sigstore identity and issuer must be fixed and published through
-an independently served Blanc security page/release policy. Until then, the
+an independently served Gupta security page/release policy. Until then, the
 bundle is evidence but not a publicly pinned trust anchor.
 
 ### 14. Low — The public site lacked defense-in-depth headers
@@ -371,7 +371,7 @@ not a reason to omit the rest of the policy.
 **Status: remediated.**
 
 `normalizeHomepage` accepts only the empty start page, HTTP(S), or the exact
-supported `blanc://newtab/` surface and is applied on read, write, and
+supported `gupta://newtab/` surface and is applied on read, write, and
 navigation. Active/local/unknown schemes fail closed. Unit tests cover scheme
 and migration cases.
 
@@ -453,7 +453,7 @@ The quiet-tab glyph was **not** an approved policy change. Round one had deleted
 `quiet-glyph.js`, removed the panel/rail glyphs, and rewritten the acceptance
 contract instead of adding the asset to the new protocol allowlist. Round two
 restores the shared Zzz glyph, adds `/quiet-glyph.js` to the exact
-`blanc-chrome:` allowlist, restores the panel/rail rendering and original
+`gupta-chrome:` allowlist, restores the panel/rail rendering and original
 perceivability checks, and aligns the feature contract with the existing design
 specification.
 
@@ -500,13 +500,13 @@ all applicable items have evidence:
 
 ## Residual risks and honest positioning
 
-- Blanc inherits Chromium/Electron parser and renderer risk; rapid patching is
+- Gupta inherits Chromium/Electron parser and renderer risk; rapid patching is
   essential.
 - A same-user administrator or malware process can still read displayed data
   and exercise the user's authority; platform key wrapping is not a malware
   sandbox.
 - No blocker catches every tracker or fingerprinting technique.
-- Private browsing prevents Blanc persistence but cannot hide activity from
+- Private browsing prevents Gupta persistence but cannot hide activity from
   sites, downloads left on disk, the network, employer, or ISP.
 - The site CSP's inline allowances and Cloudflare KV's best-effort counters are
   accepted residuals with compensating controls.
@@ -518,7 +518,7 @@ all applicable items have evidence:
 
 The defensible marketplace claim is:
 
-> Blanc is a browser with a narrow, documented trust model: sandboxed pages,
+> Gupta is a browser with a narrow, documented trust model: sandboxed pages,
 > no extension runtime, deny-by-default permissions, pinned blocker inputs,
 > documented user-controlled data features, protected encrypted sync, fail-closed signed
 > releases, and public data flows continuously checked against the product.

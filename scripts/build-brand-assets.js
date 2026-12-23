@@ -7,7 +7,7 @@ const { createIco } = require('./build-windows-icons');
 const { pngsEquivalent } = require('./png-equivalence');
 
 const ROOT = path.join(__dirname, '..');
-const SOURCE = path.join(ROOT, 'assets/blanc-mark.svg');
+const SOURCE = path.join(ROOT, 'assets/gupta-mark.svg');
 const SUNRISE_SOURCE = path.join(ROOT, 'src/renderer/pages/mahjong-wind-east.png');
 const PLATFORM_ICON_SOURCE = path.join(ROOT, 'assets/sunrise-app-icon.png');
 const PAGES_DIR = path.join(ROOT, 'src/renderer/pages');
@@ -55,20 +55,20 @@ const stale = [];
 
 function sourceArtwork(source) {
   const match = source.match(/<g id="Layer_1-2"[^>]*>([\s\S]*)<\/g>\s*<\/svg>\s*$/);
-  if (!match) throw new Error('assets/blanc-mark.svg has an unexpected structure');
+  if (!match) throw new Error('assets/gupta-mark.svg has an unexpected structure');
   return match[1].split('\n').map((line) => line.trimEnd()).join('\n').trim();
 }
 
-function maskedMarkSvg({ artwork, canvasWidth, canvasHeight, markHeight, centerX, centerY, color, maskId = 'blanc-mark' }) {
+function maskedMarkSvg({ artwork, canvasWidth, canvasHeight, markHeight, centerX, centerY, color, maskId = 'gupta-mark' }) {
   const scale = markHeight / SOURCE_HEIGHT;
   const markWidth = SOURCE_WIDTH * scale;
   const translateX = centerX - (markWidth / 2);
   const translateY = centerY - (markHeight / 2);
-  const cutoutArtwork = artwork.replaceAll('class="cls-1"', 'class="blanc-cutout"');
+  const cutoutArtwork = artwork.replaceAll('class="cls-1"', 'class="gupta-cutout"');
   return `<?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${canvasWidth} ${canvasHeight}">
   <defs>
-    <style>.blanc-cutout { fill: #000 !important; }</style>
+    <style>.gupta-cutout { fill: #000 !important; }</style>
     <mask id="${maskId}" x="0" y="0" width="${canvasWidth}" height="${canvasHeight}" maskUnits="userSpaceOnUse" style="mask-type:luminance">
       <g fill="#fff" transform="translate(${translateX.toFixed(5)} ${translateY.toFixed(5)}) scale(${scale.toFixed(8)})">
         ${cutoutArtwork}
@@ -81,19 +81,19 @@ function maskedMarkSvg({ artwork, canvasWidth, canvasHeight, markHeight, centerX
 }
 
 function standaloneMarkSvg(artwork) {
-  const cutoutArtwork = artwork.replaceAll('class="cls-1"', 'class="blanc-cutout"');
+  const cutoutArtwork = artwork.replaceAll('class="cls-1"', 'class="gupta-cutout"');
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${SOURCE_WIDTH} ${SOURCE_HEIGHT}">
   <style>
-    .blanc-mark { fill: #0e0e0e; }
-    .blanc-cutout { fill: #000 !important; }
-    @media (prefers-color-scheme: dark) { .blanc-mark { fill: #f5f5f5; } }
+    .gupta-mark { fill: #0e0e0e; }
+    .gupta-cutout { fill: #000 !important; }
+    @media (prefers-color-scheme: dark) { .gupta-mark { fill: #f5f5f5; } }
   </style>
   <defs>
-    <mask id="blanc-mark" x="0" y="0" width="${SOURCE_WIDTH}" height="${SOURCE_HEIGHT}" maskUnits="userSpaceOnUse" style="mask-type:luminance">
+    <mask id="gupta-mark" x="0" y="0" width="${SOURCE_WIDTH}" height="${SOURCE_HEIGHT}" maskUnits="userSpaceOnUse" style="mask-type:luminance">
       <g fill="#fff">${cutoutArtwork}</g>
     </mask>
   </defs>
-  <rect class="blanc-mark" width="${SOURCE_WIDTH}" height="${SOURCE_HEIGHT}" mask="url(#blanc-mark)" />
+  <rect class="gupta-mark" width="${SOURCE_WIDTH}" height="${SOURCE_HEIGHT}" mask="url(#gupta-mark)" />
 </svg>
 `;
 }
@@ -107,15 +107,15 @@ function siteBrandComponent(marks) {
   return `---
 const { class: className, ariaLabel, small = false } = Astro.props;
 ---
-<span class:list={['blanc-mark', { 'blanc-mark--small': small }, className]} role={ariaLabel ? 'img' : undefined} aria-label={ariaLabel} aria-hidden={ariaLabel ? undefined : 'true'}></span>
+<span class:list={['gupta-mark', { 'gupta-mark--small': small }, className]} role={ariaLabel ? 'img' : undefined} aria-label={ariaLabel} aria-hidden={ariaLabel ? undefined : 'true'}></span>
 <style>
-  .blanc-mark {
+  .gupta-mark {
     display: block;
     background: currentColor;
     -webkit-mask: url("${marks.full}") center / contain no-repeat;
     mask: url("${marks.full}") center / contain no-repeat;
   }
-  .blanc-mark--small {
+  .gupta-mark--small {
     -webkit-mask-image: url("${marks.small}");
     mask-image: url("${marks.small}");
   }
@@ -413,14 +413,14 @@ async function buildSiteAssets(sunrise) {
     await sharp(siteLogo).resize(240, 240, { kernel: sharp.kernel.lanczos3 }).png({ compressionLevel: 9 }).toBuffer(),
   );
 
-  await patchStaticBrandMark('site/public/press/blanc-1.0-launch-card-v2.png', sunrise.motif, {
+  await patchStaticBrandMark('site/public/press/gupta-1.0-launch-card-v2.png', sunrise.motif, {
     sampleX: 120,
     sampleY: 104,
     erase: { left: 121, top: 110, width: 62, height: 72 },
     height: 62,
     color: '#0e0e0e',
   });
-  await patchStaticBrandMark('site/public/press/blanc-1.0-launch-card-v3.png', sunrise.motif, {
+  await patchStaticBrandMark('site/public/press/gupta-1.0-launch-card-v3.png', sunrise.motif, {
     sampleX: 110,
     sampleY: 92,
     erase: { left: 111, top: 93, width: 36, height: 43 },
@@ -474,7 +474,7 @@ async function main() {
 
   const nativeHeight = ICON_MARK_HEIGHT * (ICON_CANVAS / 824);
   const nativeCenterX = (ICON_CANVAS / 2) + (((ICON_MARK_CENTER.x - 511.5) / 824) * ICON_CANVAS);
-  await emit('build/app-icons/Icon.icon/Assets/blanc-mark.svg', maskedMarkSvg({
+  await emit('build/app-icons/Icon.icon/Assets/gupta-mark.svg', maskedMarkSvg({
     artwork,
     canvasWidth: ICON_CANVAS,
     canvasHeight: ICON_CANVAS,

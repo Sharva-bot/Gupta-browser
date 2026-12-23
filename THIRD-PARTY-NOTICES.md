@@ -1,10 +1,10 @@
 # Third-party notices
 
-Blanc's software and its associated documentation are released under the MIT
+Gupta's software and its associated documentation are released under the MIT
 License (see [LICENSE](LICENSE)). The components below are redistributed with
-Blanc under their own terms, which the MIT grant does not supersede.
+Gupta under their own terms, which the MIT grant does not supersede.
 
-The notices that ship inside packaged Blanc builds are in
+The notices that ship inside packaged Gupta builds are in
 [compliance/THIRD_PARTY_NOTICES.txt](compliance/THIRD_PARTY_NOTICES.txt); this file is the
 repository-level version of the same record.
 
@@ -18,7 +18,7 @@ version) **and** the Creative Commons Attribution-ShareAlike 3.0 Unported
 licence (or, at your option, any later version). The upstream statement is at
 <https://easylist.to/pages/licence.html>.
 
-**Blanc exercises the Creative Commons option** and redistributes these lists,
+**Gupta exercises the Creative Commons option** and redistributes these lists,
 the checked-in data under `adblock/generated/`, and the compiled blocking-engine
 data derived from them under
 [CC BY-SA 3.0 or later](https://creativecommons.org/licenses/by-sa/3.0/legalcode.en).
@@ -31,7 +31,7 @@ Pinned sources, redistributed verbatim:
 | EasyPrivacy | <https://easylist.to/easylist/easyprivacy.txt> | 2026-07-09 | `5b69cbb6958485b5688e76bf2a43a548acaa5cc57380aed7d3dc800da7e0bf6b` | `adblock/sources/easyprivacy.txt` |
 
 **Transformed versions.** The files under `adblock/generated/` and the blocking
-engine Blanc compiles at runtime are adaptations of the pinned sources above,
+engine Gupta compiles at runtime are adaptations of the pinned sources above,
 mechanically transformed by `npm run adblock:build` into other rule formats.
 They are derivative works of EasyList and EasyPrivacy, carry the same
 CC BY-SA 3.0-or-later terms, and require the same attribution to The EasyList
@@ -67,7 +67,7 @@ Copyright (c) Mozilla and pdf.js contributors. The bundled rendering engine
   Condensed", described below. Full licence text:
   [src/renderer/pages/newsreader-OFL.txt](src/renderer/pages/newsreader-OFL.txt).
 
-All four font files remain under the SIL Open Font License, Version 1.1; Blanc's
+All four font files remain under the SIL Open Font License, Version 1.1; Gupta's
 MIT grant does not supersede those terms. The font files and their full licence texts
 ship together inside packaged builds.
 
@@ -82,7 +82,7 @@ scaling every horizontal measurement to 92% and adding 0.02em of tracking; Newsr
 Font Name, and the Modified Version remains under the same licence. The desktop
 application bundles the same Newsreader Condensed Latin upright file for its
 narrowly scoped invitation headings, as listed above. The font remains under the SIL Open Font License,
-Version 1.1; Blanc's MIT grant does not supersede it. The full website copyright
+Version 1.1; Gupta's MIT grant does not supersede it. The full website copyright
 notice and licence ship at
 [site/public/fonts/newsreader-OFL.txt](site/public/fonts/newsreader-OFL.txt).
 Upstream: <https://github.com/productiontype/Newsreader>.
@@ -113,7 +113,7 @@ not the Dark Reader name or logo. Upstream:
 
 ## Runtime dependencies
 
-Blanc is built on Electron (MIT) and bundles the Chromium engine, which carries
+Gupta is built on Electron (MIT) and bundles the Chromium engine, which carries
 its own BSD-style licence and third-party notices. Blocking uses
 `@ghostery/adblocker-electron`. Dependency licences resolve through
 `package-lock.json` and are not vendored into this repository.
@@ -121,9 +121,9 @@ its own BSD-style licence and third-party notices. Blocking uses
 ## Names, logos, and trademarks
 
 The MIT License grants copyright permissions only. It conveys no rights in the
-**Blanc** or **Bananify Creative** names, logos, or other trademarks, whether
+**Gupta** or **Bananify Creative** names, logos, or other trademarks, whether
 registered or unregistered. You may build, modify, and redistribute the
-software; you may not present a modified build as Blanc, or use the Blanc or
+software; you may not present a modified build as Gupta, or use the Gupta or
 Bananify Creative names or logos to endorse or identify your build without
 permission. [TRADEMARKS.md](TRADEMARKS.md) sets out which uses need no
 permission, how to rename a fork, and the conditions for community packages.
@@ -136,7 +136,7 @@ Specific artwork that is not covered by the MIT grant is enumerated in
 Raymond Hill and contributors' full uBlock Origin 1.75.0 Chromium package is
 preserved under `ublock/upstream/`, with per-file hashes, upstream license and
 the matching source-tag archive. The host-adapted extension remains GPL-covered;
-Blanc's separately authored host sources retain MIT. Upstream libraries, fonts,
+Gupta's separately authored host sources retain MIT. Upstream libraries, fonts,
 and filter data retain the notices inside that package. The adapted Swatinem
 `diff` implementation by Arpad Borsos declares LGPLv3; uBO's modification notice
 remains in `lib/diff/swatinem_diff.js`. Its cited original source revision
@@ -158,7 +158,7 @@ geometry; only its decorative title is changed. Names and marks retain their
 upstream trademark rights. Full notices are preserved in
 `site/public/licenses/summary-icons.txt`; pinned sources and file hashes are
 recorded in `docs/website-summary-icons.json`. The four-pane platform glyph
-is original geometry, and the Patron mark uses Blanc’s reserved Sunrise
+is original geometry, and the Patron mark uses Gupta’s reserved Sunrise
 identity through a black presentation filter. These are website assets and
 are not bundled in the desktop app.
 
@@ -178,11 +178,11 @@ The website's `site/public/revamp/{rest,tabs,command-filtered}.png` files contai
 Wikipedia article content and photographs with separate reuse terms. Their
 attribution, source links, display treatment and licenses are recorded in
 `site/public/revamp/credits.txt`, linked beside the Island demo. The Wikipedia
-article text remains CC BY-SA 4.0; it is not included in Blanc's MIT grant.
+article text remains CC BY-SA 4.0; it is not included in Gupta's MIT grant.
 
 ## Website 3D rendering — Three.js 0.186.1
 
 The homepage's Horizon Shield uses Three.js and its RoomEnvironment helper.
 Copyright © 2010–2026 three.js authors; MIT licensed. The complete notice ships
 at `site/public/licenses/three-MIT.txt`. The shield artwork remains a reserved
-Blanc product mark; the rendering library does not confer rights to that mark.
+Gupta product mark; the rendering library does not confer rights to that mark.

@@ -5,7 +5,7 @@ const { validBridgeSender, contextMenuMatches } = require('../../src/main/ublock
 test('bridge rejects forged senders, child/stale frames, foreign profiles and changed documents', () => {
   const session = {};
   const frame = {};
-  const url = 'chrome-extension://owned/blanc-bridge.html';
+  const url = 'chrome-extension://owned/gupta-bridge.html';
   const wc = { session, mainFrame: frame, isDestroyed: () => false, getURL: () => url };
   const event = { sender: wc, senderFrame: frame };
   assert(validBridgeSender(event, wc, session, url));

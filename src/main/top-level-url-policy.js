@@ -22,7 +22,7 @@ function isForbiddenTopLevelUrl(value) {
   return !!parsed && FORBIDDEN_TOP_LEVEL_PROTOCOLS.has(parsed.protocol.toLowerCase());
 }
 
-/** Settings and synced state may select only a web homepage or Blanc's start page. */
+/** Settings and synced state may select only a web homepage or Gupta's start page. */
 function normalizeHomepage(value, fallback = 'gupta://newtab/') {
   if (value === '' || value == null) return '';
   const parsed = parsedUrl(value);

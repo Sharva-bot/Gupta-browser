@@ -37,17 +37,17 @@
     actions.hidden = true;
     breathEl.hidden = false;
     hostEl.replaceChildren(
-      document.createTextNode(blancI18n.t('mindful.pausePrompt', { host: payload.host })),
+      document.createTextNode(guptaI18n.t('mindful.pausePrompt', { host: payload.host })),
     );
     continueBtn.replaceChildren(
-      document.createTextNode(blancI18n.t('mindful.continue', { host: payload.host })),
+      document.createTextNode(guptaI18n.t('mindful.continue', { host: payload.host })),
     );
     redirectBtn.hidden = !payload.hasRedirect;
     // One full breath cycle per half: in … out …, then the decision.
-    breathEl.textContent = blancI18n.t('mindful.breatheIn');
+    breathEl.textContent = guptaI18n.t('mindful.breatheIn');
     fadeOrbIn();
     timers.push(setTimeout(() => {
-      breathEl.textContent = blancI18n.t('mindful.breatheOut');
+      breathEl.textContent = guptaI18n.t('mindful.breatheOut');
       orb.classList.remove('breathing');
     }, BREATH_HALF_MS));
     timers.push(setTimeout(() => {

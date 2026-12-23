@@ -1,6 +1,6 @@
 # uBlock Origin support matrix — public v1.27.0
 
-**Published October 3, 2026.** [Blanc v1.27.0](https://github.com/bnfy/blanc/releases/tag/v1.27.0)
+**Published October 3, 2026.** [Gupta v1.27.0](https://github.com/bnfy/blanc/releases/tag/v1.27.0)
 enables full uBlock Origin
 1.75.0 on official Electron 44.5.1 / Chromium 152.0.7977.130 for the verified
 combinations below. No Lite substitution or general extension installation is
@@ -10,7 +10,7 @@ provided.
 | --- | --- | --- |
 | macOS Apple Silicon (`darwin-arm64`) | Enabled | Signed/notarized DMG-installed build 1272: blocking, tools, persistence, three provider restarts, native close/reopen/Quit, no-scripting; authenticated v1.26.0 → candidate through the actual Restart Now prompt. |
 | Windows x64 (`win32-x64`) | Enabled | Timestamp-signed NSIS installed on native hosted Windows x64: blocking, tools, persistence, provider restarts, last-window exit, no-scripting. Existing Windows 11 ARM64 VM complements this with x64 emulation and actual v1.26.0 → candidate Restart Now. The owner confirmed post-update close, Start-menu relaunch at v1.27.0, and second close; no process remained. |
-| macOS Intel (`darwin-x64`, native) | Enabled | Exact signed/notarized DMG-installed build 1273 on native hosted Intel: publisher/ticket/hashes/fuses, controls, persistence, three provider restarts, close/reopen/Quit and no-scripting all pass. Rosetta is unavailable and uses Blanc Blocker; both translated startup failures are retained. |
+| macOS Intel (`darwin-x64`, native) | Enabled | Exact signed/notarized DMG-installed build 1273 on native hosted Intel: publisher/ticket/hashes/fuses, controls, persistence, three provider restarts, close/reopen/Quit and no-scripting all pass. Rosetta is unavailable and uses Gupta Blocker; both translated startup failures are retained. |
 | Linux x64 (`linux-x64`) | Enabled | Native outer AppImage: blocking/tools, three provider restarts, post-restart renderer sandbox, saved filters, normal last-window exit/relaunch and no-scripting pass. Ubuntu 22.04/24.04 uBO-selected direct/menu/nested/extracted sandbox and refusal suites pass. |
 
 Sanitized observations and exact source/artifact bindings are in the
@@ -39,26 +39,26 @@ remain recorded.
 
 ## User behavior and integration limits
 
-- Blanc Blocker is the default. Click the Island shield, choose a blocker, then
-  use **Restart Blanc** when required. Selecting uBO changes regular tabs on
-  this device; private tabs continue to use Blanc Blocker and never enter uBO's
+- Gupta Blocker is the default. Click the Island shield, choose a blocker, then
+  use **Restart Gupta** when required. Selecting uBO changes regular tabs on
+  this device; private tabs continue to use Gupta Blocker and never enter uBO's
   tab registry, requests, counts or logger.
 - Each regular profile keeps its own uBO configuration. Provider selection and
   uBO settings are outside Profile Sync. The providers keep separate site
   exceptions; uBO's popup and Trusted sites panel manage its own exceptions.
 - The adapted original popup, Dashboard panels, Logger, picker/zapper, custom
   filters, dynamic rules, subscriptions and backup/restore remain available.
-  Blanc supplies browser APIs and presentation; the upstream filtering engine
-  stays pinned. Executable resources ship with reviewed Blanc releases. Filter
+  Gupta supplies browser APIs and presentation; the upstream filtering engine
+  stays pinned. Executable resources ship with reviewed Gupta releases. Filter
   data may update automatically and cached filters remain available offline.
 - Remote executable resource updates and custom resource URLs are blocked,
   including imported advanced settings. Unsupported cloud/privacy controls
-  describe their availability. Blanc's DNS, WebRTC and permission policy remain
+  describe their availability. Gupta's DNS, WebRTC and permission policy remain
   authoritative.
 - The global blocking switch stops new filtering and removes provider-owned
-  cosmetic CSS. Existing scriptlet effects require a page reload. Blanc does
+  cosmetic CSS. Existing scriptlet effects require a page reload. Gupta does
   not automatically replay POST pages.
-- An unavailable provider in a later build activates Blanc Blocker with a
+- An unavailable provider in a later build activates Gupta Blocker with a
   notice and preserves uBO settings. A running available uBO that fails or
   exceeds a two-second blocking decision deadline fails closed for its profile
   and offers recovery. Queue overflow cancels excess requests individually.
@@ -67,7 +67,7 @@ remain recorded.
 - The GPL-covered extension, preferred-source inputs, adaptation patches,
   build instructions and notices are packaged and checked. The owner-directed
   distribution decision is recorded without claiming outside legal sign-off.
-  The reserved Sunrise mark is served from Blanc's first-party interface, not
+  The reserved Sunrise mark is served from Gupta's first-party interface, not
   copied into the GPL extension payload.
 - Diagnostics remain local and bounded. No new telemetry records browsing
   URLs, headers, bodies, filters or logger content.

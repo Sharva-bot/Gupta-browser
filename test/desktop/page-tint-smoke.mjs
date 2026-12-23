@@ -8,7 +8,7 @@ import testHookCall from './support/test-hook-call.js';
 import poll from './support/poll.js';
 const { callTestHook } = testHookCall;
 const { waitForValue } = poll;
-const root = fs.mkdtempSync(path.join(os.tmpdir(), 'blanc-page-tint-'));
+const root = fs.mkdtempSync(path.join(os.tmpdir(), 'gupta-page-tint-'));
 const profile = path.join(root, 'profile');
 fs.mkdirSync(`${profile}-Dev`);
 fs.writeFileSync(path.join(`${profile}-Dev`, 'settings.json'), JSON.stringify({
@@ -26,8 +26,8 @@ const { ELECTRON_RUN_AS_NODE: ignored, ...env } = process.env;
 const uncaught = path.join(root, 'uncaught.log');
 let app;
 try {
-  app = await _electron.launch({ chromiumSandbox: true, args: [path.resolve('.'), `--user-data-dir=${profile}`], env: { ...env, BLANC_TEST: '1', BLANC_TEST_UNCAUGHT_LOG: uncaught } });
-  await waitForValue(() => app.evaluate(() => globalThis.__blanc?.startupReady()), Boolean, 'startup ready', 30000);
+  app = await _electron.launch({ chromiumSandbox: true, args: [path.resolve('.'), `--user-data-dir=${profile}`], env: { ...env, GUPTA_TEST: '1', GUPTA_TEST_UNCAUGHT_LOG: uncaught } });
+  await waitForValue(() => app.evaluate(() => globalThis.__gupta?.startupReady()), Boolean, 'startup ready', 30000);
   const chrome = await waitForValue(async () => (await app.windows()).find(p => p.url() === 'gupta-chrome://index/'), Boolean, 'chrome');
   const start = await waitForValue(async () => (await app.windows()).find(p => p.url() === 'gupta://newtab/'), Boolean, 'start page');
   // Test-only: a macOS automation host can occlude the fixture window.
@@ -100,7 +100,7 @@ try {
   const webId = await callTestHook(app, 'openTab', [origin]);
   const web = await waitForValue(async () => (await app.windows()).find(p => p.url() === origin + '/'), Boolean, 'local website');
   await waitTint('#123456');
-  assert.deepEqual(await web.evaluate(() => [typeof window.browserAPI, typeof window.bowserPages]), ['undefined', 'undefined'], 'ordinary websites receive no privileged bridge');
+  assert.deepEqual(await web.evaluate(() => [typeof window.browserAPI, typeof window.guptaPages]), ['undefined', 'undefined'], 'ordinary websites receive no privileged bridge');
   const counts = await watchCaptures(webId);
   await web.evaluate(() => document.querySelector('header').classList.add('changed'));
   await waitTint('#654321');

@@ -384,9 +384,9 @@ function makeWorld({
   };
   vm.createContext(world);
   vm.runInContext(captureMainworldSourceForPlatform(platform), world);
-  world.window.addEventListener('blanc:display-capture-request', (event) => {
+  world.window.addEventListener('gupta:display-capture-request', (event) => {
     const req = JSON.parse(event.detail);
-    world.window.dispatchEvent(new world.CustomEvent('blanc:display-capture-result', {
+    world.window.dispatchEvent(new world.CustomEvent('gupta:display-capture-result', {
       detail: JSON.stringify({
         id: req.id,
         ok: true,
@@ -427,7 +427,7 @@ function makeWorld({
     setVideoDimensions: (width, height) => pcs[pcs.length - 1]?.setVideoDimensions(width, height),
     endVideo: () => pcs[pcs.length - 1]?.endVideo(),
     endAudio: () => pcs[pcs.length - 1]?.endAudio(),
-    stopped: () => events.filter((item) => item.type === 'blanc:display-capture-track-stopped')
+    stopped: () => events.filter((item) => item.type === 'gupta:display-capture-track-stopped')
       .map((item) => JSON.parse(item.detail)),
   };
 }

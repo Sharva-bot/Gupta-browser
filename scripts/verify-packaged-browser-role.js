@@ -6,7 +6,7 @@
 //   CFBundleURLTypes      http + https (electron-builder writes these from
 //                         build.protocols)
 //   CFBundleDocumentTypes public.html + public.xhtml (build.mac.extendInfo),
-//                         each ranked Alternate so LaunchServices admits Blanc
+//                         each ranked Alternate so LaunchServices admits Gupta
 //                         to the default-browser picker without claiming ownership
 //
 // Scheme claims alone are not enough: LaunchServices only flags a bundle
@@ -52,7 +52,7 @@ function verifyBrowserRole(info) {
     const claim = documentTypes.find((type) => (type.LSItemContentTypes ?? []).includes(uti));
     assert.ok(
       claim,
-      `Info.plist must claim ${uti} in CFBundleDocumentTypes, or LaunchServices never flags Blanc a web browser`,
+      `Info.plist must claim ${uti} in CFBundleDocumentTypes, or LaunchServices never flags Gupta a web browser`,
     );
     // Bundling several UTIs into one dict makes LaunchServices drop the claim
     // silently — one UTI per dict is the shape Brave and Chrome ship.
@@ -69,7 +69,7 @@ function verifyBrowserRole(info) {
     assert.equal(
       claim.LSHandlerRank,
       'Alternate',
-      `${uti} must use LSHandlerRank Alternate so Blanc remains eligible for the default-browser picker`,
+      `${uti} must use LSHandlerRank Alternate so Gupta remains eligible for the default-browser picker`,
     );
   }
 

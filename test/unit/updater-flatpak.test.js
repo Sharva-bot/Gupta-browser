@@ -31,7 +31,7 @@ const realPolicy = (() => { delete require.cache[policyId]; return require(polic
 stub(policyId, {
   ...realPolicy,
   resolveUpdaterPolicy: (options) => realPolicy.resolveUpdaterPolicy({
-    ...options, env: { BLANC_UPDATE_CHANNEL: 'flatpak' }, platform: 'linux', isFlatpak: () => true,
+    ...options, env: { GUPTA_UPDATE_CHANNEL: 'flatpak' }, platform: 'linux', isFlatpak: () => true,
   }),
 });
 delete require.cache[updaterId];
@@ -53,6 +53,6 @@ test('a Flatpak launch never checks, and a manual check points to Flatpak', asyn
   assert.equal(app.listenerCount('browser-window-focus'), 0);
   assert.equal(dialogs.length, 1);
   assert.equal(dialogs[0].type, 'info');
-  assert.equal(dialogs[0].message, 'Flatpak keeps Blanc up to date');
+  assert.equal(dialogs[0].message, 'Flatpak keeps Gupta up to date');
   assert.match(dialogs[0].detail, /flatpak update/);
 });

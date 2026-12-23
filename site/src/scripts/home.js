@@ -88,16 +88,16 @@ initHorizonShield(document.querySelector(".horizon-study"));
     islandButtons = [...document.querySelectorAll("[data-island]")];
   const islandCopy = {
     resting:
-      "Each dot is a tab. Hover or focus a dot in Blanc to preview it; select it to switch. Open the Island for the full list.",
+      "Each dot is a tab. Hover or focus a dot in Gupta to preview it; select it to switch. Open the Island for the full list.",
     tabs: "Open the Island to see your tabs together. The panel sits over the page, so the page stays in place.",
     commands:
-      "Type / in the Island to reveal the available commands. Scroll the list in Blanc, or keep typing to filter it.",
+      "Type / in the Island to reveal the available commands. Scroll the list in Gupta, or keep typing to filter it.",
   };
   const islandAlts = {
     resting:
-      "Blanc v1.27.0: the resting Island above NASA’s Adopt a Pixel telescope scene",
-    tabs: "Blanc v1.27.0: the open Island lists the Roman telescope, Adopt a Pixel and NASA Science pages",
-    commands: "Blanc v1.27.0: typing / reveals the unfiltered slash-command list, starting with Favorites, Bring Your Tabs, Save, History, Downloads and Settings",
+      "Gupta v1.27.0: the resting Island above NASA’s Adopt a Pixel telescope scene",
+    tabs: "Gupta v1.27.0: the open Island lists the Roman telescope, Adopt a Pixel and NASA Science pages",
+    commands: "Gupta v1.27.0: typing / reveals the unfiltered slash-command list, starting with Favorites, Bring Your Tabs, Save, History, Downloads and Settings",
   };
   let islandTimer = null,
     islandPlaying = false,
@@ -342,7 +342,7 @@ initHorizonShield(document.querySelector(".horizon-study"));
     const state = layoutAssets[name];
     layoutPreview.show(
       state.src,
-      "Blanc v1.21.0 " + state.label + " Start Page capture",
+      "Gupta v1.21.0 " + state.label + " Start Page capture",
       () => {
         currentStartLayout = name;
         showingMahjong = false;

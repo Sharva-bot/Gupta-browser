@@ -1,6 +1,6 @@
-# Blanc security assessment
+# Gupta security assessment
 
-Public desktop baseline: Blanc v1.25.0,
+Public desktop baseline: Gupta v1.25.0,
 [`ff55d5948f5c71e802ba2ac464659ef96e055ca9`](https://github.com/bnfy/blanc/tree/v1.25.0).
 
 Last source review: October 2, 2026. Source remediation and operational
@@ -17,24 +17,24 @@ production deployment and independent retesting are separate milestones.
 
 ## System actors and trust boundaries
 
-- **The person using Blanc** chooses sites, permissions, private tabs, local
+- **The person using Gupta** chooses sites, permissions, private tabs, local
   profiles, sync, telemetry, 1Password fill, tab import, downloads, and
   application-link handoffs.
 - **Untrusted web content** is intended to run in sandboxed `WebContentsView` renderers. It
   may navigate, request web permissions, download files, open popups, and
-  invoke ordinary web-platform APIs. It must not reach Node.js, Blanc's
+  invoke ordinary web-platform APIs. It must not reach Node.js, Gupta's
   privileged IPC, local profile data, or another profile's session.
-- **Blanc-owned chrome and internal pages** render the Island, settings,
+- **Gupta-owned chrome and internal pages** render the Island, settings,
   history, downloads, Favorites, and other local surfaces. Preload bridges
   expose narrow operations; the main process rechecks the sender, frame,
-  session, surface, and `blanc://` host before acting.
+  session, surface, and `gupta://` host before acting.
 - **The Electron main process and Chromium browser process** own windows,
   tabs, permissions, networking, persistence, updates, and the boundary to the
-  operating system. A compromise here has the user's Blanc authority.
+  operating system. A compromise here has the user's Gupta authority.
 - **The operating system and local integrations** provide code-signature and
   notarization enforcement, credential wrapping, protocol handling, file
   pickers, capture UI, and the user-invoked 1Password desktop connection.
-- **Blanc-operated services** provide encrypted Profile Sync storage, the
+- **Gupta-operated services** provide encrypted Profile Sync storage, the
   encrypted one-time tab relay, bounded usage measurement, newsletter consent,
   and static site delivery. Their documented HTTP interfaces are linked below.
 - **Release services and maintainers** include GitHub Actions and Releases,
@@ -43,15 +43,15 @@ production deployment and independent retesting are separate milestones.
   service operation.
 
 The primary trust transitions are web renderer to preload, preload to main IPC,
-main process to the operating system, local client to Blanc Workers, and build
+main process to the operating system, local client to Gupta Workers, and build
 source to signed public artifacts. The security controls concentrate on those
 transitions rather than trusting data because it originated inside the app.
 
 ## Released external interfaces
 
 - The desktop app accepts operating-system `http:` and `https:` launches and
-  the narrowly validated `blanc-import:` one-time tab-handoff protocol. Blanc's
-  internal `blanc://` pages are user-facing local origins and do not accept
+  the narrowly validated `gupta-import:` one-time tab-handoff protocol. Gupta's
+  internal `gupta://` pages are user-facing local origins and do not accept
   arbitrary file paths. The desktop has no supported command-line API.
 - The app consumes the GitHub Releases updater feed, selected search-provider
   suggestion endpoints, the Profile Sync API, the tab-import relay, and the
@@ -64,8 +64,8 @@ transitions rather than trusting data because it originated inside the app.
 - The [tab-import Worker](../cloudflare/tab-import-worker/README.md) documents
   its MCP endpoint plus the encrypted stage-and-claim routes. The Firefox,
   Safari, ChatGPT, and Codex entry points are described in the
-  [companion documentation](../extensions/blanc-tab-import/README.md) and
-  [plugin documentation](../plugins/blanc-tab-import/README.md).
+  [companion documentation](../extensions/gupta-tab-import/README.md) and
+  [plugin documentation](../plugins/gupta-tab-import/README.md).
 - The [usage Worker](../cloudflare/ping-worker/README.md) documents `/ping`,
   `/event`, and the authenticated aggregate `/stats` route, including exact
   accepted fields and retention. The
@@ -80,13 +80,13 @@ transitions rather than trusting data because it originated inside the app.
 
 | Threat or failure | Primary controls | Residual risk |
 | --- | --- | --- |
-| A malicious site escapes its renderer or reaches browser authority | Chromium sandboxing, Node integration disabled, context isolation, narrow preload bridges, sender/frame/session/host validation, hardened Electron fuses | Public Linux launchers can disable sandboxing when prerequisites fail (R1); candidate startup enforcement passed headless packaged tests; real desktop confirmation remains pending. Chromium and Electron vulnerabilities remain part of Blanc's attack surface until an updated Electron release is shipped. |
-| A renderer abuses permissions, capture, popups, downloads, or native-app callbacks | Deny-by-default permission policy, per-origin decisions, trusted capture confirmation, popup inheritance, strict scheme/host allowlists, explicit callback confirmation, secret-redacted prompts | A user can still approve a deceptive request; Blanc does not currently provide a full Safe Browsing-style phishing and malware interstitial service. |
-| Browsing, private-session, credential, or workspace data crosses a profile or persistence boundary | Separate persistent profile sessions, a separate in-memory private session, private-history and restore exclusions, owner-only atomic local files, OS credential wrapping, bounded quiet/closed-tab snapshots that never cross IPC or disk | Malware running with the user's account can read displayed data or exercise the user's authority. Crash and platform behavior can still expose data outside Blanc's controls. |
+| A malicious site escapes its renderer or reaches browser authority | Chromium sandboxing, Node integration disabled, context isolation, narrow preload bridges, sender/frame/session/host validation, hardened Electron fuses | Public Linux launchers can disable sandboxing when prerequisites fail (R1); candidate startup enforcement passed headless packaged tests; real desktop confirmation remains pending. Chromium and Electron vulnerabilities remain part of Gupta's attack surface until an updated Electron release is shipped. |
+| A renderer abuses permissions, capture, popups, downloads, or native-app callbacks | Deny-by-default permission policy, per-origin decisions, trusted capture confirmation, popup inheritance, strict scheme/host allowlists, explicit callback confirmation, secret-redacted prompts | A user can still approve a deceptive request; Gupta does not currently provide a full Safe Browsing-style phishing and malware interstitial service. |
+| Browsing, private-session, credential, or workspace data crosses a profile or persistence boundary | Separate persistent profile sessions, a separate in-memory private session, private-history and restore exclusions, owner-only atomic local files, OS credential wrapping, bounded quiet/closed-tab snapshots that never cross IPC or disk | Malware running with the user's account can read displayed data or exercise the user's authority. Crash and platform behavior can still expose data outside Gupta's controls. |
 | An internal page or IPC call becomes a confused deputy | Per-host bridge allowlists and main-process checks for owned WebContents, session, surface, main frame, and expected payload shape | Main-process implementation defects can still defeat these checks; security-sensitive IPC changes require review and regression tests. |
 | Profile Sync or the tab relay leaks or corrupts user data | Client-side AES-GCM profile payloads, context-bound tab-handoff envelopes, opaque identifiers, one-time claims and expiry for tab handoffs, size limits and rate limits | Profile Sync uses possession of a passphrase-derived account identifier as its storage capability; possession permits retrieval, replacement and deletion without a separate credential (R3). Weak passphrases, endpoint compromise and non-atomic KV write/deletion races remain open (R5). Candidate v1 byte limits do not close these risks. |
 | Telemetry, newsletter, or site services collect more data than promised or are abused | First-run choice before telemetry sends, strict payload allowlists, HMAC pseudonyms, retention bounds, consent confirmation, origin checks, rate and size limits, data-flow drift tests | Cloudflare, Resend, and any configured analytics processor remain external processors; service configuration and privileged accounts require operational control. |
-| A dependency or generated asset is substituted or becomes vulnerable | Committed npm lockfiles, hash-pinned filter inputs, license/SBOM generation, Dependabot update proposals, production dependency audit, CodeQL, commit-pinned Actions, packaged-payload checks | Automated findings require human triage. No scanner proves the absence of vulnerabilities, and upstream security fixes still require a new Blanc release. |
+| A dependency or generated asset is substituted or becomes vulnerable | Committed npm lockfiles, hash-pinned filter inputs, license/SBOM generation, Dependabot update proposals, production dependency audit, CodeQL, commit-pinned Actions, packaged-payload checks | Automated findings require human triage. No scanner proves the absence of vulnerabilities, and upstream security fixes still require a new Gupta release. |
 | A release asset or update is replaced | Protected `main`, procedural prohibition on replacing released versions, native build gates, macOS signing/notarization, Windows timestamped Authenticode, Sigstore-authenticated complete `SHA256SUMS`, SBOM, provenance, and fresh public verification | Public Windows verification execution/parsing failures and cached installers can bypass the publisher check (R2); the candidate rejects those paths, pending staged native handoff. Linux manual downloads depend on explicit authenticated-manifest verification; the automatic updater does not independently verify that Sigstore manifest. GitHub release API immutability was false when inspected. The release and infrastructure authority is concentrated in one maintainer. |
 
 ## Assessment evidence and review triggers

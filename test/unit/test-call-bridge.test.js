@@ -12,8 +12,8 @@ test('a repeated call id returns the original result without repeating its mutat
     mutate(value) { mutations += 1; return { value, mutations }; },
   });
 
-  const first = target.__blancCall(1, 'mutate', ['kept']);
-  const retry = target.__blancCall(1, 'mutate', ['ignored']);
+  const first = target.__guptaCall(1, 'mutate', ['kept']);
+  const retry = target.__guptaCall(1, 'mutate', ['ignored']);
   assert.strictEqual(retry, first, 'the bridge must retain the exact in-flight promise');
   assert.deepEqual(await retry, { value: 'kept', mutations: 1 });
   assert.equal(mutations, 1);
@@ -24,7 +24,7 @@ test('a hook never runs inside the turn that delivered the call', async () => {
   const target = {};
   installTestCallBridge(target, { act() { ran = true; return 'done'; } });
 
-  const pending = target.__blancCall(1, 'act', []);
+  const pending = target.__guptaCall(1, 'act', []);
   // The inspector can deliver a call in the middle of Node's timer dispatch.
   // Neither the call itself nor the microtasks that follow may run the hook.
   await Promise.resolve();
@@ -44,7 +44,7 @@ test('a lost Playwright reply retries the same id and runs a mutating hook once'
   const electronApp = {
     async evaluate(_evaluator, request) {
       inspectorAttempts += 1;
-      const result = await target.__blancCall(request.id, request.method, request.args);
+      const result = await target.__guptaCall(request.id, request.method, request.args);
       if (inspectorAttempts === 1) {
         throw new Error('Execution context was destroyed, most likely because of a navigation.');
       }

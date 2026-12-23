@@ -67,7 +67,7 @@ function findOnePasswordApp({
   return null;
 }
 
-// Blanc's own launch context must not leak into 1Password, itself an Electron
+// Gupta's own launch context must not leak into 1Password, itself an Electron
 // app: an AppImage runtime exports its mount point and prepends paths inside it
 // to search-path lists, and Electron/loader overrides would change how
 // 1Password starts. Search-path entries inside the mount, or relative ones,
@@ -95,8 +95,8 @@ function launchEnvironment(source = process.env) {
 // never page- or user-supplied input, and with no arguments. macOS and Windows
 // launch it through the shell; Linux would hand an executable to xdg-open,
 // which opens it as a file rather than running it, so the binary is started
-// directly and detached from Blanc, from the home directory so it never holds
-// Blanc's working directory (possibly inside an AppImage mount) open.
+// directly and detached from Gupta, from the home directory so it never holds
+// Gupta's working directory (possibly inside an AppImage mount) open.
 function openOnePasswordApp({
   platform = process.platform, appPath, shell, spawn, env = process.env, cwd = os.homedir(),
 }) {

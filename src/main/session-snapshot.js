@@ -34,7 +34,7 @@ function persistableFavicon(favicon) { return validFavicon(favicon); }
  * pill and the rail draw for a tab restored quiet, before it has any
  * webContents. Empty title for a tab sitting on our own error page —
  * persistableUrl() unwraps that url back to the real destination, and the
- * title showing there is Blanc's error copy, not the site's. */
+ * title showing there is Gupta's error copy, not the site's. */
 function sessionTabMeta(tab) {
   const onErrorPage = typeof tab?.url === 'string' && tab.url.startsWith('gupta://error');
   const title = !onErrorPage && typeof tab?.title === 'string'

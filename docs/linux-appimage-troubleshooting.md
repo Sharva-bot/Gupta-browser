@@ -2,7 +2,7 @@
 
 ## Public v1.26.0: sandbox required
 
-Blanc v1.26.0 refuses Linux launches carrying Chromium sandbox-disabling
+Gupta v1.26.0 refuses Linux launches carrying Chromium sandbox-disabling
 switches, including a launcher's automatic `--no-sandbox` fallback. It prints
 guidance and shows a native error before browser surfaces initialize.
 Permitted launches call official Electron's `app.enableSandbox()` before
@@ -10,7 +10,7 @@ readiness. The generated launcher and Electron runtime remain upstream builds.
 
 Do not add disabling switches to recover browsing. Report the distribution,
 kernel, launch method, and actual error. On a managed machine, ask its
-administrator for a supported sandbox configuration; Blanc does not modify
+administrator for a supported sandbox configuration; Gupta does not modify
 user-namespace or AppArmor policy on your machine. Restricted systems may
 refuse to launch. Hosted Ubuntu 22.04/24.04 candidate sandbox checks passed;
 physical desktop checks were explicitly waived for v1.26.0 and remain
@@ -20,14 +20,14 @@ Download the [current AppImage](https://github.com/bnfy/blanc/releases/tag/v1.26
 make it executable, and run it from a terminal so its actual error is visible:
 
 ```sh
-chmod +x ./Blanc-1.26.0.AppImage
-./Blanc-1.26.0.AppImage
+chmod +x ./Gupta-1.26.0.AppImage
+./Gupta-1.26.0.AppImage
 ```
 
-Since v1.24.0, Blanc's static AppImage mounting runtime no longer needs the
+Since v1.24.0, Gupta's static AppImage mounting runtime no longer needs the
 host FUSE 2 library. It still requires Electron's normal system libraries,
 access to kernel mounting facilities, and a working Chromium sandbox.
-If you previously integrated Blanc into your app menu, integrate the new
+If you previously integrated Gupta into your app menu, integrate the new
 AppImage again to replace the old shortcut's arguments. Report the exact
 terminal error if launch fails; namespace, sandbox, permissions and missing
 library errors need their own diagnosis.
@@ -45,8 +45,8 @@ is included in the v1.27.0 source. It is **not included in v1.26.0**; see the
 [versioned release notes](press/release-notes/v1.27.0.md) and
 [publication record](release-incidents/2026-10-03-v1.27.0.md).
 
-When **Blanc requires Chromium sandboxing** appears, the buttons depend on the
-desktop session and whether Blanc was launched with the setup-guide URL:
+When **Gupta requires Chromium sandboxing** appears, the buttons depend on the
+desktop session and whether Gupta was launched with the setup-guide URL:
 
 | Desktop session | Initial refusal | Relaunch with the guide URL |
 | --- | --- | --- |
@@ -54,14 +54,14 @@ desktop session and whether Blanc was launched with the setup-guide URL:
 | X11 | **Open Setup Guide**, **Copy Link**, **Quit** | **Copy Link**, **Quit** |
 
 **Open Setup Guide** asks the system's default browser to open this guide, then
-Blanc exits with status `1`. If the guide does not open, use the address shown
-in the dialog in another browser. If Blanc is itself the default browser, the
+Gupta exits with status `1`. If the guide does not open, use the address shown
+in the dialog in another browser. If Gupta is itself the default browser, the
 relaunch omits Open Setup Guide to avoid repeatedly opening itself. On Wayland
 it says **Open this address in another browser.** and offers only Quit.
 
 On X11, **Copy Link** shows **Setup guide link copied**. Keep that confirmation
 open while pasting the address into another browser, then choose Quit: the
-clipboard contents may disappear when Blanc exits. Copy Link is omitted on
+clipboard contents may disappear when Gupta exits. Copy Link is omitted on
 Wayland. **Quit**, or Escape in the refusal dialog, exits with status `1`.
 None of these actions enables browsing without Chromium sandboxing or changes
 AppArmor or user-namespace settings.
@@ -73,11 +73,11 @@ See the [candidate evidence and merge-only waiver](release-incidents/2026-10-03-
 
 ## Snap packages
 
-Bananify Creative does not publish a Blanc Snap. The `blanc` package in the
+Bananify Creative does not publish a Gupta Snap. The `gupta` package in the
 Snap Store is community-maintained from
-[ogra1/blanc-snap](https://github.com/ogra1/blanc-snap). As of October 3,
-2026, its recipe launches Blanc with `--no-sandbox`, so v1.26.0 refuses to
-start from it and shows **Blanc requires Chromium sandboxing**. The Store's
+[ogra1/gupta-snap](https://github.com/ogra1/gupta-snap). As of October 3,
+2026, its recipe launches Gupta with `--no-sandbox`, so v1.26.0 refuses to
+start from it and shows **Gupta requires Chromium sandboxing**. The Store's
 stable channel carries v1.25.0, which predates that check; its recipe also
 launches with `--no-sandbox`, though the published package itself has not been
 inspected. Follow [issue #486](https://github.com/bnfy/blanc/issues/486) for
@@ -85,11 +85,11 @@ status.
 
 If you installed the Snap, do not edit its launch command or add switches to
 recover browsing. Report package problems to its
-[maintainer](https://github.com/ogra1/blanc-snap/issues).
+[maintainer](https://github.com/ogra1/gupta-snap/issues).
 
 ### For packagers
 
-Blanc refuses every switch in `UNSAFE_SANDBOX_SWITCHES`
+Gupta refuses every switch in `UNSAFE_SANDBOX_SWITCHES`
 (`src/main/linux-sandbox-launch.js`), including `--no-sandbox`, regardless of
 environment. `$SNAP` or any other variable does not exempt a launch.
 Snapcraft suggests disabling the internal sandbox for some Electron web
@@ -108,9 +108,9 @@ plugs:
     allow-sandbox: true
 
 apps:
-  blanc:
+  gupta:
     # Keep the existing extensions and app plugs.
-    command: blanc/blanc
+    command: gupta/gupta
 ```
 
 snapd denies both connection and automatic connection of that plug by
@@ -127,8 +127,8 @@ Sources:
 
 ## Flatpak packages
 
-Bananify Creative does not publish a Blanc Flatpak. FlatPark lists a
-community package, `com.blancbrowser.Blanc`, which unpacks the official
+Bananify Creative does not publish a Gupta Flatpak. FlatPark lists a
+community package, `com.blancbrowser.Gupta`, which unpacks the official
 AppImage unmodified and runs it through zypak with the Chromium sandbox on.
 Bananify has not tested it. Follow
 [issue #580](https://github.com/bnfy/blanc/issues/580) for status, and report
@@ -136,9 +136,9 @@ package problems to [FlatPark](https://github.com/flatpark/flatpark/issues).
 
 ### For packagers
 
-A Flatpak that delivers Blanc updates itself should set
-`BLANC_UPDATE_CHANNEL=flatpak` in its launcher. Inside a Flatpak sandbox
-(`/.flatpak-info` exists) on Linux, Blanc then never checks for or downloads
+A Flatpak that delivers Gupta updates itself should set
+`GUPTA_UPDATE_CHANNEL=flatpak` in its launcher. Inside a Flatpak sandbox
+(`/.flatpak-info` exists) on Linux, Gupta then never checks for or downloads
 updates, and **Check for Updates** says that Flatpak keeps it current. The same
 value outside a Flatpak sandbox is unsupported, and updates stay off with a
 warning. The sandbox rules above apply unchanged: launch without
@@ -153,7 +153,7 @@ library; FUSE 3 alone does not supply it. On Ubuntu 24.04, the package is
 
 ```sh
 sudo apt install libfuse2t64
-./Blanc-1.23.0.AppImage
+./Gupta-1.23.0.AppImage
 ```
 
 On Ubuntu 22.04, the package is named `libfuse2`. Other distributions use their
@@ -165,9 +165,9 @@ Extraction is a workaround for an older image. Use a fresh directory so it
 does not mix with another application's extracted files:
 
 ```sh
-mkdir blanc-extracted
-cd blanc-extracted
-../Blanc-1.23.0.AppImage --appimage-extract
+mkdir gupta-extracted
+cd gupta-extracted
+../Gupta-1.23.0.AppImage --appimage-extract
 ./squashfs-root/AppRun
 ```
 

@@ -16,30 +16,30 @@ function pngSize(relativePath) {
   };
 }
 
-const CAPTURES = ['resting', 'expanded'].map((state) => `site/public/press/blanc-island-${state}-v1.31.0.png`);
+const CAPTURES = ['resting', 'expanded'].map((state) => `site/public/press/gupta-island-${state}-v1.31.0.png`);
 
 test('media-kit raster assets exist at their declared dimensions', () => {
   for (const capture of CAPTURES) {
-    // Native 2x captures of a 1280 × 800 Blanc window.
+    // Native 2x captures of a 1280 × 800 Gupta window.
     assert.deepEqual(pngSize(capture), { width: 2560, height: 1600 }, capture);
     for (const display of ['.webp', '-1280.webp']) {
       assert.equal(fs.existsSync(path.join(ROOT, capture.replace(/\.png$/, display))), true, `${capture} ${display} display copy`);
     }
   }
-  assert.deepEqual(pngSize('site/public/press/blanc-press-card.png'), { width: 2400, height: 1260 });
+  assert.deepEqual(pngSize('site/public/press/gupta-press-card.png'), { width: 2400, height: 1260 });
   assert.deepEqual(pngSize('site/public/logo.png'), { width: 1024, height: 1024 });
   // The full-color mark is the enhanced Sunrise master, shipped byte for byte.
-  assert.deepEqual(pngSize('site/public/press/blanc-sunrise-mark-4096.png'), { width: 4096, height: 4096 });
+  assert.deepEqual(pngSize('site/public/press/gupta-sunrise-mark-4096.png'), { width: 4096, height: 4096 });
   // The black mark is rendered from that master, so both share one canvas and crop.
-  assert.deepEqual(pngSize('site/public/press/blanc-sunrise-mark-black-4096.png'), { width: 4096, height: 4096 });
-  assert.ok(fs.readFileSync(path.join(ROOT, 'site/public/press/blanc-sunrise-mark-4096.png')).equals(
+  assert.deepEqual(pngSize('site/public/press/gupta-sunrise-mark-black-4096.png'), { width: 4096, height: 4096 });
+  assert.ok(fs.readFileSync(path.join(ROOT, 'site/public/press/gupta-sunrise-mark-4096.png')).equals(
     fs.readFileSync(path.join(ROOT, 'export/app-icons-1024-square/icon-sunrise-4096.png'))));
 });
 
-test('the media kit offers the Blanc Mail app icon in both appearances, reserved as identity artwork', () => {
+test('the media kit offers the Gupta Mail app icon in both appearances, reserved as identity artwork', () => {
   const page = read('site/src/pages/media.astro');
   const license = read('ASSET-LICENSE.md');
-  for (const name of ['blanc-mail-icon-1024', 'blanc-mail-icon-dark-1024']) {
+  for (const name of ['gupta-mail-icon-1024', 'gupta-mail-icon-dark-1024']) {
     // Icon Composer renders the app icon at 1024 × 1024; there is no larger master.
     assert.deepEqual(pngSize(`site/public/press/${name}.png`), { width: 1024, height: 1024 }, name);
     for (const display of ['.webp', '-600.webp']) {
@@ -47,9 +47,9 @@ test('the media kit offers the Blanc Mail app icon in both appearances, reserved
     }
     assert.match(page, new RegExp(`href="/press/${name}\\.png" download`), `${name} download link`);
   }
-  assert.ok(license.includes('`site/public/blanc-mail-icon.webp`'), 'website rendering is reserved');
-  assert.ok(license.includes('`site/public/press/blanc-mail-icon{,-dark}-1024.png`'), 'media-kit downloads are reserved');
-  assert.ok(license.includes('`site/public/press/blanc-mail-icon{,-dark}-1024{,-600}.webp`'), 'media-kit previews are reserved');
+  assert.ok(license.includes('`site/public/gupta-mail-icon.webp`'), 'website rendering is reserved');
+  assert.ok(license.includes('`site/public/press/gupta-mail-icon{,-dark}-1024.png`'), 'media-kit downloads are reserved');
+  assert.ok(license.includes('`site/public/press/gupta-mail-icon{,-dark}-1024{,-600}.webp`'), 'media-kit previews are reserved');
 });
 
 test('the media page keeps its release links, indexability, and no-analytics boundary explicit', () => {
@@ -83,8 +83,8 @@ test('the media page keeps its release links, indexability, and no-analytics bou
   assert.match(page, /import releaseData from '\.\.\/data\/releases\.json'/);
   assert.match(page, /\?\?\s*ALL_RELEASES\[0\]/);
   assert.match(page, /const RELEASE_VERSION = CURRENT_RELEASE\.tag\.replace/);
-  assert.match(page, /<dt>version<\/dt><dd>Blanc \{RELEASE_VERSION\} <span class="media-fact-note">Released <time datetime=\{RELEASED_MACHINE\}>\{RELEASED_HUMAN\}<\/time>/);
-  assert.doesNotMatch(page, /<dd>Blanc \{VERSION\}<\/dd>/);
+  assert.match(page, /<dt>version<\/dt><dd>Gupta \{RELEASE_VERSION\} <span class="media-fact-note">Released <time datetime=\{RELEASED_MACHINE\}>\{RELEASED_HUMAN\}<\/time>/);
+  assert.doesNotMatch(page, /<dd>Gupta \{VERSION\}<\/dd>/);
   assert.match(page, /<dt>date<\/dt><dd><time datetime=\{RELEASED_MACHINE\}>\{RELEASED_HUMAN\}<\/time>/);
   assert.doesNotMatch(page, /<dt>(?:released|date)<\/dt><dd>[A-Z][a-z]+ \d/);
   assert.doesNotMatch(page, /Released [A-Z][a-z]+ \d/);
@@ -92,14 +92,14 @@ test('the media page keeps its release links, indexability, and no-analytics bou
   // The captures are pinned to the release they were taken from, so the copy
   // that names that release must match the files rather than follow VERSION.
   for (const capture of CAPTURES) assert.ok(page.includes(`/press/${path.basename(capture)}`), `${capture} is on the page`);
-  assert.match(page, /Native captures of public Blanc 1\.31\.0 with a sample profile/);
-  assert.doesNotMatch(page, /Native captures of public Blanc \{/);
+  assert.match(page, /Native captures of public Gupta 1\.31\.0 with a sample profile/);
+  assert.doesNotMatch(page, /Native captures of public Gupta \{/);
   assert.match(page, /Make the island the lead image/);
-  assert.match(page, /href="\/press\/blanc-sunrise-mark-4096\.png" download/);
-  assert.match(page, /href="\/press\/blanc-sunrise-mark-black-4096\.png" download/);
+  assert.match(page, /href="\/press\/gupta-sunrise-mark-4096\.png" download/);
+  assert.match(page, /href="\/press\/gupta-sunrise-mark-black-4096\.png" download/);
   // The version-free press card is the social preview; no launch card returns.
-  assert.match(page, /ogImage="\/press\/blanc-press-card\.png"/);
-  assert.match(page, /ogImageAlt="Blanc media kit: the browser in one small island\."/);
+  assert.match(page, /ogImage="\/press\/gupta-press-card\.png"/);
+  assert.match(page, /ogImageAlt="Gupta media kit: the browser in one small island\."/);
   assert.doesNotMatch(page, /Gupta-1\.0-launch-card/);
   // Only native press captures belong here; feature-page compositions do not.
   assert.doesNotMatch(page, /feature-(?:island|command-palette|tab-groups|private-tabs)\.png/);
@@ -108,7 +108,7 @@ test('the media page keeps its release links, indexability, and no-analytics bou
   // 2026-07-27, reconfirmed 2026-10-04).
   assert.match(page, /Bananify · Publisher of Gupta Browser/);
   assert.doesNotMatch(page, /Anthony/);
-  assert.match(page, /support@blanc\.day/);
+  assert.match(page, /support@gupta\.day/);
 });
 
 test('the retired /press route moves permanently to /media while press images keep their URLs', () => {
@@ -148,7 +148,7 @@ test('description and copy controls work without :has(), and the copy path falls
 
 test('the press card renderer builds from the native capture and keeps third-party brands out of frame', () => {
   const renderer = read('site/scripts/render-press-card.mjs');
-  assert.match(renderer, /public\/press\/blanc-island-expanded-v1\.31\.0\.png/);
+  assert.match(renderer, /public\/press\/gupta-island-expanded-v1\.31\.0\.png/);
   assert.match(renderer, /const CROP = \{ x: (\d+),/);
   // The Met wordmark ends at x ≈ 262 in the 2560-wide capture, and the
   // renderer refuses any other capture size rather than shifting the crop.

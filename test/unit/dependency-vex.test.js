@@ -47,7 +47,7 @@ test('http-cache-semantics VEX stays within the reviewed static site and build d
   }
   for (const file of [
     'cloudflare/tab-import-worker/package-lock.json',
-    'extensions/blanc-tab-import/package-lock.json',
+    'extensions/gupta-tab-import/package-lock.json',
   ]) {
     assert.equal(Object.keys(readJson(file).packages).some((key) => key.endsWith('node_modules/http-cache-semantics')), false,
       `${file}: the package entered another dependency graph`);
@@ -103,7 +103,7 @@ test('node-forge VEX remains limited to the reviewed, unused Android tooling', (
     }
   }
 
-  const lock = readJson('extensions/blanc-tab-import/package-lock.json');
+  const lock = readJson('extensions/gupta-tab-import/package-lock.json');
   const reviewed = new Map([['web-ext', '10.6.0'], ['@devicefarmer/adbkit', '3.3.9'], ['node-forge', '1.4.0']]);
   for (const [name, version] of reviewed) {
     const entries = Object.entries(lock.packages).filter(([key]) => key.endsWith(`node_modules/${name}`));
@@ -122,7 +122,7 @@ test('node-forge VEX remains limited to the reviewed, unused Android tooling', (
     assert.deepEqual(parents, [expectedParent], `${name}: a new consumer needs reachability review`);
   }
 
-  const companion = readJson('extensions/blanc-tab-import/package.json');
+  const companion = readJson('extensions/gupta-tab-import/package.json');
   assert.deepEqual(companion.scripts, {
     'lint:firefox': 'web-ext lint --source-dir web-extension',
     'build:firefox': 'web-ext build --source-dir web-extension --artifacts-dir dist/firefox --overwrite-dest',
@@ -146,7 +146,7 @@ test('http-cache-semantics VEX remains limited to the reviewed, cache-free build
       .some((dependencies) => dependencies && name in dependencies))
     .map(([key]) => key);
 
-  for (const file of ['cloudflare/tab-import-worker/package-lock.json', 'extensions/blanc-tab-import/package-lock.json']) {
+  for (const file of ['cloudflare/tab-import-worker/package-lock.json', 'extensions/gupta-tab-import/package-lock.json']) {
     assert.deepEqual(entriesOf(readJson(file), 'http-cache-semantics'), [],
       `${file}: http-cache-semantics entered another dependency graph; re-review the VEX statement`);
   }
@@ -205,7 +205,7 @@ test('sprintf-js VEX remains limited to the reviewed, proxy-free build tooling',
       .some((dependencies) => dependencies && name in dependencies))
     .map(([key]) => key);
 
-  for (const file of ['site/package-lock.json', 'cloudflare/tab-import-worker/package-lock.json', 'extensions/blanc-tab-import/package-lock.json']) {
+  for (const file of ['site/package-lock.json', 'cloudflare/tab-import-worker/package-lock.json', 'extensions/gupta-tab-import/package-lock.json']) {
     assert.deepEqual(entriesOf(readJson(file), 'sprintf-js'), [],
       `${file}: sprintf-js entered another dependency graph; re-review the VEX statement`);
   }

@@ -18,7 +18,7 @@ function host({ page = false } = {}) {
     onConnect: { addListener: callback => connect.push(callback) },
     onMessage: { addListener: callback => messages.push(callback) },
     sendMessage(message, callback) {
-      if (message.blancHostEvent === 1) { broadcast.push(message); callback?.(); return; }
+      if (message.guptaHostEvent === 1) { broadcast.push(message); callback?.(); return; }
       if (message.method === 'tabs.authorizeMessaging') return Promise.resolve({webContentsId:10});
     },
   };
@@ -32,7 +32,7 @@ function host({ page = false } = {}) {
   const self = { chrome };
   vm.runInNewContext(fs.readFileSync(path.join(root, 'src/main/ublock-host-mainworld.js'), 'utf8'),
     { self, chrome, location: { pathname: page ? '/logger-ui.html' : '/background.html' }, URL, crypto: webcrypto, setTimeout, clearTimeout });
-  const bridge = { name: 'blanc-host-v1', sender: { id: 'owned', url: runtime.getURL('blanc-bridge.html') },
+  const bridge = { name: 'gupta-host-v1', sender: { id: 'owned', url: runtime.getURL('gupta-bridge.html') },
     onDisconnect: { addListener() {} }, onMessage: { addListener: callback => { receive = callback; } },
     postMessage(message) {
       calls.push(message.method);
@@ -54,8 +54,8 @@ function host({ page = false } = {}) {
   const content = { id: 'owned', tab: { id: 10 }, frameId: 0, url: 'https://page.test/' };
   const widget = tool => ({ ...content, frameId: 12,
     url: runtime.getURL('web_accessible_resources/' + (tool === 'picker' ? 'epicker-ui.html' : 'dom-inspector.html')) });
-  const issue = (sender = content, tool = 'picker') => send({ blancTool: 1, action: 'issue', tool }, sender);
-  const consume = (token, sender = widget('picker'), tool = 'picker') => send({ blancTool: 1, action: 'consume', tool, token }, sender);
+  const issue = (sender = content, tool = 'picker') => send({ guptaTool: 1, action: 'issue', tool }, sender);
+  const consume = (token, sender = widget('picker'), tool = 'picker') => send({ guptaTool: 1, action: 'consume', tool, token }, sender);
   return { self, content, widget, issue, consume, calls, receive, broadcast,
     navigate: () => { documentToken = 'new-document'; }, setParent: value => { parentFrameId = value; } };
 }
@@ -92,25 +92,25 @@ test('native capability storage is bounded and a departed tab cannot hand off a 
 test('privileged navigation rejects executable, local, internal and malformed URLs', () => {
   const f = host();
   for (const input of ['javascript:alert(1)', 'data:text/html,<script>alert(1)</script>', 'file:///secret', 'gupta://settings/', 'chrome-extension://owned/settings.html', 'https%3A%2F%2Fexample.test', '//example.test', null, '']) {
-    assert.equal(f.self.BlancUboHost.navigationURL(input), null, String(input));
+    assert.equal(f.self.GuptaUboHost.navigationURL(input), null, String(input));
   }
-  assert.equal(f.self.BlancUboHost.navigationURL('https://example.test/path?q=1#x'), 'https://example.test/path?q=1#x');
-  assert.equal(f.self.BlancUboHost.navigationURL('http://127.0.0.1/'), 'http://127.0.0.1/');
+  assert.equal(f.self.GuptaUboHost.navigationURL('https://example.test/path?q=1#x'), 'https://example.test/path?q=1#x');
+  assert.equal(f.self.GuptaUboHost.navigationURL('http://127.0.0.1/'), 'http://127.0.0.1/');
 });
 for (const tool of ['picker', 'inspector']) test(`${tool} bootstrap survives a forged first message and binds only the authenticated port`, async () => {
   const file = tool === 'picker' ? 'js/epicker-ui.js' : 'js/dom-inspector.js';
   const source = files.get(file).toString();
-  const begin = source.indexOf('const blancToolBootstrap =');
-  const end = source.indexOf("globalThis.addEventListener('message', blancToolBootstrap);", begin) + "globalThis.addEventListener('message', blancToolBootstrap);".length;
+  const begin = source.indexOf('const guptaToolBootstrap =');
+  const end = source.indexOf("globalThis.addEventListener('message', guptaToolBootstrap);", begin) + "globalThis.addEventListener('message', guptaToolBootstrap);".length;
   assert(begin > 0 && end > begin);
   let listener, removed = 0, started = 0, attached;
-  const context = { self: { BlancUboHost: { authorizeToolPort: async (_tool, ev) => ev.data.blancToolCapability === 'legitimate' } },
+  const context = { self: { GuptaUboHost: { authorizeToolPort: async (_tool, ev) => ev.data.guptaToolCapability === 'legitimate' } },
     onPickerMessage() {}, contentInspectorChannel() {}, shutdown() {}, quitPicker() {},
     startPicker: () => started++, addEventListener: (_name, callback) => { listener = callback; },
     removeEventListener: () => removed++,
   };
   vm.runInNewContext('let pickerContentPort; let inspectorContentPort;\n' + source.slice(begin, end), context);
-  const event = token => ({ data: { what: tool === 'picker' ? 'epickerStart' : 'startInspector', blancToolCapability: token },
+  const event = token => ({ data: { what: tool === 'picker' ? 'epickerStart' : 'startInspector', guptaToolCapability: token },
     ports: [{ postMessage: value => { attached = value.what; }, close() {} }] });
   await listener(event('forged')); assert.equal(removed, 0); assert.equal(attached, undefined);
   await listener(event('legitimate')); assert.equal(removed, 1); assert.equal(attached, tool === 'picker' ? 'start' : 'startInspector');

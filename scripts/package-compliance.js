@@ -68,7 +68,7 @@ async function extractElectronLegalArchive(context) {
     arch,
     checksums,
   });
-  const directory = await fs.mkdtemp(path.join(os.tmpdir(), 'blanc-electron-legal-'));
+  const directory = await fs.mkdtemp(path.join(os.tmpdir(), 'gupta-electron-legal-'));
   await extract(archive, { dir: directory });
   return directory;
 }
@@ -117,7 +117,7 @@ async function copyElectronLegalFiles(context, resources) {
 }
 
 async function packageCompliance(context) {
-  const includeUblock = context.packager.info?.metadata?.blancUblockBundled !== false;
+  const includeUblock = context.packager.info?.metadata?.guptaUblockBundled !== false;
   const baseline = createComplianceArtifacts();
   const generated = createComplianceArtifacts({ includeUblock });
   const noticeRelative = 'compliance/THIRD_PARTY_NOTICES.txt';
@@ -135,7 +135,7 @@ async function packageCompliance(context) {
   await fs.mkdir(licenseDir, { recursive: true });
   await fs.writeFile(path.join(resources, 'THIRD_PARTY_NOTICES.txt'), notice);
   await fs.writeFile(path.join(resources, 'runtime-sbom.cdx.json'), sbom);
-  await fs.copyFile(path.join(ROOT, 'LICENSE'), path.join(resources, 'LICENSE.blanc.txt'));
+  await fs.copyFile(path.join(ROOT, 'LICENSE'), path.join(resources, 'LICENSE.gupta.txt'));
 
   for (const item of generated.runtime.runtimePackages) {
     const { name, version } = item.component;

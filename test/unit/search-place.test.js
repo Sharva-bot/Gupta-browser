@@ -25,7 +25,7 @@ function loadSettings(userData) {
 }
 
 function freshProfile(t, name, stored) {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), `blanc-search-place-${name}-`));
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), `gupta-search-place-${name}-`));
   t.after(() => {
     for (const { userData, settings } of loaded) if (userData === dir) settings.flushSettings();
     fs.rmSync(dir, { recursive: true, force: true });

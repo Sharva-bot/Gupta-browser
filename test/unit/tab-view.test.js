@@ -141,7 +141,7 @@ test('managed WebContents teardown never strips Electron-owned listeners', () =>
   assert.match(
     mainSource,
     /sleepTeardownInProgress = true;[\s\S]*?unwireTabView\(wc\);[\s\S]*?wc\.close\(/,
-    'quiet-tab teardown must unwire only Blanc listeners before close'
+    'quiet-tab teardown must unwire only Gupta listeners before close'
   );
 });
 

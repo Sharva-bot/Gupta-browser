@@ -71,9 +71,9 @@ function page({ detect = { state: 'found' }, read, apply } = {}) {
     querySelectorAll: (selector) => (selector === '[data-step-panel]' ? [sourcePanel, tabsPanel] : []),
   };
   const window = {
-    blancI18n: { t, formatLocale: () => 'en' },
+    guptaI18n: { t, formatLocale: () => 'en' },
     // contextBridge hands the page frozen objects; so does this stub.
-    bowserPages: Object.freeze({
+    guptaPages: Object.freeze({
       surface: Object.freeze({ close: async () => { calls.close += 1; } }),
       tabImport: Object.freeze({
         arcDetect: async () => detect,

@@ -29,6 +29,8 @@
   border-radius: 12px;
   background: var(--surface);
 }
+.wc-row { transition: border-color 140ms ease, background-color 140ms ease; }
+.wc-row:hover { border-color: var(--text-dim); background: var(--surface-raised); }
 .wc-city { font-size: 14px; font-weight: 600; min-width: 130px; }
 .wc-zone { color: var(--text-dim); font-size: 11px; }
 .wc-clock { margin-left: auto; font-size: 20px; font-weight: 600; font-variant-numeric: tabular-nums; }

@@ -17,8 +17,8 @@ if (process.platform !== 'linux') {
 }
 
 const artifact = path.resolve(artifactArg);
-const profileDir = await mkdtemp(path.join(os.tmpdir(), 'blanc-appimage-smoke-'));
-const port = Number(process.env.BLANC_APPIMAGE_CDP_PORT || 9222);
+const profileDir = await mkdtemp(path.join(os.tmpdir(), 'gupta-appimage-smoke-'));
+const port = Number(process.env.GUPTA_APPIMAGE_CDP_PORT || 9222);
 const logs = [];
 const env = { ...process.env };
 delete env.ELECTRON_RUN_AS_NODE;
@@ -134,7 +134,7 @@ try {
     await delay(500);
   }
 
-  if (!targets) throw new Error('AppImage did not expose Blanc chrome and new-tab targets within 60s');
+  if (!targets) throw new Error('AppImage did not expose Gupta chrome and new-tab targets within 60s');
   const newTab = targets.find((target) => target.url.startsWith('gupta://newtab/'));
   const versionMarker = await readVersionMarker(newTab.webSocketDebuggerUrl);
   if (versionMarker !== `v${expectedVersion}`) {

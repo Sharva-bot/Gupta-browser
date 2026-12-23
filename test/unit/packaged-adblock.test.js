@@ -14,7 +14,7 @@ const {
 
 const ROOT = path.resolve(__dirname, '../..');
 async function fixture({ crlf = false } = {}) {
-  const temp = fs.mkdtempSync(path.join(os.tmpdir(), 'blanc-packaged-adblock-'));
+  const temp = fs.mkdtempSync(path.join(os.tmpdir(), 'gupta-packaged-adblock-'));
   const input = path.join(temp, 'input');
   for (const relative of FILES) {
     const target = path.join(input, relative);

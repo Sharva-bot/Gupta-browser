@@ -12,7 +12,7 @@ const {
 test('mac signature parsing requires the exact app identity', () => {
   assert.equal(macAppPath('/Applications/Gupta.app/Contents/MacOS/Gupta'), '/Applications/Gupta.app');
   assert.deepEqual(parseMacIdentity([
-    'Executable=/Applications/Gupta.app/Contents/MacOS/Blanc',
+    'Executable=/Applications/Gupta.app/Contents/MacOS/Gupta',
     'Identifier=com.sharva.gupta',
     'Authority=Developer ID Application: Anthony Loria (XYGUCY4498)',
     'TeamIdentifier=XYGUCY4498',

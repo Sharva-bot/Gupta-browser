@@ -36,7 +36,7 @@ function createOnePasswordClient({
   env = brokerEnvironment(),
   requestTimeoutMs = DEFAULT_TIMEOUT_MS,
   idleExitMs = IDLE_EXIT_MS,
-  // false on a PC where 1Password's SDK library can't load into Blanc
+  // false on a PC where 1Password's SDK library can't load into Gupta
   // (isOnePasswordDeviceSupported): every request fails at once, with no broker.
   deviceSupported = true,
 } = {}) {
@@ -80,7 +80,7 @@ function createOnePasswordClient({
       env,
       execArgv: [],
       stdio: 'ignore',
-      serviceName: 'Blanc Credential Broker',
+      serviceName: 'Gupta Credential Broker',
       ...(platform === 'darwin' ? { allowLoadingUnsignedLibraries: true } : {}),
     });
     child = spawned;

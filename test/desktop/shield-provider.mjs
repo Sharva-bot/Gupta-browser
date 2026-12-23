@@ -10,11 +10,11 @@ import poll from './support/poll.js';
 import popupFocusTrace from './support/popup-focus-trace.js';
 import hooks from './support/test-hook-call.js';
 const { waitForValue, clickWhenSettled } = poll;
-const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'blanc-shield-provider-'));
+const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'gupta-shield-provider-'));
 fs.mkdirSync(dir + '-Dev');
 const settingsFile = path.join(dir + '-Dev', 'settings.json');
 fs.writeFileSync(settingsFile, JSON.stringify({
-  onboardingVersion: 1, adblockProvider: 'blanc', adblockEnabled: true,
+  onboardingVersion: 1, adblockProvider: 'gupta', adblockEnabled: true,
   searchSuggestions: false, usagePing: false, onePasswordEnabled: false,
 }));
 const persistedProvider = () => JSON.parse(fs.readFileSync(settingsFile, 'utf8')).adblockProvider;
@@ -25,7 +25,7 @@ const server = http.createServer((_request, response) => {
 });
 await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
 const url = `http://127.0.0.1:${server.address().port}/`;
-const { ELECTRON_RUN_AS_NODE: ignored, BLANC_UBLOCK_TEST: ignoredFlag, ...env } = process.env;
+const { ELECTRON_RUN_AS_NODE: ignored, GUPTA_UBLOCK_TEST: ignoredFlag, ...env } = process.env;
 void ignored; void ignoredFlag;
 // Release availability must not decide what the unavailable fixture tests.
 // Like the retirement suite, bootstrap a child-local module record rather
@@ -40,7 +40,7 @@ const metadata = JSON.parse(fs.readFileSync(path.join(root, 'package.json'), 'ut
 fs.writeFileSync(path.join(appDir, 'package.json'), JSON.stringify({ ...metadata, main: 'shield-fixture.cjs' }));
 fs.copyFileSync(path.join(root, 'package-lock.json'), path.join(appDir, 'package-lock.json'));
 fs.writeFileSync(path.join(appDir, 'shield-fixture.cjs'), `
-  if (process.env.BLANC_UBLOCK_TEST !== '1') {
+  if (process.env.GUPTA_UBLOCK_TEST !== '1') {
     const matrix = require(${JSON.stringify(path.join(root, 'src/main/ublock-platforms.json'))});
     matrix.platforms[process.platform + '-' + process.arch] = { enabled: false, reason: 'Unavailable fixture' };
   }
@@ -97,7 +97,7 @@ async function launch(supported) {
     // Playwright otherwise forces light media in every attached renderer,
     // masking Electron's real nativeTheme propagation after a settings change.
     colorScheme: null,
-    env: { ...env, BLANC_TEST: '1', ...(supported ? { BLANC_UBLOCK_TEST: '1' } : {}) },
+    env: { ...env, GUPTA_TEST: '1', ...(supported ? { GUPTA_UBLOCK_TEST: '1' } : {}) },
   });
   electronProcess = electron.process();
   electron.context().setDefaultTimeout(8000);
@@ -201,7 +201,7 @@ async function assertShortWindow(overlay) {
     });
     await assertAnchored(overlay);
     assert(await providerRadio(overlay, 'ublock-origin').isChecked(), 'resizing preserves the pending choice');
-    await assertDraftOnly('blanc');
+    await assertDraftOnly('gupta');
     // Native Tab navigation must reach the single contextual action.
     await providerRadio(overlay, 'ublock-origin').press('Tab');
     await overlay.waitForFunction(() => document.activeElement?.id === 'shieldPopApply');
@@ -218,7 +218,7 @@ async function assertShortWindow(overlay) {
       assert(reachable, id + ' scrolls into view and receives pointer input');
     }
     assert(await providerRadio(overlay, 'ublock-origin').isChecked(), 'keyboard scrolling preserves the pending choice');
-    await assertDraftOnly('blanc');
+    await assertDraftOnly('gupta');
     await overlay.screenshot({ animations: 'disabled', path: 'output/playwright/shield-provider-short.png' });
   } finally {
     await call('setWindowContentSize', original.width, original.height);
@@ -227,10 +227,10 @@ async function assertShortWindow(overlay) {
   await assertFits(overlay);
   await assertAnchored(overlay);
   await choose(overlay, 'ublock-origin');
-  await assertDraftOnly('blanc');
+  await assertDraftOnly('gupta');
 }
 async function restartFromChooser(overlay, keyboard = false) {
-  assert.equal(await overlay.locator('#shieldPopApply').innerText(), 'Restart Blanc');
+  assert.equal(await overlay.locator('#shieldPopApply').innerText(), 'Restart Gupta');
   const marker = path.join(dir, 'restart-call.json');
   fs.rmSync(marker, { force: true });
   // Let the real app quit normally. Capture only the final spawn request so
@@ -242,7 +242,7 @@ async function restartFromChooser(overlay, keyboard = false) {
   const closed = new Promise(resolve => electron.once('close', resolve));
   const button = overlay.locator('#shieldPopApply');
   if (keyboard) await button.focus();
-  await (keyboard ? button.press('Enter') : clickWhenSettled(button, 'Restart Blanc')).catch(error => {
+  await (keyboard ? button.press('Enter') : clickWhenSettled(button, 'Restart Gupta')).catch(error => {
     if (!/closed|destroyed/i.test(error.message)) throw error;
   });
   await closed;
@@ -267,34 +267,34 @@ try {
   await fixture();
   let overlay = await openShield();
   assert(await overlay.locator('#shieldPopChangeProvider').isEnabled(), 'unavailable uBO still permits inspecting provider choices');
-  await chooser(overlay, 'blanc');
+  await chooser(overlay, 'gupta');
   assert(await providerRadio(overlay, 'ublock-origin').isDisabled());
   assert.match(await overlay.locator('#shieldPopChooser').innerText(), /unavailable/i);
   assert.equal(await overlay.evaluate(() => window.browserAPI.selectBlockingProvider('ublock-origin')), false);
   assert.equal(await overlay.evaluate(() => window.browserAPI.selectBlockingProvider('forged-provider')), false);
-  assert.equal(await overlay.evaluate(() => window.browserAPI.selectBlockingProvider('blanc', 'yes')), false);
-  await assertDraftOnly('blanc');
+  assert.equal(await overlay.evaluate(() => window.browserAPI.selectBlockingProvider('gupta', 'yes')), false);
+  await assertDraftOnly('gupta');
   await clickWhenSettled(overlay.locator('#shieldPopBack'), '#shieldPopBack');
   await summary(overlay, true);
   await closeShield(overlay);
   await electron.close(); electron = null;
 
-  stage = 'Blanc to uBO draft and cancellation';
+  stage = 'Gupta to uBO draft and cancellation';
   await launch(true);
   const initial = await fixture();
   overlay = await openShield();
   const before = visits;
-  await chooser(overlay, 'blanc', true);
+  await chooser(overlay, 'gupta', true);
   assert.equal(await overlay.locator('#shieldPopApply').innerText(), 'Done');
   await clickWhenSettled(overlay.locator('#shieldPopApply'), '#shieldPopApply');
   await waitForValue(() => call('overlayMode'), mode => mode === null, 'Done closes the unchanged chooser');
-  await assertDraftOnly('blanc');
+  await assertDraftOnly('gupta');
   overlay = await openShield();
-  await chooser(overlay, 'blanc', true);
+  await chooser(overlay, 'gupta', true);
   assert.match(await overlay.locator('#shieldPopProvider').innerText(), /EasyList\s*\+\s*EasyPrivacy/);
-  await providerRadio(overlay, 'blanc').press('ArrowDown');
+  await providerRadio(overlay, 'gupta').press('ArrowDown');
   assert(await providerRadio(overlay, 'ublock-origin').isChecked(), 'keyboard can select uBO');
-  await assertDraftOnly('blanc');
+  await assertDraftOnly('gupta');
   // Observe a real tabs broadcast after a harmless tab mutation. Background
   // loading/count updates must not reset a choice the user has not applied yet.
   await overlay.evaluate(() => {
@@ -307,36 +307,36 @@ try {
   await call('pinTab', initial);
   await overlay.waitForFunction(() => window.__shieldTestBroadcastReceived === true);
   assert(await providerRadio(overlay, 'ublock-origin').isChecked(), 'tabs broadcast preserves the draft');
-  await assertDraftOnly('blanc');
+  await assertDraftOnly('gupta');
   await clickWhenSettled(overlay.locator('#shieldPopBack'), '#shieldPopBack');
   await summary(overlay, true);
-  await assertDraftOnly('blanc');
-  await chooser(overlay, 'blanc');
+  await assertDraftOnly('gupta');
+  await chooser(overlay, 'gupta');
   await choose(overlay, 'ublock-origin');
   await clickWhenSettled(overlay.locator('#shieldPopBack'), '#shieldPopBack');
   await summary(overlay, true);
-  await assertDraftOnly('blanc');
-  await chooser(overlay, 'blanc');
+  await assertDraftOnly('gupta');
+  await chooser(overlay, 'gupta');
   await choose(overlay, 'ublock-origin');
   await closeShield(overlay);
-  await assertDraftOnly('blanc');
+  await assertDraftOnly('gupta');
 
-  stage = 'Blanc to uBO apply';
+  stage = 'Gupta to uBO apply';
   overlay = await openShield();
-  await chooser(overlay, 'blanc');
+  await chooser(overlay, 'gupta');
   await choose(overlay, 'ublock-origin');
   await assertFits(overlay);
   fs.mkdirSync('output/playwright', { recursive: true });
   await setAppearance(overlay, 'light');
   stage = 'short window chooser';
   await assertShortWindow(overlay);
-  stage = 'Blanc to uBO apply';
+  stage = 'Gupta to uBO apply';
   await overlay.screenshot({ animations: 'disabled', path: 'output/playwright/shield-provider-chooser.png' });
   await setAppearance(overlay, 'dark');
   assert(await providerRadio(overlay, 'ublock-origin').isChecked(), 'appearance updates preserve draft');
   await overlay.screenshot({ animations: 'disabled', path: 'output/playwright/shield-provider-dark.png' });
   await setAppearance(overlay, 'light');
-  assert.equal(await overlay.locator('#shieldPopApply').innerText(), 'Restart Blanc');
+  assert.equal(await overlay.locator('#shieldPopApply').innerText(), 'Restart Gupta');
   await electron.evaluate(() => {
     const settings = process.mainModule.require(process.mainModule.require('electron').app.getAppPath() + '/src/main/settings.js');
     globalThis.__restoreSettingsFlush = settings.flushSettings;
@@ -344,8 +344,8 @@ try {
   });
   await clickWhenSettled(overlay.locator('#shieldPopApply'), '#shieldPopApply');
   await overlay.locator('#shieldPopChooserError').waitFor({ state: 'visible' });
-  assert.equal((await call('blockingStatus')).selected, 'blanc', 'failed persistence does not change provider or quit');
-  assert.equal(await overlay.locator('#shieldPopApply').innerText(), 'Restart Blanc');
+  assert.equal((await call('blockingStatus')).selected, 'gupta', 'failed persistence does not change provider or quit');
+  assert.equal(await overlay.locator('#shieldPopApply').innerText(), 'Restart Gupta');
   await electron.evaluate(() => {
     process.mainModule.require(process.mainModule.require('electron').app.getAppPath() + '/src/main/settings.js').flushSettings = globalThis.__restoreSettingsFlush;
     delete globalThis.__restoreSettingsFlush;
@@ -353,9 +353,9 @@ try {
   assert.equal(await overlay.evaluate(() => window.browserAPI.selectBlockingProvider('ublock-origin')), true);
   await clickWhenSettled(overlay.locator('#shieldPopBack'), '#shieldPopBack');
   await summary(overlay, true);
-  await waitForValue(() => call('blockingStatus'), state => state.selected === 'ublock-origin' && state.active === 'blanc' && state.restartPending, 'uBO pending');
+  await waitForValue(() => call('blockingStatus'), state => state.selected === 'ublock-origin' && state.active === 'gupta' && state.restartPending, 'uBO pending');
   await waitForValue(persistedProvider, value => value === 'ublock-origin', 'uBO selection persisted');
-  await waitForValue(() => overlay.locator('#shieldPopProviderStatus').innerText(), text => text.includes('Restart Blanc'), 'restart guidance');
+  await waitForValue(() => overlay.locator('#shieldPopProviderStatus').innerText(), text => text.includes('Restart Gupta'), 'restart guidance');
   assert.equal(visits, before, 'drafts, cancellation and apply must not reload the page');
   await assertFits(overlay);
   await overlay.screenshot({ animations: 'disabled', path: 'output/playwright/shield-provider-restart.png' });
@@ -397,22 +397,22 @@ try {
     return webContents.getAllWebContents().some(wc => !wc.isDestroyed() && wc.getURL().includes('/popup-fenix.html'));
   }, regularContents), true, 'a webpage focus transition cannot dismiss controls');
   assert.equal(await electron.evaluate(({ webContents }, id) => webContents.fromId(id).listenerCount('before-mouse-event'), regularContents), outsideListeners + 1);
-  assert.equal(await popup.locator('#blancMore').getAttribute('aria-expanded'), 'false');
-  await popup.locator('#blancMore').press('Enter');
+  assert.equal(await popup.locator('#guptaMore').getAttribute('aria-expanded'), 'false');
+  await popup.locator('#guptaMore').press('Enter');
   await popup.locator('#no-scripting').waitFor({ state: 'visible' });
   assert.equal(await popup.locator('body').evaluate(body => body.classList.contains('advancedUser')), false, 'More controls never enables advanced-user mode');
   await popup.locator('#no-scripting').press('Space');
   await popup.waitForFunction(() => document.querySelector('#no-scripting').classList.contains('on'));
   await popup.locator('#no-scripting').press('Space');
   await popup.waitForFunction(() => !document.querySelector('#no-scripting').classList.contains('on'));
-  await clickWhenSettled(popup.locator('#blancMore'), 'More controls');
+  await clickWhenSettled(popup.locator('#guptaMore'), 'More controls');
   await popup.locator('#no-scripting').waitFor({ state: 'hidden' });
   await popup.locator('#switch').press('Space');
   await popup.waitForFunction(() => document.body.classList.contains('off'));
   assert.equal(await popup.locator('#switch').getAttribute('aria-checked'), 'false');
   await popup.locator('#switch').press('Space');
   await popup.waitForFunction(() => !document.body.classList.contains('off'));
-  await clickWhenSettled(popup.locator('#blancBack'), 'Back', { closesPage: true });
+  await clickWhenSettled(popup.locator('#guptaBack'), 'Back', { closesPage: true });
   await overlay.locator('#shieldPop').waitFor({ state: 'visible' });
   assert.equal(await electron.evaluate(({ webContents }, id) => webContents.fromId(id).listenerCount('before-mouse-event'), regularContents), outsideListeners, 'Back removes outside input observers');
   await clickWhenSettled(overlay.locator('#shieldPopUblock'), '#shieldPopUblock');
@@ -493,30 +493,30 @@ try {
   await call('closeOverlay');
   await waitForValue(() => call('overlayMode'), mode => mode === null, 'panel dismissed');
 
-  stage = 'private tabs keep Blanc';
+  stage = 'private tabs keep Gupta';
   await fixture(true);
   overlay = await openShield();
   assert(await overlay.locator('#shieldPopChangeProvider').isDisabled());
   assert(await overlay.locator('#shieldPopUblock').isHidden());
   assert.match(await overlay.locator('#shieldPopProviderStatus').innerText(), /can’t load uBO in temporary private sessions/);
-  assert.equal(await overlay.evaluate(() => window.browserAPI.selectBlockingProvider('blanc')), false);
+  assert.equal(await overlay.evaluate(() => window.browserAPI.selectBlockingProvider('gupta')), false);
   assert.equal((await call('blockingStatus')).selected, 'ublock-origin');
   await overlay.screenshot({ animations: 'disabled', path: 'output/playwright/shield-provider-private.png' });
   await closeShield(overlay);
 
-  stage = 'uBO to Blanc selection';
+  stage = 'uBO to Gupta selection';
   await call('activateTab', regular);
   overlay = await openShield();
   await chooser(overlay, 'ublock-origin', true);
   await providerRadio(overlay, 'ublock-origin').press('ArrowUp');
-  assert(await providerRadio(overlay, 'blanc').isChecked(), 'keyboard can select Blanc');
+  assert(await providerRadio(overlay, 'gupta').isChecked(), 'keyboard can select Gupta');
   await assertDraftOnly('ublock-origin');
   await restartFromChooser(overlay, true);
-  assert.equal(persistedProvider(), 'blanc');
+  assert.equal(persistedProvider(), 'gupta');
   await launch(true);
-  assert.equal((await call('blockingStatus')).active, 'blanc');
+  assert.equal((await call('blockingStatus')).active, 'gupta');
   assert.equal((await call('blockingStatus')).restartPending, false);
-  assert.deepEqual(uiErrors, [], 'Blanc chrome UI has no uncaught renderer errors');
+  assert.deepEqual(uiErrors, [], 'Gupta chrome UI has no uncaught renderer errors');
   console.log('Shield provider desktop passed: two-step chooser, draft/broadcast preservation, Done/back/close, saved and draft restart actions in both directions, original uBO popup and panel teardown, outside input on newly created/woken views, native appearance, small-window actions, authentic Sunrise asset, keyboard/focus, private and unavailable guards, no selection reload.');
 } catch (error) {
   console.error('Shield stage:', stage, stderr, uiErrors);

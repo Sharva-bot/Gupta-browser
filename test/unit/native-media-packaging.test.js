@@ -24,7 +24,7 @@ test('product startup always uses the real display-capture picker', () => {
     main,
     /stubPicker:\s*false/
   );
-  assert.doesNotMatch(main, /process\.env\.BLANC_DISPLAY_CAPTURE_STUB/);
+  assert.doesNotMatch(main, /process\.env\.GUPTA_DISPLAY_CAPTURE_STUB/);
 });
 
 test('hardened main and helper processes carry native media entitlements', () => {

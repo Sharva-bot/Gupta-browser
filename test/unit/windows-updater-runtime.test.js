@@ -8,7 +8,7 @@ const { EventEmitter } = require('node:events');
 const { createWindowsUpdateTrustGate } = require('../../src/main/windows-update-trust');
 
 test('Windows cached completion cannot show Restart Now or install before asynchronous trust; failure retries', { timeout: 5000 }, async (t) => {
-  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'blanc-windows-runtime-'));
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'gupta-windows-runtime-'));
   const descriptor = Object.getOwnPropertyDescriptor(process, 'platform');
   const interval = global.setInterval;
   const ids = ['electron', 'electron-updater', '../../src/main/windows-update-trust', '../../src/main/updater'].map((id) => require.resolve(id));

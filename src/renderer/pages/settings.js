@@ -9,7 +9,7 @@
     onePasswordAvailable,
     languages,
   } =
-    await window.bowserPages.settings.get();
+    await window.guptaPages.settings.get();
 
   // Electron desktop sends no `capabilities` field; its main process separately
   // reports whether the 1Password bridge is available. A platform
@@ -20,7 +20,7 @@
   // `await` a bridge method on load; an unimplemented one rejects and would
   // abort this whole IIFE, and removing a container first makes its children
   // un-findable by id (getElementById → null → `.addEventListener` throws).
-  const { t } = blancI18n;
+  const { t } = guptaI18n;
   const cap = capabilities ? new Set(capabilities) : null;
   const supports = (feature) => !cap || cap.has(feature);
 
@@ -46,7 +46,7 @@
     mcpToggle.checked = settings.mcpEnabled === true;
 
     async function refreshMcp() {
-      const status = await window.bowserPages.settings.mcpStatus?.();
+      const status = await window.guptaPages.settings.mcpStatus?.();
       if (!status) return;
       mcpSetupPrompt = typeof status.setupPrompt === 'string' ? status.setupPrompt : '';
       statusEl.textContent = status.running
@@ -79,7 +79,7 @@
     }
 
     mcpToggle.addEventListener('change', async () => {
-      await window.bowserPages.settings.set({ mcpEnabled: mcpToggle.checked });
+      await window.guptaPages.settings.set({ mcpEnabled: mcpToggle.checked });
       settings.mcpEnabled = mcpToggle.checked;
       refreshMcp();
     });
@@ -89,7 +89,7 @@
         statusEl.textContent = t('settings.mcp.needsToken');
         return;
       }
-      await window.bowserPages.settings.set({ mcpToken: value });
+      await window.guptaPages.settings.set({ mcpToken: value });
       tokenInput.value = '';
       refreshMcp();
     });
@@ -100,12 +100,12 @@
       const bytes = new Uint8Array(32);
       crypto.getRandomValues(bytes);
       const value = [...bytes].map((b) => b.toString(16).padStart(2, '0')).join('');
-      await window.bowserPages.settings.set({ mcpToken: value });
+      await window.guptaPages.settings.set({ mcpToken: value });
       await refreshMcp();
       statusEl.textContent = t('settings.mcp.token.generated');
     });
     revokeBtn.addEventListener('click', async () => {
-      await window.bowserPages.settings.mcpRevoke();
+      await window.guptaPages.settings.mcpRevoke();
       refreshMcp();
     });
     copyPromptBtn?.addEventListener('click', async () => {
@@ -131,7 +131,7 @@
     analyzeSiteBtn?.addEventListener('click', async () => {
       if (!siteStatusEl) return;
       siteStatusEl.textContent = t('settings.siteAnalysis.scanning');
-      const result = await window.bowserPages.settings.analyzeSite?.().catch(() => ({ error: 'failed' }));
+      const result = await window.guptaPages.settings.analyzeSite?.().catch(() => ({ error: 'failed' }));
       if (!result || result.error) {
         siteStatusEl.textContent = result?.error === 'no-site'
           ? t('settings.siteAnalysis.noSite')
@@ -276,7 +276,7 @@
     renderWallpaperSetting();
     buildWallpaperGallery();
     document.getElementById('newtabDynamicWallpaper').addEventListener('change', async (event) => {
-      const result = await window.bowserPages.settings.set({
+      const result = await window.guptaPages.settings.set({
         newtabWallpaperMode: event.target.checked ? 'dynamic' : 'still',
       });
       settings.newtabWallpaperMode = result.newtabWallpaperMode;
@@ -285,7 +285,7 @@
     document.getElementById('wallpaperGallery').addEventListener('click', async (event) => {
       const tile = event.target.closest('.wallpaper-tile');
       if (!tile) return;
-      const result = await window.bowserPages.settings.set({
+      const result = await window.guptaPages.settings.set({
         newtabWallpaperMode: 'still',
         newtabWallpaperStill: tile.dataset.wallpaperStill,
       });
@@ -294,7 +294,7 @@
       renderWallpaperSetting();
       renderWallpaperStill();
     });
-    window.bowserPages.settings.onAppearance?.((status) => {
+    window.guptaPages.settings.onAppearance?.((status) => {
       if ('newtabWallpaperMode' in status) settings.newtabWallpaperMode = status.newtabWallpaperMode;
       if ('newtabWallpaperStill' in status) settings.newtabWallpaperStill = status.newtabWallpaperStill;
       if ('newtabClockFont' in status) settings.newtabClockFont = status.newtabClockFont;
@@ -309,7 +309,7 @@
   }
   renderClockFont();
   document.getElementById('clockFont').addEventListener('change', async (event) => {
-    const result = await window.bowserPages.settings.set({ newtabClockFont: event.target.value });
+    const result = await window.guptaPages.settings.set({ newtabClockFont: event.target.value });
     settings.newtabClockFont = result.newtabClockFont;
   });
 
@@ -332,14 +332,14 @@
     }
     document.getElementById('appAboutCard').hidden = false;
     const check = document.getElementById('checkForUpdates');
-    if (typeof window.bowserPages.settings.checkForUpdates === 'function') {
+    if (typeof window.guptaPages.settings.checkForUpdates === 'function') {
       check.hidden = false;
       check.addEventListener('click', async () => {
         check.disabled = true;
         const status = document.getElementById('updateCheckStatus');
         status.textContent = '';
         try {
-          await window.bowserPages.settings.checkForUpdates();
+          await window.guptaPages.settings.checkForUpdates();
         } catch {
           status.textContent = t('settings.help.updateCheckFailed');
         } finally {
@@ -362,7 +362,7 @@
   const searchEngine = document.getElementById('searchEngine');
   const searchSuggestions = document.getElementById('searchSuggestions');
   const adblockEnabled = document.getElementById('adblockEnabled');
-  if (typeof window.bowserPages.settings.blockingStatus === 'function') {
+  if (typeof window.guptaPages.settings.blockingStatus === 'function') {
     const selector = document.getElementById('adblockProvider');
     const label = id => id === 'ublock-origin' ? 'uBlock Origin' : 'Gupta Blocker';
     const renderBlocking = (state) => {
@@ -403,30 +403,30 @@
       document.getElementById('blockingRecovery').hidden = !failed;
       document.getElementById('ublockRetry').hidden = !failed;
       document.getElementById('ublockRetry').textContent = t('settings.blockingStatus.retry', { provider });
-      document.getElementById('ublockUseBlanc').hidden = !failed || !ubo;
+      document.getElementById('ublockUseGupta').hidden = !failed || !ubo;
       document.getElementById('ublockContinue').hidden = !failed;
     };
-    renderBlocking(await window.bowserPages.settings.blockingStatus());
-    window.bowserPages.settings.onBlockingStatus(renderBlocking);
+    renderBlocking(await window.guptaPages.settings.blockingStatus());
+    window.guptaPages.settings.onBlockingStatus(renderBlocking);
     selector.addEventListener('change', async () => {
-      await window.bowserPages.settings.set({ adblockProvider: selector.value });
-      renderBlocking(await window.bowserPages.settings.blockingStatus());
+      await window.guptaPages.settings.set({ adblockProvider: selector.value });
+      renderBlocking(await window.guptaPages.settings.blockingStatus());
     });
     for (const [id, tool] of [['ublockDashboard', 'dashboard'], ['ublockLogger', 'logger']]) {
-      document.getElementById(id).addEventListener('click', () => window.bowserPages.settings.blockingOpen(tool));
+      document.getElementById(id).addEventListener('click', () => window.guptaPages.settings.blockingOpen(tool));
     }
     document.getElementById('ublockRetry').addEventListener('click', async () => {
-      try { await window.bowserPages.settings.blockingRetry(); } catch {}
-      renderBlocking(await window.bowserPages.settings.blockingStatus());
+      try { await window.guptaPages.settings.blockingRetry(); } catch {}
+      renderBlocking(await window.guptaPages.settings.blockingStatus());
     });
-    document.getElementById('ublockUseBlanc').addEventListener('click', async () => {
-      await window.bowserPages.settings.set({ adblockProvider: 'blanc' });
-      renderBlocking(await window.bowserPages.settings.blockingStatus());
+    document.getElementById('ublockUseGupta').addEventListener('click', async () => {
+      await window.guptaPages.settings.set({ adblockProvider: 'gupta' });
+      renderBlocking(await window.guptaPages.settings.blockingStatus());
     });
     document.getElementById('ublockContinue').addEventListener('click', async () => {
-      await window.bowserPages.settings.set({ adblockEnabled: false });
+      await window.guptaPages.settings.set({ adblockEnabled: false });
       adblockEnabled.checked = false;
-      renderBlocking(await window.bowserPages.settings.blockingStatus());
+      renderBlocking(await window.guptaPages.settings.blockingStatus());
     });
   } else {
     document.getElementById('blockingProviderSetting')?.remove();
@@ -464,7 +464,7 @@
     searchPlace.addEventListener('change', async () => {
       // Main is the sole validator: reflect what was stored, so a refused
       // value can never masquerade as the chosen place.
-      const next = await window.bowserPages.settings.set({ searchPlace: searchPlace.value });
+      const next = await window.guptaPages.settings.set({ searchPlace: searchPlace.value });
       if (next) searchPlace.value = next.searchPlace ?? 'default';
     });
   }
@@ -476,61 +476,53 @@
 
   theme.addEventListener('change', () => {
     syncThemeSwitch(theme.value);
-    return window.bowserPages.settings.set({ theme: theme.value });
+    return window.guptaPages.settings.set({ theme: theme.value });
   });
   themeSwitch?.addEventListener('change', () => {
     const next = themeSwitch.checked ? 'dark' : 'light';
     theme.value = next;
-    window.bowserPages.settings.set({ theme: next });
+    window.guptaPages.settings.set({ theme: next });
   });
   systemDarkQuery.addEventListener?.('change', () => {
     if (theme.value === 'system') syncThemeSwitch('system');
   });
   newtabLayout.addEventListener('change', () =>
-    window.bowserPages.settings.set({ newtabLayout: newtabLayout.value }));
+    window.guptaPages.settings.set({ newtabLayout: newtabLayout.value }));
   // The tour opens as a real tab in the sheet's window — main creates and
   // activates it (the sheet's own navigation is default-deny for gupta://).
   showWelcomeTour.addEventListener('click', () =>
-    window.bowserPages.settings.welcomeTour());
+    window.guptaPages.settings.welcomeTour());
   searchSuggestions.addEventListener('change', () =>
-    window.bowserPages.settings.set({ searchSuggestions: searchSuggestions.checked }));
+    window.guptaPages.settings.set({ searchSuggestions: searchSuggestions.checked }));
   adblockEnabled.addEventListener('change', () =>
-    window.bowserPages.settings.set({ adblockEnabled: adblockEnabled.checked }));
+    window.guptaPages.settings.set({ adblockEnabled: adblockEnabled.checked }));
 
-  // --- Glass appearance + accent color (device-local) ---
-  const chromeAppearance = document.getElementById('chromeAppearanceSetting');
-  if (chromeAppearance && supports('chromeAppearance')) {
-    const picker = document.getElementById('chromeAppearance');
+  // --- Accent color (device-local) ---
+  const accentColorSetting = document.getElementById('accentColorSetting');
+  if (accentColorSetting && supports('accentColor')) {
     const accentInput = document.getElementById('accentColor');
     const accentReset = document.getElementById('accentColorReset');
-    picker.value = settings.chromeAppearance ?? 'frosted';
-    picker.addEventListener('change', () =>
-      window.bowserPages.settings.set({ chromeAppearance: picker.value }));
     // The native color input needs a full hex even while the accent is unset;
     // it previews the theme default until the user picks a color.
     accentInput.value = settings.accentColor || accentInput.value;
     accentInput.addEventListener('input', () =>
-      window.bowserPages.settings.set({ accentColor: accentInput.value }));
+      window.guptaPages.settings.set({ accentColor: accentInput.value }));
     accentReset.addEventListener('click', () => {
-      window.bowserPages.settings.set({ accentColor: '' });
+      window.guptaPages.settings.set({ accentColor: '' });
       accentInput.value = '#111111';
     });
   } else {
-    document.getElementById('chromeAppearanceSetting')?.remove();
     document.getElementById('accentColorSetting')?.remove();
   }
 
-  // --- Customize: glass sliders + accent presets (device-local) ---
+  // --- Customize: chrome sliders + accent presets (device-local) ---
   // Each slider previews live: `input` writes through the normal settings path,
   // whose save is debounced in main, so dragging never churns settings.json and
   // releasing commits the final value. `settings` is the page's own mirror and
   // is updated in place so later reads see the change without a refetch.
   const customizeCard = document.getElementById('customizeCard');
-  if (customizeCard && supports('chromeAppearance')) {
+  if (customizeCard && supports('chromeRadius')) {
     const sliders = [
-      ['glassStrength', 100],
-      ['chromeOpacity', 100],
-      ['chromeGlow', 100],
       ['chromeRadius', 17],
       ['chromeDensity', 100],
     ];
@@ -545,18 +537,18 @@
         const value = Number(input.value);
         if (out) out.textContent = String(value);
         settings[id] = value;
-        window.bowserPages.settings.set({ [id]: value });
+        window.guptaPages.settings.set({ [id]: value });
       });
     }
 
   // Mouse cursor picker — System (OS) or one of the shipped Gupta sets.
   const cursorStyleSetting = document.getElementById('cursorStyleSetting');
-  if (cursorStyleSetting && supports('chromeAppearance')) {
+  if (cursorStyleSetting && supports('cursorStyle')) {
     const cursorPicker = document.getElementById('cursorStyle');
     cursorPicker.value = settings.cursorStyle ?? 'system';
     cursorPicker.addEventListener('change', () => {
       settings.cursorStyle = cursorPicker.value;
-      window.bowserPages.settings.set({ cursorStyle: cursorPicker.value });
+      window.guptaPages.settings.set({ cursorStyle: cursorPicker.value });
     });
   } else {
     document.getElementById('cursorStyleSetting')?.remove();
@@ -576,7 +568,7 @@
     if (colorPicker) {
       colorPicker.addEventListener('input', () => {
         settings.accentColor = colorPicker.value;
-        window.bowserPages.settings.set({ accentColor: colorPicker.value });
+        window.guptaPages.settings.set({ accentColor: colorPicker.value });
         paintPresets(colorPicker.value);
       });
     }
@@ -591,7 +583,7 @@
       swatch.setAttribute('data-i18n-ignore', 'aria-label');
       swatch.addEventListener('click', () => {
         settings.accentColor = color;
-        window.bowserPages.settings.set({ accentColor: color });
+        window.guptaPages.settings.set({ accentColor: color });
         if (picker) picker.value = color;
         if (colorPicker) colorPicker.value = color;
         paintPresets(color);
@@ -629,7 +621,7 @@
     // invalid edit keeps the previous address). Keep the draft visible with
     // the error rather than snapping back.
     const commitSearch = async (partial) => {
-      const next = await window.bowserPages.settings.set(partial);
+      const next = await window.guptaPages.settings.set(partial);
       const refused = partial.searchEngine === 'custom' &&
         (next.searchEngine !== 'custom' || next.searchEngineTemplate !== partial.searchEngineTemplate);
       if (refused) {
@@ -660,7 +652,7 @@
     searchCustomRow?.remove();
     searchEngine.value = settings.searchEngine;
     searchEngine.addEventListener('change', () =>
-      window.bowserPages.settings.set({ searchEngine: searchEngine.value }));
+      window.guptaPages.settings.set({ searchEngine: searchEngine.value }));
   }
 
   // --- Tab presentation (desktop-only, device-local) ---
@@ -668,7 +660,7 @@
     const tabLayout = document.getElementById('tabLayout');
     tabLayout.value = settings.tabLayout ?? 'island';
     tabLayout.addEventListener('change', () =>
-      window.bowserPages.settings.set({ tabLayout: tabLayout.value }));
+      window.guptaPages.settings.set({ tabLayout: tabLayout.value }));
   } else {
     document.getElementById('tabLayoutSetting')?.remove();
   }
@@ -680,7 +672,7 @@
     const siteColors = document.getElementById('islandSiteColors');
     siteColors.checked = settings.islandSiteColors;
     siteColors.addEventListener('change', async () => {
-      const result = await window.bowserPages.settings.set({ islandSiteColors: siteColors.checked });
+      const result = await window.guptaPages.settings.set({ islandSiteColors: siteColors.checked });
       siteColors.checked = result.islandSiteColors;
     });
   } else {
@@ -689,7 +681,7 @@
 
   // --- Header background (device-local) ---
   const headerBackgroundSetting = document.getElementById('headerBackgroundSetting');
-  if (headerBackgroundSetting && supports('chromeAppearance')) {
+  if (headerBackgroundSetting && supports('headerBackground')) {
     const select = document.getElementById('headerBackground');
     const upload = document.getElementById('headerBackgroundUpload');
     const preview = document.getElementById('headerBackgroundPreview');
@@ -708,11 +700,11 @@
     };
     reflect(settings);
     select.addEventListener('change', async () => {
-      const result = await window.bowserPages.settings.set({ headerBackground: select.value });
+      const result = await window.guptaPages.settings.set({ headerBackground: select.value });
       reflect(result);
     });
     upload.addEventListener('click', async () => {
-      const result = await window.bowserPages.settings.pickHeaderBackground();
+      const result = await window.guptaPages.settings.pickHeaderBackground();
       if (!result || result.cancelled || result.error) return;
       reflect(result.settings);
     });
@@ -738,8 +730,8 @@
         hostnames: exceptions,
         emptyKey: 'settings.general.darkExceptionList.empty',
         onRemove: async (hostname) => {
-          const { settings: saved } = await window.bowserPages.settings.get();
-          renderDarkExceptions(await window.bowserPages.settings.set({
+          const { settings: saved } = await window.guptaPages.settings.get();
+          renderDarkExceptions(await window.guptaPages.settings.set({
             darkWebsitesExceptions: (saved.darkWebsitesExceptions ?? []).filter((h) => h !== hostname),
           }));
         },
@@ -749,9 +741,9 @@
     async function addDarkException() {
       const value = darkExceptionInput.value.trim();
       if (!value) return;
-      const { settings: current } = await window.bowserPages.settings.get();
+      const { settings: current } = await window.guptaPages.settings.get();
       // Main normalizes and drops anything that is not a hostname.
-      const next = await window.bowserPages.settings.set({
+      const next = await window.guptaPages.settings.set({
         darkWebsitesExceptions: [...(current.darkWebsitesExceptions ?? []), value],
       });
       darkExceptionInput.value = '';
@@ -759,7 +751,7 @@
     }
 
     darkWebsites.addEventListener('change', async () => {
-      renderDarkExceptions(await window.bowserPages.settings.set({ darkWebsites: darkWebsites.checked }));
+      renderDarkExceptions(await window.guptaPages.settings.set({ darkWebsites: darkWebsites.checked }));
     });
     darkExceptionAdd.addEventListener('click', addDarkException);
     darkExceptionInput.addEventListener('keydown', (e) => {
@@ -805,8 +797,8 @@
           remove.textContent = '×';
           remove.setAttribute('aria-label', t('settings.siteList.remove', { site: hostname }));
           remove.addEventListener('click', async () => {
-            const { settings: saved } = await window.bowserPages.settings.get();
-            renderMindfulPause(await window.bowserPages.settings.set({
+            const { settings: saved } = await window.guptaPages.settings.get();
+            renderMindfulPause(await window.guptaPages.settings.set({
               mindfulPauseSites: (saved.mindfulPauseSites ?? []).filter((h) => h !== hostname),
             }));
           });
@@ -822,9 +814,9 @@
     async function addMindfulException() {
       const value = mindfulExceptionInput.value.trim();
       if (!value) return;
-      const { settings: current } = await window.bowserPages.settings.get();
+      const { settings: current } = await window.guptaPages.settings.get();
       // Main normalizes and drops anything that is not a hostname.
-      const next = await window.bowserPages.settings.set({
+      const next = await window.guptaPages.settings.set({
         mindfulPauseSites: [...(current.mindfulPauseSites ?? []), value],
       });
       mindfulExceptionInput.value = '';
@@ -832,7 +824,7 @@
     }
 
     mindfulPauseToggle.addEventListener('change', async () => {
-      renderMindfulPause(await window.bowserPages.settings.set({
+      renderMindfulPause(await window.guptaPages.settings.set({
         mindfulPauseEnabled: mindfulPauseToggle.checked,
       }));
     });
@@ -841,7 +833,7 @@
       if (e.key === 'Enter') addMindfulException();
     });
     mindfulRedirectSave.addEventListener('click', async () => {
-      renderMindfulPause(await window.bowserPages.settings.set({
+      renderMindfulPause(await window.guptaPages.settings.set({
         mindfulPauseRedirectUrl: mindfulRedirectInput.value,
       }));
     });
@@ -856,7 +848,7 @@
 
   if (supports('uiLanguage')) {
     const languageSetting = document.getElementById('uiLanguageSetting');
-    const row = window.blancSettingsLanguage.languageRow({ uiLanguage: settings.uiLanguage, languages, t: blancI18n.t });
+    const row = window.guptaSettingsLanguage.languageRow({ uiLanguage: settings.uiLanguage, languages, t: guptaI18n.t });
     if (!row.visible) {
       languageSetting.remove();
     } else {
@@ -872,13 +864,13 @@
       }));
       select.value = row.selected;
       let committed = row.selected;
-      const syncRelaunch = () => { relaunch.hidden = !window.blancSettingsLanguage.needsRelaunch(select.value, languages); };
+      const syncRelaunch = () => { relaunch.hidden = !window.guptaSettingsLanguage.needsRelaunch(select.value, languages); };
       select.addEventListener('change', async () => {
-        if (await window.bowserPages.settings.language(select.value, false)) committed = select.value;
+        if (await window.guptaPages.settings.language(select.value, false)) committed = select.value;
         else select.value = committed;
         syncRelaunch();
       });
-      relaunch.addEventListener('click', () => window.bowserPages.settings.language(select.value, true));
+      relaunch.addEventListener('click', () => window.guptaPages.settings.language(select.value, true));
       languageSetting.hidden = false;
       syncRelaunch();
     }
@@ -888,7 +880,7 @@
     const tabSleep = document.getElementById('tabSleep');
     tabSleep.value = settings.tabSleep ?? '1h';
     tabSleep.addEventListener('change', () =>
-      window.bowserPages.settings.set({ tabSleep: tabSleep.value }));
+      window.guptaPages.settings.set({ tabSleep: tabSleep.value }));
   } else {
     document.getElementById('tabSleepSetting')?.remove();
   }
@@ -993,7 +985,7 @@
         let saved;
         try {
           const next = typeof makeNext === 'function' ? makeNext(mapping) : makeNext;
-          saved = (await window.bowserPages.settings.set({ mouseGestureMapping: next })).mouseGestureMapping;
+          saved = (await window.guptaPages.settings.set({ mouseGestureMapping: next })).mouseGestureMapping;
           if (JSON.stringify(saved) !== JSON.stringify(next)) throw new Error('Mapping rejected');
         } catch {
           onFailure?.(); message.textContent = t('settings.gesture.saveFailed');
@@ -1010,7 +1002,7 @@
     fillActions(action, 'back');
     showRows();
     enabled.addEventListener('change', async () => {
-      const saved = await window.bowserPages.settings.set({ mouseGesturesEnabled: enabled.checked });
+      const saved = await window.guptaPages.settings.set({ mouseGesturesEnabled: enabled.checked });
       enabled.checked = saved.mouseGesturesEnabled; editor.hidden = !enabled.checked;
       if (!enabled.checked) closeComposer();
     });
@@ -1091,7 +1083,7 @@
     const homePage = document.getElementById('homePage');
     homePage.value = settings.homePage;
     homePage.addEventListener('change', () =>
-      window.bowserPages.settings.set({ homePage: homePage.value }));
+      window.guptaPages.settings.set({ homePage: homePage.value }));
   } else {
     document.getElementById('homePage')?.closest('.setting')?.remove();
   }
@@ -1101,7 +1093,7 @@
     const webrtcPolicy = document.getElementById('webrtcPolicy');
     webrtcPolicy.value = settings.webrtcPolicy ?? 'standard';
     webrtcPolicy.addEventListener('change', () =>
-      window.bowserPages.settings.set({ webrtcPolicy: webrtcPolicy.value }));
+      window.guptaPages.settings.set({ webrtcPolicy: webrtcPolicy.value }));
   } else {
     document.getElementById('webrtcPolicy')?.closest('.setting')?.remove();
   }
@@ -1111,7 +1103,7 @@
     const webrtcAudioBuffer = document.getElementById('webrtcAudioBuffer');
     webrtcAudioBuffer.value = settings.webrtcAudioBuffer ?? 'automatic';
     webrtcAudioBuffer.addEventListener('change', () =>
-      window.bowserPages.settings.set({ webrtcAudioBuffer: webrtcAudioBuffer.value }));
+      window.guptaPages.settings.set({ webrtcAudioBuffer: webrtcAudioBuffer.value }));
   } else {
     document.getElementById('webrtcAudioBuffer')?.closest('.setting')?.remove();
   }
@@ -1148,7 +1140,7 @@
     // the provider would miss that second case: keep the draft visible (dropdown on
     // custom, row OPEN, typed text intact) and show the error — never snap back.
     const commit = async (partial, attempted) => {
-      const next = await window.bowserPages.settings.set(partial);
+      const next = await window.guptaPages.settings.set(partial);
       const rejected = attempted === 'custom' &&
         (next.secureDns !== 'custom' || next.secureDnsTemplate !== partial.secureDnsTemplate);
       if (rejected) {
@@ -1189,7 +1181,7 @@
     const verifyState = document.getElementById('onePasswordVerifyState');
     const appHint = document.getElementById('onePasswordAppHint');
     const openAppButton = document.getElementById('onePasswordOpenApp');
-    const model = window.blancVerifyModel;
+    const model = window.guptaVerifyModel;
     // Settings-local status strings — not capsule copy (that lives in
     // fill-status-copy.js); these describe the Verify action itself.
     const VERIFY_ERRORS = {
@@ -1219,7 +1211,7 @@
     renderVerify();
     onePasswordEnabled.addEventListener('change', async () => {
       onePasswordAccount.disabled = !onePasswordEnabled.checked;
-      await window.bowserPages.settings.set({
+      await window.guptaPages.settings.set({
         onePasswordEnabled: onePasswordEnabled.checked,
       });
       if (onePasswordEnabled.checked && !onePasswordAccount.value.trim()) {
@@ -1231,7 +1223,7 @@
       renderVerify();
     });
     onePasswordAccount.addEventListener('change', async () => {
-      const next = await window.bowserPages.settings.set({
+      const next = await window.guptaPages.settings.set({
         onePasswordAccount: onePasswordAccount.value,
       });
       onePasswordAccount.value = next.onePasswordAccount ?? '';
@@ -1245,13 +1237,13 @@
       // Verify persists first main-side (onepassword-verify-flow.js) and
       // echoes the normalized probed value; a stale reply means another
       // window changed the stored account mid-flight and is dropped.
-      const reply = await window.bowserPages.settings.onePasswordVerify(onePasswordAccount.value)
+      const reply = await window.guptaPages.settings.onePasswordVerify(onePasswordAccount.value)
         .catch(() => ({ ok: false, kind: 'sdk-error', account: onePasswordAccount.value.trim() }));
       verify = model.onReply(verify, { ...reply, token });
       renderVerify();
     });
     // App presence is a soft hint — Verify above is the authoritative check.
-    window.bowserPages.settings.onePasswordStatus().then(({ appDetected, supported }) => {
+    window.guptaPages.settings.onePasswordStatus().then(({ appDetected, supported }) => {
       // Windows on Arm: say why fill can't work here instead of a presence hint.
       if (supported === false) {
         appHint.textContent = t('settings.onePassword.error.unsupportedDevice');
@@ -1265,7 +1257,7 @@
       openAppButton.hidden = !appDetected;
     }).catch(() => { appHint.textContent = ''; });
     openAppButton.addEventListener('click', () => {
-      window.bowserPages.settings.openOnePasswordApp().catch(() => {});
+      window.guptaPages.settings.openOnePasswordApp().catch(() => {});
     });
   } else {
     document.getElementById('onePasswordSettings')?.remove();
@@ -1276,12 +1268,12 @@
     const usagePing = document.getElementById('usagePing');
     usagePing.checked = settings.usagePing;
     usagePing.addEventListener('change', () =>
-      window.bowserPages.settings.set({ usagePing: usagePing.checked }));
+      window.guptaPages.settings.set({ usagePing: usagePing.checked }));
 
     const resetInstallId = document.getElementById('resetInstallId');
     const resetInstallIdStatus = document.getElementById('resetInstallIdStatus');
     resetInstallId.addEventListener('click', async () => {
-      const ok = await window.bowserPages.resetInstallId();
+      const ok = await window.guptaPages.resetInstallId();
       resetInstallIdStatus.textContent = ok
         ? t('settings.privacy.resetInstallId.done')
         : t('settings.privacy.resetInstallId.failed');
@@ -1307,14 +1299,14 @@
       if (!canSet && !isDefault) defaultBrowserHint.textContent = t('settings.general.defaultBrowserBtn.installedOnly');
     };
     defaultBrowserBtn.addEventListener('click', async () => {
-      applyDefaultBrowser(await window.bowserPages.defaultBrowser.set());
+      applyDefaultBrowser(await window.guptaPages.defaultBrowser.set());
     });
     // The macOS confirmation dialog happens outside the app — re-check
     // whenever the user comes back to this page.
     window.addEventListener('focus', async () => {
-      applyDefaultBrowser(await window.bowserPages.defaultBrowser.get());
+      applyDefaultBrowser(await window.guptaPages.defaultBrowser.get());
     });
-    applyDefaultBrowser(await window.bowserPages.defaultBrowser.get());
+    applyDefaultBrowser(await window.guptaPages.defaultBrowser.get());
   }
 
   // --- App icon colorways (macOS Dock only) ---
@@ -1351,7 +1343,7 @@
       name.dataset.i18nIgnore = ''; // colorway names are proper names
       btn.append(img, name);
       btn.addEventListener('click', async () => {
-        await window.bowserPages.settings.set({ appIcon: id });
+        await window.guptaPages.settings.set({ appIcon: id });
         selectAppIcon(id);
       });
       appIconGrid.append(btn);
@@ -1386,7 +1378,7 @@
     };
 
     async function refreshProfiles() {
-      const { currentId, profiles } = await window.bowserPages.profiles.list();
+      const { currentId, profiles } = await window.guptaPages.profiles.list();
       profileList.replaceChildren();
       for (const profile of profiles) {
         const row = document.createElement('div');
@@ -1414,7 +1406,7 @@
 
           if (profile.id !== currentId) {
             actions.append(button(t('settings.profiles.open'), async () => {
-              const result = await window.bowserPages.profiles.open(profile.id);
+              const result = await window.guptaPages.profiles.open(profile.id);
               if (!result?.ok) profileStatus.textContent = result?.message ?? t('settings.profiles.openFailed');
             }));
           }
@@ -1428,7 +1420,7 @@
             input.value = profile.name;
             input.setAttribute('aria-label', t('settings.profiles.renameLabel', { name: profile.name }));
             const save = async () => {
-              const result = await window.bowserPages.profiles.rename(profile.id, input.value);
+              const result = await window.guptaPages.profiles.rename(profile.id, input.value);
               profileStatus.textContent = result.ok
                 ? t('settings.profiles.renamed')
                 : (result.message ?? t('settings.profiles.renameFailed'));
@@ -1457,7 +1449,7 @@
             input.autocomplete = 'off';
             input.setAttribute('aria-label', t('settings.profiles.deleteLabel', { name: profile.name }));
             const remove = async () => {
-              const result = await window.bowserPages.profiles.remove(profile.id, input.value);
+              const result = await window.guptaPages.profiles.remove(profile.id, input.value);
               profileStatus.textContent = result.ok
                 ? (result.pending ? result.message : t('settings.profiles.deleted'))
                 : (result.message ?? t('settings.profiles.deleteFailed'));
@@ -1485,7 +1477,7 @@
     async function createProfile() {
       if (profileCreate.disabled) return;
       profileCreate.disabled = true;
-      const result = await window.bowserPages.profiles.create(profileName.value);
+      const result = await window.guptaPages.profiles.create(profileName.value);
       profileCreate.disabled = false;
       if (!result?.ok || !result.profile) {
         profileStatus.textContent = result?.message ?? t('settings.profiles.createFailed');
@@ -1518,7 +1510,7 @@
     const MEDIA_LABELS = { audio: t('settings.permissions.audio'), video: t('settings.permissions.video') };
 
     async function refreshPermissions() {
-      const decisions = await window.bowserPages.permissions.list();
+      const decisions = await window.guptaPages.permissions.list();
       permissionList.replaceChildren();
 
       const entries = Object.entries(decisions);
@@ -1558,7 +1550,7 @@
         remove.className = 'danger';
         remove.textContent = t('settings.remove');
         remove.addEventListener('click', async () => {
-          await window.bowserPages.permissions.remove(key);
+          await window.guptaPages.permissions.remove(key);
           refreshPermissions();
         });
         actions.append(remove);
@@ -1590,7 +1582,7 @@
     }
 
     async function refreshExceptions() {
-      const { settings: current } = await window.bowserPages.settings.get();
+      const { settings: current } = await window.guptaPages.settings.get();
       const exceptions = current.adblockExceptions ?? [];
       renderSiteList({
         list: exceptionList,
@@ -1598,8 +1590,8 @@
         hostnames: exceptions,
         emptyKey: 'settings.privacy.exceptionList.empty',
         onRemove: async (hostname) => {
-          const { settings: saved } = await window.bowserPages.settings.get();
-          await window.bowserPages.settings.set({
+          const { settings: saved } = await window.guptaPages.settings.get();
+          await window.guptaPages.settings.set({
             adblockExceptions: (saved.adblockExceptions ?? []).filter((h) => h !== hostname),
           });
           await refreshExceptions();
@@ -1610,10 +1602,10 @@
     async function addException() {
       const hostname = normalizeHostname(exceptionInput.value.trim());
       if (!hostname) return;
-      const { settings: current } = await window.bowserPages.settings.get();
+      const { settings: current } = await window.guptaPages.settings.get();
       const exceptions = new Set(current.adblockExceptions ?? []);
       exceptions.add(hostname);
-      await window.bowserPages.settings.set({ adblockExceptions: [...exceptions] });
+      await window.guptaPages.settings.set({ adblockExceptions: [...exceptions] });
       exceptionInput.value = '';
       refreshExceptions();
     }
@@ -1635,7 +1627,7 @@
 
     clearBrowsingData.addEventListener('click', async () => {
       if (!confirm(t('settings.privacy.clearBrowsingData.confirm'))) return;
-      await window.bowserPages.clearBrowsingData();
+      await window.guptaPages.clearBrowsingData();
       clearBrowsingDataStatus.textContent = t('settings.privacy.clearBrowsingData.done');
       setTimeout(() => { clearBrowsingDataStatus.textContent = ''; }, 2000);
     });
@@ -1658,7 +1650,7 @@
   // --- Sync ---
   if (supports('sync')) {
     (function initSync() {
-      const { createSyncSetupModel, transition, view, relativeSyncTime } = window.blancSyncSetupModel;
+      const { createSyncSetupModel, transition, view, relativeSyncTime } = window.guptaSyncSetupModel;
       const setup = document.getElementById('syncSetup');
       const active = document.getElementById('syncActive');
       const setupTitle = document.getElementById('syncSetupTitle');
@@ -1732,7 +1724,7 @@
 
       async function performEnable(effect) {
         setupStatus.textContent = t('settings.sync.turningOn');
-        const res = await window.bowserPages.settings.syncEnable({ handle: effect.handle, passphrase: effect.passphrase });
+        const res = await window.guptaPages.settings.syncEnable({ handle: effect.handle, passphrase: effect.passphrase });
         const name = effect.handle;
         // Copy comes from the EFFECT's path, never from live model state: the
         // person may have pressed Back or switched paths while this awaited.
@@ -1759,7 +1751,7 @@
         setupStatus.textContent = t('settings.sync.checking');
         let reply;
         try {
-          reply = await window.bowserPages.settings.syncPreflight({ handle: effect.handle, passphrase: effect.passphrase });
+          reply = await window.guptaPages.settings.syncPreflight({ handle: effect.handle, passphrase: effect.passphrase });
         } catch {
           reply = { ok: false, outcome: 'error', message: t('settings.sync.checkFailed') };
         }
@@ -1784,17 +1776,17 @@
       tryAgainBtn.addEventListener('click', () => { dispatch({ type: 'input', handle: handleEl.value, passphrase: passEl.value }); passEl.focus(); });
       startNewBtn.addEventListener('click', () => dispatch({ type: 'start-new' }));
 
-      window.bowserPages.settings.syncGet().then((status) => { renderStatus(status); renderSetup(); }).catch(() => {});
+      window.guptaPages.settings.syncGet().then((status) => { renderStatus(status); renderSetup(); }).catch(() => {});
 
       nowBtn.addEventListener('click', async () => {
         nowBtn.disabled = true;
         activeStatus.textContent = t('settings.sync.syncing');
-        renderStatus(await window.bowserPages.settings.syncNow());
+        renderStatus(await window.guptaPages.settings.syncNow());
         nowBtn.disabled = false;
       });
 
       disableBtn.addEventListener('click', async () => {
-        const res = await window.bowserPages.settings.syncDisable({ wipeRemote: wipeEl.checked });
+        const res = await window.guptaPages.settings.syncDisable({ wipeRemote: wipeEl.checked });
         // A failed remote wipe keeps sync ON (the accountId is the only handle
         // on the server copy) — leave the checkbox set for the retry and say why.
         wipeEl.checked = res.ok ? false : wipeEl.checked;
@@ -1804,7 +1796,7 @@
       });
 
       tabsShareEl.addEventListener('change', async () => {
-        renderStatus(await window.bowserPages.settings.syncTabsSet(tabsShareEl.checked));
+        renderStatus(await window.guptaPages.settings.syncTabsSet(tabsShareEl.checked));
       });
     })();
   } else {
@@ -1812,7 +1804,7 @@
   }
 
   // --- About & Trust: a local, read-only receipt ---
-  if (typeof window.bowserPages?.settings?.trustReceipt === 'function') {
+  if (typeof window.guptaPages?.settings?.trustReceipt === 'function') {
     const trustStatus = document.getElementById('trustReceiptStatus');
     const trustList = document.getElementById('trustReceiptList');
     const trustLinks = document.getElementById('trustReceiptLinks');
@@ -1829,7 +1821,7 @@
       trustList.append(term, detail);
     };
 
-    window.bowserPages.settings.trustReceipt().then((receipt) => {
+    window.guptaPages.settings.trustReceipt().then((receipt) => {
       const { expectedPublisher: expected, observedPublisher: observed } = receipt.signature;
       const signature = {
         verified: () => t('settings.trust.signature.verified', { publisher: observed }),
@@ -1864,7 +1856,7 @@
         button.type = 'button';
         button.className = 'quiet';
         button.textContent = link.label;
-        button.addEventListener('click', () => window.bowserPages.settings.openTrustLink(link.id));
+        button.addEventListener('click', () => window.guptaPages.settings.openTrustLink(link.id));
         trustLinks.append(button);
       }
       trustStatus.textContent = t('settings.trust.checked');
@@ -1878,7 +1870,7 @@
   }
 
   // --- Device-local crash ledger / explicit export ---
-  if (window.bowserPages?.diagnostics) {
+  if (window.guptaPages?.diagnostics) {
     const summary = document.getElementById('diagnosticsSummary');
     const status = document.getElementById('diagnosticsStatus');
     const exportButton = document.getElementById('diagnosticsExport');
@@ -1893,7 +1885,7 @@
     exportButton.addEventListener('click', async () => {
       exportButton.disabled = true;
       status.textContent = t('settings.diagnostics.preparing');
-      const result = await window.bowserPages.diagnostics.export();
+      const result = await window.guptaPages.diagnostics.export();
       exportButton.disabled = false;
       status.textContent = result.ok
         ? t('settings.diagnostics.saved')
@@ -1902,12 +1894,12 @@
 
     clearButton.addEventListener('click', async () => {
       if (!confirm(t('settings.diagnostics.clearConfirm'))) return;
-      const result = await window.bowserPages.diagnostics.clear();
+      const result = await window.guptaPages.diagnostics.clear();
       status.textContent = result.ok ? t('settings.diagnostics.cleared') : t('settings.diagnostics.clearFailed');
       renderDiagnostics(result);
     });
 
-    window.bowserPages.diagnostics.status().then(renderDiagnostics).catch(() => {
+    window.guptaPages.diagnostics.status().then(renderDiagnostics).catch(() => {
       summary.textContent = t('settings.diagnostics.readFailed');
     });
   } else {
@@ -1948,7 +1940,7 @@
         return { id: group.id.replace('group-', ''), top: rect.top, bottom: rect.bottom };
       });
       const anchoredId = anchoredGroup ? anchoredGroup.id.replace('group-', '') : null;
-      const result = window.blancSettingsNavModel.currentSection(sections, viewBox(), anchoredId);
+      const result = window.guptaSettingsNavModel.currentSection(sections, viewBox(), anchoredId);
       if (!result.anchored) anchoredGroup = null;
       if (result.id) setCurrent(result.id);
     }
@@ -2047,7 +2039,7 @@ function enhanceSettingsSelects(selects) {
   let openPicker = null;
   let anonymousPickerId = 0;
   const enhanced = new Map();
-  const surface = window.bowserPages?.surface;
+  const surface = window.guptaPages?.surface;
 
   const setEscapeArmed = (armed) => {
     try { surface?.armEscape?.(armed); } catch { /* bridge absent in static preview */ }

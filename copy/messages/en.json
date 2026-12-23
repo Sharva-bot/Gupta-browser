@@ -3041,7 +3041,7 @@
     "note": "Folder name for favorites imported from another browser’s mobile bookmarks; saved as the folder’s name."
   },
   "about.credits": {
-    "message": "Independent browser by Sharva Gavalkar, based on Blanc by Bananify Creative.",
+    "message": "Independent browser by Sharva Gavalkar, based on Gupta by Bananify Creative.",
     "note": "macOS About panel credits line."
   },
   "settings.page.title": {
@@ -3664,7 +3664,7 @@
     "note": "Settings → Privacy & Security → Blocking: button.",
     "maxLength": 12
   },
-  "settings.privacy.ublockUseBlanc": {
+  "settings.privacy.ublockUseGupta": {
     "message": "Use Gupta Blocker after restart",
     "note": "Settings → Privacy & Security → Blocking: button.",
     "maxLength": 44
@@ -3870,11 +3870,11 @@
     "note": "Settings → About & Trust: legal card heading."
   },
   "settings.legal.intro": {
-    "message": "Gupta Browser is an independent desktop browser developed and maintained by Sharva Gavalkar (github.com/Sharva-bot/Gupta-browser). Gupta is a modified fork of Blanc, originally created by the Bananify Creative team. By installing or using Gupta you agree to these terms; if you do not agree, please do not use Gupta. Gupta is not affiliated with, sponsored by, or endorsed by Blanc or Bananify Creative.",
-    "note": "Settings → About & Trust → Terms: opening paragraph naming Gupta, its maintainer and its Blanc origin."
+    "message": "Gupta Browser is an independent desktop browser developed and maintained by Sharva Gavalkar (github.com/Sharva-bot/Gupta-browser). Gupta is a modified fork of Gupta, originally created by the Bananify Creative team. By installing or using Gupta you agree to these terms; if you do not agree, please do not use Gupta. Gupta is not affiliated with, sponsored by, or endorsed by Gupta or Bananify Creative.",
+    "note": "Settings → About & Trust → Terms: opening paragraph naming Gupta, its maintainer and its Gupta origin."
   },
   "settings.legal.license": {
-    "message": "Licence. Gupta and the original Blanc code it is based on are released under the MIT License — Copyright © 2026 Bananify Creative for the original work, and Copyright © 2026 Sharva Gavalkar for the Gupta modifications. You may use, copy, modify, merge, publish, distribute and sell copies under the MIT conditions, keeping the copyright and permission notices. Filter lists, fonts, uBlock Origin, Dark Reader, pdf.js and other third-party components keep their own licences; see LICENSE, THIRD-PARTY-NOTICES.md and ASSET-LICENSE.md in the Gupta repository.",
+    "message": "Licence. Gupta and the original Gupta code it is based on are released under the MIT License — Copyright © 2026 Bananify Creative for the original work, and Copyright © 2026 Sharva Gavalkar for the Gupta modifications. You may use, copy, modify, merge, publish, distribute and sell copies under the MIT conditions, keeping the copyright and permission notices. Filter lists, fonts, uBlock Origin, Dark Reader, pdf.js and other third-party components keep their own licences; see LICENSE, THIRD-PARTY-NOTICES.md and ASSET-LICENSE.md in the Gupta repository.",
     "note": "Settings → About & Trust → Terms: MIT licence paragraph."
   },
   "settings.legal.warranty": {
@@ -3890,7 +3890,7 @@
     "note": "Settings → About & Trust → Terms: local data paragraph."
   },
   "settings.legal.trademarks": {
-    "message": "Names and marks. The MIT licence grants copyright permissions only; it does not grant rights in the Gupta, Blanc or Bananify Creative names or logos. Do not present a modified build as Blanc, or as an official Gupta or Blanc release, and do not use those names or logos to endorse your build without permission. Ship derivative builds under your own name and mark.",
+    "message": "Names and marks. The MIT licence grants copyright permissions only; it does not grant rights in the Gupta or Bananify Creative names or logos. Do not present a modified build as Gupta, or as an official Gupta or Gupta release, and do not use those names or logos to endorse your build without permission. Ship derivative builds under your own name and mark.",
     "note": "Settings → About & Trust → Terms: trademark paragraph."
   },
   "settings.legal.changes": {
@@ -3901,12 +3901,12 @@
     "message": "Credits",
     "note": "Settings → About & Trust: credits heading."
   },
-  "settings.credits.blanc": {
-    "message": "Original browser. Blanc (formerly Bowser) — including the Island chrome and the original source code this fork is based on — was created by the Bananify Creative team (bnfy) and released under the MIT License. Thank you to the Bananify Creative team for that original work, which made Gupta possible.",
-    "note": "Settings → About & Trust → Credits: Blanc and Bananify Creative credit."
+  "settings.credits.upstream": {
+    "message": "Original browser. Gupta (formerly Bowser) — including the Island chrome and the original source code this fork is based on — was created by the Bananify Creative team (bnfy) and released under the MIT License. Thank you to the Bananify Creative team for that original work, which made Gupta possible.",
+    "note": "Settings → About & Trust → Credits: Gupta and Bananify Creative credit."
   },
   "settings.credits.gupta": {
-    "message": "Gupta. The rebranding to Gupta, the interface and feature changes built on Blanc, and the ongoing maintenance of this fork are by Sharva Gavalkar.",
+    "message": "Gupta. The rebranding to Gupta, the interface and feature changes built on Gupta, and the ongoing maintenance of this fork are by Sharva Gavalkar.",
     "note": "Settings → About & Trust → Credits: Gupta maintainer credit."
   },
   "settings.credits.thirdParty": {
@@ -3921,15 +3921,15 @@
     "message": "Gupta source code",
     "note": "Settings → About & Trust → Terms: link to the Gupta repository."
   },
-  "settings.legal.blancRepo": {
-    "message": "Original Blanc source code (Bananify Creative)",
-    "note": "Settings → About & Trust → Terms: link to the original Blanc repository."
+  "settings.legal.upstreamRepo": {
+    "message": "Original Gupta source code (Bananify Creative)",
+    "note": "Settings → About & Trust → Terms: link to the original Gupta repository."
   },
   "settings.diagnostics.title": {
     "message": "Diagnostics",
     "note": "Settings → Diagnostics: section heading."
   },
-  "settings.diagnostics.blancKeepsALocal": {
+  "settings.diagnostics.guptaKeepsALocal": {
     "message": "Gupta keeps a local, 50-event crash ledger with timestamps, process type, and failure reason. It never includes URLs, page titles, history, profile names, account data, identifiers, quiet-tab state, or closed-tab state, and nothing is sent automatically.",
     "note": "Settings → Diagnostics: explanation under a setting."
   },
@@ -3951,7 +3951,7 @@
     "message": "Help",
     "note": "Settings → Help: section heading."
   },
-  "settings.help.aboutBlanc.title": {
+  "settings.help.aboutGupta.title": {
     "message": "About Gupta",
     "note": "Settings → Help → About Gupta: card heading."
   },
@@ -3963,7 +3963,7 @@
     "message": "Architecture",
     "note": "Settings → Help → About Gupta: text (dt)."
   },
-  "settings.help.blancUsesChromiumThrough": {
+  "settings.help.guptaUsesChromiumThrough": {
     "message": "Gupta uses Chromium through Electron to render websites. Updates to Electron and Chromium arrive with new Gupta releases and replace the whole app. Applying an update requires restarting Gupta.",
     "note": "Settings → Help → About Gupta: explanation under a setting."
   },
@@ -3972,7 +3972,7 @@
     "note": "Settings → Help → About Gupta: button.",
     "maxLength": 26
   },
-  "settings.help.howBlancWorks": {
+  "settings.help.howGuptaWorks": {
     "message": "How Gupta works ↗",
     "note": "Settings → Help → About Gupta: link.",
     "maxLength": 24
@@ -4004,11 +4004,11 @@
     "message": "On macOS, Windows and Linux, Gupta offers explicit login fill from the installed 1Password app. This integration does not save passwords or fill automatically.",
     "note": "Settings → Help → Extensions and password managers: explanation under a setting."
   },
-  "settings.help.connectionsBlancCanMake.title": {
+  "settings.help.connectionsGuptaCanMake.title": {
     "message": "Connections Gupta can make",
     "note": "Settings → Help → Connections Gupta can make: card heading."
   },
-  "settings.help.blancConnectsToWebsites": {
+  "settings.help.guptaConnectsToWebsites": {
     "message": "Gupta connects to websites you open and GitHub for app updates. Searches and enabled suggestions go to your selected search provider; DNS lookups use your system or selected DNS provider. Selecting Google sends searches and eligible suggestion prefixes to Google.",
     "note": "Settings → Help → Connections Gupta can make: explanation under a setting."
   },
@@ -6609,7 +6609,7 @@
     "message": "flourish",
     "note": "Mahjong: accessible tile name: picture on the green dragon tile (an ornamental swirl)."
   },
-  "mahjong.tile.motif.blancMark": {
+  "mahjong.tile.motif.guptaMark": {
     "message": "Gupta mark",
     "note": "Mahjong: accessible tile name: picture on the white dragon tile (the Gupta logo)."
   },
@@ -7341,22 +7341,6 @@
     "message": "Horizontal Tabs",
     "note": "Tab Layout choice: tabs in a horizontal strip pinned at the top."
   },
-  "settings.general.chromeAppearance.label": {
-    "message": "Glass effects",
-    "note": "Settings → General: glass/chrome appearance setting."
-  },
-  "settings.general.chromeAppearance.hint": {
-    "message": "How the tab chrome is materialized: a soft translucent frosted blur. Fine-tune it under Customize.",
-    "note": "Settings → General: glass/chrome appearance setting."
-  },
-  "settings.general.chromeAppearance.plain": {
-    "message": "Plain",
-    "note": "Settings → General: glass/chrome appearance setting."
-  },
-  "settings.general.chromeAppearance.frosted": {
-    "message": "Frosted glass",
-    "note": "Settings → General: glass/chrome appearance setting."
-  },
   "settings.general.accentColor.label": {
     "message": "Accent color",
     "note": "Settings → General: glass/chrome appearance setting."
@@ -7374,32 +7358,8 @@
     "note": "Settings → Customize: section heading."
   },
   "settings.customize.hint": {
-    "message": "Tune the glass material. Every control previews live on the browser chrome as you drag, and is saved when you let go. The defaults reproduce the shipped look.",
+    "message": "Tune the browser chrome. Every control previews live as you drag, and is saved when you let go. The defaults reproduce the shipped look.",
     "note": "Settings → Customize: section hint."
-  },
-  "settings.customize.glassStrength.label": {
-    "message": "Glass strength",
-    "note": "Settings → Customize: slider that scales the glass blur."
-  },
-  "settings.customize.glassStrength.hint": {
-    "message": "Scales how much the glass material blurs what is behind it",
-    "note": "Settings → Customize: slider that scales the glass blur."
-  },
-  "settings.customize.chromeOpacity.label": {
-    "message": "Transparency",
-    "note": "Settings → Customize: slider for how see-through the chrome material is."
-  },
-  "settings.customize.chromeOpacity.hint": {
-    "message": "How see-through the chrome material is. Lower is clearer, higher is milkier",
-    "note": "Settings → Customize: slider for how see-through the chrome material is."
-  },
-  "settings.customize.chromeGlow.label": {
-    "message": "Glow & shadow",
-    "note": "Settings → Customize: slider for the inner highlight and drop shadow."
-  },
-  "settings.customize.chromeGlow.hint": {
-    "message": "Strength of the inner highlight and the drop shadow under the chrome",
-    "note": "Settings → Customize: slider for the inner highlight and drop shadow."
   },
   "settings.customize.chromeRadius.label": {
     "message": "Corner radius",

@@ -1,5 +1,5 @@
 (async () => {
-  const { t } = blancI18n;
+  const { t } = guptaI18n;
   const list = document.getElementById('list');
   const clearFinished = document.getElementById('clearFinished');
   let refreshGeneration = 0;
@@ -7,7 +7,7 @@
 
   // Unit symbols read the same in every language; the number follows the locale.
   const units = ['B', 'KB', 'MB', 'GB'];
-  const numbers = [0, 1].map((digits) => new Intl.NumberFormat(blancI18n.formatLocale(),
+  const numbers = [0, 1].map((digits) => new Intl.NumberFormat(guptaI18n.formatLocale(),
     { minimumFractionDigits: digits, maximumFractionDigits: digits }));
   const fmtBytes = (n) => {
     if (!n) return `${numbers[0].format(0)} B`;
@@ -25,10 +25,10 @@
   async function refresh() {
     const generation = ++refreshGeneration;
     const [items, uploads] = await Promise.all([
-      window.bowserPages.downloads.list(),
-      window.bowserPages.uploads.list().catch(() => []),
+      window.guptaPages.downloads.list(),
+      window.guptaPages.uploads.list().catch(() => []),
     ]);
-    window.blancTransferAnalytics?.update(items, uploads);
+    window.guptaTransferAnalytics?.update(items, uploads);
     if (generation !== refreshGeneration) return;
     const signature = JSON.stringify(items);
     if (signature === lastSignature) return;
@@ -58,7 +58,7 @@
       const title = document.createElement('div');
       title.className = 'title file-name';
       title.title = d.filename;
-      const { stem, ext } = window.blancDownloadsRow.splitFileName(d.filename);
+      const { stem, ext } = window.guptaDownloadsRow.splitFileName(d.filename);
       const stemEl = document.createElement('span');
       stemEl.className = 'stem';
       stemEl.textContent = stem;
@@ -68,7 +68,7 @@
       title.append(stemEl, extEl);
       const url = document.createElement('div');
       url.className = 'url';
-      url.textContent = window.blancDownloadsRow.sourceLabel(d.url);
+      url.textContent = window.guptaDownloadsRow.sourceLabel(d.url);
       url.title = d.url;
       main.append(title, url);
 
@@ -110,7 +110,7 @@
         b.addEventListener('click', async () => { await fn(); refresh(); });
         return b;
       };
-      const api = window.bowserPages.downloads;
+      const api = window.guptaPages.downloads;
       const file = { file: d.filename };
       const ACTIONS = {
         cancel: () => mkBtn(t('downloads.cancel'), t('downloads.cancelLabel', file), () => api.cancel(d.id), 'cancel', 'danger'),
@@ -119,7 +119,7 @@
         open: () => mkBtn(t('downloads.open'), t('downloads.openLabel', file), () => api.open(d.id), 'open'),
         show: () => mkBtn(t('downloads.show'), t('downloads.showLabel', file), () => api.show(d.id), 'show'),
       };
-      for (const action of window.blancDownloadsRow.rowActions(d)) actions.append(ACTIONS[action]());
+      for (const action of window.guptaDownloadsRow.rowActions(d)) actions.append(ACTIONS[action]());
       row.append(main, meta, actions);
       list.append(row);
     }
@@ -131,7 +131,7 @@
   }
 
   clearFinished.addEventListener('click', async () => {
-    await window.bowserPages.downloads.clearFinished();
+    await window.guptaPages.downloads.clearFinished();
     refresh();
   });
 

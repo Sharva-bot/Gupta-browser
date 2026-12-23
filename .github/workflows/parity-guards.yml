@@ -126,7 +126,7 @@ jobs:
     # popup/tab policies, trusted user activation, opener callback, Chrome
     # identity signals, and FedCM fallback. Cross-platform mapping branches run
     # in the unit job above; live third-party canaries stay opt-in because their
-    # UI changes independently of Blanc and would make pull requests flaky.
+    # UI changes independently of Gupta and would make pull requests flaky.
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -201,24 +201,24 @@ jobs:
           cache-dependency-path: |
             package-lock.json
             cloudflare/tab-import-worker/package-lock.json
-            extensions/blanc-tab-import/package-lock.json
+            extensions/gupta-tab-import/package-lock.json
       - name: Enable Chromium user namespaces in this disposable Linux runner
         if: runner.os == 'Linux'
         run: bash scripts/ci-enable-linux-sandbox.sh
       - run: npm ci
       - run: npm ci --prefix cloudflare/tab-import-worker
-      - run: npm ci --prefix extensions/blanc-tab-import
+      - run: npm ci --prefix extensions/gupta-tab-import
       - name: SQLite-backed one-time handoff and desktop decryption
         run: npm run test:runtime --prefix cloudflare/tab-import-worker
       - name: Sync v1 limits in the local Workers runtime
         run: node test/worker/sync-runtime-smoke.mjs
       - name: Firefox manifest and archive
         run: |
-          npm run lint:firefox --prefix extensions/blanc-tab-import
-          npm run build:firefox --prefix extensions/blanc-tab-import
+          npm run lint:firefox --prefix extensions/gupta-tab-import
+          npm run build:firefox --prefix extensions/gupta-tab-import
       - name: Both import screens coexist in Electron
         run: xvfb-run -a npm run test:tab-handoff
-      - name: Closing the last window quits Blanc and keeps its tabs (Linux)
+      - name: Closing the last window quits Gupta and keeps its tabs (Linux)
         run: xvfb-run -a npm run test:window-close-quit
 
   workspace-regressions:
@@ -247,7 +247,7 @@ jobs:
         if: runner.os != 'Linux'
         run: npm run test:workspaces:desktop
       # Linux runs the same smoke in the tab-handoff job.
-      - name: Closing the last window quits Blanc and keeps its tabs (Windows)
+      - name: Closing the last window quits Gupta and keeps its tabs (Windows)
         if: ${{ !cancelled() && runner.os == 'Windows' }}
         run: npm run test:window-close-quit
       # macOS keeps the primary for Dock reopen, so this smoke skips there.

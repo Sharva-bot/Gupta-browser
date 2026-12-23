@@ -190,7 +190,7 @@ Id of an active screen share (`share-<n>`), minted by the display-capture regist
 
 A blocking provider.
 
-`'blanc' \| 'ublock-origin'`
+`'gupta' \| 'ublock-origin'`
 
 ### `ConnectionState`
 
@@ -204,12 +204,6 @@ Tab presentation; main ignores other values.
 
 `'island' \| 'vertical' \| 'horizontal'`
 
-### `ChromeAppearance`
-
-Tab-chrome glass material; only frosted (translucent blur) remains.
-
-`'frosted'`
-
 ### `CursorStyle`
 
 Selectable mouse cursor; system keeps the OS cursor, the others ship the Gupta cursor set.
@@ -218,9 +212,9 @@ Selectable mouse cursor; system keeps the OS cursor, the others ship the Gupta c
 
 ### `ChromeCustomization`
 
-Settings → Customize sliders projected to the chrome renderers; each is an integer in its own range, 100 is the neutral default.
+Settings → Customize sliders projected to the chrome renderers; each is an integer in its own range, density 100 is the neutral default. (The former glass strength/opacity/glow factors were removed with the frosted material.)
 
-`{ glassStrength: number; chromeRadius: number; chromeOpacity: number; chromeGlow: number; chromeDensity: number }`
+`{ chromeRadius: number; chromeDensity: number }`
 
 ### `HeaderBackground`
 
@@ -451,7 +445,7 @@ The active tab's shield popover: shieldPopoverModel() plus provider controls.
 
 ### `ShieldDarkSite`
 
-The shield popover's Dark website switch. `on` describes the site while Blanc is dark (what /dark-site flips); `appliesNow` is whether Blanc is dark now.
+The shield popover's Dark website switch. `on` describes the site while Gupta is dark (what /dark-site flips); `appliesNow` is whether Gupta is dark now.
 
 | Field | Type | Notes |
 | --- | --- | --- |
@@ -514,7 +508,6 @@ Result of getAllTabs, built by the tabs:get-all handler in main.js.
 | `closed` | `ClosedEntrySummary[]` |  |
 | `tabLayout` | `TabLayout` |  |
 | `tabLayoutsEnabled` | `boolean` | Beta gate mirror: switchable tab layouts are opt-in; chrome hides its switch affordances while false. |
-| `chromeAppearance` | `ChromeAppearance` |  |
 | `chromeCustomization` | `ChromeCustomization` |  |
 | `cursorStyle` | `CursorStyle` |  |
 | `accentColor` | `string \| null` | Hex accent color a renderer paints chrome highlights with; null = theme default. |
@@ -539,7 +532,6 @@ The tabs:updated broadcast, built by currentTabsPayload() in main.js.
 | `closed` | `ClosedEntrySummary[]` |  |
 | `tabLayout` | `TabLayout` |  |
 | `tabLayoutsEnabled` | `boolean` | Beta gate mirror: switchable tab layouts are opt-in; chrome hides its switch affordances while false. |
-| `chromeAppearance` | `ChromeAppearance` |  |
 | `chromeCustomization` | `ChromeCustomization` |  |
 | `cursorStyle` | `CursorStyle` |  |
 | `accentColor` | `string \| null` |  |
@@ -618,7 +610,7 @@ A recently deleted workspace that can still be restored.
 
 ### `SpaceTint`
 
-How strongly a space tints the chrome; island and frame exist only in unpackaged builds (BLANC_SPACE_TINT).
+How strongly a space tints the chrome; island and frame exist only in unpackaged builds (GUPTA_SPACE_TINT).
 
 `'mark' \| 'island' \| 'frame'`
 
@@ -686,7 +678,7 @@ The chrome's effective appearance; pending while a system theme is still resolvi
 
 ### `DarkSiteResult`
 
-The outcome of /dark-site. `darkened` describes the site while Blanc is dark; in a private tab the choice lasts until Blanc quits.
+The outcome of /dark-site. `darkened` describes the site while Gupta is dark; in a private tab the choice lasts until Gupta quits.
 
 | Field | Type | Notes |
 | --- | --- | --- |
@@ -906,7 +898,7 @@ uBlock Origin handled the block-ads command; its state arrives with the next tab
 
 ### `BlockAdsResult`
 
-What Blanc Blocker did for the block-ads command, from resolveBlockAdsCommand() in adblock-exceptions.js.
+What Gupta Blocker did for the block-ads command, from resolveBlockAdsCommand() in adblock-exceptions.js.
 
 | Field | Type | Notes |
 | --- | --- | --- |

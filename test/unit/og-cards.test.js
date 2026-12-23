@@ -71,7 +71,7 @@ test('the OG cards are generated, not hand-placed', () => {
   for (const card of CARDS) {
     assert.match(source, new RegExp(`out: '${card.replace('.', '\\.')}'`), `${card} is not in the generator`);
   }
-  // Blanc's own press guidance: a visual must not turn another website's brand
+  // Gupta's own press guidance: a visual must not turn another website's brand
   // into the story. The cards drop the page render behind the Island for that
   // reason — losing this would put a third party's wordmark on every share.
   assert.match(source, /\.demo-shot, \$\{card\.figure\} \.demo-page \{ display: none/);

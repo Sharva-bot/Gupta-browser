@@ -11,7 +11,7 @@ import testHookCall from './support/test-hook-call.js';
 // No browser download, live website, or existing user profile is involved.
 const { waitForValue } = poll;
 const { callTestHook } = testHookCall;
-const root = fs.mkdtempSync(path.join(os.tmpdir(), 'blanc-favorites-picker-'));
+const root = fs.mkdtempSync(path.join(os.tmpdir(), 'gupta-favorites-picker-'));
 const userData = path.join(root, 'profile');
 const profile = `${userData}-Dev`;
 fs.mkdirSync(profile);
@@ -34,10 +34,10 @@ fs.writeFileSync(path.join(profile, 'settings.json'), JSON.stringify({
 const { ELECTRON_RUN_AS_NODE: ignored, ...env } = process.env;
 let app;
 try {
-  app = await _electron.launch({ chromiumSandbox: true, args: [path.resolve('.'), `--user-data-dir=${userData}`], env: { ...env, BLANC_TEST: '1' } });
+  app = await _electron.launch({ chromiumSandbox: true, args: [path.resolve('.'), `--user-data-dir=${userData}`], env: { ...env, GUPTA_TEST: '1' } });
   app.context().setDefaultTimeout(5000);
   await app.firstWindow();
-  await waitForValue(() => app.evaluate(() => !!globalThis.__blanc?.startupReady?.()), Boolean, 'startup', 30_000);
+  await waitForValue(() => app.evaluate(() => !!globalThis.__gupta?.startupReady?.()), Boolean, 'startup', 30_000);
   const call = (method, ...args) => callTestHook(app, method, args);
   await call('openFavoritesSheet');
   const sheet = await waitForValue(
@@ -95,7 +95,7 @@ try {
     assert.equal(geometry.inputVisible, true, `${label}: new-folder footer stays visible`);
     assert.equal(geometry.scrollable, true, `${label}: many folders scroll internally`);
     assert.ok(Math.abs(geometry.scrollTop - before) <= 1, `${label}: opening must not jump the sheet`);
-    if (process.env.BLANC_CAPTURE_FAVORITES && label === 'dark 1000×700 zoom 1 bottom') {
+    if (process.env.GUPTA_CAPTURE_FAVORITES && label === 'dark 1000×700 zoom 1 bottom') {
       fs.mkdirSync('output/playwright', { recursive: true });
       await sheet.screenshot({ path: 'output/playwright/favorites-folder-picker.png' });
     }

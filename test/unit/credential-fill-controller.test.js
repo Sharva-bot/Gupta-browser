@@ -112,7 +112,7 @@ const TWO_ROWS = [
   { vaultId: 'v2', itemId: 'i2', title: 'Example', vaultName: 'Work', username: 'bob' },
 ];
 const pickerPopups = (calls) => calls.filter((call) => call?.pickerLabels).length;
-// The picker closing because Blanc lost focus (1Password's dialog closing).
+// The picker closing because Gupta lost focus (1Password's dialog closing).
 const loseFocus = (_rows, window) => { window.focused = false; };
 const waitUntil = async (predicate) => {
   for (let i = 0; i < 200 && !predicate(); i += 1) await new Promise((r) => setTimeout(r, 1));
@@ -371,9 +371,9 @@ test('invalidation during the geometry await never pops the picker', async () =>
 
 // #693: on Linux, approving a fresh 1Password authorization closed the picker
 // ~200 ms after it opened, because the approval dialog moved focus away from
-// Blanc. That close was treated as the user's cancel, so the fill silently
-// ended. A picker lost to focus now reopens once Blanc has focus again.
-test('a picker closed by focus loss reopens when Blanc regains focus and fills the choice', async () => {
+// Gupta. That close was treated as the user's cancel, so the fill silently
+// ended. A picker lost to focus now reopens once Gupta has focus again.
+test('a picker closed by focus loss reopens when Gupta regains focus and fills the choice', async () => {
   const { controller, calls, notified, window } = harness({
     candidates: TWO_ROWS, pickerBehaviors: [loseFocus],
   });
@@ -396,7 +396,7 @@ test('a focus-lost picker reopens at once when focus has already come back', asy
   assert.equal(pickerPopups(calls), 2);
 });
 
-test('if Blanc never regains focus the fill ends quietly with nothing revealed', async () => {
+test('if Gupta never regains focus the fill ends quietly with nothing revealed', async () => {
   const { controller, calls, notified, window } = harness({
     candidates: TWO_ROWS, pickerBehaviors: [loseFocus], refocusWaitMs: 5,
   });

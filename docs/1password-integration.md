@@ -18,17 +18,17 @@ cannot create the credential broker.
    sign into the account to use.
 2. In 1Password, open **Settings → Developer** and turn on **Integrate with
    1Password SDKs**.
-3. In Blanc, open **Settings → Privacy & Security → 1Password**, turn on
+3. In Gupta, open **Settings → Privacy & Security → 1Password**, turn on
    **Fill logins from 1Password**, and enter the email address you sign in to
    1Password with (an account ID also works). Use **Verify** to confirm it on
    the spot.
 4. On a website login form, choose **View → Fill Login from 1Password**, press
    **⌥⌘P** on macOS or **Ctrl+Shift+P** on Windows and Linux, or run
    **/1password** from the Island.
-5. Approve Blanc in the 1Password desktop prompt (on macOS it's named Blanc
+5. Approve Gupta in the 1Password desktop prompt (on macOS it's named Gupta
    Browser). If several Login items match, choose one from the native menu.
 
-Blanc never fills automatically. The setting and account identifier stay on
+Gupta never fills automatically. The setting and account identifier stay on
 this device and are excluded from Profile Sync.
 
 ## Security boundary
@@ -39,10 +39,10 @@ this device and are excluded from Profile Sync.
   any other platform fails closed without creating a 1Password client or
   utility process. The sandboxed chrome preload mirrors the same list.
 - `@1password/sdk` is pinned exactly and loads only in
-  `src/main/onepassword-broker.js`, an Electron utility process named **Blanc
+  `src/main/onepassword-broker.js`, an Electron utility process named **Gupta
   Credential Broker**. The SDK finds 1Password's IPC library at fixed install
   locations (`libop_sdk_ipc_client.dylib` on macOS, `op_sdk_ipc_client.dll` on
-  Windows, `libop_sdk_ipc_client.so` on Linux). Blanc reports
+  Windows, `libop_sdk_ipc_client.so` on Linux). Gupta reports
   `desktop-unavailable` when the app is absent, and also when the library loads
   but finds no SDK endpoint (`IPC operation failed: -2`: the app is not running
   or **Integrate with 1Password SDKs** is off).
@@ -50,13 +50,13 @@ this device and are excluded from Profile Sync.
   `src/main/onepassword-app.js`, which checks only fixed install locations. On
   Linux it starts the detected binary directly, detached and without
   arguments, because `xdg-open` would open an executable as a file.
-- On macOS that process alone uses `Blanc Helper (Plugin).app`. It retains
+- On macOS that process alone uses `Gupta Helper (Plugin).app`. It retains
   Electron's required `allow-jit` and `allow-unsigned-executable-memory`, and
   only that helper adds `disable-library-validation` so it can load 1Password's
   separately signed native bridge. Signed-build verification fails if any
   required Plugin entitlement is missing or if the library-validation exception
-  appears on Blanc or an ordinary helper.
-- The SDK authorization may cover the approved account. Blanc calls only
+  appears on Gupta or an ordinary helper.
+- The SDK authorization may cover the approved account. Gupta calls only
   vault/item list and item read operations. Overview metadata is matched in the
   broker and the native picker is bounded to ten candidates. Because SDK 0.5.0
   exposes no field-projection read, a multiple-match flow opens only that bounded
@@ -79,7 +79,7 @@ this device and are excluded from Profile Sync.
   Otherwise its credential-free SDK client is discarded after ten minutes of
   inactivity, matching 1Password's documented authorization window.
 - **Ambient hint (structure only).** While the feature is enabled and
-  configured, Blanc runs a bounded isolated-world check on the active tab's
+  configured, Gupta runs a bounded isolated-world check on the active tab's
   page (on load, same-document navigation, and activation, with one delayed
   recheck) asking a single yes/no question: does the page declare a visible
   `autocomplete="current-password"` field without a contradicting
@@ -91,7 +91,7 @@ this device and are excluded from Profile Sync.
   scheduling generation, so navigations, quieting, disabling, or an account
   change discard in-flight results. The hint is never persisted or synced.
 - **Fill capsule (credential-free by construction).** In-flow prompts,
-  errors, and confirmations render in a dedicated `blanc-chrome://`
+  errors, and confirmations render in a dedicated `gupta-chrome://`
   fill-status view with its own narrow preload (no `browserAPI`). The
   renderer receives only a fixed message-kind identifier and a request id;
   all copy is bundled in the document, and replies are fixed verbs validated
@@ -134,7 +134,7 @@ this device and are excluded from Profile Sync.
   appear as the primary picker labels with the item title and vault beneath them,
   and that entries without a username retain the title/vault fallback. With the
   picker open on disposable items, change the selected item in 1Password before
-  choosing it; Blanc must report that the Login item changed and fill nothing.
+  choosing it; Gupta must report that the Login item changed and fill nothing.
 - The redacted field-contract fixture follows [1Password's documented Login IDs](https://www.1password.dev/sdks/manage-items)
   (`username` and `password`); confirm those exact fields in a live DesktopAuth
   response during the real-account macOS gate before calling the contract proven.
@@ -152,11 +152,11 @@ this device and are excluded from Profile Sync.
 
 ### macOS signed-candidate evidence — 2026-08-23
 
-The fresh signed and notarized unpacked `dist/mac-arm64/Blanc.app` passed strict
+The fresh signed and notarized unpacked `dist/mac-arm64/Gupta.app` passed strict
 nested-signature verification and the repository's DER entitlement verifier.
 Its packaged controller and Settings surfaces contain the current **Integrate
 with 1Password SDKs** copy. The live Plugin helper remained running after
-repeated DesktopAuth reads. Disabling the Blanc setting stopped that helper;
+repeated DesktopAuth reads. Disabling the Gupta setting stopped that helper;
 enabling it again created a fresh helper process.
 
 Using three disposable Login items in the real account's Dev vault and a
@@ -177,7 +177,7 @@ loopback-only form that never submitted data:
   were refused before any item selection.
 - **PASS:** locking 1Password revoked the cached SDK grant and produced a fresh
   **1Password Access Requested** DesktopAuth dialog. Canceling it produced a
-  clean Blanc authorization error, left both fields empty, and an immediate
+  clean Gupta authorization error, left both fields empty, and an immediate
   retry produced a new authorization dialog rather than a stuck broker.
 
 The supported reset is to lock the account: 1Password's
@@ -187,7 +187,7 @@ authorization. The signed macOS functional gate is closed.
 
 ### macOS signed-candidate evidence, UX overhaul — 2026-08-29
 
-The signed (unnotarized, locally built) `dist/mac-arm64/Blanc.app` at
+The signed (unnotarized, locally built) `dist/mac-arm64/Gupta.app` at
 `a1f7ad5` passed after-sign verification (pinned certificate, embedded
 profile, Plugin-only library-validation exception) and was driven over CDP on
 a scratch profile against the operator's real 1Password account, with the
@@ -275,7 +275,7 @@ is not detected: pinned SDK 0.5.0 looks for its IPC library only in fixed
 locations a Snap install does not provide, so fill cannot work there.
 
 On Windows and Linux, **Ctrl+Shift+P** is handled before page dispatch
-(`matchesOnePasswordShortcut` in `onepassword-availability.js`), like Blanc's
+(`matchesOnePasswordShortcut` in `onepassword-availability.js`), like Gupta's
 other browser shortcuts there, so it works while a page has focus and a site's
 own Ctrl+Shift+P binding does not receive it.
 
@@ -284,7 +284,7 @@ own Ctrl+Shift+P binding does not receive it.
 Both machines were virtual machines in Parallels Desktop on an Apple silicon
 Mac. The checklist, with a row-by-row result table, is the owner's
 *1Password on Windows and Linux: test checklist* document. Test items lived in a
-disposable vault, **Blanc 1Password test**, with generated passwords nobody
+disposable vault, **Gupta 1Password test**, with generated passwords nobody
 displayed.
 
 **Linux:** Ubuntu 26.04 LTS ARM64, GNOME on Wayland and on X11 through XWayland.
@@ -305,7 +305,7 @@ extra prerequisite on Linux. Findings, all fixed:
 
 Electron's own "&Print…" title is #725.
 
-**Windows on Arm:** Windows 11 Pro Insider 10.0.26220 ARM64. Blanc ships x64
+**Windows on Arm:** Windows 11 Pro Insider 10.0.26220 ARM64. Gupta ships x64
 only, and the ARM64 1Password installs an ARM64 `op_sdk_ipc_client.dll` that an
 x64 process cannot load. On October 12 the owner chose an honest message over
 an ARM64 build: #728 makes fill, Verify, and Settings say "1Password fill isn't
@@ -314,7 +314,7 @@ available on this PC" there. The Store (MSIX) 1Password wasn't detected
 
 **Windows x64, under emulation (October 12):** same VM, with 1Password's x64
 MSIX (8.12.40.31, AgileBits signature checked) in place of the ARM64 one and
-**Integrate with 1Password SDKs** on. Blanc was a private signed validation
+**Integrate with 1Password SDKs** on. Gupta was a private signed validation
 build (Bananify Creative, Valid) from a never-merged test branch. It was main
 at `a8e9fea3` with only the ARM64-translation check bypassed (run 38275899238),
 then with broker diagnostics added (run 38312684624). The diagnostics logged
@@ -346,26 +346,26 @@ Hello.
     failed with `IPC operation failed: -2`, shown as "1Password isn't
     available". Five matches failed every time.
 - **Closed as a test artifact:**
-  - #735: in the diagnostic build, 1Password re-asked to approve Blanc several
+  - #735: in the diagnostic build, 1Password re-asked to approve Gupta several
     times during one fill. After an approval, the next call could wait
     6–20 s and fail with `invalid client id`. The cause was the diagnostic
-    tracing, not Blanc or 1Password (see *#735 resolved* below).
+    tracing, not Gupta or 1Password (see *#735 resolved* below).
 - **Observed, not filed:**
   - After another window took focus, the picker reopened on return once but
     not in two other tries (#700's reopen check reads window focus as the menu
     closes).
   - An error notice from a failed attempt stayed visible under the next
     attempt's picker until a success replaced it.
-  - The not-authorized copy said to approve "Blanc Browser", while 1Password
-    names the packaged Windows app "Blanc" (#741, since fixed: the copy now
-    says "Blanc").
+  - The not-authorized copy said to approve "Gupta Browser", while 1Password
+    names the packaged Windows app "Gupta" (#741, since fixed: the copy now
+    says "Gupta").
 
 **Waiver — 2026-10-12.** The owner has no other Windows hardware and asked to
 "waive any tests that I can't perform". After #735 made each remaining
 Windows row cost several password prompts, the owner chose to stop and record.
 
 Missing evidence:
-1. A real x64 Windows PC. All Windows fill evidence is x64 Blanc and x64
+1. A real x64 Windows PC. All Windows fill evidence is x64 Gupta and x64
    1Password under Arm emulation, on a test build.
 2. A packaged x64 Linux AppImage with an account. The Linux evidence is an
    ARM64 development build.
@@ -400,7 +400,7 @@ emulated, found the cause in the diagnostic tracing itself:
 - `@1password/sdk` 0.5.0 registers every `Client` with a
   `FinalizationRegistry` that calls `releaseClient` once the object is
   garbage-collected (`dist/client_builder.js`).
-- The tracer used in the diagnostic Blanc build and in the Node broker probes
+- The tracer used in the diagnostic Gupta build and in the Node broker probes
   returned `{ ...client, vaults, items }`. That dropped the only reference to
   the `Client`.
 - After a few calls, garbage collection released the client, and 1Password
@@ -417,13 +417,13 @@ So #735 is closed and #768 reverts #742. The waiver above still stands for
 the missing real x64 PC and the rows listed below as still not run.
 
 **Remaining Windows rows, run 2026-10-13.** Same VM with x64 1Password 8.12.40
-under emulation. The Blanc build was a private signed validation build of
+under emulation. The Gupta build was a private signed validation build of
 #768's head (Windows on) with only the Arm-translation check bypassed, no
 diagnostics (run 38360342477, never merged, branch deleted). A small Node
 helper held one approved SDK client to edit a test item and scan the profile.
 
 - **PASS:** Navigate during Fill while 1Password's prompt waited. After
-  approval, Blanc showed no picker and filled nothing.
+  approval, Gupta showed no picker and filled nothing.
 - **PASS:** Settings (Ctrl+,) during the wait. Same result.
 - **PASS:** item changed. The helper changed Second match (version 1 → 2)
   while the picker was open; choosing it gave "Login changed… Nothing was
@@ -431,9 +431,9 @@ helper held one approved SDK client to edit a test item and scan the profile.
 - **PASS:** quitting 1Password during the wait ended the fill with an error
   notice and nothing filled.
 - **PASS:** with 1Password not running, fill said "1Password isn't available"
-  within about 2 s and Blanc stayed responsive.
+  within about 2 s and Gupta stayed responsive.
 - **PASS:** no test passwords in user data. 108 files (about 10 MB) were
-  searched in UTF-8 and UTF-16 after Blanc quit; a planted canary was found,
+  searched in UTF-8 and UTF-16 after Gupta quit; a planted canary was found,
   and none of the five test passwords were.
 - **PASS:** a normal 5-match fill after approval read every picker item with
   no further prompt.

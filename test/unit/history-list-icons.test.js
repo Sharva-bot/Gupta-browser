@@ -6,7 +6,7 @@ const os = require('node:os');
 const path = require('node:path');
 const test = require('node:test');
 
-const userData = fs.mkdtempSync(path.join(os.tmpdir(), 'blanc-history-list-icons-'));
+const userData = fs.mkdtempSync(path.join(os.tmpdir(), 'gupta-history-list-icons-'));
 const electronId = require.resolve('electron');
 const originalElectron = require.cache[electronId];
 require.cache[electronId] = {
@@ -33,10 +33,10 @@ test.after(() => {
 
 test('history entries carry the cached icon of their site, and only that', () => {
   history.clearHistory();
-  history.addVisit('https://github.com/bnfy/blanc', 'Blanc');
+  history.addVisit('https://github.com/bnfy/gupta', 'Gupta');
   history.addVisit('https://example.com/', 'Example');
   assert.equal(history.cacheSiteIcon('https://github.com/', icon), true);
   const byUrl = Object.fromEntries(history.listHistory().map((entry) => [entry.url, entry.favicon]));
-  assert.equal(byUrl['https://github.com/bnfy/blanc'], icon);
+  assert.equal(byUrl['https://github.com/bnfy/gupta'], icon);
   assert.equal(byUrl['https://example.com/'], null);
 });

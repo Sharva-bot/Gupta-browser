@@ -60,7 +60,7 @@ test('JS renderer: literal assignments fail, t() calls and allowlisted literals 
   ].join('\n'), { allow: [], kind: 'renderer' });
   assert.equal(bad.problems.length, 3);
   const good = scan.scanJs([
-    "el.textContent = blancI18n.t('a.title');",
+    "el.textContent = guptaI18n.t('a.title');",
     "el.textContent = '✕';",
     "el.textContent = 'internal';",
     'el.textContent = value;',
@@ -72,8 +72,8 @@ test('JS renderer: literal assignments fail, t() calls and allowlisted literals 
 test('JS: literals inside a conditional assignment fail too', () => {
   const r = scan.scanJs([
     "el.textContent = dark.on ? 'on' : 'off';",
-    "el.title = busy ? blancI18n.t('a.title') : 'Retry later';",
-    "el.textContent = ok ? blancI18n.t('a.title') : blancI18n.t('a.rich');",
+    "el.title = busy ? guptaI18n.t('a.title') : 'Retry later';",
+    "el.textContent = ok ? guptaI18n.t('a.title') : guptaI18n.t('a.rich');",
   ].join('\n'), { allow: [], kind: 'renderer' });
   assert.deepEqual(r.problems.sort(), ["literal 'Retry later'", "literal 'off'", "literal 'on'"]);
 });
@@ -96,27 +96,27 @@ test('JS main: menu/dialog literals fail', () => {
 });
 
 test('JS: a t() call naming a key missing from en.json fails', () => {
-  const r = scan.scanJs("el.textContent = blancI18n.t('a.missing');\nx = mainI18n.t('a.title');", { allow: [], kind: 'renderer', en });
+  const r = scan.scanJs("el.textContent = guptaI18n.t('a.missing');\nx = mainI18n.t('a.title');", { allow: [], kind: 'renderer', en });
   assert.equal(r.problems.length, 1);
   assert.match(r.problems[0], /a\.missing/);
 });
 
 test('JS: unknown keys are caught in every literal and call form', () => {
   for (const call of [
-    "blancI18n.t('a.missing')", 'blancI18n.t("a.missing")', 'blancI18n.t(`a.missing`)',
-    "blancI18n.t?.('a.missing')", "t('a.missing', { n })", 't?.("a.missing")',
-    "mainI18n.parts('a.missing')", "blancI18n.parts?.(`a.missing`)",
+    "guptaI18n.t('a.missing')", 'guptaI18n.t("a.missing")', 'guptaI18n.t(`a.missing`)',
+    "guptaI18n.t?.('a.missing')", "t('a.missing', { n })", 't?.("a.missing")',
+    "mainI18n.parts('a.missing')", "guptaI18n.parts?.(`a.missing`)",
   ]) {
     const r = scan.scanJs(`x = ${call};`, { allow: [], kind: 'renderer', en });
     assert.deepEqual(r.problems, ["unknown key 'a.missing'"], call);
   }
-  for (const call of ["blancI18n.t('a.title')", 'blancI18n.t("a.title")', 'mainI18n.t?.(`a.title`)']) {
+  for (const call of ["guptaI18n.t('a.title')", 'guptaI18n.t("a.title")', 'mainI18n.t?.(`a.title`)']) {
     assert.deepEqual(scan.scanJs(`x = ${call};`, { allow: [], kind: 'renderer', en }).problems, [], call);
   }
 });
 
 test('JS: an interpolated template key cannot be verified and fails unless allowlisted', () => {
-  const js = 'x = blancI18n.t(`slash.${name}.hint`);';
+  const js = 'x = guptaI18n.t(`slash.${name}.hint`);';
   assert.match(scan.scanJs(js, { allow: [], kind: 'renderer', en }).problems.join(), /dynamic key/);
   assert.deepEqual(scan.scanJs(js, { allow: ['slash.${name}.hint'], kind: 'renderer', en }).problems, []);
 });

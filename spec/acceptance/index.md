@@ -104,8 +104,8 @@ feature's row in [`../parity-matrix.md`](../parity-matrix.md) shouldn't reach
 | F14-4 | Search-suggestion opt-out stays device-local | — | ✅ | ⬜ | ⬜ |
 | F15-1 | Dark recolors chrome + page live | — | ✅ | ⬜ | ⬜ |
 | F15-2 | Private theme scope | — | ✅ | ⬜ | ⬜ |
-| F42-1 | Dark websites darkens a white page while Blanc is dark | — | ⬜ | ⬜ | ⬜ |
-| F42-2 | Dark websites leaves pages alone while off or Blanc is light | — | ⬜ | ⬜ | ⬜ |
+| F42-1 | Dark websites darkens a white page while Gupta is dark | — | ⬜ | ⬜ | ⬜ |
+| F42-2 | Dark websites leaves pages alone while off or Gupta is light | — | ⬜ | ⬜ | ⬜ |
 | F42-3 | /dark-site keeps one site in its own colors | — | ⬜ | ⬜ | ⬜ |
 | F42-4 | A private tab's /dark-site choice is not saved | — | ⬜ | ⬜ | ⬜ |
 | F16-1 | Newtab ledger contents | — | ✅ | ⬜ | ⬜ |
@@ -207,11 +207,11 @@ feature's row in [`../parity-matrix.md`](../parity-matrix.md) shouldn't reach
 | F45-1 | Arc's file is read only after the person asks | — | ✅ | ➖ | ➖ |
 | F45-2 | Each selected Arc Space becomes a space | — | ✅ | ➖ | ➖ |
 | F45-3 | A selection that does not fit creates nothing | — | ✅ | ➖ | ➖ |
-| F45-4 | Arc Spaces become spaces without Blanc Patron | — | ✅ | ➖ | ➖ |
+| F45-4 | Arc Spaces become spaces without Gupta Patron | — | ✅ | ➖ | ➖ |
 | F45-5 | Arc's Favorites join a Favorites folder named Arc | — | ✅ | ➖ | ➖ |
 | F45-6 | The page sees names and counts, never URLs or paths | — | ✅ | ➖ | ➖ |
 | F45-7 | Linux imports a chosen file | — | ✅ | ➖ | ➖ |
-| F45-8 | Closing the sheet drops what Blanc read from Arc | — | ✅ | ➖ | ➖ |
+| F45-8 | Closing the sheet drops what Gupta read from Arc | — | ✅ | ➖ | ➖ |
 
 > **M0–M1 note (2026-07-08):** F5 (address/search + OS hand-off) and F1 (minimal
 > address surface) are implemented and unit-tested on iOS, but the iOS acceptance

@@ -134,7 +134,7 @@ for (const [owner, event] of [
   });
 }
 
-test('changing to another Blanc window cancels the pending target', (t) => {
+test('changing to another Gupta window cancels the pending target', (t) => {
   const f = fixture(t, { deferFocus: true });
   f.activate();
   f.application.emit('browser-window-focus', {}, {});

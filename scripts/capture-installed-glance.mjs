@@ -4,26 +4,26 @@ import os from 'node:os';
 import path from 'node:path';
 import sharp from 'sharp';
 import { launchPackagedOverCdp } from '../test/desktop/support/packaged-cdp.mjs';
-import { captureOutputDirectory, installedBlanc, poll, run, settle, sha256, writeProfileJson } from '../test/desktop/support/installed-capture.mjs';
+import { captureOutputDirectory, installedGupta, poll, run, settle, sha256, writeProfileJson } from '../test/desktop/support/installed-capture.mjs';
 
-// Captures Glance in the installed public Blanc, in a disposable profile: a
+// Captures Glance in the installed public Gupta, in a disposable profile: a
 // map of a city as the main page with a travel guide for it as the reference
 // page, two ordinary tabs in one Personal window. The reference pane is a
 // separate view beside the page, so this is a native macOS window capture
 // (screencapture -l), resized to 1440x900 sRGB PNG with a .webp companion.
 // CDP only calls shipped preload actions; nothing is patched or retouched.
 //
-// Output goes to a temporary directory unless BLANC_CAPTURE_OUTPUT_DIR is set
+// Output goes to a temporary directory unless GUPTA_CAPTURE_OUTPUT_DIR is set
 // (captures carry live page content, so a rerun never matches a ledger's hashes).
 
 const MAIN_URL = 'https://www.openstreetmap.org/#map=15/38.7120/-9.1365';
 const REFERENCE_URL = 'https://en.wikivoyage.org/wiki/Lisbon';
 
-const expectedVersion = process.env.BLANC_CAPTURE_VERSION || '1.30.1';
-const { executablePath, version, build } = await installedBlanc(expectedVersion);
+const expectedVersion = process.env.GUPTA_CAPTURE_VERSION || '1.30.1';
+const { executablePath, version, build } = await installedGupta(expectedVersion);
 const outputDirectory = captureOutputDirectory('glance');
-const profile = fs.mkdtempSync(path.join(os.tmpdir(), 'blanc-installed-glance-'));
-const scratch = fs.mkdtempSync(path.join(os.tmpdir(), 'blanc-installed-glance-raw-'));
+const profile = fs.mkdtempSync(path.join(os.tmpdir(), 'gupta-installed-glance-'));
+const scratch = fs.mkdtempSync(path.join(os.tmpdir(), 'gupta-installed-glance-raw-'));
 const writeJson = (name, value) => writeProfileJson(profile, name, value);
 
 writeJson('settings', {
@@ -42,7 +42,7 @@ writeJson('session', { version: 2, activeWindowId: sessionEntry.id, windows: [se
 async function mainPid() {
   const { stdout } = await run('/bin/ps', ['-axo', 'pid=,command=']);
   const line = stdout.split('\n').find((entry) => entry.includes(`--user-data-dir=${profile}`) && !entry.includes('--type='));
-  assert.ok(line, 'isolated Blanc main process not found');
+  assert.ok(line, 'isolated Gupta main process not found');
   return Number(line.trim().split(/\s+/, 1)[0]);
 }
 
@@ -59,7 +59,7 @@ async function captureWindow(name, page) {
   await page.bringToFront().catch(() => {});
   await settle(400);
   const windowId = (await run('/usr/bin/swift', [windowIdScript, String(await mainPid())])).stdout.trim();
-  assert.match(windowId, /^\d+$/, 'Blanc window id not found');
+  assert.match(windowId, /^\d+$/, 'Gupta window id not found');
   const raw = path.join(scratch, `${name}-raw.png`);
   await run('/usr/sbin/screencapture', ['-o', '-x', `-l${windowId}`, raw]);
   const { width, height } = await sharp(raw).metadata();
@@ -76,7 +76,7 @@ try {
   app = await launchPackagedOverCdp({
     executablePath,
     args: [`--user-data-dir=${profile}`],
-    env: { ...process.env, BLANC_TEST: '0' },
+    env: { ...process.env, GUPTA_TEST: '0' },
     launchViaOpen: true,
   });
   await settle(2_000);
@@ -87,7 +87,7 @@ try {
     return null;
   }, Boolean, label, timeoutMs);
   const chrome = await findPage(async (page) => page.url().startsWith('gupta-chrome://')
-    && await page.evaluate(() => typeof window.browserAPI?.setGlanceTab === 'function'), 'Blanc chrome document did not appear');
+    && await page.evaluate(() => typeof window.browserAPI?.setGlanceTab === 'function'), 'Gupta chrome document did not appear');
   await findPage(async (page) => page.url().startsWith('gupta://newtab/'), 'Start Page did not restore');
 
   // Open the reference tab first and the main tab last, so the main tab ends
@@ -125,7 +125,7 @@ try {
   // Map tiles and the guide's photos keep loading after the load event.
   await settle(5_000);
   await captureWindow('glance', chrome);
-  process.stdout.write(`Captured installed Blanc ${version} (${build}) Glance to ${outputDirectory}.\n`);
+  process.stdout.write(`Captured installed Gupta ${version} (${build}) Glance to ${outputDirectory}.\n`);
 } finally {
   await app?.close().catch(() => {});
   fs.rmSync(profile, { recursive: true, force: true });

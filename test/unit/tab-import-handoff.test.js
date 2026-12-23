@@ -15,17 +15,17 @@ const {
 
 const id = Buffer.alloc(16, 7).toString('base64url');
 const key = Buffer.alloc(32, 9).toString('base64url');
-const deepLink = `blanc-import://tabs?v=1&id=${id}&key=${key}`;
+const deepLink = `gupta-import://tabs?v=1&id=${id}&key=${key}`;
 
 test('tab-import protocol accepts only an exact opaque v1 handoff', () => {
   assert.deepEqual(parseTabImportUrl(deepLink), { v: 1, id, key });
   for (const value of [
-    `blanc-import://other?v=1&id=${id}&key=${key}`,
-    `blanc-import://tabs/path?v=1&id=${id}&key=${key}`,
-    `blanc-import://tabs?v=2&id=${id}&key=${key}`,
-    `blanc-import://tabs?v=1&id=short&key=${key}`,
-    `blanc-import://tabs?v=1&id=${id}&key=short`,
-    `blanc-import://tabs?v=1&id=${id}&key=${key}&url=https://secret.test/`,
+    `gupta-import://other?v=1&id=${id}&key=${key}`,
+    `gupta-import://tabs/path?v=1&id=${id}&key=${key}`,
+    `gupta-import://tabs?v=2&id=${id}&key=${key}`,
+    `gupta-import://tabs?v=1&id=short&key=${key}`,
+    `gupta-import://tabs?v=1&id=${id}&key=short`,
+    `gupta-import://tabs?v=1&id=${id}&key=${key}&url=https://secret.test/`,
     `${deepLink}#extra`,
     'https://blancbrowser.com/import-tabs/',
     'not a url',
@@ -115,7 +115,7 @@ test('AES-GCM handoff decrypts and rejects tampering or a wrong key', async () =
   const keyBytes = crypto.randomBytes(32);
   const iv = crypto.randomBytes(12);
   const expiresAt = Date.now() + 600_000;
-  const additionalData = new TextEncoder().encode(JSON.stringify(['blanc-tab-handoff', 2, id, expiresAt]));
+  const additionalData = new TextEncoder().encode(JSON.stringify(['gupta-tab-handoff', 2, id, expiresAt]));
   const imported = await crypto.webcrypto.subtle.importKey('raw', keyBytes, 'AES-GCM', false, ['encrypt']);
   const encrypted = Buffer.from(await crypto.webcrypto.subtle.encrypt(
     { name: 'AES-GCM', iv, additionalData }, imported, new TextEncoder().encode(JSON.stringify(payload))

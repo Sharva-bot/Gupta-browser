@@ -1,5 +1,5 @@
 name: Bug report
-description: Something in Blanc is broken or behaves wrongly
+description: Something in Gupta is broken or behaves wrongly
 labels: ["bug"]
 body:
   - type: markdown
@@ -14,7 +14,7 @@ body:
     id: what-happened
     attributes:
       label: What happened?
-      description: What you expected, and what Blanc did instead.
+      description: What you expected, and what Gupta did instead.
       placeholder: I clicked the shield chip and the popover opened behind the page.
     validations:
       required: true
@@ -37,8 +37,8 @@ body:
   - type: input
     id: version
     attributes:
-      label: Blanc version
-      description: "Find it under **Blanc → About Blanc** (macOS) or **Help → About Blanc** (Windows and Linux)."
+      label: Gupta version
+      description: "Find it under **Gupta → About Gupta** (macOS) or **Help → About Gupta** (Windows and Linux)."
       placeholder: "1.8.1"
     validations:
       required: true

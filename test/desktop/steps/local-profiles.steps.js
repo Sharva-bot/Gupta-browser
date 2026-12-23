@@ -45,7 +45,7 @@ Then('the Work profile owns a separate window', async function () {
   await waitForValue(
     () => this.call('windowRuntimes'),
     (runtimes) => runtimes.some((runtime) =>
-      runtime.id === this.namedRuntime.id && runtime.title === 'Work — Blanc'),
+      runtime.id === this.namedRuntime.id && runtime.title === 'Work — Gupta'),
     'Work profile window title'
   );
   assert.equal(this.namedRuntime.attached, true);
@@ -161,7 +161,7 @@ Then('its registry entry and window title say {string}', async function (name) {
   const runtimes = await waitForValue(
     () => this.call('windowRuntimes'),
     (runtimes) => runtimes.find((candidate) =>
-      candidate.id === this.namedRuntime.id && candidate.title === `${name} — Blanc`),
+      candidate.id === this.namedRuntime.id && candidate.title === `${name} — Gupta`),
     'renamed profile window title'
   );
   const runtime = runtimes.find((candidate) => candidate.id === this.namedRuntime.id);
@@ -224,7 +224,7 @@ Given('a saved Work profile workspace', async function () {
   );
 });
 
-When('I relaunch Blanc with local profiles', async function () {
+When('I relaunch Gupta with local profiles', async function () {
   await ctx.relaunch();
 });
 

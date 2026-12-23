@@ -1,5 +1,5 @@
 // electron-builder afterSign hook: verifies the certificate that ACTUALLY
-// signed Blanc.app is embedded in the app's provisioning profile, that the
+// signed Gupta.app is embedded in the app's provisioning profile, that the
 // profile shipped in the bundle is byte-identical to the repo's, and that the
 // signature carries the WebAuthn keychain-access-groups entitlement. This is
 // the ground-truth counterpart to scripts/preflight-mac-signing.mjs (which
@@ -72,7 +72,7 @@ module.exports = async function afterSignVerify(context) {
   const profileFingerprints = [...certsXml.matchAll(/<data>([\s\S]*?)<\/data>/g)]
     .map((match) => sha1Fingerprint(Buffer.from(match[1].replace(/\s+/g, ''), 'base64')));
 
-  const tmp = mkdtempSync(path.join(os.tmpdir(), 'blanc-sign-verify-'));
+  const tmp = mkdtempSync(path.join(os.tmpdir(), 'gupta-sign-verify-'));
   try {
     // Certificate/entitlement inspection alone does not prove that the
     // signature still seals the executable and bundle resources. Fail here,
@@ -135,15 +135,15 @@ module.exports = async function afterSignVerify(context) {
 
     // The 1Password SDK dlopens a native bridge owned and signed by the
     // separately installed 1Password app. Electron's dedicated Plugin helper
-    // is the only Blanc process allowed to do that. A broad entitlement would
+    // is the only Gupta process allowed to do that. A broad entitlement would
     // turn a narrowly isolated integration into a process-wide weakening.
     const helpersDir = path.join(appPath, 'Contents', 'Frameworks');
-    const pluginHelper = path.join(helpersDir, 'Blanc Helper (Plugin).app');
+    const pluginHelper = path.join(helpersDir, 'Gupta Helper (Plugin).app');
     const ordinaryHelpers = [
       appPath,
-      path.join(helpersDir, 'Blanc Helper.app'),
-      path.join(helpersDir, 'Blanc Helper (GPU).app'),
-      path.join(helpersDir, 'Blanc Helper (Renderer).app'),
+      path.join(helpersDir, 'Gupta Helper.app'),
+      path.join(helpersDir, 'Gupta Helper (GPU).app'),
+      path.join(helpersDir, 'Gupta Helper (Renderer).app'),
     ];
     for (const required of [
       'com.apple.security.cs.allow-jit',

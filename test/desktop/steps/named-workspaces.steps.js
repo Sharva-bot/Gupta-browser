@@ -3,10 +3,10 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 async function evidence(page, name, nativeCapture = false) {
-  if (!process.env.BLANC_WORKSPACE_EVIDENCE_DIR) return;
+  if (!process.env.GUPTA_WORKSPACE_EVIDENCE_DIR) return;
   await page.evaluate(() => Promise.all(document.getAnimations().filter((animation) => animation.effect?.getTiming().iterations !== Infinity).map((animation) => animation.finished.catch(() => {}))));
-  fs.mkdirSync(process.env.BLANC_WORKSPACE_EVIDENCE_DIR, { recursive: true });
-  const target = path.join(process.env.BLANC_WORKSPACE_EVIDENCE_DIR, `${name}.png`);
+  fs.mkdirSync(process.env.GUPTA_WORKSPACE_EVIDENCE_DIR, { recursive: true });
+  const target = path.join(process.env.GUPTA_WORKSPACE_EVIDENCE_DIR, `${name}.png`);
   if (nativeCapture) {
     // CDP's viewport screenshot clips Electron views using unscaled CSS
     // coordinates after setZoomFactor. Capture the whole native view instead.
@@ -44,9 +44,9 @@ When('I switch to another named workspace and back', async function () {
   const made = await this.call('workspaceAction', 'create', 'Second workspace'); assert.equal(made.ok, true, JSON.stringify(made)); this.workspaceB = made.workspaceId;
   await this.waitForState((s) => s.tabs.every((t) => !t.isLoading));
   const back = await this.call('workspaceAction', 'open', this.workspaceA); assert.equal(back.ok, true, JSON.stringify(back));
-  if (process.env.BLANC_WORKSPACE_EVIDENCE_DIR) {
-    fs.mkdirSync(process.env.BLANC_WORKSPACE_EVIDENCE_DIR, { recursive: true });
-    fs.writeFileSync(path.join(process.env.BLANC_WORKSPACE_EVIDENCE_DIR, 'candidate-measurement.json'), JSON.stringify({ before: this.workspaceMetricsBefore, after: await this.call('workspaceAction', 'metrics'), roundTripIncludingIPCAndLoadMs: performance.now() - this.switchStarted }, null, 2));
+  if (process.env.GUPTA_WORKSPACE_EVIDENCE_DIR) {
+    fs.mkdirSync(process.env.GUPTA_WORKSPACE_EVIDENCE_DIR, { recursive: true });
+    fs.writeFileSync(path.join(process.env.GUPTA_WORKSPACE_EVIDENCE_DIR, 'candidate-measurement.json'), JSON.stringify({ before: this.workspaceMetricsBefore, after: await this.call('workspaceAction', 'metrics'), roundTripIncludingIPCAndLoadMs: performance.now() - this.switchStarted }, null, 2));
   }
 });
 Then('the original page identity and draft are unchanged', async function () {

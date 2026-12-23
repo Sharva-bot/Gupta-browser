@@ -105,7 +105,7 @@ jobs:
     runs-on: macos-15-intel
     timeout-minutes: 25
     env:
-      # Intel's default is still Xcode 16.4; Blanc's committed Icon Composer
+      # Intel's default is still Xcode 16.4; Gupta's committed Icon Composer
       # inputs require the already-installed Xcode 26 compiler.
       DEVELOPER_DIR: /Applications/Xcode_26.3.app/Contents/Developer
     steps:
@@ -121,7 +121,7 @@ jobs:
       # packaged behavior only, and never clears the signed-installed gate.
       - name: Build unsigned private Intel fixture
         env:
-          BLANC_UBLOCK_INTERNAL_BUILD: '1'
+          GUPTA_UBLOCK_INTERNAL_BUILD: '1'
           CSC_IDENTITY_AUTO_DISCOVERY: 'false'
         run: |
           node <<'NODE'
@@ -132,24 +132,24 @@ jobs:
           NODE
       - name: Install the actual DMG fixture
         run: |
-          DMG="$PWD/dist/Blanc-$(node -p "require('./package.json').version").dmg"
-          MOUNT="$RUNNER_TEMP/blanc-intel-dmg"
+          DMG="$PWD/dist/Gupta-$(node -p "require('./package.json').version").dmg"
+          MOUNT="$RUNNER_TEMP/gupta-intel-dmg"
           mkdir -p "$MOUNT" "$RUNNER_TEMP/Applications"
           hdiutil attach "$DMG" -mountpoint "$MOUNT" -readonly -nobrowse
-          ditto "$MOUNT/Blanc.app" "$RUNNER_TEMP/Applications/Blanc.app"
+          ditto "$MOUNT/Gupta.app" "$RUNNER_TEMP/Applications/Gupta.app"
           hdiutil detach "$MOUNT"
-          node scripts/verify-electron-fuses.mjs "$RUNNER_TEMP/Applications/Blanc.app/Contents/MacOS/Blanc"
-          node scripts/verify-packaged-ublock.js "$RUNNER_TEMP/Applications/Blanc.app/Contents/Resources/app.asar"
+          node scripts/verify-electron-fuses.mjs "$RUNNER_TEMP/Applications/Gupta.app/Contents/MacOS/Gupta"
+          node scripts/verify-packaged-ublock.js "$RUNNER_TEMP/Applications/Gupta.app/Contents/Resources/app.asar"
       - name: Native Intel installed controls, persistence, restarts and Quit
         env:
-          BLANC_PACKAGED_EXECUTABLE: ${{ runner.temp }}/Applications/Blanc.app/Contents/MacOS/Blanc
-          BLANC_UBLOCK_EVIDENCE: ${{ github.workspace }}/dist/ublock-installed-intel-unsigned.json
+          GUPTA_PACKAGED_EXECUTABLE: ${{ runner.temp }}/Applications/Gupta.app/Contents/MacOS/Gupta
+          GUPTA_UBLOCK_EVIDENCE: ${{ github.workspace }}/dist/ublock-installed-intel-unsigned.json
         run: node test/desktop/support/installed-mac-native-quit.mjs
       - name: Native Intel installed scripting policy
         env:
-          BLANC_PACKAGED_EXECUTABLE: ${{ runner.temp }}/Applications/Blanc.app/Contents/MacOS/Blanc
-          BLANC_PACKAGED_ASAR: ${{ runner.temp }}/Applications/Blanc.app/Contents/Resources/app.asar
-          BLANC_UBLOCK_EVIDENCE: ${{ github.workspace }}/dist/ublock-noscript-intel-unsigned.json
+          GUPTA_PACKAGED_EXECUTABLE: ${{ runner.temp }}/Applications/Gupta.app/Contents/MacOS/Gupta
+          GUPTA_PACKAGED_ASAR: ${{ runner.temp }}/Applications/Gupta.app/Contents/Resources/app.asar
+          GUPTA_UBLOCK_EVIDENCE: ${{ github.workspace }}/dist/ublock-noscript-intel-unsigned.json
         run: npm run test:ublock-noscript:packaged
       - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
         if: always()
@@ -180,10 +180,10 @@ jobs:
         shell: bash
         run: |
           mkdir -p dist/native-diagnostics
-          export BLANC_UBLOCK_NATIVE_STACK_DIR="$PWD/dist/native-diagnostics"
-          export BLANC_UBLOCK_NATIVE_EXECUTABLE="$PWD/node_modules/electron/dist/electron"
-          export BLANC_UBLOCK_ELECTRON="$PWD/test/desktop/support/electron-native-debug.sh"
-          export BLANC_UBLOCK_RESTORE_STRESS=1
+          export GUPTA_UBLOCK_NATIVE_STACK_DIR="$PWD/dist/native-diagnostics"
+          export GUPTA_UBLOCK_NATIVE_EXECUTABLE="$PWD/node_modules/electron/dist/electron"
+          export GUPTA_UBLOCK_ELECTRON="$PWD/test/desktop/support/electron-native-debug.sh"
+          export GUPTA_UBLOCK_RESTORE_STRESS=1
           # Write directly: detached crash-handler children may retain the
           # debugger's output handles after the browser has exited.
           for attempt in 1 2 3; do

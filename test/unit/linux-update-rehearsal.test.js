@@ -30,11 +30,11 @@ function runBlockLines(yaml) {
 
 test('the Linux update rehearsal accepts the ordinary prompt, never the auto-install shortcut', () => {
   const harness = read(HARNESS);
-  assert.match(harness, /BLANC_UPDATE_CHANNEL: 'staging'/);
+  assert.match(harness, /GUPTA_UPDATE_CHANNEL: 'staging'/);
   // Auto-install skips the Restart Now prompt, and the status file is only
   // permitted with auto-install: supplying it disables the updater outright.
-  assert.doesNotMatch(harness, /BLANC_UPDATE_STAGING_AUTO_INSTALL\s*:/);
-  assert.doesNotMatch(harness, /BLANC_UPDATE_STAGING_STATUS_FILE\s*:/);
+  assert.doesNotMatch(harness, /GUPTA_UPDATE_STAGING_AUTO_INSTALL\s*:/);
+  assert.doesNotMatch(harness, /GUPTA_UPDATE_STAGING_STATUS_FILE\s*:/);
   assert.match(harness, /'key', '--clearmodifiers', key/);
   // The second hop is the only proof that a relaunch knows its new APPIMAGE.
   assert.match(harness, /await performHop\(1,/);

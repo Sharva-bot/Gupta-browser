@@ -14,7 +14,7 @@ const accounts = [
   { credentialId: 'second', displayName: 'Work account' },
 ];
 
-test('uses Blanc’s stable signing identity for the Secure Enclave access group', () => {
+test('uses Gupta’s stable signing identity for the Secure Enclave access group', () => {
   assert.equal(WEBAUTHN_KEYCHAIN_ACCESS_GROUP, 'XYGUCY4498.com.sharva.gupta');
 });
 

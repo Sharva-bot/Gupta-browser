@@ -45,18 +45,18 @@ test('generated GitHub notes become clean labels and validated links', () => {
   const notes = changelog.parseGeneratedNotes(fixture[0].body);
   assert.deepEqual(changesOf(notes), [{
     text: 'fix(webauthn): Touch ID passkeys — entitlement, provisioning profile, verified signing chain',
-    url: 'https://github.com/bnfy/blanc/pull/32',
+    url: 'https://github.com/bnfy/gupta/pull/32',
   }]);
-  assert.equal(notes.compareUrl, 'https://github.com/bnfy/blanc/compare/v0.15.4...v0.15.5');
+  assert.equal(notes.compareUrl, 'https://github.com/bnfy/gupta/compare/v0.15.4...v0.15.5');
   assert.deepEqual(paragraphsOf(notes), []);
   // "What's Changed" labels the boilerplate below it and carries nothing here.
   assert.deepEqual(notes.sections.map((section) => section.heading), [null]);
 });
 
-test('non-Blanc links never become link URLs in the release data', () => {
+test('non-Gupta links never become link URLs in the release data', () => {
   const notes = changelog.parseGeneratedNotes([
     '## What\'s Changed',
-    '* fix: <script>alert(1)</script> by @attacker in https://example.com/bnfy/blanc/pull/9',
+    '* fix: <script>alert(1)</script> by @attacker in https://example.com/bnfy/gupta/pull/9',
     '**Full Changelog**: https://example.com/compare/a...b',
   ].join('\n'));
   assert.equal(listItems(notes)[0].url, null);
@@ -69,7 +69,7 @@ test('non-Blanc links never become link URLs in the release data', () => {
     draft: false,
     prerelease: false,
     published_at: '2026-07-11T00:00:00Z',
-    body: '* fix: <script>alert(1)</script> by @attacker in https://example.com/bnfy/blanc/pull/9',
+    body: '* fix: <script>alert(1)</script> by @attacker in https://example.com/bnfy/gupta/pull/9',
   }]);
   const json = changelog.renderReleasesJson(release);
   const parsed = JSON.parse(json);
@@ -85,23 +85,23 @@ test('pre-rename bnfy/bowser release links are rewritten to the current repo nam
     '* fix(updater): quit-and-install on Windows by @bnfy in https://github.com/bnfy/bowser/pull/7',
     '**Full Changelog**: https://github.com/bnfy/bowser/compare/v0.9.2...v0.9.3',
   ].join('\n'));
-  assert.equal(listItems(notes)[0].url, 'https://github.com/bnfy/blanc/pull/7');
-  assert.equal(notes.compareUrl, 'https://github.com/bnfy/blanc/compare/v0.9.2...v0.9.3');
+  assert.equal(listItems(notes)[0].url, 'https://github.com/bnfy/gupta/pull/7');
+  assert.equal(notes.compareUrl, 'https://github.com/bnfy/gupta/compare/v0.9.2...v0.9.3');
   assert.deepEqual(paragraphsOf(notes), []);
 });
 
 test('the legacy Bowser name is scrubbed from visitor-facing release text', () => {
-  assert.equal(changelog.scrubLegacyName('Bowser rebrand release: identity rebrand.'), 'Blanc rebrand release: identity rebrand.');
+  assert.equal(changelog.scrubLegacyName('Bowser rebrand release: identity rebrand.'), 'Gupta rebrand release: identity rebrand.');
   assert.equal(changelog.scrubLegacyName('Add getbowser.com marketing site'), 'Add blancbrowser.com marketing site');
 
   const notes = changelog.parseGeneratedNotes([
     '## What\'s Changed',
-    '* Rename Bowser to Blanc by @bnfy in https://github.com/bnfy/bowser/pull/3',
+    '* Rename Bowser to Gupta by @bnfy in https://github.com/bnfy/bowser/pull/3',
     '',
     'Bowser rebrand release: identity rebrand.',
   ].join('\n'));
-  assert.equal(changesOf(notes)[0].text, 'Rename Blanc to Blanc');
-  assert.deepEqual(paragraphsOf(notes), ['Blanc rebrand release: identity rebrand.']);
+  assert.equal(changesOf(notes)[0].text, 'Rename Gupta to Gupta');
+  assert.deepEqual(paragraphsOf(notes), ['Gupta rebrand release: identity rebrand.']);
   assert.ok(!changelog.renderReleasesJson(changelog.normalizeReleases([{
     html_url: 'https://github.com/bnfy/bowser/releases/tag/v0.2.0',
     tag_name: 'v0.2.0', name: '0.2.0', draft: false, prerelease: false,
@@ -122,18 +122,18 @@ test('new-contributor notes become linked text instead of raw URLs', () => {
   ].join('\n'));
   assert.deepEqual(changesOf(notes)[0], {
     text: 'Add blancbrowser.com marketing site',
-    url: 'https://github.com/bnfy/blanc/pull/1',
+    url: 'https://github.com/bnfy/gupta/pull/1',
   });
   assert.deepEqual(changesOf(notes)[1], {
     text: '@bnfy made their first contribution',
-    url: 'https://github.com/bnfy/blanc/pull/1',
+    url: 'https://github.com/bnfy/gupta/pull/1',
   });
   assert.deepEqual(paragraphsOf(notes), []);
 });
 
 test('GitHub-looking URLs with embedded credentials are not trusted', () => {
   const notes = changelog.parseGeneratedNotes(
-    '* fix: misleading host by @attacker in https://evil.example@github.com/bnfy/blanc/pull/9'
+    '* fix: misleading host by @attacker in https://evil.example@github.com/bnfy/gupta/pull/9'
   );
   assert.deepEqual(changesOf(notes), [{ text: 'fix: misleading host', url: null }]);
 });
@@ -167,9 +167,9 @@ test('inline link targets are limited to https and mailto', () => {
 
 test('a hand-written body keeps its headings, order, and lists', () => {
   const notes = changelog.parseGeneratedNotes([
-    '# Blanc 1.0.0',
+    '# Gupta 1.0.0',
     '',
-    'Blanc 1.0 puts the browser in one small Island.',
+    'Gupta 1.0 puts the browser in one small Island.',
     '',
     '## What is new in 1.0',
     '',
@@ -178,7 +178,7 @@ test('a hand-written body keeps its headings, order, and lists', () => {
     '',
     '## Availability and boundaries',
     '',
-    '- Blanc 1.0.0 is for **macOS on Apple Silicon**.',
+    '- Gupta 1.0.0 is for **macOS on Apple Silicon**.',
     '',
     'Download the DMG and its `SHA256SUMS` manifest.',
   ].join('\n'));
@@ -204,7 +204,7 @@ test('wrapped bullet text stays in one item with inline markup and separate para
   const notes = changelog.parseGeneratedNotes([
     '## Added',
     '- Choose **uBlock',
-    '  Origin** and use `Restart Blanc`.',
+    '  Origin** and use `Restart Gupta`.',
     '  Read [the support matrix](https://blancbrowser.com/features/ad-blocking).',
     '- A second change.',
     '',
@@ -219,7 +219,7 @@ test('wrapped bullet text stays in one item with inline markup and separate para
     { type: 'text', value: 'Choose ' },
     { type: 'strong', value: 'uBlock Origin' },
     { type: 'text', value: ' and use ' },
-    { type: 'code', value: 'Restart Blanc' },
+    { type: 'code', value: 'Restart Gupta' },
     { type: 'text', value: '. Read ' },
     { type: 'link', value: 'the support matrix', url: 'https://blancbrowser.com/features/ad-blocking' },
     { type: 'text', value: '.' },
@@ -235,22 +235,22 @@ test('the published v1.27.0 notes render as seven complete bullets and their sup
   assert.deepEqual(notes.sections.map(section => section.blocks.filter(block => block.type === 'list').length), [1, 1]);
   assert.deepEqual(notes.sections.map(section => section.blocks[0].items.length), [4, 3]);
   assert.equal(text(notes.sections[0].blocks[0].items[0].spans),
-    'Optional full uBlock Origin 1.75.0 on Apple Silicon and native Intel Macs, Windows x64, and Linux x64. Click the Island shield, choose your blocker, then use Restart Blanc to apply the change.');
+    'Optional full uBlock Origin 1.75.0 on Apple Silicon and native Intel Macs, Windows x64, and Linux x64. Click the Island shield, choose your blocker, then use Restart Gupta to apply the change.');
   assert.deepEqual(paragraphsOf(notes), ['Supported versions, tested platforms, and integration limits.']);
 });
 
 test('a heading left empty by boilerplate stripping is not rendered', () => {
-  const notes = changelog.parseGeneratedNotes('## Notes\n\n## What\'s Changed\n* only bullet by @bnfy in https://github.com/bnfy/blanc/pull/1');
+  const notes = changelog.parseGeneratedNotes('## Notes\n\n## What\'s Changed\n* only bullet by @bnfy in https://github.com/bnfy/gupta/pull/1');
   assert.deepEqual(notes.sections.map((section) => section.heading), ['Notes']);
   assert.equal(listItems(notes).length, 1);
 });
 
 test('a bullet that links to its PR never nests an anchor inside itself', () => {
   const notes = changelog.parseGeneratedNotes(
-    '* fix: see [the issue](https://blancbrowser.com/x) by @bnfy in https://github.com/bnfy/blanc/pull/9'
+    '* fix: see [the issue](https://blancbrowser.com/x) by @bnfy in https://github.com/bnfy/gupta/pull/9'
   );
   const [item] = listItems(notes);
-  assert.equal(item.url, 'https://github.com/bnfy/blanc/pull/9');
+  assert.equal(item.url, 'https://github.com/bnfy/gupta/pull/9');
   assert.ok(!item.spans.some((span) => span.type === 'link'));
   assert.equal(text(item.spans), 'fix: see the issue');
 });
@@ -258,7 +258,7 @@ test('a bullet that links to its PR never nests an anchor inside itself', () => 
 test('RSS descriptions flatten sections back to plain text', async () => {
   const { renderRss, summarize } = await import(pathToFileURL(path.join(ROOT, 'site/src/lib/rss.mjs')));
   const [release] = changelog.normalizeReleases([{
-    html_url: 'https://github.com/bnfy/blanc/releases/tag/v1.0.0',
+    html_url: 'https://github.com/bnfy/gupta/releases/tag/v1.0.0',
     tag_name: 'v1.0.0', name: '1.0.0', draft: false, prerelease: false,
     published_at: '2026-08-02T04:34:56Z',
     body: 'Intro line.\n\n## What is new\n\n- **Bold lead.** Body text with `code`.',
@@ -272,7 +272,7 @@ test('RSS descriptions flatten sections back to plain text', async () => {
 test('release data is deterministic and RSS is capped at twenty newest releases', async () => {
   const { renderRss } = await import(pathToFileURL(path.join(ROOT, 'site/src/lib/rss.mjs')));
   const raw = Array.from({ length: 23 }, (_, index) => ({
-    html_url: `https://github.com/bnfy/blanc/releases/tag/v1.0.${index}`,
+    html_url: `https://github.com/bnfy/gupta/releases/tag/v1.0.${index}`,
     tag_name: `v1.0.${index}`,
     name: `1.0.${index}`,
     draft: false,
@@ -289,7 +289,7 @@ test('release data is deterministic and RSS is capped at twenty newest releases'
 
 test('normalized releases carry pre-rendered New-York dates', () => {
   const releases = changelog.normalizeReleases([{
-    html_url: 'https://github.com/bnfy/blanc/releases/tag/v1.0.0',
+    html_url: 'https://github.com/bnfy/gupta/releases/tag/v1.0.0',
     tag_name: 'v1.0.0', name: '1.0.0', draft: false, prerelease: false,
     // 01:30 UTC on the 12th is the evening of the 11th in New York.
     published_at: '2026-07-12T01:30:00Z',
@@ -338,7 +338,7 @@ test('paginated adjacent JSON arrays are parsed without corrupting strings', () 
 });
 
 test('offline CLI writes release data and --check fails after it goes stale', () => {
-  const outputDir = fs.mkdtempSync(path.join(os.tmpdir(), 'blanc-changelog-'));
+  const outputDir = fs.mkdtempSync(path.join(os.tmpdir(), 'gupta-changelog-'));
   const args = ['--input', FIXTURE_PATH, '--output-dir', outputDir];
   const generate = spawnSync(process.execPath, [SCRIPT_PATH, ...args], { encoding: 'utf8' });
   assert.equal(generate.status, 0, generate.stderr);

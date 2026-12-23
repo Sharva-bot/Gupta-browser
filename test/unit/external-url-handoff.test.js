@@ -231,7 +231,7 @@ test('rejected/non-web URLs and quit never activate windows', () => {
 });
 
 test('explicit macOS HTML documents use the narrow local-file capability', () => {
-  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'blanc-local-html-'));
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'gupta-local-html-'));
   const html = path.join(root, 'picked page.html');
   const text = path.join(root, 'ignored.txt');
   fs.writeFileSync(html, '<!doctype html><title>Picked</title>');

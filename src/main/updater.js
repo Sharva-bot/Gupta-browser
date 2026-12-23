@@ -220,7 +220,7 @@ function setupAutoUpdater({ t: translate }) {
   autoUpdater.autoDownload = true;
   autoUpdater.autoInstallOnAppQuit = !windowsTrustGate;
   // Differential (delta) download over GitHub Releases is disabled outright.
-  // Blanc bumps Chromium nearly every release, so almost every block changes
+  // Gupta bumps Chromium nearly every release, so almost every block changes
   // and the delta downloader refetches ~the whole installer anyway — but through
   // hundreds of serial HTTP range requests against GitHub's asset CDN, far
   // slower than one streamed full download (worst on Windows, but the same

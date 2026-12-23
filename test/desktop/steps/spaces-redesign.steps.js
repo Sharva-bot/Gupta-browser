@@ -1,5 +1,5 @@
 'use strict';
-// F41 Blanc Spaces redesign: the Island's space mark, the Spaces menu opened
+// F41 Gupta Spaces redesign: the Island's space mark, the Spaces menu opened
 // from it, live editing, Undo, keyboard use, Reduce Motion and the Quick
 // Switcher. Spaces state is reset between scenarios by the
 // global Before hook.
@@ -460,7 +460,7 @@ Then('{string} and {string} are still loaded in the background', async function 
     assert.ok(spaces.find((s) => s.name === name)?.tabs.some((t) => t.live), `${name} is loaded: ${JSON.stringify(spaces)}`);
   }
 });
-Then('Blanc made no room because Quiet Tabs is off', async function () {
+Then('Gupta made no room because Quiet Tabs is off', async function () {
   // The pass ran after the last switch, and declined: not merely not run.
   await waitForValue(() => this.call('roomPass'), (pass) => pass?.outcome === 'quiet-tabs-off', 'the make-room pass to decline');
   const spaces = await this.call('residentSpaces');

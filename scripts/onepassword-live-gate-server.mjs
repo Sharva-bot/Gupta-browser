@@ -171,7 +171,7 @@ export function createGateServer() {
 
 export async function startGateServer({ port = DEFAULT_PORT } = {}) {
   if (!Number.isInteger(port) || port < 1 || port > 65535) {
-    throw new Error('BLANC_1P_GATE_PORT must be an integer from 1 to 65535');
+    throw new Error('GUPTA_1P_GATE_PORT must be an integer from 1 to 65535');
   }
   const server = createGateServer();
   await new Promise((resolve, reject) => {
@@ -184,17 +184,17 @@ export async function startGateServer({ port = DEFAULT_PORT } = {}) {
 const isEntrypoint = process.argv[1]
   && path.resolve(process.argv[1]) === path.resolve(fileURLToPath(import.meta.url));
 if (isEntrypoint) {
-  const port = Number.parseInt(process.env.BLANC_1P_GATE_PORT || `${DEFAULT_PORT}`, 10);
+  const port = Number.parseInt(process.env.GUPTA_1P_GATE_PORT || `${DEFAULT_PORT}`, 10);
   try {
     await startGateServer({ port });
-    console.log('Blanc 1Password live gate is listening on loopback only.');
+    console.log('Gupta 1Password live gate is listening on loopback only.');
     for (const hostname of TEST_HOSTS) {
       console.log(`  http://${hostname}:${port}/login`);
     }
     console.log(`  http://exact.localhost:${port}/signup`);
     console.log('Press Ctrl+C to stop. No requests or field values are logged.');
   } catch (error) {
-    console.error(`Could not start Blanc 1Password live gate: ${error.message}`);
+    console.error(`Could not start Gupta 1Password live gate: ${error.message}`);
     process.exitCode = 1;
   }
 }

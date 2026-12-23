@@ -6,7 +6,7 @@ const { englishT: t } = require('../support/english-t');
 
 test('sync error codes read as the English Settings showed before codes', () => {
   const cases = {
-    'service-unavailable': 'Sync is available only in official Blanc builds.',
+    'service-unavailable': 'Sync is available only in official Gupta builds.',
     'name-too-short': 'Choose a sync name (at least 2 characters).',
     'weak-passphrase': 'Use a longer passphrase — 16+ characters, or 10+ with mixed characters.',
     'key-protect-failed': 'Could not protect the sync key.',

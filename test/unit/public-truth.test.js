@@ -30,8 +30,8 @@ test('expanded feature guides retain release limitations beside their benefits',
   assert.match(guide('security'), /not automatic fill/);
   assert.match(guide('security'), /trades conversational responsiveness/);
   for (const source of [start, reopen, workspaces, guide('profiles'), guide('glance')]) {
-    assert.doesNotMatch(source, /Blanc automatically (?:organizes|groups) (?:your )?tabs/i);
-    assert.doesNotMatch(source, /(?:Mahjong|Billboard|Named Workspaces|Blanc Spaces) (?:is|are) cloud-synced/i);
+    assert.doesNotMatch(source, /Gupta automatically (?:organizes|groups) (?:your )?tabs/i);
+    assert.doesNotMatch(source, /(?:Mahjong|Billboard|Named Workspaces|Gupta Spaces) (?:is|are) cloud-synced/i);
     assert.doesNotMatch(source, /(?:exactly restores|perfectly recovers) every (?:closed )?tab/i);
   }
 });
@@ -130,9 +130,9 @@ test('marketing claims are release-gated and article assets avoid semantic-autom
   assert.match(policy, /Text inside an image is a product claim/);
 
   assert.doesNotMatch(composer, /understand the assignment/i);
-  assert.doesNotMatch(composer, /blanc sees context/i);
+  assert.doesNotMatch(composer, /gupta sees context/i);
   assert.match(composer, /user-directed groups and Patron workspaces\. no AI required\./);
-  assert.match(composer, /you name the groups\. blanc keeps them together\./);
+  assert.match(composer, /you name the groups\. gupta keeps them together\./);
   assert.match(claimRecord, /Checked against the public `v1\.9\.1` tag/);
 });
 
@@ -157,7 +157,7 @@ test('grant drafts and metrics labels do not overclaim licensing or installs', (
   const stats = read('scripts/stats.sh');
   const readme = read('README.md');
 
-  // Licensing reversed on 2026-08-30: Blanc adopted the MIT License, undoing
+  // Licensing reversed on 2026-08-30: Gupta adopted the MIT License, undoing
   // the 2026-08-20 decision to stay UNLICENSED. Open-source claims in the grant
   // drafts are now accurate, so this guard flipped: it holds the drafts to the
   // MIT wording and fails if the retired proprietary framing creeps back.
@@ -172,7 +172,7 @@ test('grant drafts and metrics labels do not overclaim licensing or installs', (
   assert.doesNotMatch(readme, /else\s+builds unsigned/i);
 });
 
-test('public Patron copy states the free Blanc Spaces boundary consistently', () => {
+test('public Patron copy states the free Gupta Spaces boundary consistently', () => {
   const publicCopyFiles = [
     'README.md',
     'docs/superpowers/plans/assets/launch-copy.md',
@@ -195,14 +195,14 @@ test('public Patron copy states the free Blanc Spaces boundary consistently', ()
   for (const relativePath of publicCopyFiles) {
     const source = read(relativePath);
     assert.doesNotMatch(source, staleClaims, `${relativePath} must not overstate the free feature boundary`);
-    assert.match(source, /\b(?:Blanc Spaces|Gupta Spaces|named workspaces?)\b/i, `${relativePath} must name Spaces`);
+    assert.match(source, /\b(?:Gupta Spaces|Gupta Spaces|named workspaces?)\b/i, `${relativePath} must name Spaces`);
     assert.doesNotMatch(source, retiredColorwayClaim, `${relativePath} must not advertise retired Patron colorways`);
   }
 
   for (const relativePath of detailedBoundaryFiles) {
     const source = read(relativePath);
-    // Since v1.33.0 Blanc Spaces is free and Patron unlocks nothing
-    // (docs/superpowers/specs/2026-10-13-blanc-spaces-redesign-design.md).
+    // Since v1.33.0 Gupta Spaces is free and Patron unlocks nothing
+    // (docs/superpowers/specs/2026-10-13-gupta-spaces-redesign-design.md).
     assert.match(
       source,
       /unlocks\s+nothing|(?:does\s+not|doesn’t)\s+unlock\s+any\s+feature/i,
@@ -219,7 +219,7 @@ test('public Patron copy states the free Blanc Spaces boundary consistently', ()
   // superseded design plans are intentionally excluded: they remain accurate
   // records of what earlier builds offered, not copy for the next release.
   for (const relativePath of [
-    'docs/blanc-brief.md',
+    'docs/gupta-brief.md',
     'docs/brand-usage.md',
     'docs/press/fact-sheet.md',
     'export/app-icons-1024-square/README.md',
@@ -273,11 +273,11 @@ test('official launch artifacts track the release declared by the README', () =>
     assert.match(copy, /This pack is \*\*not\s+publishable\*\*/);
     assert.match(plan, /Launch Week paused \(2026-09-13\)[\s\S]{0,200}v1\.17\.0/);
   } else {
-    assert.ok(copy.startsWith(`# Blanc launch copy pack — v${version} final-release refresh`));
+    assert.ok(copy.startsWith(`# Gupta launch copy pack — v${version} final-release refresh`));
     assert.ok(copy.includes(`| Current public release | v${version} |`));
     assert.ok(copy.includes(`v${version} tag is the exact source snapshot`));
   }
-  assert.match(copy, /Blanc is free and open source under the MIT License/);
+  assert.match(copy, /Gupta is free and open source under the MIT License/);
   assert.doesNotMatch(copy, /not released under an open-source licen[cs]e/i);
   assert.match(copy, /BetaList's current[\s\S]{0,200}all submissions[\s\S]{0,80}paid/i);
   assert.match(plan, /BetaList's[\s\S]{0,200}all\s+submissions are paid/i);
@@ -315,7 +315,7 @@ test('official launch artifacts track the release declared by the README', () =>
   assert.match(plan, /capture-download-baseline\.mjs "\$LAUNCH_RELEASE_TAG"/);
   assert.doesNotMatch(plan, /capture-download-baseline\.mjs v1\.10\.0/);
   assert.match(plan, /releaseTag[\s\S]{0,80}packageAssetRequests[\s\S]{0,120}packageAssetRequestsByPlatform/);
-  assert.doesNotMatch(plan, /gh api --paginate repos\/bnfy\/blanc\/releases/);
+  assert.doesNotMatch(plan, /gh api --paginate repos\/bnfy\/gupta\/releases/);
   assert.doesNotMatch(plan, /"totalDownloads"/);
   assert.match(copy, /Thursday, September 17, 2026[\s\S]{0,200}12:01 a\.m\. PST/i);
   assert.match(plan, /Select \*\*September 17, 2026\*\*[\s\S]{0,300}If Tasks 12 or 13 slipped, move Product Hunt too/i);
@@ -326,7 +326,7 @@ test('official launch artifacts track the release declared by the README', () =>
   assert.ok(productHuntUpload >= 0, 'Product Hunt upload step must exist');
   assert.ok(productHuntSchedule > productHuntUpload, 'Product Hunt media preview must precede scheduling');
   if (!launchPaused) {
-    assert.ok(plan.includes(`Blanc v${version} is the current public baseline`));
+    assert.ok(plan.includes(`Gupta v${version} is the current public baseline`));
   }
   assert.match(plan, /selected launch release's `soakEndsAt`/i);
   assert.match(plan, /Complete and record a fresh ≥48-hour soak before Task 11/i);
@@ -361,7 +361,7 @@ test('published memory figures agree across the site, the fact sheet, and the ru
   // live in three places and nothing but this test stops one of them being
   // edited alone. If a re-run changes the figures, all three change together or
   // this fails.
-  const MEASURED = [['Blanc', 1.3], ['Brave', 1.7], ['Zen', 3.2], ['Chrome', 5.6], ['Vivaldi', 5.9]];
+  const MEASURED = [['Gupta', 1.3], ['Brave', 1.7], ['Zen', 3.2], ['Chrome', 5.6], ['Vivaldi', 5.9]];
   const RESULT = 'bench/memory/results/memory-2026-08-09T17-33-45-039Z.json';
 
   const chart = read('site/src/components/MemoryChart.astro');
@@ -406,7 +406,7 @@ test('quiet-tabs copy promises a reload, and no page claims tabs are never disca
   const hub = read('site/src/pages/index.astro');
 
   assert.match(page, /reloads? (?:it|them|the page)/i);
-  // Spec §7: wake is a network re-fetch. "Resume" would be a promise Blanc
+  // Spec §7: wake is a network re-fetch. "Resume" would be a promise Gupta
   // cannot keep — except in the truth-note, which says it does NOT resume.
   assert.match(page, /It does not resume\./);
   assert.doesNotMatch(page, /\bresumes\b|\bresumed\b|\bresuming\b/i);

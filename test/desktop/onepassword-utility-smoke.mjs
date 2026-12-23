@@ -11,13 +11,13 @@ import testHookCall from './support/test-hook-call.js';
 import onePasswordAvailability from '../../src/main/onepassword-availability.js';
 
 const { callTestHook } = testHookCall;
-const userDataDir = fs.mkdtempSync(path.join(os.tmpdir(), 'blanc-onepassword-utility-'));
+const userDataDir = fs.mkdtempSync(path.join(os.tmpdir(), 'gupta-onepassword-utility-'));
 let electronApp;
 
 try {
   electronApp = await _electron.launch({ chromiumSandbox: true,
     args: [path.resolve('.'), `--user-data-dir=${userDataDir}`],
-    env: { ...process.env, BLANC_TEST: '1' },
+    env: { ...process.env, GUPTA_TEST: '1' },
   });
   await electronApp.firstWindow();
   const result = await callTestHook(electronApp, 'probeOnePasswordUtilityProcess');

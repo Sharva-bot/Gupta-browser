@@ -16,12 +16,12 @@ const LEGAL_KEYS = [
   'settings.legal.trademarks',
   'settings.legal.changes',
   'settings.credits.title',
-  'settings.credits.blanc',
+  'settings.credits.gupta',
   'settings.credits.gupta',
   'settings.credits.thirdParty',
   'settings.legal.fullTerms',
   'settings.legal.guptaRepo',
-  'settings.legal.blancRepo',
+  'settings.legal.guptaRepo',
   'about.credits',
 ];
 
@@ -34,7 +34,7 @@ test('Settings shows the Gupta terms and credits card', () => {
   }
   assert.match(html, /href="https:\/\/github\.com\/Sharva-bot\/Gupta-browser"/);
   assert.match(html, /href="https:\/\/github\.com\/Sharva-bot\/Gupta-browser\/blob\/archimedes\/TERMS\.md"/);
-  assert.match(html, /href="https:\/\/github\.com\/bnfy\/blanc"/);
+  assert.match(html, /href="https:\/\/github\.com\/bnfy\/gupta"/);
 });
 
 test('every locale carries the legal and credits strings', () => {
@@ -44,16 +44,16 @@ test('every locale carries the legal and credits strings', () => {
       assert.ok(catalog[key]?.message, `${locale} is missing ${key}`);
     }
     assert.match(catalog['settings.legal.intro'].message, /Bananify Creative/);
-    assert.match(catalog['settings.credits.blanc'].message, /Bananify Creative/);
+    assert.match(catalog['settings.credits.gupta'].message, /Bananify Creative/);
     assert.match(catalog['about.credits'].message, /Bananify Creative/);
   }
 });
 
-test('TERMS.md names Gupta, its maintainer, and the original Blanc team', () => {
+test('TERMS.md names Gupta, its maintainer, and the original Gupta team', () => {
   const terms = read('TERMS.md');
   assert.match(terms, /Sharva Gavalkar/);
   assert.match(terms, /Bananify Creative/);
-  assert.match(terms, /github\.com\/bnfy\/blanc/);
+  assert.match(terms, /github\.com\/bnfy\/gupta/);
   assert.match(terms, /github\.com\/Sharva-bot\/Gupta-browser/);
   assert.match(terms, /MIT License/);
   assert.match(terms, /not.*affiliated/i);

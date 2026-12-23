@@ -298,7 +298,7 @@ When('I set the tab layout to {string}', async function (layout) {
   await useLayout(this, layout);
 });
 
-When('I relaunch Blanc', async function () {
+When('I relaunch Gupta', async function () {
   assert.equal(typeof ctx.relaunch, 'function', 'acceptance harness must support a real relaunch');
   await ctx.relaunch();
 });
@@ -1068,7 +1068,7 @@ async function expectAttribute(locator, name, value) {
 Given('local tabs cover active, loading, private, pinned, audible, muted, and quiet states', async function () {
   // The startup tab is gupta://newtab. Production setFavicon paints that with
   // the themed `.internal` mark and ignores any stored PNG — so the decode
-  // assertion below would fail if we left it on a Blanc URL. Navigate to an
+  // assertion below would fail if we left it on a Gupta URL. Navigate to an
   // external fixture page first, then seed the production-accepted PNG.
   const initial = await this.state();
   const active = initial.activeTabId;

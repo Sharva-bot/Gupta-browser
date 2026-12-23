@@ -31,7 +31,7 @@ function production() {
 function parseStagingUrl(raw, allowHttp) {
   let url;
   try { url = new URL(raw); } catch {
-    throw new Error('BLANC_UPDATE_STAGING_URL must be an absolute URL');
+    throw new Error('GUPTA_UPDATE_STAGING_URL must be an absolute URL');
   }
   const loopbackHttp = url.protocol === 'http:' && LOOPBACK_HOSTS.has(url.hostname) && allowHttp;
   if (url.protocol !== 'https:' && !loopbackHttp) {
@@ -47,24 +47,24 @@ function resolveUpdaterPolicy({
   isPackaged, env = process.env, platform = process.platform, isFlatpak = insideFlatpak,
 } = {}) {
   if (!isPackaged) return disabled('development builds do not self-update');
-  const channel = String(env.BLANC_UPDATE_CHANNEL || '').trim();
+  const channel = String(env.GUPTA_UPDATE_CHANNEL || '').trim();
   if (!channel) return production();
   if (channel === FLATPAK_CHANNEL && platform === 'linux' && isFlatpak()) {
-    return { ...disabled('updates for this copy of Blanc come from Flatpak'), mode: FLATPAK_CHANNEL };
+    return { ...disabled('updates for this copy of Gupta come from Flatpak'), mode: FLATPAK_CHANNEL };
   }
-  if (channel !== STAGING_CHANNEL) return disabled(`unsupported BLANC_UPDATE_CHANNEL: ${channel}`);
+  if (channel !== STAGING_CHANNEL) return disabled(`unsupported GUPTA_UPDATE_CHANNEL: ${channel}`);
 
-  const rawUrl = String(env.BLANC_UPDATE_STAGING_URL || '').trim();
-  if (!rawUrl) return disabled('BLANC_UPDATE_STAGING_URL is required for staging');
+  const rawUrl = String(env.GUPTA_UPDATE_STAGING_URL || '').trim();
+  if (!rawUrl) return disabled('GUPTA_UPDATE_STAGING_URL is required for staging');
   let url;
-  try { url = parseStagingUrl(rawUrl, env.BLANC_UPDATE_STAGING_ALLOW_HTTP === '1'); }
+  try { url = parseStagingUrl(rawUrl, env.GUPTA_UPDATE_STAGING_ALLOW_HTTP === '1'); }
   catch (error) { return disabled(error.message); }
 
-  const autoInstall = env.BLANC_UPDATE_STAGING_AUTO_INSTALL === '1';
-  const statusFile = String(env.BLANC_UPDATE_STAGING_STATUS_FILE || '').trim();
+  const autoInstall = env.GUPTA_UPDATE_STAGING_AUTO_INSTALL === '1';
+  const statusFile = String(env.GUPTA_UPDATE_STAGING_STATUS_FILE || '').trim();
   if (statusFile && !autoInstall) return disabled('the staging status file requires auto-install smoke mode');
   if (statusFile && !path.isAbsolute(statusFile)) {
-    return disabled('BLANC_UPDATE_STAGING_STATUS_FILE must be an absolute path');
+    return disabled('GUPTA_UPDATE_STAGING_STATUS_FILE must be an absolute path');
   }
 
   return {

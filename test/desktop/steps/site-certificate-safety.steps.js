@@ -10,7 +10,7 @@ Given('I navigate to a site with an untrusted certificate', async function () {
   { timeout: 10_000 });
 });
 
-Then('Blanc shows a certificate safety interstitial', async function () {
+Then('Gupta shows a certificate safety interstitial', async function () {
   const dom = await this.call('executeTab', this.untrustedCertificateTabId, `(() => ({
     title: document.getElementById('errorTitle')?.textContent ?? '',
     detail: document.getElementById('errorDetail')?.textContent ?? '',
@@ -104,7 +104,7 @@ When('I reload the local tab', async function () {
   await this.call('executeTab', this.localTabId, 'location.reload()');
 });
 
-Then('Blanc shows a certificate safety interstitial for the local tab', async function () {
+Then('Gupta shows a certificate safety interstitial for the local tab', async function () {
   await waitForCertificatePage(this, this.localTabId);
 });
 

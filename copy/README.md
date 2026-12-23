@@ -1,6 +1,6 @@
 # Interface strings (substrate S3)
 
-One catalog of every Blanc-authored interface string, so copy never forks across
+One catalog of every Gupta-authored interface string, so copy never forks across
 surfaces, platforms or languages. It started as the slash-command catalog and is
 now the full message catalog behind interface localization (F44, see
 [`docs/superpowers/specs/2026-10-09-interface-localization-design.md`](../docs/superpowers/specs/2026-10-09-interface-localization-design.md)).
@@ -87,8 +87,8 @@ message.
   user or page data (titles, URLs, hostnames, names) with `data-i18n-ignore`
   (empty value: the element and its subtree; a value such as `"title"`: only
   those attributes of that element).
-- **Renderer JS:** `el.textContent = blancI18n.t('key', { … })`. Format numbers
-  and dates with `blancI18n.formatLocale()`. Never `innerHTML` a message.
+- **Renderer JS:** `el.textContent = guptaI18n.t('key', { … })`. Format numbers
+  and dates with `guptaI18n.formatLocale()`. Never `innerHTML` a message.
 - **Main:** `mainI18n.t('key', { … })`, or a `t` passed into pure modules.
 
 ## Guarded files and the unhide gate
@@ -104,7 +104,7 @@ literals that are not user-facing English, each justified in the commit that
 adds it.
 
 The `en-XA` pseudo-locale renders every string accented, about 40% longer and
-wrapped in `⟦ ⟧`. `npm run test:i18n:desktop` launches Blanc in it and fails on
+wrapped in `⟦ ⟧`. `npm run test:i18n:desktop` launches Gupta in it and fails on
 any visible text without those markers, on every surface whose files are all
 guarded. `-- --include-pending` also sweeps pending surfaces (expected to fail;
 it proves the sweep can see unextracted text).

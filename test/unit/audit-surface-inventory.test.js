@@ -43,7 +43,7 @@ test('channel extraction keeps the inventory conventions', async () => {
     "wc.once('destroyed', () => {});",
     'ipcMain.on(`tabs:${name}`, () => {});',
     'ipcMain.handle(IMPORTED_CHANNEL, () => {});',
-    "session.fromPartition('persist:blanc');",
+    "session.fromPartition('persist:gupta');",
     "openSettingsSection('blocking');",
     "throw new DOMException('Share ended', 'AbortError');",
     // 'tabs:create' again, so the result is deduplicated.
@@ -67,7 +67,7 @@ test('channel extraction keeps the inventory conventions', async () => {
 
 test('drift in a boundary file is reported', async (t) => {
   const { inventoryDrift, refreshInventory } = await checker;
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'blanc-audit-inventory-'));
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'gupta-audit-inventory-'));
   t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
   fs.mkdirSync(path.join(dir, 'src'));
   const file = path.join(dir, 'src/boundary.js');
@@ -95,7 +95,7 @@ test('drift in a boundary file is reported', async (t) => {
 
 test('preload coverage gaps are reported', async (t) => {
   const { preloadCoverageProblems } = await checker;
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'blanc-audit-preloads-'));
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'gupta-audit-preloads-'));
   t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
   fs.mkdirSync(path.join(dir, 'src/main'), { recursive: true });
   for (const name of ['a-preload.js', 'b-preload.js', 'c-preload-helper.js', 'main.js']) {

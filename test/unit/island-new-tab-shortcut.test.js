@@ -31,11 +31,11 @@ test('Plus creates a regular blank tab and focuses the address input', () => {
   assert.match(renderer, /newTabBtn\.id = 'pillNewTab'/);
   // Copy lives in the interface catalog (F44); the English is unchanged.
   const catalog = JSON.parse(require('node:fs').readFileSync(require('node:path').join(__dirname, '../../copy/messages/en.json'), 'utf8'));
-  assert.match(renderer, /newTabBtn\.setAttribute\('aria-label', blancI18n\.t\('tab\.new'\)\)/);
+  assert.match(renderer, /newTabBtn\.setAttribute\('aria-label', guptaI18n\.t\('tab\.new'\)\)/);
   assert.equal(catalog['tab.new'].message, 'New tab');
   assert.match(
     renderer,
-    /window\.browserAPI\.platform === 'darwin' \? '⌘T' : `\$\{blancI18n\.t\('key\.ctrl'\)\}\+T`/
+    /window\.browserAPI\.platform === 'darwin' \? '⌘T' : `\$\{guptaI18n\.t\('key\.ctrl'\)\}\+T`/
   );
   assert.equal(catalog['key.ctrl'].message, 'Ctrl');
 });

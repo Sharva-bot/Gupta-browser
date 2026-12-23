@@ -31,12 +31,12 @@ test('the shipped page bridges match bridges.json', () => {
 test('bridges.json validates and lists each member once', () => {
   const contract = api.loadBridges();
   assert.deepEqual(api.validateBridges(contract), []);
-  for (const bridge of [contract.bowserPages, contract.blancFillStatus]) {
+  for (const bridge of [contract.guptaPages, contract.guptaFillStatus]) {
     assert.equal(new Set(bridge.members.map((m) => m.name)).size, bridge.members.length);
   }
 });
 
-test('a renamed bowserPages channel is reported', () => {
+test('a renamed guptaPages channel is reported', () => {
   const problems = api.checkPagesPreload(api.loadBridges(),
     mutate(TAB_PRELOAD, "invoke('pages:history:clear')", "invoke('pages:history:wipe')"));
   expectProblem(problems, 'gupta://history/ history.clear', "'pages:history:wipe'");
@@ -97,32 +97,32 @@ test('a missing or orphaned pages.js handler is reported', () => {
   }), "'pages:downloads:clear-finished'", 'no handle()');
   expectProblem(api.checkPagesMain(contract, {
     pagesSource: mutate(PAGES, "handle('pages:downloads:clear-finished'", "handle('pages:downloads:clear-all'"),
-  }), "'pages:downloads:clear-all'", 'no bowserPages member');
+  }), "'pages:downloads:clear-all'", 'no guptaPages member');
 });
 
 test('a page script using a member its host does not get is reported', () => {
   const contract = api.loadBridges();
   const scripts = new Map([['newtab', ['newtab.js']], ['tab-import', ['tab-import-open-tabs.js']]]);
   const sources = {
-    'newtab.js': 'window.bowserPages?.history.clear(); window.bowserPages?.start.data();',
-    'tab-import-open-tabs.js': 'const api = window.bowserPages?.tabImport;\napi.sources(); api?.deleteEverything();',
+    'newtab.js': 'window.guptaPages?.history.clear(); window.guptaPages?.start.data();',
+    'tab-import-open-tabs.js': 'const api = window.guptaPages?.tabImport;\napi.sources(); api?.deleteEverything();',
   };
   const problems = api.checkPagesRenderers(contract, { scripts, read: (f) => sources[f] });
-  expectProblem(problems, 'newtab.js', 'bowserPages.history.clear');
-  expectProblem(problems, 'tab-import-open-tabs.js', 'bowserPages.tabImport.deleteEverything');
+  expectProblem(problems, 'newtab.js', 'guptaPages.history.clear');
+  expectProblem(problems, 'tab-import-open-tabs.js', 'guptaPages.tabImport.deleteEverything');
   assert.equal(problems.length, 2, problems.join('\n'));
 });
 
 test('fill-status drift is reported: kinds, send sites, replies and returns', () => {
   const contract = api.loadBridges();
   const narrowed = structuredClone(contract);
-  narrowed.blancFillStatus.types.FillKind.ts = narrowed.blancFillStatus.types.FillKind.ts.replace(" | 'filled'", '');
+  narrowed.guptaFillStatus.types.FillKind.ts = narrowed.guptaFillStatus.types.FillKind.ts.replace(" | 'filled'", '');
   expectProblem(api.checkFillPayloads(narrowed), 'FillKind', 'FILL_KINDS');
   expectProblem(api.checkFillPayloads(contract, {
     surfaceSource: mutate(SURFACE, "send('fill:show', { kind, mode, requestId });", "send('fill:show', { kind, mode, requestId, title });"),
   }), 'onShow', 'title');
   expectProblem(api.checkFillPayloads(contract, {
-    rendererSource: mutate(FILL_RENDERER, 'window.blancFillStatus.reply({ requestId, verb });', 'window.blancFillStatus.reply({ requestId, verb, url });'),
+    rendererSource: mutate(FILL_RENDERER, 'window.guptaFillStatus.reply({ requestId, verb });', 'window.guptaFillStatus.reply({ requestId, verb, url });'),
   }), 'reply', 'url');
   expectProblem(api.checkFillPreload(contract,
     mutate(FILL_PRELOAD, "onShow: (fn) => { ipcRenderer.on('fill:show', (_e, payload) => fn(payload)); },",

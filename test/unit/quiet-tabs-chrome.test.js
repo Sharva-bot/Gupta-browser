@@ -54,8 +54,8 @@ test('the pill dots carry no quiet treatment — quiet lives on the row-level di
   // The dot's accessible name is just the switch target; no quiet mention.
   // Copy lives in the interface catalog (F44); the English is unchanged.
   const catalog = JSON.parse(require('node:fs').readFileSync(require('node:path').join(__dirname, '../../copy/messages/en.json'), 'utf8'));
-  assert.match(rendererSource, /const dotTitle = t\.title \|\| blancI18n\.t\('tab\.untitled'\);/);
-  assert.match(rendererSource, /aria-label', blancI18n\.t\('dot\.switchTo', \{ title: dotTitle \}\)/);
+  assert.match(rendererSource, /const dotTitle = t\.title \|\| guptaI18n\.t\('tab\.untitled'\);/);
+  assert.match(rendererSource, /aria-label', guptaI18n\.t\('dot\.switchTo', \{ title: dotTitle \}\)/);
   assert.equal(catalog['dot.switchTo'].message, 'Switch to {title}');
   assert.equal(catalog['tab.untitled'].message, 'New Tab');
   // dotsSignature no longer tracks asleep, so the dot row never redraws for it.
@@ -92,7 +92,7 @@ test('the row primary button carries the row layout', () => {
 test('a quiet panel row is classed and named "quiet" — dim-only, no visual tag', () => {
   assert.match(panelRowSource, /tab\.asleep \? ' quiet' : ''/);
   // The word comes from the interface catalog (F44) and is still "quiet".
-  assert.match(panelRowSource, /tab\.asleep \? blancI18n\.t\('rail\.state\.quiet'\) : ''/);
+  assert.match(panelRowSource, /tab\.asleep \? guptaI18n\.t\('rail\.state\.quiet'\) : ''/);
   assert.equal(JSON.parse(fs.readFileSync(path.join(__dirname, '../../copy/messages/en.json'), 'utf8'))['rail.state.quiet'].message, 'quiet');
   assert.doesNotMatch(panelRowSource, /QUIET_GLYPH|<svg/);
 });
@@ -137,7 +137,7 @@ test('a quiet rail row is classed and named "quiet" — dim-only, like the panel
   assert.match(railRowSource, /\(tab\.asleep \? ' quiet' : ''\)/);
   // The field is `asleep`; the word in the accessible name is 'quiet'
   // (from the interface catalog, F44).
-  assert.match(railRowSource, /tab\.asleep && blancI18n\.t\('rail\.state\.quiet'\)/);
+  assert.match(railRowSource, /tab\.asleep && guptaI18n\.t\('rail\.state\.quiet'\)/);
   assert.equal(JSON.parse(require('node:fs').readFileSync(require('node:path').join(__dirname, '../../copy/messages/en.json'), 'utf8'))['rail.state.quiet'].message, 'quiet');
   // A word in the accessible name, never a glyph — no icon entry survives.
   assert.doesNotMatch(railSource, /QUIET_GLYPH|ICONS\.quiet/);
@@ -244,7 +244,7 @@ test('/find keeps its typed query — clearing is opt-in, not blanket', () => {
 test('/sleep explains an empty result instead of looking broken', () => {
   const sleepEntry = overlaySource.match(/\{ cmd: '\/sleep',[^\n]*\}/)?.[0] ?? '';
   assert.match(sleepEntry, /resultNotice:/);
-  assert.match(sleepEntry, /blancI18n\.t\('slash\.sleep\.none'\)/);
+  assert.match(sleepEntry, /guptaI18n\.t\('slash\.sleep\.none'\)/);
   assert.equal(JSON.parse(fs.readFileSync(path.join(__dirname, '../../copy/messages/en.json'), 'utf8'))['slash.sleep.none'].message, 'No background tabs can be quieted right now.');
   assert.match(runCommandSource, /command\.resultNotice/);
   assert.match(overlaySource, /commandNotice/);

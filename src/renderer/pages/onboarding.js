@@ -1,6 +1,6 @@
 // First-run onboarding dialog (design system "New tab v2 + onboarding"
 // handoff; six-step variant per the 2026-08-16 spec — privacy consent is
-// step 5). Owns only the dialog: newtab.js calls window.blancOnboarding
+// step 5). Owns only the dialog: newtab.js calls window.guptaOnboarding
 // .maybeShow(status, onboarding) on every status render, and everything else
 // happens in here. Steps write through narrow, sender-validated IPC; nothing
 // closes until the privacy choices are confirmed saved.
@@ -9,7 +9,7 @@
   const TOUR = params.has('tour');
   const isPrivate = params.has('private');
 
-  const { t } = blancI18n;
+  const { t } = guptaI18n;
   const LABELS = [
     t('onboarding.step.default'),
     t('onboarding.step.import'),
@@ -195,7 +195,7 @@
     lookBtn.disabled = true;
     importStatus.textContent = t('onboarding.import.looking');
     try {
-      const result = await window.bowserPages.bookmarks.browserSources();
+      const result = await window.guptaPages.bookmarks.browserSources();
       const sources = result?.sources ?? [];
       const unavailable = result?.unavailable ?? [];
       state.looked = true;
@@ -228,8 +228,8 @@
     importStatus.textContent = t('onboarding.import.importing');
     try {
       const result = source === FILE_SOURCE
-        ? await window.bowserPages.bookmarks.import()
-        : await window.bowserPages.bookmarks.importBrowser(source);
+        ? await window.guptaPages.bookmarks.import()
+        : await window.guptaPages.bookmarks.importBrowser(source);
       if (result?.cancelled) {
         importStatus.textContent = '';
       } else if (result?.error === 'empty') {
@@ -264,7 +264,7 @@
 
   async function persistPrivacy() {
     try {
-      const result = await window.bowserPages.start.completePrivacy({
+      const result = await window.guptaPages.start.completePrivacy({
         searchSuggestions: state.suggestions,
         usagePing: state.ping,
       });
@@ -307,7 +307,7 @@
     // The initial layout rendered before consent and was deliberately ignored
     // by main. Report it now that the user's saved choice permits measurement;
     // the process sender dedupes it against later re-renders.
-    window.bowserPages.start.layoutUsed(document.body.dataset.layout).catch(() => {});
+    window.guptaPages.start.layoutUsed(document.body.dataset.layout).catch(() => {});
   }
 
   async function next() {
@@ -335,7 +335,7 @@
     state.suggestions = !!status.privacy?.searchSuggestions;
     state.ping = !!status.privacy?.usagePing;
     try {
-      const def = await window.bowserPages.start.defaultBrowser();
+      const def = await window.guptaPages.start.defaultBrowser();
       state.defaultSet = !!def?.isDefault;
       state.canSetDefault = !!def?.canSet;
     } catch {
@@ -375,7 +375,7 @@
   backBtn.addEventListener('click', () => withBusy(back));
   setDefaultBtn.addEventListener('click', async () => {
     try {
-      const def = await window.bowserPages.start.setDefaultBrowser();
+      const def = await window.guptaPages.start.setDefaultBrowser();
       state.defaultSet = !!def?.isDefault;
       state.canSetDefault = !!def?.canSet;
     } catch { /* status unchanged */ }
@@ -385,7 +385,7 @@
   bringTabsBtn.addEventListener('click', () => withBusy(openBringTabs));
   adblockToggle.addEventListener('click', () => {
     state.adblock = !state.adblock;
-    window.bowserPages.start.onboardingSet({ adblockEnabled: state.adblock });
+    window.guptaPages.start.onboardingSet({ adblockEnabled: state.adblock });
     sync();
   });
   suggestionsToggle.addEventListener('click', () => {
@@ -401,14 +401,14 @@
   // Theme applies live during the flow (prototype behavior), not on finish.
   themeLight.addEventListener('click', () => {
     state.theme = 'light';
-    window.bowserPages.start.onboardingSet({ theme: 'light' });
+    window.guptaPages.start.onboardingSet({ theme: 'light' });
     sync();
   });
   themeDark.addEventListener('click', () => {
     state.theme = 'dark';
-    window.bowserPages.start.onboardingSet({ theme: 'dark' });
+    window.guptaPages.start.onboardingSet({ theme: 'dark' });
     sync();
   });
 
-  window.blancOnboarding = { maybeShow };
+  window.guptaOnboarding = { maybeShow };
 })();

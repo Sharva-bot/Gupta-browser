@@ -1,6 +1,6 @@
 'use strict';
 // Switching between spaces never stops for a limit (spec D22). After a
-// switch, Blanc quiets tabs in the spaces it has set aside: at most two
+// switch, Gupta quiets tabs in the spaces it has set aside: at most two
 // set-aside spaces keep loaded tabs and at most 16 stay loaded across them.
 // roomPlan only decides which tabs to quiet, in order; Quiet Tabs may still
 // refuse one (unsaved work), which then stays loaded.

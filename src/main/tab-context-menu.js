@@ -63,8 +63,8 @@ function toElectronTemplate(modelItems, { tab, actions }) {
 // against live tab state via resolveTab.
 async function readRowTabId(wc) {
   return wc.executeJavaScript(`(() => {
-    const id = window.__blancCtxRowTabId ?? null;
-    window.__blancCtxRowTabId = null;
+    const id = window.__guptaCtxRowTabId ?? null;
+    window.__guptaCtxRowTabId = null;
     return id;
   })()`);
 }

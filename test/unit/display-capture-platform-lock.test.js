@@ -23,7 +23,7 @@ for (const platform of ['darwin', 'win32', 'linux']) {
     assert.match(page, /startAudioPlayout/);
     if (platform !== 'darwin') assert.match(page, /tryStartCanvasPipeline/);
     else {
-      assert.doesNotMatch(page, /tryStartCanvasPipeline|createScriptProcessor|__blancAdapterConsumer/);
+      assert.doesNotMatch(page, /tryStartCanvasPipeline|createScriptProcessor|__guptaAdapterConsumer/);
       assert.match(page, /wrapTrack\(event\.track/);
     }
     assert.equal(chromeResourcePath('gupta-chrome://display-capture-helper/display-capture-helper.js', platform), path.join(ROOT, 'src/renderer', runtime.helper));

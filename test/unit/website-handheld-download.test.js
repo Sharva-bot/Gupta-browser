@@ -10,8 +10,8 @@ function fixture({ userAgent = 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac
   const status = { textContent: '' };
   const note = { hidden: true };
   const link = {
-    href: 'https://blanc.day/download', textContent: 'Download Blanc', events: {},
-    dataset: { handheldShare: 'share-status', handheldLabel: 'Send to my computer', handheldText: 'Blanc is a desktop browser for macOS, Windows and Linux.', track: 'download_click' },
+    href: 'https://blanc.day/download', textContent: 'Download Gupta', events: {},
+    dataset: { handheldShare: 'share-status', handheldLabel: 'Send to my computer', handheldText: 'Gupta is a desktop browser for macOS, Windows and Linux.', track: 'download_click' },
     addEventListener(type, handler) { this.events[type] = handler; },
   };
   const calls = { share: [], copy: [], assign: [] };
@@ -47,7 +47,7 @@ test('desktop pages are left exactly as they are', async () => {
   const { initHandheldDownload } = await load();
   const f = fixture({ userAgent: 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7)', maxTouchPoints: 0 });
   assert.equal(initHandheldDownload(f), false);
-  assert.equal(f.link.textContent, 'Download Blanc');
+  assert.equal(f.link.textContent, 'Download Gupta');
   assert.equal(f.link.dataset.track, 'download_click');
   assert.equal(f.link.events.click, undefined);
   assert.equal(f.note.hidden, true);
@@ -62,7 +62,7 @@ test('on a phone the link offers the share sheet and is not counted as a downloa
   assert.equal(f.note.hidden, false);
   await f.click();
   assert.equal(f.prevented(), 1);
-  assert.deepEqual(f.calls.share, [{ title: 'Gupta Browser', text: 'Blanc is a desktop browser for macOS, Windows and Linux.', url: 'https://blanc.day/download' }]);
+  assert.deepEqual(f.calls.share, [{ title: 'Gupta Browser', text: 'Gupta is a desktop browser for macOS, Windows and Linux.', url: 'https://blanc.day/download' }]);
   assert.deepEqual(f.calls.copy, []);
   assert.deepEqual(f.calls.assign, []);
 });

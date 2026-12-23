@@ -1,6 +1,6 @@
-// BLANC_SITE_URL=http://127.0.0.1:4322 node --test test/site/mail-overview.test.mjs
+// GUPTA_SITE_URL=http://127.0.0.1:4322 node --test test/site/mail-overview.test.mjs
 //
-// The Blanc Mail overview (/mail) after the redesign
+// The Gupta Mail overview (/mail) after the redesign
 // (docs/superpowers/specs/2026-10-12-mail-pages-redesign-design.md §4, §11, §12):
 // real screenshots, always labelled as a preview; a Dawn/Night switch and a
 // light/dark compare that work from the keyboard and without script;
@@ -10,11 +10,11 @@ import { readFileSync } from 'node:fs';
 import { after, before, test } from 'node:test';
 import { chromium, webkit } from 'playwright';
 
-const baseURL = process.env.BLANC_SITE_URL || 'http://127.0.0.1:4322';
+const baseURL = process.env.GUPTA_SITE_URL || 'http://127.0.0.1:4322';
 const WAITLIST = readFileSync(new URL('../../site/src/components/MailWaitlistForm.astro', import.meta.url), 'utf8')
   .match(/WAITLIST_ENDPOINT = '([^']+)'/)[1];
 let browser;
-before(async () => { browser = await (process.env.BLANC_SITE_BROWSER === 'webkit' ? webkit : chromium).launch(); });
+before(async () => { browser = await (process.env.GUPTA_SITE_BROWSER === 'webkit' ? webkit : chromium).launch(); });
 after(async () => { await browser?.close(); });
 
 async function openPage(path, width = 1440, options = {}) {
@@ -82,9 +82,9 @@ test('the hero is short: no status pill, one sentence, and the privacy note whil
       };
     });
     assert.equal(hero.pill, false);
-    assert.equal(hero.lead, 'Blanc Mail brings a careful, native Gmail experience to your Mac.');
+    assert.equal(hero.lead, 'Gupta Mail brings a careful, native Gmail experience to your Mac.');
     // With the pill gone, the visible label is what says Mail is not out yet.
-    assert.equal(hero.label, 'Get an email when Blanc Mail is ready');
+    assert.equal(hero.label, 'Get an email when Gupta Mail is ready');
     const note = page.locator('#waitlistNote');
     assert.equal(await note.isVisible(), false, 'the note waits for the field');
     await page.locator('#waitlistEmail').focus();

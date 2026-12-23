@@ -13,7 +13,7 @@ if (process.platform !== 'win32') throw new Error('native Windows verifier test 
   assert.equal(digest, evidence.sha256);
   const verify = createWindowsSignatureVerifier();
   assert.equal(await verify([evidence.publisher], file), null, 'real PowerShell accepts the signed candidate');
-  assert.notEqual(await verify(['Blanc synthetic unexpected publisher'], file), null);
+  assert.notEqual(await verify(['Gupta synthetic unexpected publisher'], file), null);
   assert.notEqual(await verify([evidence.publisher], `${file}.missing`), null);
   const updater = new EventEmitter();
   updater.on('error', () => {});

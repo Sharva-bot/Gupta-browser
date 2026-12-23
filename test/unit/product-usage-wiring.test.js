@@ -36,11 +36,11 @@ test('main applies saved consent and private-tab policy at the trusted boundary'
 test('a rendered layout is reported, including the first post-consent render', () => {
   assert.match(
     newtab,
-    /function applyLayout\(name\) \{\s*if \(!\['ledger', 'billboard', 'shelf', 'tally'\]\.includes\(name\)\) name = 'billboard';\s*state\.layout = name;\s*document\.body\.dataset\.layout = name;\s*presentPendingMigrationChecklistCompletion\(\);\s*window\.bowserPages\?\.start\?\.layoutUsed\?\.\(name\)/,
+    /function applyLayout\(name\) \{\s*if \(!\['ledger', 'billboard', 'shelf', 'tally'\]\.includes\(name\)\) name = 'billboard';\s*state\.layout = name;\s*document\.body\.dataset\.layout = name;\s*presentPendingMigrationChecklistCompletion\(\);\s*window\.guptaPages\?\.start\?\.layoutUsed\?\.\(name\)/,
   );
-  assert.doesNotMatch(newtab, /mahjongFrame|blanc:mahjong-played/);
+  assert.doesNotMatch(newtab, /mahjongFrame|gupta:mahjong-played/);
   const privacySaved = onboarding.indexOf('if (!(await persistPrivacy()))');
-  const layoutUsed = onboarding.indexOf('window.bowserPages.start.layoutUsed(document.body.dataset.layout)');
+  const layoutUsed = onboarding.indexOf('window.guptaPages.start.layoutUsed(document.body.dataset.layout)');
   assert.ok(privacySaved !== -1 && layoutUsed > privacySaved);
 });
 

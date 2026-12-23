@@ -7,11 +7,11 @@
   if (!api) return;
 
   api.onTabsUpdated((payload) => {
-    window.blancChromeAppearance?.apply(payload);
+    window.guptaChromeAppearance?.apply(payload);
     const active = (payload?.tabs || []).find((tab) => tab.id === payload.activeTabId);
     if (active?.private) document.documentElement.dataset.theme = 'private';
     else delete document.documentElement.dataset.theme;
-    window.blancVerticalTabs?.render(payload);
+    window.guptaVerticalTabs?.render(payload);
   });
 
   api.onRailPreview((dataUrl) => {

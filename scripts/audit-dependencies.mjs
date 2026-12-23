@@ -11,7 +11,7 @@ const workspaces = [
   ['desktop', '.'],
   ['site', 'site'],
   ['tab-import-worker', 'cloudflare/tab-import-worker'],
-  ['tab-import-companions', 'extensions/blanc-tab-import'],
+  ['tab-import-companions', 'extensions/gupta-tab-import'],
 ];
 const threshold = new Set(['high', 'critical']);
 const vex = JSON.parse(fs.readFileSync(path.join(root, 'security/openvex.json'), 'utf8'));

@@ -1,6 +1,6 @@
-// BLANC_SITE_URL=http://127.0.0.1:4322 node --test test/site/mail-subpages.test.mjs
+// GUPTA_SITE_URL=http://127.0.0.1:4322 node --test test/site/mail-subpages.test.mjs
 //
-// The five Blanc Mail subpages after the redesign
+// The five Gupta Mail subpages after the redesign
 // (docs/superpowers/specs/2026-10-12-mail-pages-redesign-design.md §5):
 // Privacy and Terms as documents with an "On this page" list, Pricing that
 // says purchases are not open before any price, Download beside its
@@ -9,9 +9,9 @@ import assert from 'node:assert/strict';
 import { after, before, test } from 'node:test';
 import { chromium, webkit } from 'playwright';
 
-const baseURL = process.env.BLANC_SITE_URL || 'http://127.0.0.1:4322';
+const baseURL = process.env.GUPTA_SITE_URL || 'http://127.0.0.1:4322';
 let browser;
-before(async () => { browser = await (process.env.BLANC_SITE_BROWSER === 'webkit' ? webkit : chromium).launch(); });
+before(async () => { browser = await (process.env.GUPTA_SITE_BROWSER === 'webkit' ? webkit : chromium).launch(); });
 after(async () => { await browser?.close(); });
 
 async function openPage(path, width = 1440, options = {}) {

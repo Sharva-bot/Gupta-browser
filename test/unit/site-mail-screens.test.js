@@ -1,7 +1,7 @@
 'use strict';
 
-// The Blanc Mail pages show real screenshots only through MailShot.astro,
-// which always labels them "Preview build": Blanc Mail has no public build,
+// The Gupta Mail pages show real screenshots only through MailShot.astro,
+// which always labels them "Preview build": Gupta Mail has no public build,
 // and docs/marketing-claims.md requires a screenshot of an unreleased app to
 // read as a preview. Each 1100px copy is a display image built from its
 // capture (site/scripts/build-display-images.mjs), so a recapture cannot

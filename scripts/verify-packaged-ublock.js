@@ -27,17 +27,17 @@ function verifyDesktopAllowlist(asarPath, inventory, bundled) {
 function verifyPackagedUblock(asarPath, { root = ROOT } = {}) {
   const inventory = listPackage(asarPath).map(raw => raw.replaceAll('\\', '/').replace(/^\//, ''));
   const metadata = JSON.parse(extractFile(asarPath, 'package.json').toString());
-  const payload = verifyDesktopAllowlist(asarPath, inventory, metadata.blancUblockBundled === true);
-  if (metadata.blancUblockBundled === false) {
-    assert(!metadata.blancUblockInternalValidation, 'Excluded uBO cannot carry an internal marker');
-    assert(!inventory.some(member => member === 'ublock' || member.startsWith('ublock/')), 'Uncleared uBO payload in ordinary Blanc build');
+  const payload = verifyDesktopAllowlist(asarPath, inventory, metadata.guptaUblockBundled === true);
+  if (metadata.guptaUblockBundled === false) {
+    assert(!metadata.guptaUblockInternalValidation, 'Excluded uBO cannot carry an internal marker');
+    assert(!inventory.some(member => member === 'ublock' || member.startsWith('ublock/')), 'Uncleared uBO payload in ordinary Gupta build');
     console.log(`verify-packaged-ublock: optional upstream payload excluded; desktop allowlist verified (${payload.count} files).`);
     return;
   }
-  assert.equal(metadata.blancUblockBundled, true, 'Missing uBO payload declaration');
+  assert.equal(metadata.guptaUblockBundled, true, 'Missing uBO payload declaration');
   // ASAR traverses directory components using the host platform separator.
   const read = member => extractFile(asarPath, member.split('/').join(path.sep));
-  if (!metadata.blancUblockInternalValidation) {
+  if (!metadata.guptaUblockInternalValidation) {
     const gate = JSON.parse(read('ublock/distribution.json'));
     assert(gate.cleared && gate.assessment && gate.correspondingSource && gate.noticeReview, 'Uncleared public uBO payload');
   }

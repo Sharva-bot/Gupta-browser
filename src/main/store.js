@@ -20,7 +20,7 @@ const tombstoned = new Set();
 const profileDrains = new Map();
 
 let tempSweepEnabled = false;
-/** Called once Blanc holds the single-instance lock (never in acceptance mode). */
+/** Called once Gupta holds the single-instance lock (never in acceptance mode). */
 function enableTempSweep() { tempSweepEnabled = true; }
 const escapeRegExp = value => value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 

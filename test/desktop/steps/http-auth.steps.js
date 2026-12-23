@@ -1,10 +1,10 @@
-// F20 — HTTP authentication policy. Blanc never turns an HTTP Basic/Digest or
+// F20 — HTTP authentication policy. Gupta never turns an HTTP Basic/Digest or
 // proxy challenge into a credentials dialog of its own; the challenge is
 // cancelled and the 401/407 reaches the page like any other response, while a
 // website's own sign-in form is untouched.
 //
 // The probe below is test-only observation installed from the harness: an
-// additive `app.on('login')` listener (Blanc's own policy handler stays first
+// additive `app.on('login')` listener (Gupta's own policy handler stays first
 // and decides) plus a `browser-window-created` counter, which is the signal a
 // credentials dialog cannot hide behind — the old dialog was a BrowserWindow.
 // Every scenario also carries a positive control: the challenge must actually
@@ -18,7 +18,7 @@ const PROXY_TARGET = 'http://proxied.test/auth/protected';
 
 function installProbe() {
   return ctx.app.evaluate(({ app }) => {
-    const previous = globalThis.__blancAuthProbe;
+    const previous = globalThis.__guptaAuthProbe;
     if (previous) {
       app.removeListener('login', previous.onLogin);
       app.removeListener('browser-window-created', previous.onWindow);
@@ -36,13 +36,13 @@ function installProbe() {
     probe.onWindow = () => { probe.windowsCreated += 1; };
     app.on('login', probe.onLogin);
     app.on('browser-window-created', probe.onWindow);
-    globalThis.__blancAuthProbe = probe;
+    globalThis.__guptaAuthProbe = probe;
   });
 }
 
 function readProbe() {
   return ctx.app.evaluate(() => {
-    const probe = globalThis.__blancAuthProbe;
+    const probe = globalThis.__guptaAuthProbe;
     return probe ? { logins: probe.logins, windowsCreated: probe.windowsCreated } : null;
   });
 }
@@ -75,11 +75,11 @@ When('I navigate to a URL protected by HTTP basic auth', async function () {
   await waitForChallenge((login) => login.navigation && !login.proxy, 'the navigation challenge');
 });
 
-Then('no Blanc credential prompt is shown', async function () {
+Then('no Gupta credential prompt is shown', async function () {
   const probe = await readProbe();
   assert.ok(probe && probe.logins.length >= 1, 'positive control: no HTTP auth challenge was observed');
   assert.equal(probe.windowsCreated, 0,
-    `Blanc created ${probe?.windowsCreated} window(s) after HTTP auth challenges ${JSON.stringify(probe?.logins)}`);
+    `Gupta created ${probe?.windowsCreated} window(s) after HTTP auth challenges ${JSON.stringify(probe?.logins)}`);
 });
 
 Then('the protected navigation fails', async function () {
@@ -167,7 +167,7 @@ When('a proxy demands authentication for a navigation', async function () {
   // hosts bypass proxies implicitly, hence a non-loopback target name.
   await ctx.app.evaluate(async ({ session }, port) => {
     await session.defaultSession.setProxy({ proxyRules: `http=127.0.0.1:${port}` });
-    globalThis.__blancAuthProxySet = true;
+    globalThis.__guptaAuthProxySet = true;
   }, proxyPort);
   this.authUrl = PROXY_TARGET;
   this.authTabId = await this.call('openTab', PROXY_TARGET);
@@ -185,21 +185,21 @@ Then('the proxied navigation fails', async function () {
   const dom = await readTab(this, this.authTabId);
   assert.doesNotMatch(dom.text, /PROTECTED-CONTENT/, 'the proxied resource must not have been obtained');
   assert.ok(/407 body for fixture-proxy/.test(dom.text) || dom.href.startsWith('gupta://error/'),
-    `expected the 407 body or Blanc's error page, got ${JSON.stringify(dom)}`);
+    `expected the 407 body or Gupta's error page, got ${JSON.stringify(dom)}`);
 });
 
 After({ tags: '@F20' }, async function () {
   if (!ctx.app) return;
   await ctx.app.evaluate(async ({ app, session }) => {
-    const probe = globalThis.__blancAuthProbe;
+    const probe = globalThis.__guptaAuthProbe;
     if (probe) {
       app.removeListener('login', probe.onLogin);
       app.removeListener('browser-window-created', probe.onWindow);
-      globalThis.__blancAuthProbe = null;
+      globalThis.__guptaAuthProbe = null;
     }
-    if (globalThis.__blancAuthProxySet) {
+    if (globalThis.__guptaAuthProxySet) {
       await session.defaultSession.setProxy({ mode: 'direct' });
-      globalThis.__blancAuthProxySet = false;
+      globalThis.__guptaAuthProxySet = false;
     }
   });
 });

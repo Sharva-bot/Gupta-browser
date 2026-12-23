@@ -24,8 +24,8 @@ async function fixture({ stored = null, blocked = false, reduced = false, system
   const time = element({ value: '0' });
   const screen = element();
   const meta = element();
-  const hero = element({ localName: 'blanc-native-island', dataset: { appearance: 'light' } });
-  const models = [element({ localName: 'blanc-glance-island' }), element({ localName: 'blanc-glance-island' }), element({ localName: 'blanc-spaces-demo' })];
+  const hero = element({ localName: 'gupta-native-island', dataset: { appearance: 'light' } });
+  const models = [element({ localName: 'gupta-glance-island' }), element({ localName: 'gupta-glance-island' }), element({ localName: 'gupta-spaces-demo' })];
   const phases = ['dawn', 'day', 'dusk', 'night'];
   const scenes = Object.fromEntries(phases.flatMap(phase => [phase, `${phase}-dark`]).map(key => {
     const img = { decode: () => Promise.resolve() };
@@ -128,7 +128,7 @@ test('a saved choice wins over the system theme and its live changes', async () 
 test('after a manual toggle, live system changes no longer move the page', async () => {
   const p = await fixture();
   p.button.events.click(); await settle();
-  assert.deepEqual(p.writes, [['blanc-home-appearance', 'dark']]);
+  assert.deepEqual(p.writes, [['gupta-home-appearance', 'dark']]);
   p.scheme.matches = true; p.scheme.events.change();
   p.scheme.matches = false; p.scheme.events.change(); await settle();
   assert.equal(p.document.documentElement.dataset.homeAppearance, 'dark');
@@ -146,7 +146,7 @@ test('when the system theme cannot be queried, the page starts light and the tog
   assert.equal(p.button.hidden, false);
   p.button.events.click(); await settle();
   assert.equal(p.document.documentElement.dataset.homeAppearance, 'dark');
-  assert.deepEqual(p.writes, [['blanc-home-appearance', 'dark']]);
+  assert.deepEqual(p.writes, [['gupta-home-appearance', 'dark']]);
   assert.deepEqual(p.active(), ['dawn-dark']);
 });
 
@@ -169,10 +169,10 @@ test('the header treats the built /index page as the homepage', async () => {
 test('explicit changes persist only a theme value; blocked storage still allows toggling', async () => {
   const p = await fixture();
   p.button.events.click(); await settle();
-  assert.deepEqual(p.writes, [['blanc-home-appearance', 'dark']]);
+  assert.deepEqual(p.writes, [['gupta-home-appearance', 'dark']]);
   assert.equal((await fixture({ stored: p.writes[0][1] })).restored, 'dark');
   p.button.events.click(); await settle();
-  assert.deepEqual(p.writes[1], ['blanc-home-appearance', 'light']);
+  assert.deepEqual(p.writes[1], ['gupta-home-appearance', 'light']);
   const blocked = await fixture({ blocked: true });
   assert.equal(blocked.restored, 'light');
   blocked.button.events.click(); await settle();

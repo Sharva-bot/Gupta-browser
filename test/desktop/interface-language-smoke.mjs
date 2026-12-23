@@ -8,7 +8,7 @@ import { _electron } from 'playwright';
 import poll from './support/poll.js';
 
 const { waitForValue } = poll;
-const root = fs.mkdtempSync(path.join(os.tmpdir(), 'blanc-interface-language-'));
+const root = fs.mkdtempSync(path.join(os.tmpdir(), 'gupta-interface-language-'));
 const { ELECTRON_RUN_AS_NODE: _ignored, ...baseEnv } = process.env;
 const findPage = (app, prefix, label) =>
   waitForValue(async () => (await app.windows()).find((p) => p.url().startsWith(prefix)), Boolean, label);
@@ -26,19 +26,19 @@ const storedSettings = (profile) => JSON.parse(fs.readFileSync(path.join(`${prof
 
 async function withApp(profile, preferred, run) {
   const app = await _electron.launch({ chromiumSandbox: true, args: [path.resolve('.'), `--user-data-dir=${profile}`], env: {
-    ...baseEnv, BLANC_TEST: '1', BLANC_TEST_SYSTEM_LANGUAGES: preferred,
-    BLANC_TEST_UNCAUGHT_LOG: path.join(root, 'uncaught.log'),
+    ...baseEnv, GUPTA_TEST: '1', GUPTA_TEST_SYSTEM_LANGUAGES: preferred,
+    GUPTA_TEST_UNCAUGHT_LOG: path.join(root, 'uncaught.log'),
   } });
   try {
     await app.evaluate(() => new Promise((resolve) => {
-      const timer = setInterval(() => { if (globalThis.__blanc?.startupReady?.()) { clearInterval(timer); resolve(); } }, 50);
+      const timer = setInterval(() => { if (globalThis.__gupta?.startupReady?.()) { clearInterval(timer); resolve(); } }, 50);
     }));
     return await run(app);
   } finally {
     await app.close().catch(() => {});
   }
 }
-const locale = (app) => app.evaluate(() => globalThis.__blanc.i18nState().locale);
+const locale = (app) => app.evaluate(() => globalThis.__gupta.i18nState().locale);
 const chromeLang = async (app) => (await findPage(app, 'gupta-chrome://index/', 'chrome')).evaluate(() => document.documentElement.lang);
 
 const seen = [];
@@ -88,7 +88,7 @@ try {
   // F44-4
   const p4 = profileWith('f44-4', { uiLanguage: 'ja' });
   await withApp(p4, 'de-DE', async (app) => {
-    assert.deepEqual(await app.evaluate(() => globalThis.__blanc.i18nState()).then((s) => [s.locale, s.source]), ['en', 'unavailable']);
+    assert.deepEqual(await app.evaluate(() => globalThis.__gupta.i18nState()).then((s) => [s.locale, s.source]), ['en', 'unavailable']);
   });
   assert.equal(storedSettings(p4).uiLanguage, 'ja');
   console.log('ok F44-4');

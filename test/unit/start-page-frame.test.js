@@ -66,7 +66,7 @@ test('the checklist is a footer pill with an anchored popover', () => {
     'the left group wraps rather than overflowing narrow windows');
   assert.match(css, /\.migration-checklist-shell \{[^}]*display: inline-flex;[^}]*min-height: 28px;/s);
   assert.doesNotMatch(css, /\.migration-checklist-compact \.migration-progress-ring/, 'the pill carries no ring');
-  assert.match(css, /\.migration-checklist \{[^}]*background: var\(--start-float-fill\);[^}]*backdrop-filter: blur\(20px\) saturate\(140%\);/s,
+  assert.match(css, /\.migration-checklist \{[^}]*background: var\(--start-float-fill\);[^}]*backdrop-filter: blur\(12px\);/s,
     'the popover uses the same floating material as Customize');
   assert.doesNotMatch(read('src/renderer/pages/pages.css'), /body\[data-layout="(billboard|tally)"\] \.migration-checklist-shell \{ top:/,
     'no per-layout checklist offsets remain');

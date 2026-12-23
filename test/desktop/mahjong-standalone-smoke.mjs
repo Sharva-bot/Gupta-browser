@@ -4,12 +4,12 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 
-const profile = fs.mkdtempSync(path.join(os.tmpdir(), 'blanc-mahjong-standalone-'));
+const profile = fs.mkdtempSync(path.join(os.tmpdir(), 'gupta-mahjong-standalone-'));
 const { ELECTRON_RUN_AS_NODE: _ignored, ...cleanEnv } = process.env;
 void _ignored;
 const app = await _electron.launch({ chromiumSandbox: true,
   args: [path.resolve('.'), `--user-data-dir=${profile}`],
-  env: { ...cleanEnv, BLANC_TEST: '1' },
+  env: { ...cleanEnv, GUPTA_TEST: '1' },
 });
 
 const waitFor = async (read, accept, label) => {
@@ -25,11 +25,11 @@ const waitFor = async (read, accept, label) => {
 try {
   await app.firstWindow();
   await waitFor(
-    () => app.evaluate(() => !!globalThis.__blanc?.startupReady?.()),
+    () => app.evaluate(() => !!globalThis.__gupta?.startupReady?.()),
     Boolean,
     'startup',
   );
-  const before = await app.evaluate(() => globalThis.__blanc.state());
+  const before = await app.evaluate(() => globalThis.__gupta.state());
   const sourceId = before.activeTabId;
   await app.evaluate(async ({ webContents }) => {
     const wc = webContents.getAllWebContents()
@@ -43,7 +43,7 @@ try {
     })()`);
   });
   const launched = await waitFor(
-    () => app.evaluate(() => globalThis.__blanc.state()),
+    () => app.evaluate(() => globalThis.__gupta.state()),
     (state) => state.tabs.length === before.tabs.length + 1 &&
       state.tabs.find((tab) => tab.id === state.activeTabId)?.loadedUrl?.startsWith('gupta://mahjong/'),
     'a standalone managed Mahjong tab',
@@ -71,19 +71,19 @@ try {
     'a playable standalone Mahjong pair',
   );
   assert.equal(played, true);
-  const savedGameUrl = (await app.evaluate(() => globalThis.__blanc.state()))
+  const savedGameUrl = (await app.evaluate(() => globalThis.__gupta.state()))
     .tabs.find((tab) => tab.id === launched.activeTabId)?.loadedUrl;
   assert.ok(savedGameUrl?.startsWith('gupta://mahjong/'));
-  const directId = await app.evaluate(() => globalThis.__blanc.openTab('gupta://mahjong/'));
+  const directId = await app.evaluate(() => globalThis.__gupta.openTab('gupta://mahjong/'));
   await waitFor(
-    () => app.evaluate(() => globalThis.__blanc.state()),
+    () => app.evaluate(() => globalThis.__gupta.state()),
     (state) => state.activeTabId === directId &&
       state.tabs.find((tab) => tab.id === directId)?.loadedUrl?.startsWith('gupta://mahjong/'),
     'direct game URL in a new managed tab',
   );
   const resumeOffered = await waitFor(
     () => app.evaluate(async ({ webContents }) => {
-      const state = globalThis.__blanc.state();
+      const state = globalThis.__gupta.state();
       const wc = webContents.fromId(state.tabs.find((tab) => tab.id === state.activeTabId)?.webContentsId);
       return wc?.executeJavaScript(`!document.getElementById('mjResumeNotice')?.hidden`) ?? false;
     }),
@@ -91,9 +91,9 @@ try {
     'Continue prompt for the unfinished saved game',
   );
   assert.equal(resumeOffered, true);
-  if (process.env.BLANC_CAPTURE_MAHJONG) {
+  if (process.env.GUPTA_CAPTURE_MAHJONG) {
     const png = await app.evaluate(async ({ webContents }) => {
-      const state = globalThis.__blanc.state();
+      const state = globalThis.__gupta.state();
       const wc = webContents.fromId(state.tabs.find((tab) => tab.id === state.activeTabId)?.webContentsId);
       return (await wc.capturePage()).toPNG().toString('base64');
     });

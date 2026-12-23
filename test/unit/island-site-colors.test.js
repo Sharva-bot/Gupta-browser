@@ -48,7 +48,7 @@ test.after(() => {
 });
 
 test('Match site colors defaults on, accepts only booleans, and never syncs', (t) => {
-  const userData = fs.mkdtempSync(path.join(os.tmpdir(), 'blanc-site-colors-'));
+  const userData = fs.mkdtempSync(path.join(os.tmpdir(), 'gupta-site-colors-'));
   t.after(() => removeUserData(userData));
   const settings = loadSettings(userData);
 
@@ -64,7 +64,7 @@ test('Match site colors defaults on, accepts only booleans, and never syncs', (t
 });
 
 test('a malformed stored value falls back to on', (t) => {
-  const userData = fs.mkdtempSync(path.join(os.tmpdir(), 'blanc-site-colors-'));
+  const userData = fs.mkdtempSync(path.join(os.tmpdir(), 'gupta-site-colors-'));
   t.after(() => removeUserData(userData));
   fs.writeFileSync(path.join(userData, 'settings.json'), JSON.stringify({ islandSiteColors: 'off' }));
   assert.equal(loadSettings(userData).getSettings().islandSiteColors, true);

@@ -78,7 +78,7 @@ function bringExternalWindowToFront(application, window, { platform = process.pl
   listen(application, 'before-quit', cancel);
   listen(application, 'will-quit', cancel);
   listen(application, 'did-resign-active', cancel);
-  // Selecting another Blanc window is also an explicit change of intent.
+  // Selecting another Gupta window is also an explicit change of intent.
   listen(application, 'browser-window-focus', (_event, focused) => {
     if (!requesting && focused !== window) cancel();
   });

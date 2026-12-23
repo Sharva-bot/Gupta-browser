@@ -112,7 +112,7 @@ test('explicit modes target audio receivers only and Automatic fully removes the
   assert.equal(runInjection(scope, 'automatic'), true);
   assert.equal(scope.RTCPeerConnection.prototype.setRemoteDescription, originalSetRemoteDescription);
   assert.equal(scope.RTCPeerConnection.prototype.addTransceiver, originalAddTransceiver);
-  assert.equal(scope[Symbol.for('blanc.webrtcAudioBuffer.v2')], undefined);
+  assert.equal(scope[Symbol.for('gupta.webrtcAudioBuffer.v2')], undefined);
   assert.equal(audio.jitterBufferTarget, null);
   assert.equal(nextAudio.jitterBufferTarget, null);
   assert.equal(video.jitterBufferTarget, null);

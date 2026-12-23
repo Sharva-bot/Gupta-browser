@@ -154,12 +154,12 @@ jobs:
         run: |
           mkdir -p "$RUNNER_TEMP/public"
           gh release download "v$FROM_VERSION" -R "$GITHUB_REPOSITORY" \
-            -p "Blanc-$FROM_VERSION.AppImage" -p SHA256SUMS -D "$RUNNER_TEMP/public"
+            -p "Gupta-$FROM_VERSION.AppImage" -p SHA256SUMS -D "$RUNNER_TEMP/public"
           cd "$RUNNER_TEMP/public"
-          awk -v file="Blanc-$FROM_VERSION.AppImage" '$2 == file' SHA256SUMS > expected.sha256
+          awk -v file="Gupta-$FROM_VERSION.AppImage" '$2 == file' SHA256SUMS > expected.sha256
           test -s expected.sha256
           sha256sum -c expected.sha256
-          chmod +x "Blanc-$FROM_VERSION.AppImage"
+          chmod +x "Gupta-$FROM_VERSION.AppImage"
 
       - name: Rehearse two updates through the real Restart Now prompt
         env:
@@ -168,7 +168,7 @@ jobs:
           VERSION_B: ${{ steps.plan.outputs.b }}
         run: |
           node harness/test/desktop/packaged-update-staging-linux.mjs \
-            --old "$RUNNER_TEMP/public/Blanc-$FROM_VERSION.AppImage" \
+            --old "$RUNNER_TEMP/public/Gupta-$FROM_VERSION.AppImage" \
             --old-version "$FROM_VERSION" \
             --feed-a "$RUNNER_TEMP/feed-a" \
             --version-a "$VERSION_A" \
@@ -194,7 +194,7 @@ jobs:
           VERSION_B: ${{ steps.plan.outputs.b }}
         run: |
           node harness/scripts/smoke-public-appimage.mjs \
-            "$RUNNER_TEMP/rehearsal/Applications/Blanc-$VERSION_B.AppImage" \
+            "$RUNNER_TEMP/rehearsal/Applications/Gupta-$VERSION_B.AppImage" \
             "$VERSION_B" | tee "$RUNNER_TEMP/evidence/updated-copy-without-fuse2.json"
 
       # Informational: whether the N-1 release itself needed FUSE 2 on this host.
@@ -204,7 +204,7 @@ jobs:
           FROM_VERSION: ${{ steps.plan.outputs.from }}
         run: |
           set +e
-          OUT=$(timeout 30 env -u DISPLAY "$RUNNER_TEMP/public/Blanc-$FROM_VERSION.AppImage" 2>&1)
+          OUT=$(timeout 30 env -u DISPLAY "$RUNNER_TEMP/public/Gupta-$FROM_VERSION.AppImage" 2>&1)
           CODE=$?
           set -e
           printf 'exit=%s\n%s\n' "$CODE" "$OUT" > "$RUNNER_TEMP/evidence/n-minus-one-without-fuse2.txt"

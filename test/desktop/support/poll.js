@@ -25,7 +25,7 @@ async function waitForValue(read, predicate, label, timeout = 5000) {
  * wait for the renderer to enter the requested mode.
  *
  * @param {object} world - the Cucumber World (has .call)
- * @param {'openPanel'|'openPalette'} openMethod - __blanc method to invoke
+ * @param {'openPanel'|'openPalette'} openMethod - __gupta method to invoke
  * @param {'panel'|'palette'} mode - renderer mode to wait for
  */
 async function openOverlaySurface(world, openMethod, mode) {

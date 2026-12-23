@@ -6,7 +6,7 @@
 // reach this document, and the only thing it ever sends back is
 // {requestId, verb}.
 (() => {
-  const copyTable = window.blancFillCopy?.FILL_COPY ?? {};
+  const copyTable = window.guptaFillCopy?.FILL_COPY ?? {};
   // Level is presentation-only: it picks the live-region role and the
   // auto-dismiss timer. Success kinds are the title-only confirmations.
   const SUCCESS_KINDS = new Set(['filled']);
@@ -48,7 +48,7 @@
     if (!current) return;
     const { requestId } = current;
     hideAll();
-    window.blancFillStatus.reply({ requestId, verb });
+    window.guptaFillStatus.reply({ requestId, verb });
   };
 
   const startDismissTimer = (ms) => {
@@ -111,7 +111,7 @@
     }
   };
 
-  window.blancFillStatus.onShow(({ kind, mode, requestId } = {}) => {
+  window.guptaFillStatus.onShow(({ kind, mode, requestId } = {}) => {
     if (!Number.isSafeInteger(requestId) || requestId < 1) return;
     // Replay dedupe: the surface may resend the active request after a
     // slow load; re-rendering would steal focus and restart timers.
@@ -126,14 +126,14 @@
     const entry = copyTable[kind];
     if (!entry || (mode !== 'decision' && mode !== 'notice')) {
       // Defensive: an unknown kind renders nothing and closes the request.
-      window.blancFillStatus.reply({ requestId, verb: 'dismiss' });
+      window.guptaFillStatus.reply({ requestId, verb: 'dismiss' });
       return;
     }
     if (mode === 'decision') showDecision(kind, requestId, entry);
     else showNotice(kind, requestId, entry);
   });
 
-  window.blancFillStatus.onHide(({ requestId } = {}) => {
+  window.guptaFillStatus.onHide(({ requestId } = {}) => {
     if (current && current.requestId === requestId) hideAll();
   });
 

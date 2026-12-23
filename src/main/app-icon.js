@@ -20,7 +20,7 @@ function setWindowsAppUserModelId({ app, platform = process.platform }) {
   return true;
 }
 
-/** Use Blanc's fixed Sunrise ICO for unpackaged Windows development. */
+/** Use Gupta's fixed Sunrise ICO for unpackaged Windows development. */
 function windowsDevelopmentIconPath({
   app,
   platform = process.platform,

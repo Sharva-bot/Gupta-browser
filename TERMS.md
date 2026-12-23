@@ -9,13 +9,13 @@ Gupta Browser is an independent desktop browser developed and maintained by
 **Sharva Gavalkar**. Source code:
 <https://github.com/Sharva-bot/Gupta-browser>.
 
-Gupta is a modified fork of **Blanc** (formerly Bowser), originally created by
+Gupta is a modified fork of **Gupta** (formerly Bowser), originally created by
 the **Bananify Creative** team (bnfy):
-<https://github.com/bnfy/blanc>. The original Blanc source code, the Island
+<https://github.com/bnfy/blanc>. The original Gupta source code, the Island
 chrome design, and the features this fork builds on are the work of the
 Bananify Creative team, released under the MIT License.
 
-Gupta is **not** affiliated with, sponsored by, or endorsed by Blanc or
+Gupta is **not** affiliated with, sponsored by, or endorsed by Gupta or
 Bananify Creative.
 
 ## 2. Acceptance of these terms
@@ -25,10 +25,10 @@ please do not use Gupta.
 
 ## 3. Licence (MIT)
 
-- Original Blanc work: Copyright © 2026 Bananify Creative.
+- Original Gupta work: Copyright © 2026 Bananify Creative.
 - Gupta modifications: Copyright © 2026 Sharva Gavalkar.
 
-Gupta, and the original Blanc code it is based on, are released under the
+Gupta, and the original Gupta code it is based on, are released under the
 **MIT License** (see [LICENSE](LICENSE)). You may use, copy, modify, merge,
 publish, distribute, sublicense, and/or sell copies of the software under the
 MIT conditions, provided the copyright notice and this permission notice are
@@ -98,23 +98,23 @@ their data is discarded when the private session ends.
 ## 7. Names and trademarks
 
 The MIT License grants copyright permissions only. It does **not** grant
-rights in the **Gupta**, **Blanc**, or **Bananify Creative** names, logos, or
+rights in the **Gupta**, **Gupta**, or **Bananify Creative** names, logos, or
 other trademarks, whether registered or unregistered.
 
-- Do not present a modified build as Blanc, or as an official Gupta or Blanc
+- Do not present a modified build as Gupta, or as an official Gupta or Gupta
   release.
-- Do not use the Gupta, Blanc, or Bananify Creative names or logos to endorse
+- Do not use the Gupta, or Bananify Creative names or logos to endorse
   or identify your build without permission.
 - Ship derivative builds under your own name and mark.
 
 ## 8. Credits
 
-- **Blanc — Bananify Creative team (bnfy).** The original browser, its Island
+- **Gupta — Bananify Creative team (bnfy).** The original browser, its Island
   chrome, and the source code this fork is based on. Thank you to the Bananify
-  Creative team for releasing Blanc under the MIT License, which made Gupta
+  Creative team for releasing Gupta under the MIT License, which made Gupta
   possible.
 - **Gupta — Sharva Gavalkar.** Rebranding to Gupta, the interface and feature
-  changes built on Blanc, and ongoing maintenance of this fork.
+  changes built on Gupta, and ongoing maintenance of this fork.
 - **Third party.** Electron and Chromium; Ghostery adblocker; EasyList and
   EasyPrivacy by The EasyList authors; uBlock Origin by Raymond Hill and
   contributors; Dark Reader; pdf.js by Mozilla; Inter, JetBrains Mono, Caveat,
@@ -131,5 +131,5 @@ means you accept the updated terms.
 ## 10. Contact
 
 Questions, issues, and reports: please open an issue at
-<https://github.com/Sharva-bot/Gupta-browser/issues>. For the original Blanc
+<https://github.com/Sharva-bot/Gupta-browser/issues>. For the original Gupta
 project, see <https://github.com/bnfy/blanc>.

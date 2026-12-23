@@ -1,4 +1,4 @@
-# Dark Reader built into Blanc: plan
+# Dark Reader built into Gupta: plan
 
 Drafted October 5, 2026 at the owner's request. **Status: built. The spike
 ran the same day and recommended going ahead with three design changes; see
@@ -10,9 +10,9 @@ release.**
 
 ## Goal
 
-Websites without their own dark mode stay bright white even when Blanc is dark.
+Websites without their own dark mode stay bright white even when Gupta is dark.
 Dark Reader fixes that in other browsers by generating a dark version of any page
-as it loads. This plan builds that capability into Blanc as an ordinary setting,
+as it loads. This plan builds that capability into Gupta as an ordinary setting,
 without an extension.
 
 It came up from user feedback: a daily.dev reply listing the user's top five
@@ -26,25 +26,25 @@ extensions named Dark Reader alongside uBlock Origin.
   `disable()`, `auto(theme)`, `isEnabled()` and `exportGeneratedCSS()`.
 - **Its site fixes list** (`dynamic-theme-fixes.config` in the same repository,
   same licence). These per-site corrections are what make Dark Reader look good
-  on popular sites. The package does not choose fixes for a URL, so Blanc would
+  on popular sites. The package does not choose fixes for a URL, so Gupta would
   pin a copy and select the fix for each page itself.
 
 ## Recommended approach: the engine in a session preload
 
-Blanc already injects small scripts into every page through
+Gupta already injects small scripts into every page through
 `session.registerPreloadScript` (`installSessionPreloads` in `main.js`). Dark
 Reader would be one more:
 
 1. A generated `dark-reader-preload.js` contains the pinned engine, the pinned
-   fixes and a small Blanc wrapper. A sandboxed preload cannot `require` npm
+   fixes and a small Gupta wrapper. A sandboxed preload cannot `require` npm
    packages, so the engine is bundled into the file and pinned by hash, the same
    way `capture-runtime-lock.json` pins the capture preload.
-2. The preload runs at document start in Blanc's isolated world. It never runs
+2. The preload runs at document start in Gupta's isolated world. It never runs
    in the page's own JavaScript, so pages cannot see or call it.
 3. On start it asks main, synchronously, whether to darken this page, as
    `webrtc-audio-buffer-preload.js` already does for its setting. Main answers
    with a yes or no and the theme values, and nothing else crosses.
-4. When the setting, the site list or Blanc's light/dark theme changes, main
+4. When the setting, the site list or Gupta's light/dark theme changes, main
    tells open tabs and the preload calls `enable` or `disable` live, with no
    reload.
 
@@ -52,7 +52,7 @@ Reader would be one more:
 - Electron refuses to load extensions in temporary sessions, so private tabs
   would stay bright. The uBO feasibility test recorded that refusal.
 - uBO needed a large compatibility adapter for missing browser APIs. Dark Reader
-  would need a similar one for its popup, menus and shortcuts, all of which Blanc
+  would need a similar one for its popup, menus and shortcuts, all of which Gupta
   would replace with its own UI anyway.
 - The October 5 platform decision rules out a general extension runtime. A
   preload is not one.
@@ -64,15 +64,15 @@ less carefully than Dark Reader.
 ## How it behaves
 
 - **Setting:** Settings → Appearance gains **Dark websites**: Off (default) or
-  **When Blanc is dark**. When Blanc is dark (dark theme, or system theme on a
+  **When Gupta is dark**. When Gupta is dark (dark theme, or system theme on a
   dark system), pages are darkened.
 - **Per-site off switch:** a site list, like the ad-blocking exceptions, managed
   from Settings plus one quick control on the page. Where the quick control
   lives (the shield popover, a slash command, or both) is a design decision.
 - **Sites that are already dark** (they honour `prefers-color-scheme`, which
-  Blanc already sends) must not be darkened twice. The spike checks how well
+  Gupta already sends) must not be darkened twice. The spike checks how well
   Dark Reader detects this, and the fallback is the site list.
-- **Not darkened:** `blanc://` pages (they have their own dark theme), the
+- **Not darkened:** `gupta://` pages (they have their own dark theme), the
   chrome documents, uBO's own pages, and anything that isn't http(s). The
   preload exits at once for these.
 - **Private tabs** are darkened too, because the preload is registered on both
@@ -87,11 +87,11 @@ less carefully than Dark Reader.
 | Question | Why it matters | Pass condition |
 |---|---|---|
 | White flash on load | Darkening must start before first paint. | No visible flash on 10 test sites. |
-| Iframes | Blanc's session preloads reach only main frames today (capture spike). Embedded frames such as comment widgets and some ads stay light. | Measure on the test sites; decide whether the gap is acceptable. |
+| Iframes | Gupta's session preloads reach only main frames today (capture spike). Embedded frames such as comment widgets and some ads stay light. | Measure on the test sites; decide whether the gap is acceptable. |
 | Cross-origin stylesheets | Dark Reader rewrites page CSS. From inside the page it cannot read stylesheets on other domains that lack CORS headers, and the extension normally fetches those in its background. | Count how many test sites look wrong without a fetch bridge. |
-| Constructed stylesheets and shadow DOM | Some sites build styles from JavaScript. The extension catches these with a script in the page's own context, and Blanc may need to inject that piece. | Test sites using web components render dark. |
+| Constructed stylesheets and shadow DOM | Some sites build styles from JavaScript. The extension catches these with a script in the page's own context, and Gupta may need to inject that piece. | Test sites using web components render dark. |
 | Pages with strict CSP | Injected styles must not be blocked. | Strict-CSP test page renders dark. |
-| `window.chrome` stub | The package adds a `chrome` object to the window it runs in. In the isolated world that must not collide with the page's or Blanc's compatibility shim. | Google sign-in and `chrome-compat-preload.js` behave unchanged. |
+| `window.chrome` stub | The package adds a `chrome` object to the window it runs in. In the isolated world that must not collide with the page's or Gupta's compatibility shim. | Google sign-in and `chrome-compat-preload.js` behave unchanged. |
 | Speed | Dark Reader can slow very heavy pages. | Load time and CPU on 5 heavy sites within an agreed margin. |
 
 **Cross-origin stylesheets are the main open design question.** If the spike
@@ -137,13 +137,13 @@ Ship without the bridge if the spike shows it isn't needed.
      one is added.
 5. **Release.**
    - The feature ships in a normal release.
-   - **Naming:** use Blanc's own feature name and credit Dark Reader in notices
+   - **Naming:** use Gupta's own feature name and credit Dark Reader in notices
      and help text. MIT covers the code, not the Dark Reader name or logo.
    - Any public mention follows `docs/marketing-claims.md` and waits for the
      release that contains it.
 
 **Updating Dark Reader later** is a reviewed change, like the ad-block lists: bump
-the pinned package, rebuild, review the diff, commit together. Blanc never
+the pinned package, rebuild, review the diff, commit together. Gupta never
 downloads fixes at runtime.
 
 ## Open owner decisions
@@ -161,7 +161,7 @@ downloads fixes at runtime.
 - [x] Whether the setting and the site list sync between devices: not synced
       (device-local).
 - [x] Whether a per-site switch flipped in a private tab is saved: no, it lasts
-      until Blanc quits.
+      until Gupta quits.
 - [x] Brightness, contrast and sepia controls: later, not in the first version.
 - [x] The cross-origin stylesheet fetch bridge: added, after a security review,
       and gated on the tab's blocker.

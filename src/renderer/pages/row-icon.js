@@ -7,7 +7,7 @@
 (function (root, factory) {
   const api = factory();
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
-  else root.blancRowIcon = api;
+  else root.guptaRowIcon = api;
 })(typeof self !== 'undefined' ? self : this, function () {
   const PNG_PREFIX = 'data:image/png;base64,';
 

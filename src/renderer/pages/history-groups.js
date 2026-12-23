@@ -2,15 +2,15 @@
 // Day groups and time labels for gupta://history. Served flat via <script>
 // and require-able by node tests. Days are local calendar days.
 (function (root, factory) {
-  // The interface language's translator: the page's blancI18n in the app,
+  // The interface language's translator: the page's guptaI18n in the app,
   // the English catalog under Node (unit tests require this module directly).
-  const i18n = root.blancI18n || (() => {
+  const i18n = root.guptaI18n || (() => {
     const { createTranslator } = require('./i18n.js');
     return { t: createTranslator({ locale: 'en', messages: require('./strings.en.js').messages }) };
   })();
   const api = factory(i18n.t);
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
-  else root.blancHistoryGroups = api;
+  else root.guptaHistoryGroups = api;
 })(typeof self !== 'undefined' ? self : this, function (t) {
   const dayKey = (d) => `${d.getFullYear()}-${d.getMonth()}-${d.getDate()}`;
 

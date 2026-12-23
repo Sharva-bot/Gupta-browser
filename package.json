@@ -210,6 +210,7 @@
       {
         "name": "Gupta Tab Handoff",
         "schemes": [
+          "gupta-import",
           "blanc-import"
         ],
         "role": "Viewer"

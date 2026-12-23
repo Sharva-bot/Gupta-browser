@@ -90,7 +90,7 @@ function loadHelper({ deferGum = false, rejectGum = false } = {}) {
   }
   const world = {
     window: {
-      blancDisplayCaptureHelper: {
+      guptaDisplayCaptureHelper: {
         ready() {},
         onAuthorize(fn) { authorize = fn; },
         onSignal(fn) { onSignal = fn; },
@@ -112,7 +112,7 @@ function loadHelper({ deferGum = false, rejectGum = false } = {}) {
     },
     RTCPeerConnection: FakePC,
   };
-  world.window.blancDisplayCaptureHelper.onAuthorize = (fn) => { authorize = fn; };
+  world.window.guptaDisplayCaptureHelper.onAuthorize = (fn) => { authorize = fn; };
   const source = fs.readFileSync(
     path.join(__dirname, '../../src/renderer/display-capture-helper.js'),
     'utf8'

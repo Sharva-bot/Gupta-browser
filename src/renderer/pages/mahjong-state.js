@@ -4,9 +4,9 @@
 (() => {
   'use strict';
 
-  // The interface language's translator: the page's blancI18n in the app,
+  // The interface language's translator: the page's guptaI18n in the app,
   // the English catalog under Node (unit tests require this module directly).
-  const { t } = typeof window !== 'undefined' && window.blancI18n ? window.blancI18n : (() => {
+  const { t } = typeof window !== 'undefined' && window.guptaI18n ? window.guptaI18n : (() => {
     const { createTranslator } = require('./i18n.js');
     return { t: createTranslator({ locale: 'en', messages: require('./strings.en.js').messages }) };
   })();
@@ -1137,7 +1137,7 @@
   function dailySeed(key) {
     const normalized = dailyKey(key);
     let hash = 0x811c9dc5;
-    const source = `blanc-mahjong-v2:${normalized}`;
+    const source = `gupta-mahjong-v2:${normalized}`;
     for (let i = 0; i < source.length; i++) {
       hash ^= source.charCodeAt(i);
       hash = Math.imul(hash, 0x01000193);

@@ -28,7 +28,7 @@ const SIDEBAR = JSON.stringify({
 });
 
 function tempDir(t) {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'blanc-arc-'));
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'gupta-arc-'));
   t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
   return dir;
 }

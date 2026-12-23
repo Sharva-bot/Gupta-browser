@@ -2,14 +2,14 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { launchPackagedOverCdp } from '../test/desktop/support/packaged-cdp.mjs';
-import { captureOutputDirectory, installedBlanc, poll, seedStartPageFixtures, sha256, writeProfileJson } from '../test/desktop/support/installed-capture.mjs';
+import { captureOutputDirectory, installedGupta, poll, seedStartPageFixtures, sha256, writeProfileJson } from '../test/desktop/support/installed-capture.mjs';
 
-const expectedVersion = process.env.BLANC_CAPTURE_VERSION || '1.31.0';
-const { executablePath, version, build } = await installedBlanc(expectedVersion);
+const expectedVersion = process.env.GUPTA_CAPTURE_VERSION || '1.31.0';
+const { executablePath, version, build } = await installedGupta(expectedVersion);
 const outputDirectory = captureOutputDirectory('start-page');
 const layouts = ['ledger', 'billboard', 'shelf', 'tally'];
 
-const profile = fs.mkdtempSync(path.join(os.tmpdir(), 'blanc-installed-start-page-'));
+const profile = fs.mkdtempSync(path.join(os.tmpdir(), 'gupta-installed-start-page-'));
 const writeJson = (name, value) => writeProfileJson(profile, name, value);
 const now = Date.now();
 const favorites = [
@@ -78,10 +78,10 @@ try {
   app = await launchPackagedOverCdp({
     executablePath,
     args: [`--user-data-dir=${profile}`],
-    env: { ...process.env, BLANC_TEST: '0' },
+    env: { ...process.env, GUPTA_TEST: '0' },
     launchViaOpen: true,
   });
-  // CDP can attach while Blanc is still replacing its bootstrap page with
+  // CDP can attach while Gupta is still replacing its bootstrap page with
   // the restored session. Let that handoff settle before retaining a Page.
   await new Promise((resolve) => setTimeout(resolve, 2_000));
   const startPage = await poll(
@@ -128,7 +128,7 @@ try {
   const mahjongFile = path.join(outputDirectory, `mahjong-v${expectedVersion}.png`);
   await mahjong.screenshot({ path: mahjongFile, animations: 'disabled' });
   process.stdout.write(`Captured Mahjong to ${mahjongFile} (${sha256(mahjongFile)})\n`);
-  process.stdout.write(`Captured installed Blanc ${version} (${build}) Start Page set.\n`);
+  process.stdout.write(`Captured installed Gupta ${version} (${build}) Start Page set.\n`);
 } finally {
   await app?.close().catch(() => {});
   fs.rmSync(profile, { recursive: true, force: true });

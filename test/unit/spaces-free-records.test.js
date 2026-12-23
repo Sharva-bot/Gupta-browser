@@ -1,6 +1,6 @@
 'use strict';
 
-// Blanc Spaces became free for everyone in October 2026; Blanc Patron is
+// Gupta Spaces became free for everyone in October 2026; Gupta Patron is
 // support and unlocks nothing. The records agents read before touching Patron
 // or Spaces code must not say otherwise.
 const assert = require('node:assert/strict');
@@ -11,9 +11,9 @@ const test = require('node:test');
 const root = path.resolve(__dirname, '../..');
 const RECORDS = ['CLAUDE.md', 'AGENTS.md', 'docs/polar-setup.md', 'spec/features.md', 'spec/parity-matrix.md'];
 
-test('no internal record says Blanc Patron unlocks Blanc Spaces', () => {
+test('no internal record says Gupta Patron unlocks Gupta Spaces', () => {
   for (const file of RECORDS) {
     const text = fs.readFileSync(path.join(root, file), 'utf8').replace(/\s+/g, ' ');
-    assert.doesNotMatch(text, /Patron (currently )?unlocks (creating )?(Blanc )?Spaces|unlocks space creation/i, file);
+    assert.doesNotMatch(text, /Patron (currently )?unlocks (creating )?(Gupta )?Spaces|unlocks space creation/i, file);
   }
 });

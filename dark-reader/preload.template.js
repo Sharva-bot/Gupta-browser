@@ -5,7 +5,7 @@
 // paint is already dark. When the answer is no, the engine is never run. When
 // it is yes, the pinned Dark Reader engine runs in its own isolated world with
 // its own CSP: the page's CSP would otherwise block its injected styles, and
-// a separate world keeps that exemption away from Blanc's other preloads.
+// a separate world keeps that exemption away from Gupta's other preloads.
 // The only capability that world receives is fetching stylesheet text, which
 // main validates and bounds (src/main/dark-websites-fetch.js).
 //
@@ -26,13 +26,13 @@ if ((location.protocol === 'http:' || location.protocol === 'https:') && window 
   const boot = () => {
     if (booted) return true;
     try {
-      contextBridge.exposeInIsolatedWorld(WORLD_ID, '__blancDarkWebsitesBridge', {
+      contextBridge.exposeInIsolatedWorld(WORLD_ID, '__guptaDarkWebsitesBridge', {
         fetchCss: (url) => ipcRenderer.invoke(FETCH_CHANNEL, String(url)),
       });
       webFrame.setIsolatedWorldInfo(WORLD_ID, {
         securityOrigin: location.origin,
         csp: WORLD_CSP,
-        name: 'Blanc Dark websites',
+        name: 'Gupta Dark websites',
       });
       webFrame.executeJavaScriptInIsolatedWorld(WORLD_ID, [{ code: engineSource() }]);
       booted = true;
@@ -46,7 +46,7 @@ if ((location.protocol === 'http:' || location.protocol === 'https:') && window 
     const on = !!(state && state.on === true);
     if (!booted && (!on || !boot())) return;
     webFrame.executeJavaScriptInIsolatedWorld(WORLD_ID, [{
-      code: `globalThis.__blancDarkWebsites && globalThis.__blancDarkWebsites.apply({ on: ${on} });`,
+      code: `globalThis.__guptaDarkWebsites && globalThis.__guptaDarkWebsites.apply({ on: ${on} });`,
     }]).catch(() => {});
   };
 

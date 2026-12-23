@@ -1,6 +1,6 @@
-# Blanc — Cross-Platform Parity Spec
+# Gupta — Cross-Platform Parity Spec
 
-This directory is the **platform-neutral source of truth** for what Blanc *is*,
+This directory is the **platform-neutral source of truth** for what Gupta *is*,
 independent of any one implementation. Desktop (Electron), iOS (Swift), and
 Android (Kotlin) are three implementations of the spec in here — none of them is
 the reference. The spec is.
@@ -48,7 +48,7 @@ bug.
 
 ### 2. Shared substrate — ship it from one place so it can't drift
 - [`shared-substrate.md`](./shared-substrate.md) — the artifacts (filter-rule
-  pipeline, design tokens, copy catalog, internal `blanc://` pages, settings
+  pipeline, design tokens, copy catalog, internal `gupta://` pages, settings
   schema) that are generated/shipped from a single source and consumed by all
   platforms. The rule of thumb: if two platforms would otherwise hand-copy the
   same thing, it belongs here as a generated artifact.

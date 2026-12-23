@@ -4,7 +4,7 @@
 // window gets the same persistence key without putting platform geometry into
 // session.json (whose rollback mirror deliberately stays browser-data-only).
 
-const WINDOW_STATE_NAME_PREFIX = 'blanc-window-';
+const WINDOW_STATE_NAME_PREFIX = 'gupta-window-';
 
 // A frameless window restored from a saved maximized state can come back as a
 // normal window sized to (or slightly beyond) the display's work area. Those
@@ -63,11 +63,11 @@ function restoredWindowAdjustment(bounds, workArea) {
   return clamped ? { type: 'clamp', bounds: clamped } : null;
 }
 
-/** What a user's close of one window does to Blanc's saved session, decided
+/** What a user's close of one window does to Gupta's saved session, decided
  * when the close begins. Quit and forced closes never ask.
  * - 'dock': the macOS primary window. Its workspace survives for Dock reopen,
  *   so the saved session is left as it is.
- * - 'quit': the last open window on Windows or Linux. Closing it quits Blanc
+ * - 'quit': the last open window on Windows or Linux. Closing it quits Gupta
  *   (window-all-closed), so the window and its tabs stay saved, as Quit
  *   keeps them.
  * - 'remove': any other window. It leaves the saved session (F32-1). */
@@ -78,7 +78,7 @@ function windowCloseSessionEffect({ platform, isPrimaryWindow, otherOpenWindows 
 
 /** Persist live windows across a real app quit (and the primary macOS window
  * across Dock close, and the last Windows/Linux window, whose close quits),
- * but forget a window that the user explicitly removed from Blanc's saved
+ * but forget a window that the user explicitly removed from Gupta's saved
  * session. On Windows and Linux that includes the primary: there is no Dock
  * reopen to keep it for. Kept pure so the lifecycle policy is covered without
  * loading Electron or matching main.js source text. */

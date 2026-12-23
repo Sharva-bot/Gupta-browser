@@ -9,12 +9,12 @@ import { _electron } from 'playwright';
 import poll from './support/poll.js';
 import testHookCall from './support/test-hook-call.js';
 
-// Several URLs on one command line: `Blanc -- URL1 URL2`.
+// Several URLs on one command line: `Gupta -- URL1 URL2`.
 //
 // On Windows, Electron refuses a command line where any argument follows a
 // URL without a `--` first. That is its CVE-2018-1000006 guard, and it exits
 // with -1 before main.js runs. Chromium moves switches ahead of plain
-// arguments before the check, so even two URLs trip it. Blanc's own
+// arguments before the check, so even two URLs trip it. Gupta's own
 // registrations pass a single URL ("%1"), so only scripts and launchers that
 // pass several URLs meet it. This smoke proves the `--` form opens every URL
 // and activates the last one. On Windows it also proves the guard still
@@ -26,7 +26,7 @@ const { callTestHook } = testHookCall;
 const repo = path.resolve('.');
 const { ELECTRON_RUN_AS_NODE: ignored, ...env } = process.env;
 
-const root = fs.mkdtempSync(path.join(os.tmpdir(), 'blanc-command-line-urls-'));
+const root = fs.mkdtempSync(path.join(os.tmpdir(), 'gupta-command-line-urls-'));
 const uncaughtLog = path.join(root, 'uncaught.log');
 const seedProfile = (userData) => {
   fs.mkdirSync(`${userData}-Dev`, { recursive: true });
@@ -51,7 +51,7 @@ try {
   app = await _electron.launch({
     chromiumSandbox: true,
     args: [repo, `--user-data-dir=${userData}`, '--', pageA, pageB],
-    env: { ...env, BLANC_TEST: '1', BLANC_TEST_UNCAUGHT_LOG: uncaughtLog },
+    env: { ...env, GUPTA_TEST: '1', GUPTA_TEST_UNCAUGHT_LOG: uncaughtLog },
   });
   await app.firstWindow();
   await waitForValue(() => callTestHook(app, 'startupReady'), Boolean, 'startup', 30_000);
@@ -74,7 +74,7 @@ try {
     const refused = path.join(root, 'no-separator');
     seedProfile(refused);
     const child = spawn(electronPath, [repo, `--user-data-dir=${refused}`, pageA, pageB], {
-      env: { ...env, BLANC_TEST: '1' },
+      env: { ...env, GUPTA_TEST: '1' },
       stdio: 'ignore',
     });
     const code = await Promise.race([

@@ -22,9 +22,9 @@ as process boundaries. [GNU's aggregation guidance](https://www.gnu.org/licenses
 and [GPLv3 sections 1, 5 and 6](https://www.gnu.org/licenses/gpl-3.0.html)
 are the references, rather than an assumption that IPC avoids copyleft.
 
-Blanc-owned files retain MIT. MIT permits inclusion in a GPL-governed combined
+Gupta-owned files retain MIT. MIT permits inclusion in a GPL-governed combined
 distribution, but it does not remove that distribution's GPL obligations.
-Reserved Sunrise/Blanc identity material and third-party terms remain separate
+Reserved Sunrise/Gupta identity material and third-party terms remain separate
 and must be assessed against the concrete distributed combination. No upstream
 exception, endorsement, trademark permission, or relicensing is assumed.
 
@@ -75,7 +75,7 @@ review; notably the adapted Swatinem diff code identifies LGPLv3 in its header.
 Existing upstream licenses/readmes are retained; these findings are not a grant
 to relicense those components.
 
-All modified upstream JS/HTML files carry a Blanc change notice dated
+All modified upstream JS/HTML files carry a Gupta change notice dated
 2026-10-02. The exact upstream package, source-tag archive, GPL text, adaptation
 patch, output hashes and host source are included in the candidate payload and
 checked after packing. The host adapter and browser exchange structured
@@ -89,9 +89,9 @@ available evidence does not establish the required source/notice completeness
 or resolve the combined-work terms. Clearing the gate requires a reviewed
 distribution determination and the specific missing source/build/notice inputs
 above. No runtime fork, first-party license change or identity-asset waiver is
-an authorized shortcut. Public uBO distribution fails closed. Ordinary Blanc packages exclude the
+an authorized shortcut. Public uBO distribution fails closed. Ordinary Gupta packages exclude the
 entire `ublock/` payload and its adaptation-build scripts, record
-`blancUblockBundled: false`, hide selection unless a previous uBO choice needs recovery, and generate notices
+`guptaUblockBundled: false`, hide selection unless a previous uBO choice needs recovery, and generate notices
 and a runtime SBOM for the actual included components. The after-pack check
 rejects any upstream uBO file in that baseline. The release manifest uses the
 verified packaged runtime SBOM rather than the source inventory. An internal package created solely for owner inspection is explicitly marked

@@ -1,6 +1,6 @@
-// BLANC_SITE_URL=http://127.0.0.1:4322 node --test test/site/mail-bar.test.mjs
+// GUPTA_SITE_URL=http://127.0.0.1:4322 node --test test/site/mail-bar.test.mjs
 //
-// The Blanc Mail product bar on all six Mail pages
+// The Gupta Mail product bar on all six Mail pages
 // (docs/superpowers/specs/2026-10-12-mail-pages-redesign-design.md §3, §12):
 // the product's name, its six pages with the current one marked, and a "Join
 // the waitlist" popover. At 880px and narrower the links fold into a page
@@ -10,8 +10,8 @@ import assert from 'node:assert/strict';
 import { after, before, test } from 'node:test';
 import { chromium, webkit } from 'playwright';
 
-const baseURL = process.env.BLANC_SITE_URL || 'http://127.0.0.1:4322';
-const isWebKit = process.env.BLANC_SITE_BROWSER === 'webkit';
+const baseURL = process.env.GUPTA_SITE_URL || 'http://127.0.0.1:4322';
+const isWebKit = process.env.GUPTA_SITE_BROWSER === 'webkit';
 const pages = [
   ['/mail', 'Overview'], ['/mail/pricing', 'Pricing'], ['/mail/download', 'Download'],
   ['/mail/support', 'Support'], ['/mail/privacy', 'Privacy'], ['/mail/terms', 'Terms'],
@@ -56,8 +56,8 @@ test('every Mail page names the product, lists its six pages and marks the curre
           current: [...nav.querySelectorAll('.mail-bar-links a[aria-current="page"]')].map(a => a.textContent.trim()),
         };
       });
-      assert.equal(bar.name, 'Blanc Mail', path);
-      assert.equal(bar.title, 'Blanc Mail', path);
+      assert.equal(bar.name, 'Gupta Mail', path);
+      assert.equal(bar.title, 'Gupta Mail', path);
       assert.deepEqual(bar.links, pages, path);
       assert.deepEqual(bar.current, [label], path);
     }
@@ -124,7 +124,7 @@ test('Join keeps its name, opens the waitlist under the button, and Escape hands
   for (const width of [1440, 390, 320]) {
     const { page, context } = await openPage('/mail/pricing', width);
     try {
-      const join = page.getByRole('navigation', { name: 'Blanc Mail' }).getByRole('button', { name: 'Join the waitlist', exact: true });
+      const join = page.getByRole('navigation', { name: 'Gupta Mail' }).getByRole('button', { name: 'Join the waitlist', exact: true });
       assert.equal(await join.count(), 1, `${width}px: Join keeps its full accessible name`);
       // From the keyboard: focus returns to the button that had it, and Safari
       // never focuses a button on click, so a click would test nothing there.

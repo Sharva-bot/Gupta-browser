@@ -66,7 +66,7 @@ test('a quit-path downgrade preserves Electron listeners while destroying the vi
   assert.equal(entry.wcId, null);
   assert.equal(sandbox.heldWebContents.size, 0, 'the registry entry must be removed');
   assert.deepEqual(removed, [['destroyed', firewallHandler]],
-    'only the recorded Blanc firewall listener may be removed');
+    'only the recorded Gupta firewall listener may be removed');
   assert.equal(entry.firewallListeners, null);
 
   // Idempotent: the destroyed-handler path may call it again.

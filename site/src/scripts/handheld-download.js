@@ -1,4 +1,4 @@
-// Blanc is desktop-only, so on a phone or tablet the download link sends the
+// Gupta is desktop-only, so on a phone or tablet the download link sends the
 // download page onward (share sheet, then clipboard) instead of opening it.
 import { SITE_ORIGIN } from '../lib/site-origin.mjs';
 
@@ -23,7 +23,7 @@ export function initHandheldDownload({ document = window.document, view = window
       event.preventDefault();
       if (typeof view.navigator.share === 'function') {
         try {
-          await view.navigator.share({ title: 'Blanc Browser', text: link.dataset.handheldText, url: DOWNLOAD_URL });
+          await view.navigator.share({ title: 'Gupta Browser', text: link.dataset.handheldText, url: DOWNLOAD_URL });
           return;
         } catch (error) {
           if (error?.name === 'AbortError') return;

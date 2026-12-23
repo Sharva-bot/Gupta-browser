@@ -15,7 +15,7 @@ licensing clearance, on the owner's authority. No payment was authorized.
 
 The modified uBO extension is distributed under GPL-3.0-or-later. Its LGPLv3
 diff component and other third-party material retain their individual terms.
-Blanc-owned source keeps its MIT grant; MIT permits recipients to use that
+Gupta-owned source keeps its MIT grant; MIT permits recipients to use that
 source with the GPL-covered extension. This decision does not relicense
 third-party code, weaken copyleft, or represent the entire repository as MIT.
 
@@ -23,7 +23,7 @@ The distribution proceeds on the basis that the separately licensed browser
 runtime, independently invoked 1Password utility/SDK, and identity artwork are
 separate components. The SDK is not required to build, load or filter with uBO.
 Its preferred native Rust source has not been obtained. The artwork now remains
-in Blanc resources, outside the adapted extension; moving the image does not
+in Gupta resources, outside the adapted extension; moving the image does not
 prove a legal boundary. Whether the bespoke host makes a broader combined work
 is the remaining architectural licensing judgment accepted for this decision,
 not a technical fact established by process isolation. The earlier assessment
@@ -44,8 +44,8 @@ supplied in source form:
 - Both immutable uAssets snapshots and preferred filter templates are supplied;
   every separately fetched release input is accounted for. Font, icon and
   filter data retain their adjacent upstream license/attribution files.
-- Blanc's complete host JS source, dated adaptation patch, input/output hashes
-  and offline adaptation instructions ship with the payload. The full Blanc
+- Gupta's complete host JS source, dated adaptation patch, input/output hashes
+  and offline adaptation instructions ship with the payload. The full Gupta
   checkout, including build scripts and lockfile, is also available at the exact
   candidate commit and, for a release, its immutable version tag.
 - The actual internal ASAR was checked against every pinned source input.
@@ -74,9 +74,9 @@ must identify the exact SHA that supplied its packaged bytes.
 
 The modification/build path uses ordinary Node and official Electron. From the
 full checkout, `npm ci`, `npm start` and the dedicated real-blocking suite need
-no Blanc signing key or upstream private extension key. The manifest key is
+no Gupta signing key or upstream private extension key. The manifest key is
 public. The source permits replacing the reserved artwork and choosing a fork's
-own signing/provisioning identity. Blanc's release-only signing and hash checks
+own signing/provisioning identity. Gupta's release-only signing and hash checks
 are build policy; source recipients can change that policy in their own build.
 The offline adaptation command is documented in `ublock/README.md`.
 

@@ -24,7 +24,7 @@ const REPOSITORY_URL = 'https://github.com/sharvagavalkar/gupta';
 function scrubLegacyName(text) {
   return String(text)
     .replace(/getbowser\.com/gi, 'blancbrowser.com')
-    .replace(/\bbowser\b/gi, 'Blanc');
+    .replace(/\bbowser\b/gi, 'Gupta');
 }
 
 // Accepts sharvagavalkar/gupta and sharvagavalkar/bowser: releases up to v0.15.x were published
@@ -32,11 +32,11 @@ function scrubLegacyName(text) {
 // old path. Rewrite it to the current name so no "bowser" URL ever reaches a
 // visitor — GitHub 301s renamed-repo URLs and PR/tag numbers survive a rename,
 // so the rewritten link resolves to the same place.
-function blancGithubUrl(value, allowedKinds = ['pull', 'compare', 'releases']) {
+function guptaGithubUrl(value, allowedKinds = ['pull', 'compare', 'releases']) {
   try {
     const url = new URL(value);
     if (url.protocol !== 'https:' || url.hostname !== 'github.com' || url.port || url.username || url.password) return null;
-    const match = url.pathname.match(/^\/bnfy\/(?:blanc|bowser)\/(pull|compare|releases)(?:\/|$)/);
+    const match = url.pathname.match(/^\/bnfy\/(?:gupta|bowser)\/(pull|compare|releases)(?:\/|$)/);
     if (!match || !allowedKinds.includes(match[1])) return null;
     url.pathname = url.pathname.replace('/sharvagavalkar/bowser/', '/sharvagavalkar/gupta/');
     return url.href;
@@ -112,7 +112,7 @@ const INLINE_MARKDOWN = /`([^`]+)`|\*\*(.+?)\*\*|\[([^\]]+)\]\(([^)\s]+)\)/g;
 // Legacy names are rewritten here too (the generic scrub would capitalize the
 // "bowser" inside a URL path, which is why span text and hrefs scrub apart).
 function inlineLinkUrl(value) {
-  const github = blancGithubUrl(value);
+  const github = guptaGithubUrl(value);
   if (github) return github;
   try {
     const url = new URL(String(value).replace(/(^|\/\/|\.)getbowser\.com\b/gi, '$1blancbrowser.com'));
@@ -215,7 +215,7 @@ function parseGeneratedNotes(body = '') {
     const compare = line.match(/^\*\*Full Changelog\*\*:\s*(\S+)$/i);
     if (compare) {
       endList();
-      compareUrl = blancGithubUrl(compare[1], ['compare']);
+      compareUrl = guptaGithubUrl(compare[1], ['compare']);
       // An off-repo compare link is not rendered as the entry's compare action,
       // but the line it came from is still shown.
       if (!compareUrl) addBlock({ type: 'paragraph', spans: parseInline(line) });
@@ -238,9 +238,9 @@ function parseGeneratedNotes(body = '') {
       const contributor = bullet.match(/^(@[^\s]+) made their first contribution in (https:\/\/\S+)$/i);
       let item;
       if (generated) {
-        item = { spans: parseInline(generated[1].trim()), url: blancGithubUrl(generated[2], ['pull']) };
+        item = { spans: parseInline(generated[1].trim()), url: guptaGithubUrl(generated[2], ['pull']) };
       } else if (contributor) {
-        item = { spans: parseInline(`${contributor[1]} made their first contribution`), url: blancGithubUrl(contributor[2], ['pull']) };
+        item = { spans: parseInline(`${contributor[1]} made their first contribution`), url: guptaGithubUrl(contributor[2], ['pull']) };
       } else {
         item = { spans: parseInline(bullet), url: null };
       }
@@ -268,7 +268,7 @@ function normalizeReleases(raw) {
       if (!tag) return null;
       const publishedAt = new Date(release.published_at);
       if (Number.isNaN(publishedAt.getTime())) return null;
-      const releaseUrl = blancGithubUrl(release.html_url, ['releases'])
+      const releaseUrl = guptaGithubUrl(release.html_url, ['releases'])
         || `${REPOSITORY_URL}/releases/tag/${encodeURIComponent(tag)}`;
       const publishedIso = publishedAt.toISOString();
       return {
@@ -383,7 +383,7 @@ if (process.argv[1] && path.resolve(process.argv[1]) === SCRIPT_PATH) {
   try {
     process.exitCode = run();
   } catch (error) {
-    console.error(`Could not generate the Blanc changelog: ${error.message}`);
+    console.error(`Could not generate the Gupta changelog: ${error.message}`);
     process.exitCode = 1;
   }
 }

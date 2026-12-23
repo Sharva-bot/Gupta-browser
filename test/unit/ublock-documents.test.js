@@ -28,7 +28,7 @@ test('subframe authorization refuses same-URL commits, detached frames and recyc
 test('native injection cannot execute in a replacement document and preserves upstream expression results', () => {
   const token = '11111111-1111-4111-8111-111111111111';
   const code = guardScript('self.injected = true; 42;', [token]);
-  const self = { __blancUboDocumentV1: token };
+  const self = { __guptaUboDocumentV1: token };
   assert.equal(vm.runInNewContext(code, { self }), 42); assert(self.injected);
   const replacement = {};
   vm.runInNewContext(code, { self: replacement }); assert.equal(replacement.injected, undefined);
@@ -45,7 +45,7 @@ test('HTTP documents receive immutable cryptographic tokens without secure-conte
   assert.match(token, /^[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$/);
   assert.equal(vm.runInNewContext(code, { self: first, crypto }), token);
   assert.notEqual(vm.runInNewContext(code, { self: second, crypto }), token);
-  assert.equal(Object.getOwnPropertyDescriptor(first, '__blancUboDocumentV1').writable, false);
-  assert.equal(Object.getOwnPropertyDescriptor(first, '__blancUboDocumentV1').configurable, false);
+  assert.equal(Object.getOwnPropertyDescriptor(first, '__guptaUboDocumentV1').writable, false);
+  assert.equal(Object.getOwnPropertyDescriptor(first, '__guptaUboDocumentV1').configurable, false);
   assert.equal(vm.runInNewContext(guardScript('42;', [token]), { self: first }), 42);
 });

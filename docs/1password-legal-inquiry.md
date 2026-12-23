@@ -1,13 +1,13 @@
 # 1Password SDK — terms/compliance inquiry
 
 > **Historical inquiry and current decision record.** The original spike was
-> fully removed from Blanc on August 12, 2026. On August 23 the product owner
+> fully removed from Gupta on August 12, 2026. On August 23 the product owner
 > superseded the personal-only decision and authorized a new, independently
 > threat-modeled production candidate under the risk-accept path recorded at
 > the end of this document. The current design and release gates live in
 > [`1password-integration.md`](1password-integration.md).
 
-**Purpose:** Blanc's built-in 1Password fill (branch `feature/1password-fill`) is technically proven feasible (see `docs/superpowers/specs/2026-07-12-1password-autofill-spike-design.md` → Findings). Before building the *shippable* engine, one clause in 1Password's [API and SDK Terms of Service](https://1password.com/legal/api-sdk-terms-of-service) — **§4.1(e)**, the competitive/replication restriction — needs written confirmation from 1Password. This file holds the inquiry and (later) their reply, so the answer lives beside the code that depends on it.
+**Purpose:** Gupta's built-in 1Password fill (branch `feature/1password-fill`) is technically proven feasible (see `docs/superpowers/specs/2026-07-12-1password-autofill-spike-design.md` → Findings). Before building the *shippable* engine, one clause in 1Password's [API and SDK Terms of Service](https://1password.com/legal/api-sdk-terms-of-service) — **§4.1(e)**, the competitive/replication restriction — needs written confirmation from 1Password. This file holds the inquiry and (later) their reply, so the answer lives beside the code that depends on it.
 
 **Status:** ☑ drafted · ☑ sent (2026-07-12) · ☑ reply received (2026-07-17) · ☑ **resolved — but not answered**
 
@@ -26,11 +26,11 @@ Apparently **permitted by the published terms; no partner program or vendor allo
 - The [desktop-integration security model](https://developer.1password.com/docs/sdks/desktop-app-integrations/) explicitly anticipates third-party binaries it can't code-verify, leaving the trust decision to the user.
 - Autofill is a **documented SDK use case** ([SDK concepts](https://www.1password.dev/sdks/concepts/) defines website-matching rules + credential field IDs) — *supporting evidence, not explicit permission for a third-party browser implementation*.
 
-**Open clause — §4.1(e):** no product that "competes directly or indirectly with 1Password… or replicates a substantial portion of the functionality of the Services." Blanc reads as complementary (requires 1Password installed + subscribed; no vault/sync of its own), but "indirectly" is broad enough to warrant written confirmation.
+**Open clause — §4.1(e):** no product that "competes directly or indirectly with 1Password… or replicates a substantial portion of the functionality of the Services." Gupta reads as complementary (requires 1Password installed + subscribed; no vault/sync of its own), but "indirectly" is broad enough to warrant written confirmation.
 
 **Caveat:** the above is an AI-assisted reading of a legal document, not legal advice. A human (ideally counsel) should read the actual §4.1(e) text before a shipping commitment.
 
-**Accurate note on the auth model:** `DesktopAuth` grants the approved process temporary access to the *whole authorized account* (expiring per 1Password's session rules; approval via Touch ID, account password, or another configured method). Blanc's v1 read-only behavior is a function of it calling only list/read operations — **not** a scope limit imposed by the SDK. Don't describe it as "per-use" or "read-only authorization."
+**Accurate note on the auth model:** `DesktopAuth` grants the approved process temporary access to the *whole authorized account* (expiring per 1Password's session rules; approval via Touch ID, account password, or another configured method). Gupta's v1 read-only behavior is a function of it calling only list/read operations — **not** a scope limit imposed by the SDK. Don't describe it as "per-use" or "read-only authorization."
 
 ---
 
@@ -41,19 +41,19 @@ Apparently **permitted by the published terms; no partner program or vendor allo
 
 Hello,
 
-I'm building **Blanc**, an independent Electron-based web browser (not affiliated with, endorsed by, or certified by 1Password). Blanc has no browser-extension runtime, so rather than an extension I'd like to integrate 1Password directly via the JavaScript SDK's desktop app integration (`DesktopAuth`). Before investing in a shippable implementation, I want to confirm this is permitted under the API and SDK Terms of Service.
+I'm building **Gupta**, an independent Electron-based web browser (not affiliated with, endorsed by, or certified by 1Password). Gupta has no browser-extension runtime, so rather than an extension I'd like to integrate 1Password directly via the JavaScript SDK's desktop app integration (`DesktopAuth`). Before investing in a shippable implementation, I want to confirm this is permitted under the API and SDK Terms of Service.
 
 **Intended behavior (v1):**
 
-In v1, Blanc will invoke only list and read operations. Users must explicitly enable SDK integration and authorize the Blanc process through the 1Password desktop app. Authorization is scoped per account and process and expires according to 1Password's documented session rules. Blanc will decrypt only the user-selected item and will not persist, log, sync, or transmit retrieved credentials. Blanc does not provide its own vault, sync, or password-management service — it retrieves a user-selected item from the user's existing 1Password account and fills it into the matching page.
+In v1, Gupta will invoke only list and read operations. Users must explicitly enable SDK integration and authorize the Gupta process through the 1Password desktop app. Authorization is scoped per account and process and expires according to 1Password's documented session rules. Gupta will decrypt only the user-selected item and will not persist, log, sync, or transmit retrieved credentials. Gupta does not provide its own vault, sync, or password-management service — it retrieves a user-selected item from the user's existing 1Password account and fills it into the matching page.
 
-To be precise about the security model: I understand `DesktopAuth` grants the approved process temporary access to the authorized account (via Touch ID, account password, or another configured method), not a per-item or read-only grant. Blanc's read-only behavior is a property of the operations it calls, not a limit on the authorization your SDK issues.
+To be precise about the security model: I understand `DesktopAuth` grants the approved process temporary access to the authorized account (via Touch ID, account password, or another configured method), not a per-item or read-only grant. Gupta's read-only behavior is a property of the operations it calls, not a limit on the authorization your SDK issues.
 
 Your SDK documentation describes website-matching behavior for autofill, which I read as supporting evidence that autofill is an intended SDK use. I recognize, though, that it doesn't specifically address a third-party browser distributing this to end users — which is exactly why I'm asking directly rather than assuming.
 
 **My questions:**
 
-1. Does this integration comply with **§4.1(e)** of the API and SDK Terms (the restriction on products that compete directly or indirectly with 1Password, or replicate a substantial portion of the Services' functionality)? Blanc is intended to be complementary — it requires an active 1Password installation and subscription and adds no vault or sync of its own — but I'd appreciate your confirmation given the breadth of "indirectly."
+1. Does this integration comply with **§4.1(e)** of the API and SDK Terms (the restriction on products that compete directly or indirectly with 1Password, or replicate a substantial portion of the Services' functionality)? Gupta is intended to be complementary — it requires an active 1Password installation and subscription and adds no vault or sync of its own — but I'd appreciate your confirmation given the breadth of "indirectly."
 
 2. Is any **security review, registration, or written approval** required before public distribution of an application that bundles the SDK and uses `DesktopAuth`?
 
@@ -62,7 +62,7 @@ Your SDK documentation describes website-matching behavior for autofill, which I
 I'm glad to share more detail on the implementation or credential-handling design. Thank you for your time.
 
 Best regards,
-[Your name] — Bananify (the studio behind Blanc)
+[Your name] — Bananify (the studio behind Gupta)
 [contact email] · [blancbrowser.com]
 
 ---
@@ -113,10 +113,10 @@ Paperwork/policy layer — *not code blockers*, and the spike already satisfies 
 | **Shelve distribution, keep the work** | None | Branch + specs stay intact if the picture changes (clearer guidance, a partner program, or counsel later) |
 
 **Superseded decision (2026-07-17): personal-only / distribution shelved.** This
-was the decision that retired the spike before Blanc 1.0.
+was the decision that retired the spike before Gupta 1.0.
 
 **Current owner decision (2026-08-23): risk-accept and prepare for distribution.**
-The product owner determined that Blanc is complementary rather than competitive:
+The product owner determined that Gupta is complementary rather than competitive:
 it gives users quick access to login data in their existing 1Password account and
 cannot function as this feature without that account. The production implementation
 is therefore authorized for the next build, subject to the technical and release
@@ -125,7 +125,7 @@ not a claim that 1Password pre-approved the integration or legal advice.
 
 The production implementation is deliberately more transparent than the old
 email's “selected item only” shorthand: SDK authorization can cover the approved
-account, and Blanc lists vault/Login overview metadata for local website matching.
+account, and Gupta lists vault/Login overview metadata for local website matching.
 When several items match, the broker opens the bounded set of at most ten items
 and sends only their built-in usernames plus non-secret SDK item versions to main
 so the native chooser can identify the accounts and bind the later selection;
@@ -140,6 +140,6 @@ the SDK… as part of an Application, on an integrated (not standalone) basis";
 autofill is a **documented** SDK use case (the concepts page defines website-matching
 rules + credential field IDs); the desktop-integration security model explicitly
 anticipates third-party binaries it cannot code-verify and leaves the trust decision
-to the user; and Blanc requires an active 1Password installation + subscription and
+to the user; and Gupta requires an active 1Password installation + subscription and
 adds no vault, sync, or password management of its own — complementary rather than
 competitive. The open ambiguity is the breadth of "indirectly" in §4.1(e).

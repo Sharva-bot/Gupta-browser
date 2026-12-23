@@ -21,7 +21,7 @@ function loadSettings(userData) {
   return settings;
 }
 function tempUserData(t, initial) {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'blanc-ui-language-'));
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'gupta-ui-language-'));
   if (initial) fs.writeFileSync(path.join(dir, 'settings.json'), JSON.stringify(initial));
   t.after(() => {
     for (const entry of loaded) if (entry.userData === dir) entry.settings.flushSettings();

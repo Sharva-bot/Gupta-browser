@@ -4,7 +4,7 @@ const assert = require('node:assert/strict');
 const { Given, When, Then } = require('@cucumber/cucumber');
 const { waitForValue } = require('../support/poll');
 
-Given('a different closed page in each of two Blanc windows', async function () {
+Given('a different closed page in each of two Gupta windows', async function () {
   this.recoveryPrimaryUrl = this.fixtureUrl('primary-closed');
   this.recoverySecondaryUrl = this.fixtureUrl('secondary-closed');
   const primaryTabId = await this.call('openTab', this.recoveryPrimaryUrl);

@@ -66,4 +66,4 @@ jobs:
         run: |
           npm run preview -- --background --host 127.0.0.1 --port 4322
           trap 'npm run preview -- stop' EXIT
-          BLANC_SITE_URL=http://127.0.0.1:4322 node --test ../test/site/*.test.mjs
+          GUPTA_SITE_URL=http://127.0.0.1:4322 node --test ../test/site/*.test.mjs

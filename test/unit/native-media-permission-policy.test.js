@@ -59,7 +59,7 @@ test('site Allow requests native access before exposing a live grant', async (t)
   );
 });
 
-test('an allow saved by an older Blanc build still passes through the native gate', async (t) => {
+test('an allow saved by an older Gupta build still passes through the native gate', async (t) => {
   let prompts = 0;
   let nativeState = 'granted';
   let nativeRequests = 0;

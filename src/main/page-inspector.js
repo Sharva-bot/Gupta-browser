@@ -35,9 +35,9 @@ function isInspectablePage(url) {
  * Escape, right-click, and another pick call all cancel.
  */
 function pageInspector(mode) {
-  const HOST_ID = '__blanc_page_inspector__';
+  const HOST_ID = '__gupta_page_inspector__';
   const prior = document.getElementById(HOST_ID);
-  if (prior) prior.dispatchEvent(new Event('blanc-inspector-cancel', { bubbles: true }));
+  if (prior) prior.dispatchEvent(new Event('gupta-inspector-cancel', { bubbles: true }));
 
   const COLOR = mode === 'color';
   const host = document.createElement('div');
@@ -124,7 +124,7 @@ function pageInspector(mode) {
     document.removeEventListener('click', onPick, true);
     document.removeEventListener('keydown', onKey, true);
     document.removeEventListener('contextmenu', onCancel, true);
-    document.removeEventListener('blanc-inspector-cancel', onCancel, true);
+    document.removeEventListener('gupta-inspector-cancel', onCancel, true);
     cursorStyle.remove();
     host.remove();
   };
@@ -137,7 +137,7 @@ function pageInspector(mode) {
     document.removeEventListener('click', onPick, true);
     document.removeEventListener('keydown', onKey, true);
     document.removeEventListener('contextmenu', onCancel, true);
-    document.removeEventListener('blanc-inspector-cancel', onCancel, true);
+    document.removeEventListener('gupta-inspector-cancel', onCancel, true);
     tip.replaceChildren(add('span', 'value ok', `\u2713 ${value}`));
     tip.hidden = false;
     setTimeout(cleanup, 700);
@@ -243,7 +243,7 @@ function pageInspector(mode) {
     document.addEventListener('click', onPick, true);
     document.addEventListener('keydown', onKey, true);
     document.addEventListener('contextmenu', onCancel, true);
-    document.addEventListener('blanc-inspector-cancel', onCancel, true);
+    document.addEventListener('gupta-inspector-cancel', onCancel, true);
   });
 }
 

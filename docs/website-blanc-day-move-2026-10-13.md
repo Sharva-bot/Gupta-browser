@@ -4,9 +4,9 @@ Status, October 13, 2026: the website, its Workers and the redirects from the
 former domains are live on `blanc.day`. Search Console's Change of Address is
 running. A few checks are still open; they are listed at the end.
 
-Plan: [`docs/superpowers/specs/2026-10-13-blanc-day-domain-design.md`](superpowers/specs/2026-10-13-blanc-day-domain-design.md).
-Blanc Mail's steps 2 and 3 are recorded in its own repository
-(`bnfy/blanc-mail`, PR #127: `docs/REMAINING_RELEASE_TASKS.md` and
+Plan: [`docs/superpowers/specs/2026-10-13-gupta-day-domain-design.md`](superpowers/specs/2026-10-13-gupta-day-domain-design.md).
+Gupta Mail's steps 2 and 3 are recorded in its own repository
+(`bnfy/gupta-mail`, PR #127: `docs/REMAINING_RELEASE_TASKS.md` and
 `docs/OAUTH_VERIFICATION.md`).
 
 | Step | Change | Merged |
@@ -25,12 +25,12 @@ Mac. This environment's network proxy cannot reach either domain.
 
 **Workers, deployed before the site:**
 
-- `blanc-ping`, version `a9f9e3cf-2810-42f9-9d2b-3752a2e5fcb4`. Routes:
+- `gupta-ping`, version `a9f9e3cf-2810-42f9-9d2b-3752a2e5fcb4`. Routes:
   `blanc.day/dl/*`, `www.blanc.day/dl/*`, `blancbrowser.com/dl/*`,
   `www.blancbrowser.com/dl/*`, plus its `workers.dev` address.
-- `blanc-newsletter`: deployed with `https://blanc.day` added to
+- `gupta-newsletter`: deployed with `https://blanc.day` added to
   `ALLOWED_ORIGINS`. Its version ID was not recorded.
-- `blanc-tab-import`, version `cf81a2b6-22ee-4572-8b50-3f50c43dbdb4`, on its
+- `gupta-tab-import`, version `cf81a2b6-22ee-4572-8b50-3f50c43dbdb4`, on its
   custom domain `tabs.blancbrowser.com`, deployed after step 5. A
   `create_tab_handoff` call to `https://tabs.blancbrowser.com/mcp` for one
   example tab returned a `launchUrl` starting
@@ -45,7 +45,7 @@ site was deployed again from `main` at `e68cb147`, which also carries #753 and
 **Download links.** A GET to `https://blanc.day/dl/check` and to
 `https://blancbrowser.com/dl/check` returns 302 to
 `https://github.com/bnfy/blanc/releases/latest`. A HEAD request to `/dl/*`
-returns 404, because `blanc-ping` answers GET only, so check these with GET.
+returns 404, because `gupta-ping` answers GET only, so check these with GET.
 
 **Search Console.**
 - The `blanc.day` Domain property is verified.
@@ -59,7 +59,7 @@ returns 404, because `blanc-ping` answers GET only, so check these with GET.
   through the sitemap and the Change of Address below, so no separate
   indexing request was made.
 
-**Google Analytics.** The "Blanc Website" web stream's URL is
+**Google Analytics.** The "Gupta Website" web stream's URL is
 `https://blanc.day`. Its measurement ID, `G-MN8BLY6GE9`, is the one in
 `site/src/scripts/site.js` and `cloudflare/ping-worker/src/index.js`, and
 Analytics reported data collection active in the past 48 hours.
@@ -91,7 +91,7 @@ checkout of `main` at `34658f43` (its default origin is blanc.day), passed for
 | --- | --- |
 | `https://blancbrowser.com/features/island?x=1` | 301 to `https://blanc.day/features/island?x=1` |
 | `https://www.blanc.day/mail` | 301 to `https://blanc.day/mail` |
-| GET `https://blancbrowser.com/dl/check` | 302 to `https://github.com/bnfy/blanc/releases/latest`, from `blanc-ping`, not the redirect |
+| GET `https://blancbrowser.com/dl/check` | 302 to `https://github.com/bnfy/blanc/releases/latest`, from `gupta-ping`, not the redirect |
 | `https://tabs.blancbrowser.com/` | 404 from the relay itself, not redirected |
 
 **Tab-import fragment.**
@@ -99,7 +99,7 @@ checkout of `main` at `34658f43` (its default origin is blanc.day), passed for
   `https://blancbrowser.com/import-tabs/#v=1&id=<22 × A>&key=<43 × A>`, a link
   with a valid shape but a fake handoff.
 - It landed on `blanc.day/import-tabs`, where the page accepted the handoff and
-  Safari asked whether to open Blanc. So the fragment survives the
+  Safari asked whether to open Gupta. So the fragment survives the
   redirects, as the store extensions' links require.
 - An earlier check with `#test` proved nothing, because the page removes its
   fragment from the address bar by design.
@@ -130,7 +130,7 @@ checkout of `main` at `34658f43` (its default origin is blanc.day), passed for
   forwarding destination left from setup was deleted.
 - **DMARC.** A `_dmarc.blanc.day` TXT record, `v=DMARC1; p=none;`, was added.
   Check it with `dig +short TXT _dmarc.blanc.day`.
-- Blanc Mail's task list closed both items in `bnfy/blanc-mail` #130.
+- Gupta Mail's task list closed both items in `bnfy/gupta-mail` #130.
 
 ## Still open
 

@@ -39,7 +39,7 @@ function loadForHost(host, protocol = 'gupta:') {
 
 test('tab-import preload exposes only the dedicated capability set', async () => {
   const loaded = loadForHost('tab-import');
-  assert.equal(loaded.exposed.name, 'bowserPages');
+  assert.equal(loaded.exposed.name, 'guptaPages');
   assert.deepEqual(
     Object.keys(loaded.exposed.api.tabImport).sort(),
     [

@@ -12,7 +12,7 @@ const fs = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');
 
-const userData = fs.mkdtempSync(path.join(os.tmpdir(), 'blanc-workspaces-store-'));
+const userData = fs.mkdtempSync(path.join(os.tmpdir(), 'gupta-workspaces-store-'));
 const electronId = require.resolve('electron');
 const originalElectron = require.cache[electronId];
 require.cache[electronId] = {

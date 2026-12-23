@@ -2,7 +2,7 @@ import { evaluate, convert, formatNumber, UNIT_CATEGORIES } from './calculator-e
 
 const locale = (() => {
   try {
-    return window.blancI18n?.formatLocale?.() ?? 'en';
+    return window.guptaI18n?.formatLocale?.() ?? 'en';
   } catch {
     return 'en';
   }
@@ -416,7 +416,7 @@ for (const tab of viewTabs) {
 sciToggle.addEventListener('click', () => {
   const url = validScientificUrl(sciUrlInput?.value);
   if (url) {
-    window.bowserPages?.calculator?.openScientificUrl?.(url);
+    window.guptaPages?.calculator?.openScientificUrl?.(url);
     return;
   }
   setScientific(!state.sci);

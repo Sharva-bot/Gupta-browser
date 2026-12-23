@@ -1,17 +1,17 @@
-# Bitwarden in Blanc: feasibility
+# Bitwarden in Gupta: feasibility
 
 Researched October 5, 2026 at the owner's request. **Status: research only.
 No code. The realistic routes need Bitwarden's cooperation.**
 
 **Partnership request submitted October 5, 2026** by the owner through
 Bitwarden's partner form (bitwarden.com/partners/become-a-partner/), asking
-for a DuckDuckGo-style desktop integration for Blanc, macOS first. Replies go
+for a DuckDuckGo-style desktop integration for Gupta, macOS first. Replies go
 to anthony@bnfy.me. Awaiting a reply.
 
-The model is Blanc's 1Password fill (`docs/1password-integration.md`):
+The model is Gupta's 1Password fill (`docs/1password-integration.md`):
 - explicit invoke only;
-- the user approves Blanc in the password manager's own app;
-- Blanc never holds the master password or the vault;
+- the user approves Gupta in the password manager's own app;
+- Gupta never holds the master password or the vault;
 - only the chosen login reaches the page.
 
 ## Access note
@@ -52,20 +52,20 @@ browser uses (`duckduckgo-message-handler.service.ts`,
 - **Conditions:** the vault must be unlocked, and the user must have turned on
   **Allow DuckDuckGo browser integration**.
 
-**Why Blanc can't use it as is:**
+**Why Gupta can't use it as is:**
 - The setting and the stored key are labelled for DuckDuckGo.
 - The native-messaging manifest is written only into DuckDuckGo's macOS
   sandbox container (`native-messaging.main.ts`).
-- Using that channel from Blanc would mean posing as DuckDuckGo. Not viable.
+- Using that channel from Gupta would mean posing as DuckDuckGo. Not viable.
 - A Kagi Orion community request for the same feature was told it needs its
   own partnership (unverified).
 
-**Why it's still the best target:** it already matches Blanc's 1Password model:
+**Why it's still the best target:** it already matches Gupta's 1Password model:
 - approval inside Bitwarden;
 - credentials for one URI at a time;
-- Blanc never holds the vault.
+- Gupta never holds the vault.
 
-If Bitwarden added Blanc as a second partner, Blanc's existing credential
+If Bitwarden added Gupta as a second partner, Gupta's existing credential
 broker, native picker and fill path would carry over almost unchanged, macOS
 first.
 
@@ -105,7 +105,7 @@ There is no setting for a custom browser.
 
 ### 5. The command-line tool (`bw serve`): no
 
-`bw serve` exposes the whole unlocked vault over a local HTTP API. Blanc would
+`bw serve` exposes the whole unlocked vault over a local HTTP API. Gupta would
 have to handle the master password to unlock it, and any local process could
 then read the vault. Community threads call it insecure by default
 (unverified). This is the same problem as Dashlane's CLI.
@@ -119,19 +119,19 @@ then read the vault. Community threads call it insecure by default
   (unverified detail). Whether it covers third-party providers is unknown.
 - **Windows 11:** third-party passkey providers exist, and Bitwarden's is in
   beta (news sources). Electron's WebAuthn uses the Windows WebAuthn API, so
-  Bitwarden passkeys **might** already work in Blanc on Windows with no code.
+  Bitwarden passkeys **might** already work in Gupta on Windows with no code.
   Untested.
 - **Linux:** no equivalent found.
 
 ## Recommendation
 
-1. **Ask Bitwarden for a DuckDuckGo-style integration for Blanc**, through its
+1. **Ask Bitwarden for a DuckDuckGo-style integration for Gupta**, through its
    Technology Partner program (bitwarden.com/partners, unverified page). It is
-   the only route that matches Blanc's security model. Blanc's side is mostly
+   the only route that matches Gupta's security model. Gupta's side is mostly
    built already: the broker, native picker, fill capsule and page
    revalidation. Bitwarden's side is a manifest path, a setting and an approval
-   label for Blanc.
-2. **Test Bitwarden passkeys on Windows 11 in Blanc as it is.** It's a cheap
+   label for Gupta.
+2. **Test Bitwarden passkeys on Windows 11 in Gupta as it is.** It's a cheap
    check, and if it works it is a claim worth recording, after
    release-backed verification per `docs/marketing-claims.md`.
 3. **Do not pursue:** reusing DuckDuckGo's channel, `bw serve`, either SDK, or

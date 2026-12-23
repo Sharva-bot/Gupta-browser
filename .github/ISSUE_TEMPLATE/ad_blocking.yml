@@ -1,5 +1,5 @@
 name: Missed ad or tracker
-description: A reproducible example of an ad or tracker getting through Blanc Blocker
+description: A reproducible example of an ad or tracker getting through Gupta Blocker
 labels: ["bug"]
 body:
   - type: markdown
@@ -17,10 +17,10 @@ body:
     validations:
       required: true
   - type: input
-    id: blanc-version
+    id: gupta-version
     attributes:
-      label: Blanc version
-      description: Find the installed version in Settings → Help → About Blanc.
+      label: Gupta version
+      description: Find the installed version in Settings → Help → About Gupta.
       placeholder: "1.26.0"
     validations:
       required: true

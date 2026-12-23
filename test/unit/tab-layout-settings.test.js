@@ -38,7 +38,7 @@ test.after(() => {
 });
 
 test('tab layout and rail width default, validate, persist, and stay out of Profile Sync', async (t) => {
-  const userData = fs.mkdtempSync(path.join(os.tmpdir(), 'blanc-tab-layout-'));
+  const userData = fs.mkdtempSync(path.join(os.tmpdir(), 'gupta-tab-layout-'));
   t.after(() => fs.rmSync(userData, { recursive: true, force: true }));
 
   let settings = loadSettings(userData);

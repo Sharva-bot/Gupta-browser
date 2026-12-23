@@ -1,12 +1,12 @@
-# Blanc brand usage
+# Gupta brand usage
 
-This is the required visual-identity check for Blanc marketing, social assets,
+This is the required visual-identity check for Gupta marketing, social assets,
 press materials, product demos, thumbnails, avatars, and generated imagery.
 
 ## Messaging: explicit feature names and explanations
 
 **Standing owner preference, October 4, 2026:** Assume the reader is new to
-Blanc. Name the feature, explain what it does and state the concrete benefit.
+Gupta. Name the feature, explain what it does and state the concrete benefit.
 Use this throughout the website and all other communications: social, email,
 release notes, support, demos and product copy. Avoid flowery or ambiguous
 headings that rely on screenshots, branded names or prior knowledge to make
@@ -21,7 +21,7 @@ limits beside the claims they qualify and keep deeper information easy to find.
 
 ## Current identity: Sunrise only
 
-**Owner correction, September 12, 2026:** “We are only using Sunrise mark and theme now.” This applies to all new Blanc marketing, social creative, review previews, thumbnails and end cards. The old B letterform is retired; do not use `assets/blanc-mark.svg` or rebuild it into new creative. Its presence in the repository is not permission to use it.
+**Owner correction, September 12, 2026:** “We are only using Sunrise mark and theme now.” This applies to all new Gupta marketing, social creative, review previews, thumbnails and end cards. The old B letterform is retired; do not use `assets/gupta-mark.svg` or rebuild it into new creative. Its presence in the repository is not permission to use it.
 
 For full-color social artwork, use the original gold Sunrise asset at `site/public/sunrise-hero-mark.png`, preserving its geometry, transparency and gold detail. Use the Sunrise theme: ivory `#F7F0E5`, warm surfaces `#EFE6D8`, near-black headings, muted brown-gray `#6B6257`, and restrained gold `#805D28`. The approved September 11 general Sunrise creative in `marketing/social/sunrise-milestone-2026-09-11/general-review-v2-1080x1350.png` is a visual reference for the treatment, not content to recycle.
 
@@ -29,7 +29,7 @@ Use Newsreader regular for sentence-case headings and Inter for supporting text.
 
 **Visual variety, September 12 owner direction:** A shared brand does not mean an identical layout. Give each editorial idea an appropriate composition, and let carousel panels progress through distinct visual structures. Use a restrained mix of imagery, useful diagrams, typography, light and dark Sunrise surfaces. Keep the exact mark, palette and type family coherent. Conceptual illustrations must not impersonate product footage or evidence.
 
-**Social wordmark, September 12 owner direction:** Omit the typeset “Blanc” wordmark and the recurring “Browsing & design” header label from this social creative system. Use the Sunrise symbol alone; do not add a replacement brand descriptor. This does not remove normal mentions of Blanc in editorial copy or the website address.
+**Social wordmark, September 12 owner direction:** Omit the typeset “Gupta” wordmark and the recurring “Browsing & design” header label from this social creative system. Use the Sunrise symbol alone; do not add a replacement brand descriptor. This does not remove normal mentions of Gupta in editorial copy or the website address.
 
 **Social headline trial, September 12:** At the owner’s request, the current social batch tests Newsreader Medium (weight 500) for a modest increase over regular 400. Supporting Inter copy stays unchanged. This is a review trial, not a site/product typography change or blanket acceptance of the weight.
 
@@ -51,7 +51,7 @@ The following neutral tokens describe existing product surfaces and supporting i
 
 The authoritative product/site tokens remain in `site/src/styles/site.css` and
 `src/renderer/styles.css`. Retired feature-specific colorways are not part of
-the general Blanc brand palette.
+the general Gupta brand palette.
 
 ### Mahjong: classic lacquer
 
@@ -63,7 +63,7 @@ purple treatment and prominent private chip. These game-local values do not
 replace shared product or website tokens.
 The header uses the unmodified Sunrise artwork with clear space and no glow.
 The B motif on the white-dragon tile remains an intentional historical game
-detail, not a mark for new Blanc creative.
+detail, not a mark for new Gupta creative.
 
 ### Sunrise palette for website and marketing
 
@@ -110,9 +110,9 @@ tokens, described below.
 Both light and private-mode product replicas must retain their released colors,
 including when enlarged.
 
-### Blanc Patron website identity
+### Gupta Patron website identity
 
-Blanc Patron uses Newsreader at regular weight for its display name and the
+Gupta Patron uses Newsreader at regular weight for its display name and the
 main price numeral, paired with Inter for supporting copy, currency, billing
 labels, and controls. Newsreader replaced Instrument Serif on 4 September 2026
 because that face had become the default serif of current web design; do not
@@ -154,14 +154,14 @@ closest match to Instrument Serif's narrow silhouette, and Bodoni Moda, Gloock,
 Sorts Mill Goudy, Fraunces, Hedvig Letters Serif, Ibarra Real Nova, and Ovo
 were reviewed and passed over. Do not reopen the search without a new brief;
 any future candidate must be OFL-licensed, available through fontsource, hold
-"Blanc Patron." on one line at the shipped desktop size, and read editorial
+"Gupta Patron." on one line at the shipped desktop size, and read editorial
 rather than fashionable.
 
 Reach decision, 4 September 2026: three levels of Newsreader use were
 mocked on the real pages (homepage only; one line per page; every heading).
 The one-line-per-page level was built and reviewed live first, and its serif
 headlines over Inter section headings read as two systems, so the every-
-heading level was adopted instead and deployed the same day (bnfy/blanc#281).
+heading level was adopted instead and deployed the same day (bnfy/gupta#281).
 The homepage demo's headline-and-subline pair was merged at the same time
 into one sentence per scene, set as an Inter figure title, because it
 repeated the hero's shape directly beneath it. The generated share cards and
@@ -198,8 +198,8 @@ replacement copy.
 
 ### Desktop Sunrise surfaces
 
-**Owner decision, September 26, 2026:** Sunrise dresses Blanc's own pages and
-the questions Blanc asks you; the frame stays ink. Warm (the utility sheets
+**Owner decision, September 26, 2026:** Sunrise dresses Gupta's own pages and
+the questions Gupta asks you; the frame stays ink. Warm (the utility sheets
 since the A1 polish PR; the rest follows in PR B): the utility sheets
 (Settings, Favorites, History, Downloads, Keyboard Shortcuts, Bring Your
 Tabs, tab handoff), the error and certificate pages, the site permission
@@ -210,13 +210,13 @@ the Glance header and the window controls.
 **Owner-approved blocker dialog, October 2–3, 2026:** the site-protection
 popover and blocker chooser use neutral paper/graphite styling, the original
 small gold Sunrise mark, and compact Inter headings. The chooser names
-**EasyList + EasyPrivacy** beneath Blanc Blocker; selecting a different provider
-shows an explicit Restart Blanc action. Preserve the short attachment to the
+**EasyList + EasyPrivacy** beneath Gupta Blocker; selecting a different provider
+shows an explicit Restart Gupta action. Preserve the short attachment to the
 shield's existing hover circle. This does not change the Island icon direction
 below.
 
 **Blocker artwork, final owner direction October 3, 2026:** the Island keeps
-its original monochrome Blanc Blocker shield: the shield outline crossed by a
+its original monochrome Gupta Blocker shield: the shield outline crossed by a
 single diagonal, restored from before `03621de6`. Reuse its native SVG and CSS
 in `src/renderer/index.html` and `styles.css`: 16×16 glyph, 1.4-unit strokes,
 24px hover circle, separate count badge, quiet gray and reduced opacity when
@@ -234,7 +234,7 @@ and marketing must continue to follow the release boundary.
 Warm surfaces use the shared `--sunrise-*` tokens (`tokens/tokens.json`) by
 remapping the semantic tokens inside a scope class, never by hard-coding
 colors. Gold marks state and navigation; primary buttons stay ink on ivory
-(ivory on ink in dark mode). Keyboard focus on `blanc://` pages is one 1px
+(ivory on ink in dark mode). Keyboard focus on `gupta://` pages is one 1px
 ring in `--text-dim`; Mahjong keeps its own.
 
 **System v2, September 27:** Inter is the product UI operating face, including
@@ -250,7 +250,7 @@ uppercase letter-spaced labels on these surfaces.
 
 ### Desktop display voice
 
-Newsreader appears where Blanc welcomes or orients the user: the Start Page
+Newsreader appears where Gupta welcomes or orients the user: the Start Page
 moving-in checklist title and the six first-run onboarding titles. It also
 sets utility-sheet page and section headings. Use upright optical sizing;
 the sheet headings use medium weight for legibility at their smaller sizes.
@@ -318,7 +318,7 @@ Interface, Privacy and security, and Workflow, one link per feature page with
 that page's own headline as its description, and a spotlight cropped to the
 island. `company` opens Learn (FAQ, Press, About) and Community
 (Ambassadors, Newsletter, Source on GitHub) with a warm-ink card for the
-current release and a Blanc Patron line. The second menu is deliberately not
+current release and a Gupta Patron line. The second menu is deliberately not
 named for the studio or the About page, and About is listed last in its
 group. Security stays a direct link on every page because trust is the
 product's pitch, and it also appears inside features. There is no search
@@ -360,7 +360,7 @@ suits a white Island and avoids glaring white windows.
 
 ## Titles and subtitles
 
-Marketing titles and subtitles should carry the same hierarchy as the Blanc
+Marketing titles and subtitles should carry the same hierarchy as the Gupta
 website:
 
 - write titles in sentence case, never all caps;

@@ -1,5 +1,5 @@
 // macOS Dock icon right-click menu. AppKit's automatic window list does not
-// appear for Blanc's frameless, profile-titled windows, so the app draws the
+// appear for Gupta's frameless, profile-titled windows, so the app draws the
 // frontmost window's active tab itself as the top line (matching Chrome and
 // Safari), above the app-authored New Window / New Private Window. macOS still
 // supplies Options ▸ / Show All Windows / Hide / Quit below.

@@ -1,13 +1,13 @@
 # Full uBlock Origin internal candidate — 2026-10-02
 
-This branch implements a managed full **uBlock Origin 1.75.0** provider in Blanc's
+This branch implements a managed full **uBlock Origin 1.75.0** provider in Gupta's
 existing official Electron shell. It is an internal functional candidate, not a
-released or certified platform capability. Blanc Blocker remains the default and
+released or certified platform capability. Gupta Blocker remains the default and
 protects private tabs. No Lite substitution, general extension store, runtime
 fork, new telemetry, or first-party license change is introduced.
 
 The isolated branch is `codex/ublock-origin`, based on `origin/main`
-`8e48359fae44865857a5bd3a8a955af96af71650` (Blanc 1.26.0). The package, lockfile and
+`8e48359fae44865857a5bd3a8a955af96af71650` (Gupta 1.26.0). The package, lockfile and
 installed runtime on that baseline use official **Electron 44.5.1**. The runtime,
 UI, packaging gates and unit coverage are saved in local commits `bdcdbc9c`
 and `6565bd33` (startup status and explicit native profile-storage erasure). The same
@@ -36,7 +36,7 @@ describe partial support; loading an extension is not the acceptance gate.
   selection, active status, failure, unavailable status and restart pending are
   exposed to Settings. `adblockProvider` and native uBO configuration are outside
   Profile Sync. Each provider retains its own site exceptions. A saved uBO
-  selection falls back to Blanc Blocker when this build cannot offer uBO
+  selection falls back to Gupta Blocker when this build cannot offer uBO
   (disabled/unlisted platform, unreviewed runtime, omitted payload or reviewed
   MV2 retirement). The saved selection/configuration remain intact, the shield
   and Settings explain the effective provider, and no extra restart is needed.
@@ -65,14 +65,14 @@ describe partial support; loading an extension is not the acceptance gate.
 - The Island shield opens the approved warm Sunrise site-protection dialog,
   with active/restart/recovery status and private-tab scope. **Change blocker**
   opens a focused chooser with a small authentic mark and **EasyList +
-  EasyPrivacy** beneath Blanc Blocker. Radio selection is a local draft; only
+  EasyPrivacy** beneath Gupta Blocker. Radio selection is a local draft; only
   **Use [provider]** saves for the next launch. Back, Cancel and closing discard
   the draft. Broadcasts preserve the draft; main rejects unavailable providers
   and private-tab changes. The existing Island shield icon is unchanged.
   The uBO controls button opens its original popup in an anchored sandboxed view,
   with Escape returning focus to the shield. Dashboard
   and logger are managed profile tabs. Native context menus invoke original uBO
-  handlers. Site commands use the active provider; private tabs use Blanc
+  handlers. Site commands use the active provider; private tabs use Gupta
   exceptions and counts. Island counts represent blocked requests.
 - The global switch stops new filtering, shuts down cosmetic observers and
   removes owned CSS. Existing scriptlet/DOM effects require a user reload.
@@ -81,15 +81,15 @@ describe partial support; loading an extension is not the acceptance gate.
   offline cached data. Executable resource updates and custom resource URLs
   are disabled and clamped on settings/import. Bundled resources remain
   verified release inputs. Cloud storage and unavailable browser privacy
-  controls display their actual availability. Blanc's DNS, WebRTC and
+  controls display their actual availability. Gupta's DNS, WebRTC and
   permission policies remain authoritative.
 - Managed uBO state and ordinary website service workers survive migration;
   named profiles retain separate native storage. Confirmed deletion stops list
   updates and explicitly clears native extension storage before unload; ordinary
   session storage/cache clearing then removes extension-origin data. Cleanup also
-  covers a prior uBO profile after switching to Blanc and preserves the deletion
+  covers a prior uBO profile after switching to Gupta and preserves the deletion
   marker when native erasure fails. Failed initialization offers
-  retry, Blanc selection for restart, or explicit continuation without blocking.
+  retry, Gupta selection for restart, or explicit continuation without blocking.
   Settings recovery releases the same startup controller/gate as the start page;
   a later background failure only restarts the provider. No provider is silently
   substituted.
@@ -108,12 +108,12 @@ scriptlet resources remain upstream bytes. See [the reproduction instructions](.
 establish complete preferred source for every bundled component, all notices,
 or the combined-work boundary for the purpose-built host and browser. Matching
 644/658 release files to the source archive is useful evidence, not clearance.
-The four fields in `ublock/distribution.json` remain false. MIT for Blanc-owned
+The four fields in `ublock/distribution.json` remain false. MIT for Gupta-owned
 files and reserved identity rights are preserved; no license waiver is assumed.
 
 The October 3 follow-up excludes upstream uBO from ordinary packages while
-clearance is incomplete, preserving baseline Blanc builds. A public platform
-flag still requires clearance. An explicit internal build embeds `blancUblockInternalValidation` in the integrity-
+clearance is incomplete, preserving baseline Gupta builds. A public platform
+flag still requires clearance. An explicit internal build embeds `guptaUblockInternalValidation` in the integrity-
 protected package so the owner can inspect the candidate. Public builds reject
 that marker, including a stale marker from existing package metadata. A process
 environment flag cannot activate uBO in a public installed build. No public
@@ -125,10 +125,10 @@ release, updater metadata, deployment or native signing was performed.
   Coverage includes storage readiness failures, public build-marker enforcement,
   provider notifications, startup retry/continuation and a private-session
   disable made during initialization, plus crash-resumable deletion after
-  switching back to Blanc.
+  switching back to Gupta.
 - The dedicated `npm run test:ublock:desktop` passes on macOS arm64 with official
   44.5.1, and again with official 44.4.5. It runs with real blocking enabled,
-  unlike the ordinary `BLANC_TEST=1` path. Blocked fixture requests never arrive
+  unlike the ordinary `GUPTA_TEST=1` path. Blocked fixture requests never arrive
   at the fixture server; allowed controls do.
 - The suite exercises original popup/site controls; all seven dashboard panes;
   custom filters; cosmetic and procedural filtering; bundled scriptlets and
@@ -143,7 +143,7 @@ release, updater metadata, deployment or native signing was performed.
   of ordinary website service workers.
 - Native extension background sandboxing is independently checked via Electron
   process metrics; the ready handshake confirms no Node `require`/`process`.
-  All Blanc-controlled views retain sandboxing, context isolation and disabled
+  All Gupta-controlled views retain sandboxing, context isolation and disabled
   Node integration. The background/session-preload errors from the prototype
   are absent in the passing suite.
 - Existing Web Store guard, DNS, OAuth, cold-launch and macOS close-last-window
@@ -152,7 +152,7 @@ release, updater metadata, deployment or native signing was performed.
   caused by provider notifications on unrelated settings writes; the fix and a
   targeted regression test preserve the one-broadcast 500-tab import boundary.
 - A final **unsigned internal macOS arm64 directory build** passes actual ASAR
-  uBO source/license/host/adaptation verification, existing Blanc filter and
+  uBO source/license/host/adaptation verification, existing Gupta filter and
   capture-payload checks, third-party notice/SBOM checks and fuse configuration.
   This is package-content evidence, not signed installation acceptance.
 
@@ -225,7 +225,7 @@ on the operator's machine rather than being uploaded as browsing diagnostics:
 | Full uBO, Electron 44.4.5 | `/private/tmp/ubo-44.4.5-delivery.txt` | Passed |
 | Unsigned internal payload | `/private/tmp/ubo-package-delivery.txt` | Passed |
 
-The actual ASAR's `main.js`, provider manager, recovery helper and Blanc blocker
+The actual ASAR's `main.js`, provider manager, recovery helper and Gupta blocker
 bytes were additionally compared to the reviewed checkout. The internal marker
 is present and native fuses are configured. Signed installation, native input,
 remote CI and updater handoff evidence remain pending as listed above.
@@ -235,7 +235,7 @@ remote CI and updater handoff evidence remain pending as listed above.
 
 The owner's selected focused chooser is now production UI: small authentic gold
 Sunrise, warm scoped tokens, compact Inter heading, and **EasyList + EasyPrivacy**
-under Blanc Blocker. The Island shield glyph itself is unchanged. Selection is
+under Gupta Blocker. The Island shield glyph itself is unchanged. Selection is
 an explicit draft/confirm flow; changing a radio, receiving tab updates, cancelling
 or going back never changes the saved provider. Confirmation saves for restart.
 The shield summary reports the actual provider and exposes original uBO controls.
@@ -245,7 +245,7 @@ private guards, arrow-key selection, focus restoration, draft preservation,
 light/dark theme propagation, decoded brand asset, and reachable actions at a
 640×480 content size. It also covers uBO popup-to-Island-panel teardown so delayed
 extension loading cannot steal focus or overwrite the newer overlay state.
-No uncaught Blanc chrome renderer errors were recorded.
+No uncaught Gupta chrome renderer errors were recorded.
 
 | Check | Local record | Result |
 | --- | --- | --- |
@@ -286,7 +286,7 @@ and profile authorization checks remain in place.
 
 New assets have exact source hashes, reproducible binary copies, LF checkout rules,
 a separate pinned Lucide license, and generated packaged notices/SBOM records.
-Blanc's MIT and reserved identity asset policies and uBO's GPL gate are unchanged.
+Gupta's MIT and reserved identity asset policies and uBO's GPL gate are unchanged.
 
 | Check | Local record | Result |
 | --- | --- | --- |

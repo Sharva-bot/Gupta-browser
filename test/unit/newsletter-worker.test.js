@@ -59,7 +59,7 @@ const environment = () => ({
   SUBSCRIBERS: new FakeKV(),
   NEWSLETTER_TOKEN_SECRET: 'token-secret',
   RESEND_API_KEY: 're_test',
-  NEWSLETTER_FROM: 'Blanc <release-notes@updates.blancbrowser.com>',
+  NEWSLETTER_FROM: 'Gupta <release-notes@updates.blancbrowser.com>',
   AMBASSADOR_TO: 'support@blancbrowser.com',
   AMBASSADOR_RATE_LIMITER: new FakeRateLimiter(),
 });
@@ -199,7 +199,7 @@ test('ambassador applications are validated and delivered without KV storage', a
     email: 'ADA@example.com',
     profileUrl: 'https://example.com/ada',
     introduction: 'I explain independent software to curious designers.',
-    blancCheck: '',
+    guptaCheck: '',
   }), env);
 
   assert.equal(response.status, 202);
@@ -224,7 +224,7 @@ test('ambassador honeypot and invalid applications are rejected without delivery
     email: 'bot@example.com',
     profileUrl: 'https://example.com/bot',
     introduction: 'This looks long enough to pass normal validation.',
-    blancCheck: 'filled',
+    guptaCheck: 'filled',
   }), env);
   assert.equal(trapped.status, 400);
   assert.equal(mailCalls, 0);
@@ -234,7 +234,7 @@ test('ambassador honeypot and invalid applications are rejected without delivery
     email: 'person@example.com',
     profileUrl: 'javascript:alert(1)',
     introduction: 'Too short',
-    blancCheck: '',
+    guptaCheck: '',
   }, { 'CF-Connecting-IP': '203.0.113.11' }), env);
   assert.equal(invalid.status, 400);
   assert.equal(mailCalls, 0);
@@ -251,7 +251,7 @@ test('ambassador delivery fails closed when its recipient is not configured', as
     email: 'person@example.com',
     profileUrl: 'https://example.com/person',
     introduction: 'I make thoughtful videos about independent software.',
-    blancCheck: '',
+    guptaCheck: '',
   }), env);
   assert.equal(response.status, 503);
 });
@@ -267,7 +267,7 @@ test('native ambassador fallback remains POST-only and returns an HTML result', 
     email: 'grace@example.com',
     profileUrl: 'https://example.com/grace',
     introduction: 'I write about useful technology for working developers.',
-    blancCheck: '',
+    guptaCheck: '',
   }), env);
   assert.equal(response.status, 202);
   assert.match(response.headers.get('Content-Type'), /^text\/html/);
@@ -280,7 +280,7 @@ test('ambassador form fallback is a CSP-authorized POST with aligned HTTPS valid
   assert.match(page, /action=\{APPLICATION_ENDPOINT\}/);
   assert.match(page, /method="post"/);
   assert.match(page, /pattern="https:\/\/\.\*"/);
-  assert.match(headers, /form-action 'self' https:\/\/blanc-newsletter\.bnfy-441\.workers\.dev/);
+  assert.match(headers, /form-action 'self' https:\/\/gupta-newsletter\.bnfy-441\.workers\.dev/);
 });
 
 test('ambassador requests use the platform rate limiter and fail closed without it', async (t) => {
@@ -293,7 +293,7 @@ test('ambassador requests use the platform rate limiter and fail closed without 
     email: `creator${suffix}@example.com`,
     profileUrl: `https://example.com/creator${suffix}`,
     introduction: `I make thoughtful independent software videos number ${suffix}.`,
-    blancCheck: '',
+    guptaCheck: '',
   });
 
   for (let index = 0; index < 4; index += 1) {
@@ -362,8 +362,8 @@ test('the Mail waitlist uses its own double opt-in and never joins the newslette
   assert.equal((await worker.fetch(waitlistRequest({ email: 'a@example.com' }, { Origin: 'https://evil.example' }), env)).status, 403);
   const pending = await worker.fetch(waitlistRequest({ email: ' Person@Example.com ', website: '' }), env);
   assert.equal(pending.status, 202);
-  assert.match(mail.subject, /Blanc Mail waitlist/);
-  assert.match(mail.text, /does not subscribe you to the Blanc newsletter/);
+  assert.match(mail.subject, /Gupta Mail waitlist/);
+  assert.match(mail.text, /does not subscribe you to the Gupta newsletter/);
   assert.match(mail.text, /deleted after the launch announcement/);
   assert.equal(await env.SUBSCRIBERS.get('mailwait:person@example.com'), null);
 
@@ -385,7 +385,7 @@ test('the Mail waitlist uses its own double opt-in and never joins the newslette
   assert.match(waitlist.subscribers[0].unsubscribeUrl, /\/mail-waitlist\/leave\?token=/);
 
   const left = await worker.fetch(new Request(`https://newsletter.test/mail-waitlist/leave?token=${record.unsubscribeToken}`), env);
-  assert.match(await left.text(), /removed from the Blanc Mail waitlist/);
+  assert.match(await left.text(), /removed from the Gupta Mail waitlist/);
   assert.equal(await env.SUBSCRIBERS.get('mailwait:person@example.com'), null);
 });
 
@@ -427,12 +427,12 @@ test('waitlist admin endpoints fail closed and purge only waitlist records', asy
 test('the Mail waitlist form, CSP and privacy disclosure describe the Worker contract', () => {
   const site = (name) => readFileSync(path.resolve(__dirname, '../../site', name), 'utf8');
   const form = site('src/components/MailWaitlistForm.astro');
-  assert.match(form, /'https:\/\/blanc-newsletter\.bnfy-441\.workers\.dev\/mail-waitlist'/);
+  assert.match(form, /'https:\/\/gupta-newsletter\.bnfy-441\.workers\.dev\/mail-waitlist'/);
   assert.match(form, /<form class="mail-waitlist"[^>]*method="post"/, 'an address never lands in the page URL');
   assert.match(form, /name="website" tabindex="-1" autocomplete="off" aria-hidden="true"/);
   assert.match(form, /<button type="submit"[^>]*\bdisabled>/, 'no submission before the script is ready');
   assert.match(form, /button\.disabled = false;\n/);
-  assert.match(form, /separate from the Blanc newsletter/);
+  assert.match(form, /separate from the Gupta newsletter/);
   assert.match(form, /delete it after the launch announcement/);
   assert.match(form, /href="\/privacy#mail-waitlist"/);
   for (const page of ['src/pages/mail.astro', 'src/pages/mail/download.astro']) {
@@ -443,9 +443,9 @@ test('the Mail waitlist form, CSP and privacy disclosure describe the Worker con
     assert.match(site(page), /header="legal" analytics=\{false\} social="none"/, page);
   }
   const headers = readFileSync(SITE_HEADERS_PATH, 'utf8');
-  assert.match(headers, /connect-src [^;]*https:\/\/blanc-newsletter\.bnfy-441\.workers\.dev/);
+  assert.match(headers, /connect-src [^;]*https:\/\/gupta-newsletter\.bnfy-441\.workers\.dev/);
   const privacy = site('src/pages/privacy.astro');
-  assert.match(privacy, /<h3 id="mail-waitlist">Blanc Mail waitlist \(optional, double opt-in\)<\/h3>/);
+  assert.match(privacy, /<h3 id="mail-waitlist">Gupta Mail waitlist \(optional, double opt-in\)<\/h3>/);
   assert.match(privacy, /does not subscribe you to the newsletter/);
   assert.match(privacy, /we delete the whole waitlist/);
 });

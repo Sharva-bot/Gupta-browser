@@ -5,8 +5,8 @@ four-layout Start Page set and standalone Mahjong capture. It supplements the
 immutable v1.15 capture record; it does not rewrite the historical captures or
 their provenance.
 
-The images were captured September 22, 2026 from installed public Blanc 1.21.0
-(bundle build 1210, arm64) in `/Applications/Blanc.app`. Strict deep `codesign`
+The images were captured September 22, 2026 from installed public Gupta 1.21.0
+(bundle build 1210, arm64) in `/Applications/Gupta.app`. Strict deep `codesign`
 verification passed immediately after capture. The observed publisher was
 `Developer ID Application: Anthony Loria (XYGUCY4498)`, Team ID `XYGUCY4498`,
 and the app carried a stapled notarization ticket. The executable SHA-256 was

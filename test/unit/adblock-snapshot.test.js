@@ -38,7 +38,7 @@ test('release-pinned desktop lists match their manifest', () => {
 });
 
 test('a modified bundled list fails closed before parsing', () => {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'blanc-adblock-snapshot-'));
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'gupta-adblock-snapshot-'));
   try {
     for (const file of [
       'pinned.json',

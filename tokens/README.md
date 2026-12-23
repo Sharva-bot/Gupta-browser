@@ -1,6 +1,6 @@
 # Design tokens (substrate S2)
 
-One source of truth for Blanc's design tokens — colors, typography, geometry,
+One source of truth for Gupta's design tokens — colors, typography, geometry,
 shadows, the themed select caret — across the three theme scopes (light / dark /
 **private**). This is [substrate S2](../spec/shared-substrate.md#s2-design-tokens)
 made real: the mobile Swift/Kotlin token files are **generated** from here, and the

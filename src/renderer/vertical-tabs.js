@@ -10,6 +10,7 @@
   const isFloatingRail = !!document.getElementById('railPreview');
   const list = document.getElementById('verticalTabsList');
   const useIslandButton = document.getElementById('verticalTabsUseIsland');
+  const layoutIcon = document.querySelector('.vertical-tabs-layout-icon');
   const newTabButton = document.getElementById('verticalTabsNew');
   const newTabShortcut = document.getElementById('verticalTabsNewShortcut');
   const resizeHandle = document.getElementById('verticalTabsResizeHandle');
@@ -42,7 +43,14 @@
     audible: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>',
     muted: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="m22 9-6 6"/><path d="m16 9 6 6"/></svg>',
     caret: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>',
+    // Lucide "panel-left" (ISC). Inline like every other rail glyph: the old
+    // CSS-mask rendering of panel-left.svg painted nothing in Chromium (the
+    // toggle was an empty button), so the glyph rides the same currentColor
+    // stroke system as close/pin/caret instead.
+    panelLeft:
+      '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18"/></svg>',
   };
+  if (layoutIcon) layoutIcon.innerHTML = ICONS.panelLeft;
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
   // Derived render bookkeeping and pointer/focus interaction state only.
@@ -64,10 +72,10 @@
     defaultWidth: 248,
   };
 
-  newTabShortcut.textContent = api.platform === 'darwin' ? '⌘T' : `${blancI18n.t('key.ctrl')} T`;
+  newTabShortcut.textContent = api.platform === 'darwin' ? '⌘T' : `${guptaI18n.t('key.ctrl')} T`;
 
   function titleFor(tab) {
-    return tab.title || (tab.private ? blancI18n.t('tab.untitledPrivate') : blancI18n.t('tab.untitled'));
+    return tab.title || (tab.private ? guptaI18n.t('tab.untitledPrivate') : guptaI18n.t('tab.untitled'));
   }
 
   function bucketKey(tab) {
@@ -152,7 +160,7 @@
     resizeHandle.setAttribute('aria-valuemin', String(widthMetrics.minWidth));
     resizeHandle.setAttribute('aria-valuemax', String(widthMetrics.maxWidth));
     resizeHandle.setAttribute('aria-valuenow', String(chosenWidth));
-    resizeHandle.setAttribute('aria-valuetext', blancI18n.t('rail.widthValue', { width: chosenWidth }));
+    resizeHandle.setAttribute('aria-valuetext', guptaI18n.t('rail.widthValue', { width: chosenWidth }));
     return true;
   }
 
@@ -342,17 +350,17 @@
     primary.dataset.focusKey = `tab:${tab.id}`;
     primary.tabIndex = -1;
     const states = [
-      active && blancI18n.t('rail.state.active'),
-      tab.private && blancI18n.t('rail.state.private'),
-      tab.pinned && blancI18n.t('rail.state.pinned'),
-      tab.isLoading && blancI18n.t('rail.state.loading'),
-      tab.asleep && blancI18n.t('rail.state.quiet'),
-      tab.muted ? blancI18n.t('rail.state.muted') : tab.audible && blancI18n.t('rail.state.playingAudio'),
+      active && guptaI18n.t('rail.state.active'),
+      tab.private && guptaI18n.t('rail.state.private'),
+      tab.pinned && guptaI18n.t('rail.state.pinned'),
+      tab.isLoading && guptaI18n.t('rail.state.loading'),
+      tab.asleep && guptaI18n.t('rail.state.quiet'),
+      tab.muted ? guptaI18n.t('rail.state.muted') : tab.audible && guptaI18n.t('rail.state.playingAudio'),
     ].filter(Boolean);
-    const rowLabel = active ? blancI18n.t('rail.tab.current', { title }) : blancI18n.t('dot.switchTo', { title });
+    const rowLabel = active ? guptaI18n.t('rail.tab.current', { title }) : guptaI18n.t('dot.switchTo', { title });
     primary.setAttribute(
       'aria-label',
-      states.length ? blancI18n.t('rail.tab.withStates', { label: rowLabel, states: states.join(', ') }) : rowLabel
+      states.length ? guptaI18n.t('rail.tab.withStates', { label: rowLabel, states: states.join(', ') }) : rowLabel
     );
     if (active) primary.setAttribute('aria-current', 'page');
     primary.title = title;
@@ -376,26 +384,26 @@
     if (tab.private) {
       const privateMarker = document.createElement('span');
       privateMarker.className = 'vertical-tab-private';
-      privateMarker.textContent = blancI18n.t('rail.private.marker');
+      privateMarker.textContent = guptaI18n.t('rail.private.marker');
       privateMarker.setAttribute('aria-hidden', 'true');
       primary.appendChild(privateMarker);
     }
     // Quiet is dim-only here too (row dim + the aria states entry above); see
     // the 2026-08-18 quiet-marker-dim-only spec before reintroducing a marker.
     if (tab.pinned) {
-      primary.appendChild(makeMarker('vertical-tab-state vertical-tab-pin', ICONS.pin, blancI18n.t('rail.marker.pinned')));
+      primary.appendChild(makeMarker('vertical-tab-state vertical-tab-pin', ICONS.pin, guptaI18n.t('rail.marker.pinned')));
     }
     if (tab.muted) {
-      primary.appendChild(makeMarker('vertical-tab-state vertical-tab-audio muted', ICONS.muted, blancI18n.t('rail.marker.muted')));
+      primary.appendChild(makeMarker('vertical-tab-state vertical-tab-audio muted', ICONS.muted, guptaI18n.t('rail.marker.muted')));
     } else if (tab.audible) {
-      primary.appendChild(makeMarker('vertical-tab-state vertical-tab-audio', ICONS.audible, blancI18n.t('rail.marker.playingAudio')));
+      primary.appendChild(makeMarker('vertical-tab-state vertical-tab-audio', ICONS.audible, guptaI18n.t('rail.marker.playingAudio')));
     }
 
     const close = document.createElement('button');
     close.type = 'button';
     close.className = 'vertical-tab-close';
     close.innerHTML = ICONS.close;
-    close.title = blancI18n.t('rail.close', { title });
+    close.title = guptaI18n.t('rail.close', { title });
     close.setAttribute('aria-label', close.title);
     close.dataset.focusKey = `close:${tab.id}`;
     // ArrowRight from the row primary reaches this sibling without placing
@@ -480,13 +488,13 @@
     const groupLabel = {
       name: group.name,
       count: members.length,
-      state: group.collapsed ? blancI18n.t('rail.group.collapsed') : blancI18n.t('rail.group.expanded'),
+      state: group.collapsed ? guptaI18n.t('rail.group.collapsed') : guptaI18n.t('rail.group.expanded'),
     };
     header.setAttribute(
       'aria-label',
       containsActive
-        ? blancI18n.t('rail.group.labelWithCurrent', groupLabel)
-        : blancI18n.t('rail.group.label', groupLabel)
+        ? guptaI18n.t('rail.group.labelWithCurrent', groupLabel)
+        : guptaI18n.t('rail.group.label', groupLabel)
     );
     const headerId = `vertical-tabs-group-${index}`;
     header.id = headerId;
@@ -507,7 +515,7 @@
     if (containsActive && group.collapsed) {
       const activeMarker = document.createElement('span');
       activeMarker.className = 'vertical-tabs-group-active';
-      activeMarker.title = blancI18n.t('rail.group.containsCurrent');
+      activeMarker.title = guptaI18n.t('rail.group.containsCurrent');
       activeMarker.setAttribute('aria-hidden', 'true');
       header.appendChild(activeMarker);
     }
@@ -637,10 +645,31 @@
       drag.notePayload(payload);
       return;
     }
-    renderNow(payload);
+    // Coalesce same-frame broadcasts (~10/s while tabs load) into one render
+    // per animation frame, latest payload wins. Layout switches and the
+    // first paint render immediately so the rail never flashes a stale mode.
+    if (typeof requestAnimationFrame !== 'function'
+      || !lastPayload
+      || payload.tabLayout !== 'vertical') {
+      renderNow(payload);
+      return;
+    }
+    pendingRenderPayload = payload;
+    if (pendingRenderFrame) return;
+    pendingRenderFrame = requestAnimationFrame(() => {
+      pendingRenderFrame = 0;
+      const next = pendingRenderPayload;
+      pendingRenderPayload = null;
+      if (next) renderNow(next);
+    });
   }
 
   function renderNow(payload = {}) {
+    if (pendingRenderFrame) {
+      cancelAnimationFrame(pendingRenderFrame);
+      pendingRenderFrame = 0;
+      pendingRenderPayload = null;
+    }
     lastPayload = payload;
     const layout = TAB_LAYOUTS.has(payload.tabLayout) ? payload.tabLayout : 'island';
     if (layout === 'vertical' && !applyWidthMetrics(payload)) {
@@ -684,7 +713,7 @@
     const fragment = document.createDocumentFragment();
 
     const standalonePins = tabs.filter((tab) => tab.pinned && (tab.groupId ?? null) === null);
-    fragment.appendChild(staticBucket(blancI18n.t('rail.section.pinned'), 'pinned', standalonePins, activeTabId));
+    fragment.appendChild(staticBucket(guptaI18n.t('rail.section.pinned'), 'pinned', standalonePins, activeTabId));
 
     groups.forEach((group, index) => {
       const members = tabs.filter((tab) => tab.groupId === group.id);
@@ -698,7 +727,7 @@
       !tab.pinned &&
       ((tab.groupId ?? null) === null || !knownGroupIds.has(tab.groupId))
     ));
-    fragment.appendChild(staticBucket(blancI18n.t('rail.section.tabs'), 'loose', looseTabs, activeTabId));
+    fragment.appendChild(staticBucket(guptaI18n.t('rail.section.tabs'), 'loose', looseTabs, activeTabId));
 
     drag?.flipCapture?.();
     list.replaceChildren(fragment);
@@ -707,9 +736,11 @@
     restoreRovingFocus(payload, focusedKey, shouldRestoreFocus);
   }
 
-  const dragApi = window.blancTabDrag;
+  const dragApi = window.guptaTabDrag;
   let lastPayload = null;
   let deferredPayload = null;
+  let pendingRenderFrame = 0;
+  let pendingRenderPayload = null;
 
   async function railMove(intent) {
     const message = dragApi.describeMove(lastPayload, intent);
@@ -755,7 +786,7 @@
       : dragApi.keyboardTabMove(lastPayload, id, direction);
     if (!result) return;
     if (result.stop) {
-      announce(result.stop === 'top' ? blancI18n.t('rail.move.top') : blancI18n.t('rail.move.bottom'));
+      announce(result.stop === 'top' ? guptaI18n.t('rail.move.top') : guptaI18n.t('rail.move.bottom'));
       return;
     }
     invoke('move with keyboard', () => railMove(result.intent));
@@ -797,7 +828,7 @@
     if (resizeHandle.hasPointerCapture(event.pointerId)) {
       resizeHandle.releasePointerCapture(event.pointerId);
     }
-    commitWidth(width, (committed) => blancI18n.t('rail.widthAnnounce', { width: committed }));
+    commitWidth(width, (committed) => guptaI18n.t('rail.widthAnnounce', { width: committed }));
   });
   resizeHandle.addEventListener('pointercancel', (event) => {
     if (!resizeState || resizeState.pointerId !== event.pointerId) return;
@@ -813,13 +844,13 @@
     resizeState = null;
     clearQueuedWidthPreview();
     delete document.documentElement.dataset.verticalTabsResizing;
-    commitWidth(width, (committed) => blancI18n.t('rail.widthAnnounce', { width: committed }));
+    commitWidth(width, (committed) => guptaI18n.t('rail.widthAnnounce', { width: committed }));
   });
   resizeHandle.addEventListener('dblclick', (event) => {
     event.preventDefault();
     commitWidth(
       widthMetrics.defaultWidth,
-      (committed) => blancI18n.t('rail.widthReset', { width: committed })
+      (committed) => guptaI18n.t('rail.widthReset', { width: committed })
     );
   });
   resizeHandle.addEventListener('keydown', (event) => {
@@ -835,7 +866,7 @@
     if (nextWidth === null) return;
     event.preventDefault();
     event.stopPropagation();
-    commitWidth(nextWidth, (committed) => blancI18n.t('rail.widthAnnounce', { width: committed }));
+    commitWidth(nextWidth, (committed) => guptaI18n.t('rail.widthAnnounce', { width: committed }));
   });
   rail.addEventListener('keydown', (event) => {
     if (event.key !== 'Escape' || !rail.dataset.activeTabId) return;
@@ -880,5 +911,5 @@
     }
   });
 
-  window.blancVerticalTabs = Object.freeze({ render });
+  window.guptaVerticalTabs = Object.freeze({ render });
 })();

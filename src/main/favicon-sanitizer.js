@@ -127,7 +127,7 @@ function sanitizeFavicon(source, signal, {
 } = {}) {
   if (typeof source !== 'string') return Promise.resolve(null);
   // Private tabs may reuse inline pixels supplied by their own document, but
-  // Blanc must never create a second, main-process network request for them.
+  // Gupta must never create a second, main-process network request for them.
   if (!allowNetwork && /^https?:\/\//i.test(source)) return Promise.resolve(null);
   const existing = cache.get(source);
   if (existing) {

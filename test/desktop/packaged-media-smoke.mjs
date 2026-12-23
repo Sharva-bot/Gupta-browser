@@ -7,15 +7,15 @@ import process from 'node:process';
 import { launchPackagedOverCdp } from './support/packaged-cdp.mjs';
 
 const defaults = {
-  darwin: 'dist/mac-arm64/Gupta.app/Contents/MacOS/Blanc',
+  darwin: 'dist/mac-arm64/Gupta.app/Contents/MacOS/Gupta',
   win32: 'dist/win-unpacked/Gupta.exe',
-  linux: 'dist/linux-unpacked/blanc',
+  linux: 'dist/linux-unpacked/gupta',
 };
-const executablePath = process.env.BLANC_PACKAGED_EXECUTABLE
+const executablePath = process.env.GUPTA_PACKAGED_EXECUTABLE
   || (defaults[process.platform] && path.resolve(defaults[process.platform]));
 if (!executablePath || !fs.existsSync(executablePath)) {
   throw new Error(
-    'Packaged Blanc executable not found. Set BLANC_PACKAGED_EXECUTABLE to the platform binary.'
+    'Packaged Gupta executable not found. Set GUPTA_PACKAGED_EXECUTABLE to the platform binary.'
   );
 }
 
@@ -33,7 +33,7 @@ const poll = async (read, predicate, message, timeoutMs = 45_000) => {
 const server = http.createServer((_request, response) => {
   response.setHeader('Content-Type', 'text/html; charset=utf-8');
   response.end(`<!doctype html>
-    <title>Blanc packaged microphone and camera check</title>
+    <title>Gupta packaged microphone and camera check</title>
     <button id="ask" type="button">Test microphone and camera</button>
     <script>
       globalThis.__requestState = 'idle';
@@ -55,7 +55,7 @@ await new Promise((resolve, reject) => {
 
 const address = server.address();
 const probeUrl = `http://127.0.0.1:${address.port}/`;
-const userDataDir = fs.mkdtempSync(path.join(os.tmpdir(), 'blanc-packaged-media-'));
+const userDataDir = fs.mkdtempSync(path.join(os.tmpdir(), 'gupta-packaged-media-'));
 let app;
 
 try {
@@ -72,12 +72,12 @@ try {
       `--user-data-dir=${userDataDir}`,
       probeUrl,
     ],
-    env: { ...process.env, BLANC_TEST: '0' },
+    env: { ...process.env, GUPTA_TEST: '0' },
   });
   const page = await poll(
     () => Promise.resolve(app.pages().find((candidate) => candidate.url() === probeUrl) ?? null),
     Boolean,
-    'packaged Blanc did not open the local media probe',
+    'packaged Gupta did not open the local media probe',
   );
   const initial = await page.evaluate(async () => {
     const microphone = await navigator.permissions.query({ name: 'microphone' });
@@ -100,7 +100,7 @@ try {
       app.pages().find((candidate) => candidate.url() === 'gupta-chrome://permission/') ?? null
     ),
     Boolean,
-    'Blanc did not show its site microphone and camera prompt',
+    'Gupta did not show its site microphone and camera prompt',
   );
   await permissionPage.locator('#permAllowBtn').click();
 

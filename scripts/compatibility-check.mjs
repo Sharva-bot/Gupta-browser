@@ -103,8 +103,8 @@ function link(ref) {
 }
 export function render(data) {
   const rows = data.scenarios.map(row => `| ${cell(row.id)} | ${cell(row.category)} | ${row.os}/${row.architecture} | ${cell(row.expected)} | ${row.result} | ${row.classification} | ${row.evidenceDate} | ${row.evidence.map(link).join('<br>') || 'None'} | ${cell(row.notes)} |`).join('\n');
-  return `# Blanc compatibility evidence\n\n` +
-    `This matrix records evidence for public Blanc ${data.release.version} (${data.release.tag}, \`${data.release.sha}\`). ` +
+  return `# Gupta compatibility evidence\n\n` +
+    `This matrix records evidence for public Gupta ${data.release.version} (${data.release.tag}, \`${data.release.sha}\`). ` +
     `It is not a blanket compatibility promise. Each platform has its own result; source coverage and synthetic-device checks do not establish real-device or signed-in website compatibility.\n\n` +
     `Publication binding: ${link(data.release.publicationEvidence)}.\n\n` +
     `Generated from [manifest.json](manifest.json) on ${data.generatedAt}. Run \`npm run compatibility:check\` to validate committed evidence and detect drift. ` +
@@ -114,7 +114,7 @@ export function render(data) {
     `## Result meanings\n\n` +
     `- **pass:** direct execution evidence covers the stated scenario on the named release and platform.\n` +
     `- **partial:** the notes state exactly what was checked and what remains untested.\n` +
-    `- **unsupported:** Blanc does not provide the capability.\n` +
+    `- **unsupported:** Gupta does not provide the capability.\n` +
     `- **blocked:** the check could not complete for a recorded external or environmental reason.\n` +
     `- **not-run:** no applicable current-release execution result has been recorded. Its date is the evidence-review date, not a test date.\n\n` +
     `See [method.md](method.md) for collection and publication rules.\n`;

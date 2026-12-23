@@ -13,7 +13,7 @@
 (function (root, factory) {
   const api = factory();
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
-  else root.blancSettingsNavModel = api;
+  else root.guptaSettingsNavModel = api;
 })(typeof self !== 'undefined' ? self : this, function () {
   function currentSection(sections, view, anchoredId) {
     const height = view.bottom - view.top;

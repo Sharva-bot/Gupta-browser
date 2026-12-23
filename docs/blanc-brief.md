@@ -1,6 +1,6 @@
-# Blanc — project brief
+# Gupta — project brief
 
-A portable, tool-neutral primer on what Blanc is, for giving an AI assistant
+A portable, tool-neutral primer on what Gupta is, for giving an AI assistant
 (or a new collaborator) context in a chat that has no access to the codebase.
 Distilled from `README.md`, `spec/`, and `CLAUDE.md`. Paste it into a chat, or
 add it to a Claude Project's knowledge. It intentionally omits build commands,
@@ -8,7 +8,7 @@ git workflow, and release runbooks — for those, see `CLAUDE.md`.
 
 ## What it is
 
-Blanc is a minimal **Electron desktop browser** (macOS, Windows, Linux;
+Gupta is a minimal **Electron desktop browser** (macOS, Windows, Linux;
 current public baseline v1.25.0). Its defining idea is **Island chrome**: instead of a tab strip
 and a toolbar, a single floating pill sits top-center over the page — showing tab
 dots, the current site, and a count of ads/trackers blocked. Click it (or press
@@ -47,14 +47,14 @@ If you understand one thing about the architecture, make it this:
 - The **main process is the single source of truth** for tab state; both chrome
   documents just reflect `tabs:updated` broadcasts.
 
-**Internal pages** (`blanc://newtab`, `bookmarks`, `history`, `downloads`,
+**Internal pages** (`gupta://newtab`, `bookmarks`, `history`, `downloads`,
 `settings`) are served over a privileged custom scheme, so they get a real origin
 and ordinary web content can never link into local files.
 
 **Security posture:** the chrome, the overlay, and every tab run with
 `contextIsolation: true`, `nodeIntegration: false`, `sandbox: true`. Preload
-bridges are deliberately asymmetric — rich API for Blanc's own chrome, a minimal
-one exposed to `blanc://` pages only (re-checked on every navigation and
+bridges are deliberately asymmetric — rich API for Gupta's own chrome, a minimal
+one exposed to `gupta://` pages only (re-checked on every navigation and
 re-verified in the main process), and nothing for ordinary web content.
 
 ## Decisions & naming that trip up a context-free answer
@@ -62,7 +62,7 @@ re-verified in the main process), and nothing for ordinary web content.
 These are the things an assistant *without* project context reliably gets wrong.
 Respect them:
 
-- **Bowser → Blanc rename (July 2026).** Former name was inseparable from
+- **Bowser → Gupta rename (July 2026).** Former name was inseparable from
   Nintendo's Mario villain. The code, package identity, and assets are renamed,
   **but `build.appId` deliberately stays `me.bnfy.bowser`** — that preserves macOS
   Gatekeeper/notarization identity and the auto-update chain for existing installs.
@@ -71,7 +71,7 @@ Respect them:
   it was **not** renamed with the app. Leave those references alone.
 - **"Favorites" vs. `bookmarks`.** The user-facing feature is **Favorites** (heart
   icon). Every internal identifier stays `bookmarks` — `bookmarks.js`,
-  `bookmarks.json`, `blanc://bookmarks/`, `pages:bookmarks:*` IPC. This split is
+  `bookmarks.json`, `gupta://bookmarks/`, `pages:bookmarks:*` IPC. This split is
   intentional; don't reconcile it in either direction.
 - **No Chrome extension support.** It was removed deliberately (it was the app's
   main source of hard crashes, forced the chrome to run unsandboxed, and carried a
@@ -79,15 +79,15 @@ Respect them:
   integrate with a custom browser shell because vendors verify the browser's
   code signature against an allowlist. Ad blocking replaced the extension
   runtime at the network layer.
-  **Don't propose re-adding an extension runtime.** Blanc's optional macOS
+  **Don't propose re-adding an extension runtime.** Gupta's optional macOS
   1Password login fill is a separate SDK integration: explicit user gesture
   only, off by default, and isolated in Electron's Plugin utility helper. It
-  must never grow into a general extension runtime or Blanc-owned credential
+  must never grow into a general extension runtime or Gupta-owned credential
   store.
 - **No mascot on the start page.** An earlier version had a pixel-art dog sprite;
   it was retired with the "Bowser" name in the rebrand. Don't reintroduce one
   unless asked.
-- **Passwords/passkeys:** Blanc can create and use device-bound Touch ID passkeys
+- **Passwords/passkeys:** Gupta can create and use device-bound Touch ID passkeys
   in its own Secure Enclave keychain group. It does **not** read existing
   iCloud/third-party credential-manager passkeys (that needs an Apple entitlement
   still pending).
@@ -112,7 +112,7 @@ clearest example: ad blocking is programmatic on desktop/Android but declarative
 
 - **Shipped:** desktop on all three platforms — macOS (signed + notarized),
   Windows (NSIS), Linux (AppImage), all auto-updating via GitHub Releases.
-- **Monetization:** Blanc Patron is an optional $4/month or $30/year Polar
+- **Monetization:** Gupta Patron is an optional $4/month or $30/year Polar
   subscription that funds development and unlocks space creation on
   every platform. Earlier one-time Supporters retain founding Patron access.
 - **Privacy infra:** opt-in, server-blind end-to-end-encrypted Profile Sync v1

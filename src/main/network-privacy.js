@@ -4,7 +4,7 @@
 // settings.js import from here; nothing here imports electron.
 
 // WebRTC: map the user-facing setting to a Chromium IP-handling policy.
-// 'standard' hides non-default-route/multi-homed addresses (Blanc's hardened
+// 'standard' hides non-default-route/multi-homed addresses (Gupta's hardened
 // default). 'compatibility' restores Chromium's ordinary candidate discovery
 // for calls that do not behave well under the narrower policy; it can expose
 // local-network addresses to the site. 'strict' additionally disables direct
@@ -24,7 +24,7 @@ function webrtcPolicyFor(value) {
 // DoH provider templates. Cloudflare/Mullvad are unfiltered; dns.quad9.net is
 // Quad9's malware-blocking + DNSSEC-validating endpoint (that filtering is its
 // signature service — the Settings label says so). Ad/tracker filtering stays
-// the job of Blanc's own blocker.
+// the job of Gupta's own blocker.
 const SECURE_DNS_TEMPLATES = {
   cloudflare: 'https://cloudflare-dns.com/dns-query',
   quad9: 'https://dns.quad9.net/dns-query',

@@ -160,7 +160,7 @@ test('browserDataRoot maps supported platforms without guessing missing Windows 
 });
 
 test('service discovers opaque sources and reads only a rediscovered source id', async (t) => {
-  const homeDir = fs.mkdtempSync(path.join(os.tmpdir(), 'blanc-browser-import-'));
+  const homeDir = fs.mkdtempSync(path.join(os.tmpdir(), 'gupta-browser-import-'));
   t.after(() => fs.rmSync(homeDir, { recursive: true, force: true }));
   const root = browserDataRoot('chrome', { platform: 'darwin', homeDir, env: {} });
   fs.mkdirSync(path.join(root, 'Default'), { recursive: true });
@@ -192,7 +192,7 @@ test('service discovers opaque sources and reads only a rediscovered source id',
 });
 
 test('open-tab sources require a verified newest snapshot and use older state only as quit preflight', async (t) => {
-  const homeDir = fs.mkdtempSync(path.join(os.tmpdir(), 'blanc-open-tab-import-'));
+  const homeDir = fs.mkdtempSync(path.join(os.tmpdir(), 'gupta-open-tab-import-'));
   t.after(() => fs.rmSync(homeDir, { recursive: true, force: true }));
   const root = browserDataRoot('chrome', { platform: 'darwin', homeDir, env: {} });
   const profile = path.join(root, 'Default');
@@ -239,7 +239,7 @@ test('open-tab sources require a verified newest snapshot and use older state on
 });
 
 test('open-tab source never asks for a quit without restorable preflight evidence', async (t) => {
-  const homeDir = fs.mkdtempSync(path.join(os.tmpdir(), 'blanc-open-tab-no-preflight-'));
+  const homeDir = fs.mkdtempSync(path.join(os.tmpdir(), 'gupta-open-tab-no-preflight-'));
   t.after(() => fs.rmSync(homeDir, { recursive: true, force: true }));
   const root = browserDataRoot('chrome', { platform: 'darwin', homeDir, env: {} });
   const sessions = path.join(root, 'Default', 'Sessions');
@@ -257,7 +257,7 @@ test('open-tab source never asks for a quit without restorable preflight evidenc
 });
 
 test('open-tab read reports encrypted sessions without requesting browser credentials', async (t) => {
-  const homeDir = fs.mkdtempSync(path.join(os.tmpdir(), 'blanc-open-tab-encrypted-'));
+  const homeDir = fs.mkdtempSync(path.join(os.tmpdir(), 'gupta-open-tab-encrypted-'));
   t.after(() => fs.rmSync(homeDir, { recursive: true, force: true }));
   const root = browserDataRoot('chrome', { platform: 'linux', homeDir, env: {} });
   const sessions = path.join(root, 'Default', 'Sessions');
@@ -273,7 +273,7 @@ test('open-tab read reports encrypted sessions without requesting browser creden
 });
 
 test('service rejects an oversized Bookmarks file before reading it', async (t) => {
-  const homeDir = fs.mkdtempSync(path.join(os.tmpdir(), 'blanc-browser-import-large-'));
+  const homeDir = fs.mkdtempSync(path.join(os.tmpdir(), 'gupta-browser-import-large-'));
   t.after(() => fs.rmSync(homeDir, { recursive: true, force: true }));
   const root = browserDataRoot('chrome', { platform: 'linux', homeDir, env: {} });
   fs.mkdirSync(path.join(root, 'Default'), { recursive: true });
@@ -300,7 +300,7 @@ test('parser bounds hostile nesting and node counts', () => {
 });
 
 test('readFolderTree and readSubtreeCandidates preserve F30 flat readSource output', async (t) => {
-  const homeDir = fs.mkdtempSync(path.join(os.tmpdir(), 'blanc-browser-import-tree-'));
+  const homeDir = fs.mkdtempSync(path.join(os.tmpdir(), 'gupta-browser-import-tree-'));
   t.after(() => fs.rmSync(homeDir, { recursive: true, force: true }));
   const root = browserDataRoot('chrome', { platform: 'darwin', homeDir, env: {} });
   fs.mkdirSync(path.join(root, 'Default'), { recursive: true });
@@ -345,7 +345,7 @@ test('readFolderTree and readSubtreeCandidates preserve F30 flat readSource outp
 });
 
 test('tree reads reject empty sources and enforce the candidate cap after dedup', async (t) => {
-  const homeDir = fs.mkdtempSync(path.join(os.tmpdir(), 'blanc-browser-import-tree-cap-'));
+  const homeDir = fs.mkdtempSync(path.join(os.tmpdir(), 'gupta-browser-import-tree-cap-'));
   t.after(() => fs.rmSync(homeDir, { recursive: true, force: true }));
   const root = browserDataRoot('chrome', { platform: 'darwin', homeDir, env: {} });
   const file = path.join(root, 'Default', 'Bookmarks');
@@ -391,7 +391,7 @@ test('tree reads reject empty sources and enforce the candidate cap after dedup'
 });
 
 test('listSources reports permission-blocked browsers instead of omitting them', { skip: process.platform === 'win32' && 'POSIX directory permission fixture; Windows chmod does not deny directory access' }, async (t) => {
-  const homeDir = fs.mkdtempSync(path.join(os.tmpdir(), 'blanc-browser-import-blocked-'));
+  const homeDir = fs.mkdtempSync(path.join(os.tmpdir(), 'gupta-browser-import-blocked-'));
   t.after(() => fs.rmSync(homeDir, { recursive: true, force: true }));
   const chromeRoot = browserDataRoot('chrome', { platform: 'darwin', homeDir, env: {} });
   fs.mkdirSync(chromeRoot, { recursive: true });

@@ -31,7 +31,7 @@ if (platform === 'darwin') {
 }
 const { ELECTRON_RUN_AS_NODE: ignored, ...env } = process.env;
 
-const root = fs.mkdtempSync(path.join(os.tmpdir(), 'blanc-window-close-primary-'));
+const root = fs.mkdtempSync(path.join(os.tmpdir(), 'gupta-window-close-primary-'));
 const userData = path.join(root, 'profile');
 const profile = `${userData}-Dev`;
 const uncaughtLog = path.join(root, 'uncaught.log');
@@ -53,7 +53,7 @@ const launch = async (label) => {
   const app = await _electron.launch({
     chromiumSandbox: true,
     args: [repo, `--user-data-dir=${userData}`],
-    env: { ...env, BLANC_TEST: '1', BLANC_TEST_UNCAUGHT_LOG: uncaughtLog },
+    env: { ...env, GUPTA_TEST: '1', GUPTA_TEST_UNCAUGHT_LOG: uncaughtLog },
   });
   await app.firstWindow();
   await waitForValue(() => callTestHook(app, 'startupReady'), Boolean, `${label} startup`, 30_000);
@@ -120,7 +120,7 @@ try {
   await app.evaluate(({ BrowserWindow }, id) => BrowserWindow.fromId(id).close(), primaryWindowId);
   await waitForValue(() => runtimes(app), (rows) => !rows.find((row) => row.id === 'primary')?.attached,
     'primary window to close', 10_000);
-  assert.equal(app.process().exitCode, null, 'Blanc keeps running with the secondary window open');
+  assert.equal(app.process().exitCode, null, 'Gupta keeps running with the secondary window open');
 
   await waitForValue(() => livePages(app, [pageA, pageB]), (live) => live.length === 0,
     'the closed primary window\'s pages to be destroyed', 10_000);

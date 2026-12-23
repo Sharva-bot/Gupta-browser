@@ -42,7 +42,7 @@ test('private-session permission grants live only in memory', async (t) => {
     true
   );
 
-  // ...but a fresh private session — the state after Blanc exits and
+  // ...but a fresh private session — the state after Gupta exits and
   // relaunches — starts with nothing. (Closing the last private tab does NOT
   // reset this: the private partition and its in-memory grants live for the
   // whole process lifetime.)

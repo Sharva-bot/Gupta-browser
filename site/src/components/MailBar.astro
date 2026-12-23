@@ -1,5 +1,5 @@
 ---
-// The Blanc Mail product bar, on every Mail page: the product's name, its six
+// The Gupta Mail product bar, on every Mail page: the product's name, its six
 // pages and the waitlist, sticky under the site header
 // (docs/superpowers/specs/2026-10-12-mail-pages-redesign-design.md §3).
 // Both popovers use the Popover API, so light dismiss, Escape and returning
@@ -19,8 +19,8 @@ const path = Astro.url.pathname.replace(/\.html$/, '').replace(/\/$/, '') || '/'
 const currentLabel = links.find(([href]) => href === path)?.[1] ?? 'Overview';
 ---
 <div class="mail-bar" data-mail-bar>
-  <nav class="mail-bar-inner" aria-label="Blanc Mail">
-    <a class="mail-bar-title" href="/mail"><MailIcon class="mail-bar-icon" decorative /><span>Blanc Mail</span></a>
+  <nav class="mail-bar-inner" aria-label="Gupta Mail">
+    <a class="mail-bar-title" href="/mail"><MailIcon class="mail-bar-icon" decorative /><span>Gupta Mail</span></a>
     <ul class="mail-bar-links">
       {links.map(([href, label]) => <li><a href={href} aria-current={path === href ? 'page' : undefined}>{label}</a></li>)}
     </ul>

@@ -14,8 +14,8 @@ import PrivateDemo from '../components/bento/demos/PrivateDemo.astro';
 import '../styles/features-bento.css';
 ---
 <BaseLayout
-  title={"Blanc Browser Features — Minimal browsing, built in"}
-  description={"Explore Blanc’s mouse gestures, Start Page and Mahjong, Glance, tab recovery, local profiles, Blanc Spaces, built-in blocking, encrypted sync, and more."}
+  title={"Gupta Browser Features — Minimal browsing, built in"}
+  description={"Explore Gupta’s mouse gestures, Start Page and Mahjong, Glance, tab recovery, local profiles, Gupta Spaces, built-in blocking, encrypted sync, and more."}
   path="/features"
   page="features"
   current="features"
@@ -36,12 +36,12 @@ import '../styles/features-bento.css';
   <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">home</a><span aria-hidden="true">/</span><span aria-current="page">features</span></nav>
 
   <header class="bento-head">
-    <h1 id="features-title">Everything in Blanc.</h1>
+    <h1 id="features-title">Everything in Gupta.</h1>
     <p class="bento-lead"><span>Quiet on the screen, with a lot built in.</span> <span>Click any tile to see it at work.</span></p>
   </header>
 
   <section class="bento-band" aria-labelledby="bento-title">
-    <h2 class="bento-sr" id="bento-title">Blanc’s main features.</h2>
+    <h2 class="bento-sr" id="bento-title">Gupta’s main features.</h2>
     <div class="bento-board">
       <BentoTile id="glance" href="/features/glance" feature="glance" area="L1">
         <img slot="visual" class="bento-img bento-img--contain" src="/feature-hub/glance.webp" width="1440" height="900" alt="" />
@@ -79,9 +79,9 @@ import '../styles/features-bento.css';
         <img slot="visual" class="bento-img bento-img--cover bento-pos-mahjong" src="/feature-captures/mahjong-v1.21.0.webp" width="1440" height="900" alt="" loading="lazy" />
         <h3>Take a break to play Mahjong</h3>
       </BentoTile>
-      <BentoTile id="blanc" href="/download" feature="blanc" area="C2" tone="hero" label="center">
+      <BentoTile id="gupta" href="/download" feature="gupta" area="C2" tone="hero" label="center">
         <img slot="visual" class="bento-img bento-img--cover bento-pos-sunrise" src="/feature-hub/sunrise-hero.webp" width="1600" height="1001" alt="" />
-        <img class="bento-mark" src="/demo-assets/sunrise-mark.png" width="680" height="680" alt="Blanc" />
+        <img class="bento-mark" src="/demo-assets/sunrise-mark.png" width="680" height="680" alt="Gupta" />
       </BentoTile>
       <BentoTile id="reopen-closed-tabs" href="/features/reopen-closed-tabs" feature="reopen-closed-tabs" area="R3">
         <div slot="visual" class="ui ui-panel ui-panel--narrow">
@@ -120,7 +120,7 @@ import '../styles/features-bento.css';
       </BentoTile>
       <BentoTile id="workspaces" href="/features/workspaces" feature="named-workspaces" area="R5" tone="gold">
         <div slot="visual" class="ui ui-panel ui-menu"><div class="ui-row is-on"><span class="ui-t">Research desk</span><span class="ui-m">2</span></div><div class="ui-row"><span class="ui-t">Weekend reading</span><span class="ui-m">2</span></div></div>
-        <h3>Blanc Spaces save whole windows</h3>
+        <h3>Gupta Spaces save whole windows</h3>
         <p class="bento-badge">Now free</p>
       </BentoTile>
     </div>
@@ -143,7 +143,7 @@ import '../styles/features-bento.css';
         <BentoSmall id="downloads" href="/support" feature="downloads" icon="down"><h3>Resume downloads</h3></BentoSmall>
         <BentoSmall id="search-engine" href="/features/command-palette" feature="search-engine" icon="search"><h3>Choose your search engine</h3></BentoSmall>
         <BentoSmall id="pin-mute" href="/features/island" feature="pin-mute" icon="pin"><h3>Pin and mute tabs</h3></BentoSmall>
-        <BentoSmall id="default-browser" href="/download" feature="default-browser" icon="globe"><h3>Set Blanc as default browser</h3></BentoSmall>
+        <BentoSmall id="default-browser" href="/download" feature="default-browser" icon="globe"><h3>Set Gupta as default browser</h3></BentoSmall>
         <BentoSmall id="security" href="/features/security" feature="security" icon="box"><h3>Sandboxed pages</h3></BentoSmall>
         <BentoSmall id="signed-releases" href="/features/security" feature="signed-releases" icon="seal"><h3>Signed, verifiable releases</h3></BentoSmall>
         <BentoSmall id="themes" href="/features/island" feature="themes" icon="half"><h3>Light, dark or system</h3></BentoSmall>
@@ -166,13 +166,13 @@ import '../styles/features-bento.css';
         <FeaturePop id="island" label="The Island" feature="island" href="/features/island" linkText="Read more about the Island">
           <img slot="visual" class="pop-img" src="/revamp/island-roman-tabs-800.webp" width="800" height="571" alt="" loading="lazy" />
           <h2 id="pop-island-title">The Island puts tabs, search and page controls in one compact bar.</h2>
-          <p>Blanc replaces the tab strip and toolbar with one Island in a slim band above the page. Open it to switch tabs, search or run a command, then close it to get back to the page.</p>
+          <p>Gupta replaces the tab strip and toolbar with one Island in a slim band above the page. Open it to switch tabs, search or run a command, then close it to get back to the page.</p>
           <p class="pop-note">The resting Island keeps its own band above the page; the panel opens over the page.</p>
         </FeaturePop>
         <FeaturePop id="quiet-tabs" label="Quiet Tabs" feature="quiet-tabs" href="/features/quiet-tabs" linkText="Read more about Quiet Tabs" demo>
           <QuietDemo slot="visual" />
           <h2 id="pop-quiet-tabs-title">Quiet Tabs free up memory without closing the tab.</h2>
-          <p>When a background tab has gone unused for an hour (the default), Blanc releases the memory its page was using and dims it in the Island. Open it again and the page reloads with its address, title and back button. Choose 30 minutes, 1 hour, 6 hours or Off in Settings.</p>
+          <p>When a background tab has gone unused for an hour (the default), Gupta releases the memory its page was using and dims it in the Island. Open it again and the page reloads with its address, title and back button. Choose 30 minutes, 1 hour, 6 hours or Off in Settings.</p>
           <p class="pop-note">Tabs playing sound, pinned tabs and pages with a half-filled form stay loaded. A quiet tab reloads; it does not resume exactly where the page’s scripts left off.</p>
         </FeaturePop>
         <FeaturePop id="wallpaper" label="Time-of-day wallpaper" feature="time-of-day-wallpaper" href="/features/start-page" linkText="Read more about the Start Page">
@@ -185,8 +185,8 @@ import '../styles/features-bento.css';
           <ShieldDemo slot="visual" />
           <BentoShield />
           <h2 id="pop-ad-blocking-title">Ads and trackers blocked. Your choice of blocker.</h2>
-          <p>Blanc Blocker works from the first page you open, with nothing to install. Want more control? Switch to the full uBlock Origin from the same shield.</p>
-          <p class="pop-note">uBlock Origin is available on supported builds and applies after a restart. Private tabs always use Blanc Blocker. The 24 shown was measured on nytimes.com in Blanc 1.30.1.</p>
+          <p>Gupta Blocker works from the first page you open, with nothing to install. Want more control? Switch to the full uBlock Origin from the same shield.</p>
+          <p class="pop-note">uBlock Origin is available on supported builds and applies after a restart. Private tabs always use Gupta Blocker. The 24 shown was measured on nytimes.com in Gupta 1.30.1.</p>
         </FeaturePop>
         <FeaturePop id="mahjong" label="Mahjong" feature="mahjong" href="/features/start-page" linkText="Read more about the Start Page">
           <img slot="visual" class="pop-img" src="/feature-captures/mahjong-v1.21.0.webp" width="1440" height="900" alt="" loading="lazy" />
@@ -194,13 +194,13 @@ import '../styles/features-bento.css';
           <p>Every Start Page footer opens Mahjong in its own tab, with eight boards, a Daily deal, hints, undo and records kept on this device.</p>
           <p class="pop-note">Mahjong is offline and single-player; nothing is synced.</p>
         </FeaturePop>
-        <FeaturePop id="blanc" label="Blanc" feature="blanc" href="/download" linkText="Download Blanc">
+        <FeaturePop id="gupta" label="Gupta" feature="gupta" href="/download" linkText="Download Gupta">
           <div slot="visual" class="pop-hero">
             <img class="pop-img pop-img--cover pop-pos-sunrise" src="/feature-hub/sunrise-hero.webp" width="1600" height="1001" alt="" loading="lazy" />
             <img class="pop-hero-mark" src="/demo-assets/sunrise-mark.png" width="680" height="680" alt="" loading="lazy" />
           </div>
-          <h2 id="pop-blanc-title">A little less browser.</h2>
-          <p>Blanc is a desktop browser for macOS, Windows and Linux that keeps its controls in one small Island, blocks ads and trackers by default, and stays out of the way of the page you came for. It is free and open source.</p>
+          <h2 id="pop-gupta-title">A little less browser.</h2>
+          <p>Gupta is a desktop browser for macOS, Windows and Linux that keeps its controls in one small Island, blocks ads and trackers by default, and stays out of the way of the page you came for. It is free and open source.</p>
           <p class="pop-note">Built by Bananify, an independent studio.</p>
         </FeaturePop>
         <FeaturePop id="reopen-closed-tabs" label="Reopen Closed Tab" feature="reopen-closed-tabs" href="/features/reopen-closed-tabs" linkText="Read more about reopening tabs" demo>
@@ -211,14 +211,14 @@ import '../styles/features-bento.css';
         </FeaturePop>
         <FeaturePop id="private-tabs" label="Private tabs" feature="private-tabs" href="/features/private-tabs" linkText="Read more about private tabs" demo>
           <PrivateDemo slot="visual" />
-          <h2 id="pop-private-tabs-title">Private tabs keep your visits out of Blanc’s history.</h2>
+          <h2 id="pop-private-tabs-title">Private tabs keep your visits out of Gupta’s history.</h2>
           <p>Press ⌘⇧N or type /private. Pages you visit are not saved to history, are not restored after a restart, and never appear in Recently Closed. The Island changes so you can see you are private, and its chip closes the tab when you are done.</p>
           <p class="pop-note">On Windows and Linux, press Ctrl+Shift+N. Private does not mean anonymous: websites, your network or an employer can still see activity, and files you download stay on disk.</p>
         </FeaturePop>
         <FeaturePop id="profiles" label="Profiles" feature="profiles" href="/features/profiles" linkText="Read more about profiles">
           <div slot="visual" class="ui demo-panel pop-replica">
             <div class="ui-sec">Profiles</div>
-            <div class="ui-row"><span class="ui-t"><b>Personal</b><br /><span class="ui-m">Your original Blanc data · permanent</span></span></div>
+            <div class="ui-row"><span class="ui-t"><b>Personal</b><br /><span class="ui-m">Your original Gupta data · permanent</span></span></div>
             <div class="ui-row is-on"><span class="ui-t"><b>Studio</b><br /><span class="ui-m">Separate local browser data</span></span></div>
             <div class="ui-row"><span class="pop-replica-input">New profile name</span><span class="pop-replica-button">Create profile window</span></div>
           </div>
@@ -248,9 +248,9 @@ import '../styles/features-bento.css';
           <div slot="visual" class="ui ui-chips pop-chips"><span class="ui-chip ui-chip--1">trip <span>3 tabs</span></span><span class="ui-chip ui-chip--2">work <span>4</span></span><span class="ui-chip ui-chip--3">reading <span>2</span></span></div>
           <h2 id="pop-tab-groups-title">Named Groups keep a task’s tabs together.</h2>
           <p>Create a group with /group and a name, or from a tab’s right-click menu. The Island shows the current group’s tabs as dots, and other groups fold away in the ⌘L panel. Drag tabs and groups into the order you want.</p>
-          <p class="pop-note">You name and fill every group. Blanc never sorts or groups tabs for you.</p>
+          <p class="pop-note">You name and fill every group. Gupta never sorts or groups tabs for you.</p>
         </FeaturePop>
-        <FeaturePop id="workspaces" label="Blanc Spaces" feature="named-workspaces" href="/features/workspaces" linkText="Read more about Blanc Spaces">
+        <FeaturePop id="workspaces" label="Gupta Spaces" feature="named-workspaces" href="/features/workspaces" linkText="Read more about Gupta Spaces">
           <div slot="visual" class="ui demo-panel pop-replica">
             <div class="demo-in">/space<span class="demo-caret"></span></div>
             <div class="ui-row is-on"><span class="demo-cmd">/space</span><span class="ui-t ui-m">Switch to a space, or type a new name to save this window</span></div>
@@ -258,9 +258,9 @@ import '../styles/features-bento.css';
             <div class="ui-row"><span class="ui-t">Thesis</span><span class="ui-m">6 tabs</span></div>
             <div class="ui-row"><span class="ui-t">Weekend reading</span><span class="ui-m">2 tabs</span></div>
           </div>
-          <h2 id="pop-workspaces-title">Blanc Spaces save a whole window to return to by name.</h2>
+          <h2 id="pop-workspaces-title">Gupta Spaces save a whole window to return to by name.</h2>
           <p>Save a window’s tabs and groups as a space and switch back to it later by name. A saved space keeps itself up to date as you browse.</p>
-          <p class="pop-note">Blanc Spaces is free for everyone.</p>
+          <p class="pop-note">Gupta Spaces is free for everyone.</p>
         </FeaturePop>
         <!-- Dense-grid popovers -->
         <FeaturePop id="sync" label="Sync" feature="sync" href="/features/sync" linkText="Read more about sync">
@@ -285,25 +285,25 @@ import '../styles/features-bento.css';
           <BentoIcon slot="visual" name="key" size="pop" />
           <h2 id="pop-1password-title">Fill logins from 1Password on macOS.</h2>
           <p>Turn on the integration in Settings, then press ⌥⌘P on a login form to fill a matching login from your installed 1Password app.</p>
-          <p class="pop-note">macOS only. Blanc never fills anything automatically.</p>
+          <p class="pop-note">macOS only. Gupta never fills anything automatically.</p>
         </FeaturePop>
         <FeaturePop id="ublock-origin" label="uBlock Origin" feature="ublock-origin" href="/features/ad-blocking" linkText="Read more about uBlock Origin">
           <BentoIcon slot="visual" name="shield" size="pop" />
           <h2 id="pop-ublock-origin-title">Prefer uBlock Origin? Choose it from the shield.</h2>
-          <p>Click the shield on the Island, choose uBlock Origin, then restart Blanc. You get its popup, dashboard, logger, element picker and filter lists for regular tabs.</p>
-          <p class="pop-note">Private tabs always use Blanc Blocker. Available on supported Mac, Windows and Linux builds.</p>
+          <p>Click the shield on the Island, choose uBlock Origin, then restart Gupta. You get its popup, dashboard, logger, element picker and filter lists for regular tabs.</p>
+          <p class="pop-note">Private tabs always use Gupta Blocker. Available on supported Mac, Windows and Linux builds.</p>
         </FeaturePop>
         <FeaturePop id="dark-websites" label="Dark websites" feature="dark-websites" href="/features/ad-blocking" linkText="Read more about site controls">
           <BentoIcon slot="visual" name="moon" size="pop" />
           <h2 id="pop-dark-websites-title">Darken websites that have no dark mode.</h2>
-          <p>Turn on Dark websites while Blanc is dark, and pages without their own dark mode are darkened as they load. Switch it per site from the shield.</p>
+          <p>Turn on Dark websites while Gupta is dark, and pages without their own dark mode are darkened as they load. Switch it per site from the shield.</p>
           <p class="pop-note">Off by default. Embedded frames keep their colors.</p>
         </FeaturePop>
         <FeaturePop id="passkeys" label="Touch ID passkeys" feature="passkeys" href="/features/security" linkText="Read more about security">
           <BentoIcon slot="visual" name="finger" size="pop" />
           <h2 id="pop-passkeys-title">Sign in with passkeys and Touch ID on a Mac.</h2>
-          <p>On a Mac, Blanc can create passkeys secured by Touch ID that stay on your device.</p>
-          <p class="pop-note">Blanc passkeys do not read passkeys saved in other apps.</p>
+          <p>On a Mac, Gupta can create passkeys secured by Touch ID that stay on your device.</p>
+          <p class="pop-note">Gupta passkeys do not read passkeys saved in other apps.</p>
         </FeaturePop>
         <FeaturePop id="drag-to-reorder" label="Drag to reorder" feature="drag-to-reorder" href="/features/tab-groups" linkText="Read more about Named Groups" split>
           <div slot="visual" class="pop-drag"><TabDragFigure /></div>
@@ -314,15 +314,15 @@ import '../styles/features-bento.css';
         <FeaturePop id="import" label="Import" feature="import" href="/support#bookmark-import" linkText="How importing works">
           <BentoIcon slot="visual" name="import" size="pop" />
           <h2 id="pop-import-title">Bring your bookmarks and Arc Spaces with you.</h2>
-          <p>Import bookmarks from a browser profile Blanc detects, or from an HTML file, in Favorites.</p>
+          <p>Import bookmarks from a browser profile Gupta detects, or from an HTML file, in Favorites.</p>
           <p>Coming from Arc? Choose Arc in Bring Your Tabs to bring your Spaces over, with folders as tab groups. Sign-ins, passwords and history stay in Arc.</p>
           <p class="pop-note">Importing happens on your device.</p>
         </FeaturePop>
         <FeaturePop id="languages" label="Languages" feature="languages" href="/support#languages" linkText="Read more about languages">
           <BentoIcon slot="visual" name="speech" size="pop" />
-          <h2 id="pop-languages-title">Use Blanc in German, Spanish, French or Portuguese.</h2>
-          <p>Blanc’s own interface is available in English, German, Spanish, French and Portuguese (Brazil). It follows your computer’s language when it matches one of them, or you can choose one in Settings → General → Language.</p>
-          <p class="pop-note">The translations are machine-made, and a change applies after you relaunch Blanc. Blanc does not translate web pages.</p>
+          <h2 id="pop-languages-title">Use Gupta in German, Spanish, French or Portuguese.</h2>
+          <p>Gupta’s own interface is available in English, German, Spanish, French and Portuguese (Brazil). It follows your computer’s language when it matches one of them, or you can choose one in Settings → General → Language.</p>
+          <p class="pop-note">The translations are machine-made, and a change applies after you relaunch Gupta. Gupta does not translate web pages.</p>
         </FeaturePop>
         <FeaturePop id="capture" label="Camera and microphone" feature="capture-indicator" href="/features/security" linkText="Read more about call controls">
           <BentoIcon slot="visual" name="mic" size="pop" />
@@ -354,11 +354,11 @@ import '../styles/features-bento.css';
           <p>Type /pin to keep a tab first in its group, and /mute to silence a noisy one.</p>
           <p class="pop-note">Pinned tabs stay loaded.</p>
         </FeaturePop>
-        <FeaturePop id="default-browser" label="Default browser" feature="default-browser" href="/download" linkText="Download Blanc">
+        <FeaturePop id="default-browser" label="Default browser" feature="default-browser" href="/download" linkText="Download Gupta">
           <BentoIcon slot="visual" name="globe" size="pop" />
-          <h2 id="pop-default-browser-title">Make Blanc your default browser.</h2>
+          <h2 id="pop-default-browser-title">Make Gupta your default browser.</h2>
           <p>First-run setup helps you choose a default browser, and Settings has a Make default button at any time.</p>
-          <p class="pop-note">On Windows, Blanc opens the system Default apps page for you to confirm.</p>
+          <p class="pop-note">On Windows, Gupta opens the system Default apps page for you to confirm.</p>
         </FeaturePop>
         <FeaturePop id="security" label="Sandboxed pages" feature="security" href="/features/security" linkText="Read more about security">
           <BentoIcon slot="visual" name="box" size="pop" />
@@ -375,7 +375,7 @@ import '../styles/features-bento.css';
         <FeaturePop id="themes" label="Appearance" feature="themes" href="/features/island" linkText="Read more about the Island">
           <BentoIcon slot="visual" name="half" size="pop" />
           <h2 id="pop-themes-title">A look that follows your computer.</h2>
-          <p>Choose light, dark or system, and Blanc’s own pages change with it. Change it in Settings or with /theme.</p>
+          <p>Choose light, dark or system, and Gupta’s own pages change with it. Change it in Settings or with /theme.</p>
           <p class="pop-note">Websites that follow the system theme change too.</p>
         </FeaturePop>
       </div>
@@ -390,7 +390,7 @@ import '../styles/features-bento.css';
     <div class="bento-patron-copy">
       <p class="section-kicker">Patron</p>
       <h2 id="feature-patron-title">Keep the browser free and independent.</h2>
-      <p>Every Blanc feature is free, including Blanc Spaces. Patron is how you help fund an independent browser.</p>
+      <p>Every Gupta feature is free, including Gupta Spaces. Patron is how you help fund an independent browser.</p>
     </div>
     <div class="bento-patron-offer">
       <p class="bento-patron-price"><strong>$30</strong><span> / year</span></p>

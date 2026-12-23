@@ -1,4 +1,4 @@
-// Pre-release live compatibility canary for Blanc's favicon pipeline. This is
+// Pre-release live compatibility canary for Gupta's favicon pipeline. This is
 // deliberately separate from CI: it depends on third-party sites, but the
 // release script runs it against the signed packaged candidate before tagging.
 import assert from 'node:assert/strict';
@@ -9,12 +9,12 @@ import process from 'node:process';
 import { launchPackagedOverCdp } from './support/packaged-cdp.mjs';
 
 const defaultExecutable = process.platform === 'darwin'
-  ? path.resolve('dist/mac-arm64/Gupta.app/Contents/MacOS/Blanc')
+  ? path.resolve('dist/mac-arm64/Gupta.app/Contents/MacOS/Gupta')
   : null;
-const executablePath = process.env.BLANC_PACKAGED_EXECUTABLE || defaultExecutable;
+const executablePath = process.env.GUPTA_PACKAGED_EXECUTABLE || defaultExecutable;
 if (!executablePath || !fs.existsSync(executablePath)) {
   throw new Error(
-    'Packaged Blanc executable not found. Set BLANC_PACKAGED_EXECUTABLE or build dist/mac-arm64 first.'
+    'Packaged Gupta executable not found. Set GUPTA_PACKAGED_EXECUTABLE or build dist/mac-arm64 first.'
   );
 }
 
@@ -91,21 +91,21 @@ assert.equal(additionalSites.length, 26);
 assert.equal(new Set(allSites.map(({ name }) => name.toLowerCase())).size, 52, 'favicon matrix names must be unique');
 assert.equal(new Set(allSites.map(({ host }) => host)).size, 52, 'favicon matrix hosts must be unique');
 
-const matrixName = String(process.env.BLANC_FAVICON_MATRIX ?? '').trim().toLowerCase();
+const matrixName = String(process.env.GUPTA_FAVICON_MATRIX ?? '').trim().toLowerCase();
 if (matrixName && !matrices[matrixName]) {
-  throw new Error(`Unknown BLANC_FAVICON_MATRIX: ${matrixName}`);
+  throw new Error(`Unknown GUPTA_FAVICON_MATRIX: ${matrixName}`);
 }
 const matrixSites = matrixName ? matrices[matrixName] : allSites;
 const requestedNames = new Set(
-  String(process.env.BLANC_FAVICON_SITES ?? '')
+  String(process.env.GUPTA_FAVICON_SITES ?? '')
     .split(',').map((name) => name.trim().toLowerCase()).filter(Boolean)
 );
-const brandOnly = process.env.BLANC_FAVICON_BRAND_ONLY === '1';
+const brandOnly = process.env.GUPTA_FAVICON_BRAND_ONLY === '1';
 const sites = brandOnly ? [] : requestedNames.size
   ? matrixSites.filter(({ name }) => requestedNames.has(name.toLowerCase()))
   : matrixSites;
 if (sites.length === 0 && !brandOnly) {
-  throw new Error(`BLANC_FAVICON_SITES matched no sites: ${[...requestedNames].join(', ')}`);
+  throw new Error(`GUPTA_FAVICON_SITES matched no sites: ${[...requestedNames].join(', ')}`);
 }
 
 const matchesHost = (url, host) => {
@@ -145,7 +145,7 @@ for (let index = 0; index < sites.length; index += BATCH_SIZE) {
 }
 
 const runBatch = async (batch, batchIndex) => {
-  const userDataDir = fs.mkdtempSync(path.join(os.tmpdir(), 'blanc-live-favicons-'));
+  const userDataDir = fs.mkdtempSync(path.join(os.tmpdir(), 'gupta-live-favicons-'));
   fs.writeFileSync(path.join(userDataDir, 'settings.json'), JSON.stringify({
     adblockEnabled: false,
     onboardingVersion: 1,
@@ -158,7 +158,7 @@ const runBatch = async (batch, batchIndex) => {
     app = await launchPackagedOverCdp({
       executablePath,
       args: [`--user-data-dir=${userDataDir}`, ...batch.map(({ url }) => url)],
-      env: { ...process.env, BLANC_TEST: '0' },
+      env: { ...process.env, GUPTA_TEST: '0' },
     });
 
     const readTabs = async () => {
@@ -229,13 +229,13 @@ const runBatch = async (batch, batchIndex) => {
   }
 };
 
-// Availability alone is not enough for Blanc's own mark: the site declares a
+// Availability alone is not enough for Gupta's own mark: the site declares a
 // small multi-frame ICO before its SVG, which is the exact ordering that made
 // 1.2.3 stop at soft, upscaled pixels. Compare the chrome payload with a fresh
 // Chromium raster of the declared vector so this first-party quality contract
 // stays deterministic even if the PNG encoder changes in a future Electron.
 const runBrandQualityCanary = async () => {
-  const userDataDir = fs.mkdtempSync(path.join(os.tmpdir(), 'blanc-brand-favicon-'));
+  const userDataDir = fs.mkdtempSync(path.join(os.tmpdir(), 'gupta-brand-favicon-'));
   fs.writeFileSync(path.join(userDataDir, 'settings.json'), JSON.stringify({
     adblockEnabled: false,
     onboardingVersion: 1,
@@ -248,7 +248,7 @@ const runBrandQualityCanary = async () => {
     app = await launchPackagedOverCdp({
       executablePath,
       args: [`--user-data-dir=${userDataDir}`, 'https://blanc.day/changelog'],
-      env: { ...process.env, BLANC_TEST: '0' },
+      env: { ...process.env, GUPTA_TEST: '0' },
     });
     const deadline = Date.now() + 30_000;
     let expected = null;
@@ -276,12 +276,12 @@ const runBrandQualityCanary = async () => {
       matched = !!expected && actual === expected;
       if (!matched) await new Promise((resolve) => setTimeout(resolve, 100));
     }
-    assert.ok(expected?.startsWith('data:image/png;base64,'), 'Blanc SVG should rasterize in Chromium');
-    assert.equal(actual, expected, 'Blanc chrome favicon must use the declared SVG pixels');
+    assert.ok(expected?.startsWith('data:image/png;base64,'), 'Gupta SVG should rasterize in Chromium');
+    assert.equal(actual, expected, 'Gupta chrome favicon must use the declared SVG pixels');
     const bytes = Buffer.from(actual.split(',')[1], 'base64');
-    assert.equal(bytes.readUInt32BE(16), 32, 'Blanc favicon width');
-    assert.equal(bytes.readUInt32BE(20), 32, 'Blanc favicon height');
-    return { name: 'Blanc first-party quality canary', pngBytes: bytes.length };
+    assert.equal(bytes.readUInt32BE(16), 32, 'Gupta favicon width');
+    assert.equal(bytes.readUInt32BE(20), 32, 'Gupta favicon height');
+    return { name: 'Gupta first-party quality canary', pngBytes: bytes.length };
   } finally {
     if (app) await app.close();
     fs.rmSync(userDataDir, { recursive: true, force: true });
@@ -309,7 +309,7 @@ for (const [batchIndex, batch] of batches.entries()) {
   if (failure && failure.failedSites) {
     // A site that misses twice inside a batch of five cold sites, but loads
     // its icon on its own, is live-site contention (rate limiting, bot checks,
-    // slow third-party assets), not a Blanc favicon bug: v1.31.0's release run
+    // slow third-party assets), not a Gupta favicon bug: v1.31.0's release run
     // stopped on Booking.com this way and it passed alone twice against the
     // same signed build. Retry each failing site once, alone, in a fresh cold
     // profile. A site that also fails alone still fails the gate.
@@ -330,5 +330,5 @@ if (ranBrandCanary) proof.push(await runBrandQualityCanary());
 console.log(JSON.stringify(proof, null, 2));
 console.log(
   `packaged-live-favicons-smoke OK: ${matrixName || 'all'} matrix, ${sites.length} sites in ${batches.length} cold batches` +
-  (ranBrandCanary ? ' + Blanc vector-quality canary' : '')
+  (ranBrandCanary ? ' + Gupta vector-quality canary' : '')
 );

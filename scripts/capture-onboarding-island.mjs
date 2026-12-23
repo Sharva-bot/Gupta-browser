@@ -10,7 +10,7 @@ import sharp from 'sharp';
 import poll from '../test/desktop/support/poll.js';
 const { waitForValue } = poll;
 const root = process.cwd();
-const temp = fs.mkdtempSync(path.join(os.tmpdir(), 'blanc-island-capture-'));
+const temp = fs.mkdtempSync(path.join(os.tmpdir(), 'gupta-island-capture-'));
 const profile = path.join(temp, 'profile');
 fs.mkdirSync(`${profile}-Dev`);
 fs.writeFileSync(path.join(`${profile}-Dev`, 'settings.json'), JSON.stringify({
@@ -22,14 +22,14 @@ const digest = file => crypto.createHash('sha256').update(fs.readFileSync(file))
 const manifest = {
   version: JSON.parse(fs.readFileSync('package.json', 'utf8')).version,
   state: 'Quiet ordinary HTTPS page, three tabs, no pending downloads or contextual activity.',
-  fixture: 'Blanc website URL and bundled favicon; page responses fulfilled locally. No user data.',
+  fixture: 'Gupta website URL and bundled favicon; page responses fulfilled locally. No user data.',
   treatment: 'Only document/strip backgrounds made transparent; no Island DOM, geometry, colors or icons modified. Uniform scaling in onboarding.',
   sources: Object.fromEntries(['src/renderer/index.html', 'src/renderer/styles.css', 'src/renderer/renderer.js'].map(file => [file, digest(file)])),
   captures: [],
 };
 let app;
 try {
-  app = await _electron.launch({ args: [root, `--user-data-dir=${profile}`], env: { ...env, BLANC_TEST: '0' } });
+  app = await _electron.launch({ args: [root, `--user-data-dir=${profile}`], env: { ...env, GUPTA_TEST: '0' } });
   await app.firstWindow();
   const chrome = await waitForValue(async () => app.windows().find(page => page.url() === 'gupta-chrome://index/'), Boolean, 'chrome');
   await waitForValue(() => chrome.evaluate(() => window.browserAPI.getAllTabs()),
@@ -37,7 +37,7 @@ try {
     'initial tab restoration');
   const icon = fs.readFileSync('src/renderer/pages/sunrise-favicon-mark.png').toString('base64');
   await app.context().route('https://blanc.day/**', route => route.fulfill({
-    contentType: 'text/html', body: `<!doctype html><title>Blanc</title><link rel="icon" href="data:image/png;base64,${icon}"><p>Local capture fixture</p>`,
+    contentType: 'text/html', body: `<!doctype html><title>Gupta</title><link rel="icon" href="data:image/png;base64,${icon}"><p>Local capture fixture</p>`,
   }));
   await app.evaluate(({ BrowserWindow, webContents }) => {
     BrowserWindow.getAllWindows()[0].setContentSize(1280, 800);

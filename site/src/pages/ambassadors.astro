@@ -1,7 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 
-const APPLICATION_ENDPOINT = 'https://blanc-newsletter.bnfy-441.workers.dev/ambassador-apply';
+const APPLICATION_ENDPOINT = 'https://gupta-newsletter.bnfy-441.workers.dev/ambassador-apply';
 
 const fits = [
   ['browser and tech', 'You make unfamiliar products understandable without turning every review into a feature list.'],
@@ -11,31 +11,31 @@ const fits = [
 ];
 
 const steps = [
-  ['01', 'Try the real browser', 'We send the current public build, a short factual brief, and a direct line to the people building Blanc.'],
+  ['01', 'Try the real browser', 'We send the current public build, a short factual brief, and a direct line to the people building Gupta.'],
   ['02', 'Tell us what you actually think', 'Start with private feedback. If something is confusing or disappointing, that is useful—not a reason to soften the reaction.'],
   ['03', 'Choose a native idea together', 'If the fit is real, we shape one collaboration for your audience: a reaction, workflow test, conversation, or launch-week post.'],
   ['04', 'Prove the relationship before scaling it', 'We look at qualified follows, visits, downloads, and feedback. A longer ambassador pilot follows only when it works for both sides.'],
 ];
 ---
 <BaseLayout
-  title="Blanc Ambassador Pilot — Try the browser, tell the truth"
-  description="The Blanc Ambassador Pilot is for thoughtful creators who want to try an independent open-source desktop browser and share an honest reaction."
+  title="Gupta Ambassador Pilot — Try the browser, tell the truth"
+  description="The Gupta Ambassador Pilot is for thoughtful creators who want to try an independent open-source desktop browser and share an honest reaction."
   path="/ambassadors"
   page="ambassadors"
   current="ambassadors"
-  ogTitle="Try Blanc. Tell people what you really think."
+  ogTitle="Try Gupta. Tell people what you really think."
   ogDescription="A small ambassador pilot for creators in tech, productivity, privacy, design, and open source."
-  ogImageAlt="The black Blanc Browser mark on a white background."
+  ogImageAlt="The black Gupta Browser mark on a white background."
 >
   <main id="main-content" class="ambassador-page">
     <section class="ambassador-hero" aria-labelledby="ambassador-title">
       <div class="ambassador-hero-copy">
-        <p class="section-kicker">Blanc ambassador pilot</p>
+        <p class="section-kicker">Gupta ambassador pilot</p>
         <h1 id="ambassador-title">Help people see a different kind of browser.</h1>
-        <p class="ambassador-lead">Blanc is an independent, open-source desktop browser that replaces the permanent tab strip and toolbar with one floating Island. We are looking for thoughtful creators who can try it, question it, and explain what the difference feels like in their own voice.</p>
+        <p class="ambassador-lead">Gupta is an independent, open-source desktop browser that replaces the permanent tab strip and toolbar with one floating Island. We are looking for thoughtful creators who can try it, question it, and explain what the difference feels like in their own voice.</p>
         <div class="ambassador-actions">
           <a class="cta" href="#apply" data-track="ambassador_apply_click" data-cta-position="hero">introduce yourself</a>
-          <a class="ambassador-text-link" href="/#features" data-track="ambassador_features_click" data-cta-position="hero">see what Blanc ships <span aria-hidden="true">→</span></a>
+          <a class="ambassador-text-link" href="/#features" data-track="ambassador_features_click" data-cta-position="hero">see what Gupta ships <span aria-hidden="true">→</span></a>
         </div>
         <p class="ambassador-fineprint">Audience size is not the first filter. Relevance, curiosity, and trust with the people who follow you matter more.</p>
       </div>
@@ -69,7 +69,7 @@ const steps = [
     <section class="ambassador-process" aria-labelledby="ambassador-process-title">
       <div class="ambassador-section-heading">
         <h2 id="ambassador-process-title">A trial first. A title later.</h2>
-        <p>Nobody becomes a Blanc ambassador because they agreed to copy a caption. The relationship has to earn its way there.</p>
+        <p>Nobody becomes a Gupta ambassador because they agreed to copy a caption. The relationship has to earn its way there.</p>
       </div>
       <ol class="ambassador-steps">
         {steps.map(([number, title, description]) => (
@@ -89,7 +89,7 @@ const steps = [
       <div class="ambassador-promise-grid">
         <p>No scripted praise. No posting obligation during the trial. No pretending a paid collaboration is organic.</p>
         <p>If we agree on a paid pilot, the deliverable, compensation, reuse permission, and disclosure expectations are written down before anything goes live.</p>
-        <p>If Blanc is not right for you or your audience, say so. Clear criticism is more useful than a vague endorsement.</p>
+        <p>If Gupta is not right for you or your audience, say so. Clear criticism is more useful than a vague endorsement.</p>
       </div>
     </section>
 
@@ -121,12 +121,12 @@ const steps = [
             <input name="profileUrl" type="url" required maxlength="500" pattern="https://.*" title="Use a full https:// link." inputmode="url" autocomplete="url" placeholder="https://youtube.com/@yourname">
           </label>
           <label>
-            <span>What do you make, who is it for, and why Blanc?</span>
+            <span>What do you make, who is it for, and why Gupta?</span>
             <textarea name="introduction" required minlength="20" maxlength="1200" rows="5" placeholder="A few honest sentences are plenty."></textarea>
           </label>
           <label class="ambassador-hp" aria-hidden="true">
             <span>Leave this field blank</span>
-            <input name="blancCheck" type="text" tabindex="-1" autocomplete="off" data-1p-ignore data-lpignore="true" data-form-type="other">
+            <input name="guptaCheck" type="text" tabindex="-1" autocomplete="off" data-1p-ignore data-lpignore="true" data-form-type="other">
           </label>
           <button class="cta" type="submit" data-track="ambassador_application_submit">send application</button>
           <p class="ambassador-form-note">We use this only to review and reply to your application. It does not subscribe you to marketing. <a href="/privacy">Privacy details</a>.</p>
@@ -152,7 +152,7 @@ const steps = [
       button.disabled = true;
       button.textContent = 'sending…';
 
-      const trap = form.elements.namedItem('blancCheck');
+      const trap = form.elements.namedItem('guptaCheck');
       // Password managers and browser autofill occasionally populate hidden
       // fields despite autocomplete="off". A real, user-triggered submission
       // can safely clear that false positive; automated submissions still send
@@ -168,7 +168,7 @@ const steps = [
             email: String(data.get('email') ?? '').trim(),
             profileUrl: String(data.get('profileUrl') ?? '').trim(),
             introduction: String(data.get('introduction') ?? '').trim(),
-            blancCheck: String(data.get('blancCheck') ?? ''),
+            guptaCheck: String(data.get('guptaCheck') ?? ''),
           }),
         });
 

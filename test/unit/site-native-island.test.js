@@ -26,7 +26,7 @@ test('hero extraction retains native dimensions, material and actual action SVGs
   assert.match(art.html, /id="pillShieldCount">1<\/span>/, 'fixed illustration matches the supplied one-count reference');
   // The app's markup carries data-i18n* keys (F44); the replica must still
   // rewrite the domain and must not ship the keys.
-  assert.match(art.html, /<span id="pillDomain">blanc\.day<\/span>/, 'the hero pill shows the site domain');
+  assert.match(art.html, /<span id="pillDomain">gupta\.day<\/span>/, 'the hero pill shows the site domain');
   assert.doesNotMatch(art.html, /data-i18n/, 'interface-string keys are stripped from the replica');
   assert.match(art.html, /id="pillShield" class="shield"/, 'use the native ink state from the reference');
   assert.ok(art.css.includes('#pillShieldCount {'), 'include the original badge styling');
@@ -54,7 +54,7 @@ test('the shield popover replica renders the native overlay in the states the ap
   const text = html => html.replace(/<[^>]+>/g, ' ').replace(/&amp;/g, '&').replace(/\s+/g, ' ');
   const art = state => nativeShieldPopoverArt({styles:source.styles, overlay, mark:'/mark.png', host:'nytimes.com', count:24, ...state});
   // A regular tab with Gupta Blocker ready and active, default settings.
-  const controls = shieldProviderModel({active:'blanc', selected:'blanc', phase:'ready', enabled:true, supported:true, exposed:true}, false, t);
+  const controls = shieldProviderModel({active:'gupta', selected:'gupta', phase:'ready', enabled:true, supported:true, exposed:true}, false, t);
   const site = shieldPopoverModel({url:'https://www.nytimes.com/', blockedCount:24, adblockEnabled:true, connection:'https', t});
   const summary = art({step:'summary'});
   for (const expected of [site.host, controls.detail, site.countLine, ...controls.scope.split('\n'), 'Uses HTTPS', 'Applies while Gupta is dark.']) {
@@ -64,7 +64,7 @@ test('the shield popover replica renders the native overlay in the states the ap
   // interface catalog (F44): the keys are used there and hold this English.
   const catalog = JSON.parse(read('copy/messages/en.json'));
   const english = key => catalog[key].message;
-  assert.match(overlayScript, /https: blancI18n\.t\('connection\.https'\)/);
+  assert.match(overlayScript, /https: guptaI18n\.t\('connection\.https'\)/);
   assert.equal(english('connection.https'), 'Uses HTTPS');
   assert.match(summary.html, /id="shieldPopToggle" class="on"/);
   assert.match(summary.html, /<div id="shieldPopChooser" hidden>/);
@@ -73,12 +73,12 @@ test('the shield popover replica renders the native overlay in the states the ap
     ['shield.restartNeeded', 'Restart Gupta to use your selected blocker.'], ['shield.restartNote', 'Changes take effect after restarting Gupta.'],
     ['shield.restart', 'Restart Gupta'],
   ]) {
-    assert.ok(overlayScript.includes(`blancI18n.t('${key}')`), `overlay.js still renders ${key}`);
+    assert.ok(overlayScript.includes(`guptaI18n.t('${key}')`), `overlay.js still renders ${key}`);
     assert.equal(english(key), literal, `${key} is still "${literal}"`);
   }
   const chooser = art({step:'chooser'}), switching = art({step:'chooser', draft:'ublock-origin'});
-  assert.match(chooser.html, /value="blanc" checked/);
-  assert.match(chooser.html, new RegExp(`data-provider="blanc">${controls.activeLabel}<`));
+  assert.match(chooser.html, /value="gupta" checked/);
+  assert.match(chooser.html, new RegExp(`data-provider="gupta">${controls.activeLabel}<`));
   assert.ok(chooser.html.includes('>Done</button>') && chooser.html.includes('Changes take effect after restarting Gupta.'));
   assert.match(switching.html, /value="ublock-origin" checked/);
   assert.ok(switching.html.includes('>Restart Gupta</button>') && switching.html.includes('Restart Gupta to use your selected blocker.'));

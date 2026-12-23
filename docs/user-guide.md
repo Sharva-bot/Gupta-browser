@@ -1,4 +1,4 @@
-# Using Blanc
+# Using Gupta
 
 This guide describes public **v1.21.0**. `Cmd/Ctrl` means Command on macOS and
 Control on Windows or Linux.
@@ -7,7 +7,7 @@ Control on Windows or Linux.
 
 Download the artifact for your operating system and processor from the
 [official release](https://github.com/bnfy/blanc/releases/tag/v1.21.0).
-On macOS, open the DMG and copy Blanc to Applications. On Windows, run the
+On macOS, open the DMG and copy Gupta to Applications. On Windows, run the
 installer. On Linux, make the AppImage executable and launch it.
 
 Review the first-run choices before continuing, including search suggestions
@@ -59,7 +59,7 @@ clearing this data signs you out of sites.
 ### Bring tabs from another browser
 
 Two complementary entry paths are available. **Bring Your Tabs** starts
-inside Blanc and reads a selected Chromium profile's saved session on the
+inside Gupta and reads a selected Chromium profile's saved session on the
 device. It is the main migration and organization experience: users can select
 tabs, preserve eligible source groups and pins, and edit Named Groups before
 applying the import transactionally. Open it with `/bring-tabs`, the start-page
@@ -70,7 +70,7 @@ it does not change the source browser or add Favorites.
 The **one-time handoff** starts in ChatGPT or a Firefox/Safari toolbar. It copies
 the live metadata from one current source window without reading browser profile
 files, lets the user select up to 100 eligible tabs, and then shows a simpler
-authoritative review at `blanc://tab-handoff/` before adding the tabs to the
+authoritative review at `gupta://tab-handoff/` before adding the tabs to the
 current window. It reuses Bring Your Tabs' transactional quiet-tab batch
 creation, so only the source-active tab wakes initially.
 
@@ -101,11 +101,11 @@ Respond to site permission prompts according to what you want that site to
 access. Review remembered decisions under **Site permissions** in Settings.
 Do not assume granting a permission once grants every site access.
 
-When a site asks to share your screen, Blanc opens a centered confirmation
+When a site asks to share your screen, Gupta opens a centered confirmation
 before capture begins. Choose a screen or window, decide whether to include
 computer audio, and use the Island's **Stop sharing** control to end an active
 share even when its tab is in the background. Linux may open its system sharing
-chooser after Blanc's confirmation. Direct and legacy desktop-capture requests
+chooser after Gupta's confirmation. Direct and legacy desktop-capture requests
 remain denied.
 
 ## Profiles and sync

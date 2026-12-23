@@ -1,6 +1,6 @@
 name: Flatpak triage
 
-# The Flatpak is a community package (FlatPark, bnfy/blanc#580). Its packager
+# The Flatpak is a community package (FlatPark, bnfy/gupta#580). Its packager
 # triages Flatpak issues first, so loop them in whenever an issue is labelled
 # `flatpak` (the Flatpak issue template applies the label on open).
 

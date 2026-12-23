@@ -9,9 +9,9 @@ import fixtures from './support/workspace-fixtures.js';
 
 const require = createRequire(import.meta.url);
 const pkg = require('../../package.json');
-const executable = process.env.BLANC_PACKAGED_EXECUTABLE || path.resolve('dist/mac-arm64/Gupta.app/Contents/MacOS/Blanc');
-assert.ok(fs.existsSync(executable), 'Set BLANC_PACKAGED_EXECUTABLE to a packaged Blanc executable');
-const profile = fs.mkdtempSync(path.join(os.tmpdir(), 'blanc-workspace-restart-'));
+const executable = process.env.GUPTA_PACKAGED_EXECUTABLE || path.resolve('dist/mac-arm64/Gupta.app/Contents/MacOS/Gupta');
+assert.ok(fs.existsSync(executable), 'Set GUPTA_PACKAGED_EXECUTABLE to a packaged Gupta executable');
+const profile = fs.mkdtempSync(path.join(os.tmpdir(), 'gupta-workspace-restart-'));
 const fixture = await fixtures.startWorkspaceFixtures();
 const { waitForValue: wait } = polling;
 const { ELECTRON_RUN_AS_NODE: _ignored, ...cleanEnv } = process.env;
@@ -32,7 +32,7 @@ fs.writeFileSync(path.join(profile, 'settings.json'), JSON.stringify({
 async function launch() {
   app = await launchPackagedOverCdp({ executablePath: executable,
     args: [`--user-data-dir=${profile}`, '--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1, EXCLUDE localhost'],
-    env: { ...cleanEnv, BLANC_TEST: '0' },
+    env: { ...cleanEnv, GUPTA_TEST: '0' },
   });
   app.context.setDefaultTimeout(10_000);
   chrome = await wait(() => Promise.resolve(app.pages().find(page => page.url() === 'gupta-chrome://index/')), Boolean, 'packaged chrome');
@@ -40,11 +40,11 @@ async function launch() {
   // Production projection, no main-process inspector or test hook.
   await chrome.evaluate(() => window.browserAPI.openPage('settings'));
   const settings = await wait(() => Promise.resolve(app.pages().find(page => page.url().startsWith('gupta://settings/'))), Boolean, 'packaged settings');
-  const info = await settings.evaluate(async () => (await window.bowserPages.settings.get()).appInfo);
-  assert.equal(info.blancVersion, pkg.version);
+  const info = await settings.evaluate(async () => (await window.guptaPages.settings.get()).appInfo);
+  assert.equal(info.guptaVersion, pkg.version);
   assert.equal(info.electronVersion, pkg.devDependencies.electron.replace(/^[~^]/, ''));
   assert.equal(info.platform, process.platform);
-  await settings.evaluate(() => window.bowserPages.surface.close());
+  await settings.evaluate(() => window.guptaPages.surface.close());
   return info;
 }
 async function quit() {

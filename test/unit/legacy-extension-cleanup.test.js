@@ -11,7 +11,7 @@ const end = main.indexOf('\n}\n\n// URLs and declared HTML documents', start);
 assert(start > 0 && end > start);
 const cleanup = main.slice(start, end);
 function fixture(t) {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'blanc-cleanup-'));
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'gupta-cleanup-'));
   t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
   return dir;
 }

@@ -1,9 +1,9 @@
 'use strict';
 // #724: a launch that loses the single-instance lock hands its URLs to the
-// running Blanc ('second-instance') and quits, but app.quit() doesn't stop
-// app.whenReady(). The losing process went on to run Blanc's startup on the
+// running Gupta ('second-instance') and quits, but app.quit() doesn't stop
+// app.whenReady(). The losing process went on to run Gupta's startup on the
 // running instance's profile: it loaded the blocker from that profile's cache
-// and failed creating a window whose name the running Blanc owns.
+// and failed creating a window whose name the running Gupta owns.
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
@@ -17,7 +17,7 @@ test('the single-instance lock is requested once and a refused launch quits', ()
   assert.equal(main.match(/app\.requestSingleInstanceLock\(\)/g)?.length, 1);
 });
 
-test('a launch that lost the lock never runs Blanc startup', () => {
+test('a launch that lost the lock never runs Gupta startup', () => {
   const ready = main.indexOf('app.whenReady().then(');
   assert.notEqual(ready, -1, 'the startup handler was found');
   assert.equal(main.indexOf('app.whenReady()', ready + 1), -1, 'startup is registered in one place');

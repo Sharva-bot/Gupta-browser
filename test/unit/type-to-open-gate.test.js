@@ -17,7 +17,7 @@ const source = fs.readFileSync(
 // context is the whole harness — no DOM, no bundler.
 const context = {};
 vm.runInNewContext(source, context);
-const { isTypeToOpenKey } = context.blancTypeToOpen;
+const { isTypeToOpenKey } = context.guptaTypeToOpen;
 
 /** Build a KeyboardEvent-shaped object. `altGraph` drives getModifierState. */
 function key(k, { altGraph = false, ...flags } = {}) {
@@ -66,7 +66,7 @@ test('the AltGr layer is accepted', () => {
 });
 
 // Bare Option on macOS is text entry, not a shortcut: every Alt accelerator
-// Blanc registers is CmdOrCtrl+Alt+… (main.js:4294, :4333-4336), already
+// Gupta registers is CmdOrCtrl+Alt+… (main.js:4294, :4333-4336), already
 // covered by metaKey. Off macOS, bare Alt IS command intent. The gate is
 // platform-dependent, so both branches are asserted rather than whichever
 // one the host happens to be.

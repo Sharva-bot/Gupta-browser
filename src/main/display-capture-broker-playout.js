@@ -6,7 +6,7 @@ const {
 } = require('./chrome-protocol');
 const { helperSystemAudioProcessingMode } = require('./display-capture-helper-audio');
 
-const HELPER_PARTITION = 'blanc-display-capture-helper';
+const HELPER_PARTITION = 'gupta-display-capture-helper';
 
 // Page-facing getDisplayMedia names the helper may surface. Unknown reasons
 // stay AbortError so callers never see free-form strings as error names.

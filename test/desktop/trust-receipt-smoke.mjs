@@ -4,12 +4,12 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 
-const profile = fs.mkdtempSync(path.join(os.tmpdir(), 'blanc-trust-receipt-'));
+const profile = fs.mkdtempSync(path.join(os.tmpdir(), 'gupta-trust-receipt-'));
 const { ELECTRON_RUN_AS_NODE: _ignored, ...cleanEnv } = process.env;
 void _ignored;
 const app = await _electron.launch({
   args: [path.resolve('.'), `--user-data-dir=${profile}`],
-  env: { ...cleanEnv, BLANC_TEST: '1' },
+  env: { ...cleanEnv, GUPTA_TEST: '1' },
 });
 
 async function waitFor(read, accept, label) {
@@ -25,17 +25,17 @@ async function waitFor(read, accept, label) {
 try {
   await app.firstWindow();
   await waitFor(
-    () => app.evaluate(() => !!globalThis.__blanc?.startupReady?.()),
+    () => app.evaluate(() => !!globalThis.__gupta?.startupReady?.()),
     Boolean,
     'startup',
   );
-  await app.evaluate(() => globalThis.__blanc.openSettings());
+  await app.evaluate(() => globalThis.__gupta.openSettings());
   const receipt = await waitFor(
     () => app.evaluate(async ({ webContents }) => {
       const wc = webContents.getAllWebContents()
         .find((candidate) => candidate.getURL().startsWith('gupta://settings/'));
       if (!wc) return null;
-      return wc.executeJavaScript('window.bowserPages?.settings?.trustReceipt?.()');
+      return wc.executeJavaScript('window.guptaPages?.settings?.trustReceipt?.()');
     }),
     (value) => value?.app?.version === JSON.parse(fs.readFileSync('package.json', 'utf8')).version,
     'trust receipt',
@@ -66,7 +66,7 @@ try {
   assert.match(rendered.facts, /automatic upload off/);
   assert.deepEqual(rendered.links, ['Matching release', 'Verification guide', 'Release SBOM', 'Provenance attestations']);
   assert.doesNotMatch(rendered.facts, /security score|secure badge|anonymous/i);
-  if (process.env.BLANC_CAPTURE_TRUST === '1') {
+  if (process.env.GUPTA_CAPTURE_TRUST === '1') {
     const png = await app.evaluate(async ({ webContents }) => {
       const wc = webContents.getAllWebContents()
         .find((candidate) => candidate.getURL().startsWith('gupta://settings/'));

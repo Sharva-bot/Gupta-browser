@@ -1,9 +1,9 @@
 {
-  "$comment": "Source of truth for the two smaller page bridges: window.bowserPages (src/main/tab-preload.js) and window.blancFillStatus (src/main/fill-status-preload.js). Edit HERE, then run npm run browser-api:build. See browser-api/README.md.",
+  "$comment": "Source of truth for the two smaller page bridges: window.guptaPages (src/main/tab-preload.js) and window.guptaFillStatus (src/main/fill-status-preload.js). Edit HERE, then run npm run browser-api:build. See browser-api/README.md.",
   "version": 1,
-  "bowserPages": {
+  "guptaPages": {
     "preload": "src/main/tab-preload.js",
-    "global": "bowserPages",
+    "global": "guptaPages",
     "hosts": [
       "newtab",
       "mahjong",
@@ -1011,7 +1011,7 @@
           }
         ],
         "returns": "unknown",
-        "doc": "Create one Blanc space per selected Arc Space, and optionally import Arc Favorites."
+        "doc": "Create one Gupta space per selected Arc Space, and optionally import Arc Favorites."
       },
       {
         "name": "tabImport.arcCancel",
@@ -1795,9 +1795,9 @@
       }
     ]
   },
-  "blancFillStatus": {
+  "guptaFillStatus": {
     "preload": "src/main/fill-status-preload.js",
-    "global": "blancFillStatus",
+    "global": "guptaFillStatus",
     "document": "gupta-chrome://fill-status/",
     "types": {
       "FillKind": {

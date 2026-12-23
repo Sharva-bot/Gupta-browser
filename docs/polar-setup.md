@@ -1,6 +1,6 @@
-# Polar setup — Blanc Patron (done; kept as a rotation runbook)
+# Polar setup — Gupta Patron (done; kept as a rotation runbook)
 
-**Status: complete.** Blanc Patron has been on sale since August 19, 2026.
+**Status: complete.** Gupta Patron has been on sale since August 19, 2026.
 Use this runbook only if the Polar organization, a product, a license
 benefit, or the checkout link changes.
 
@@ -8,21 +8,21 @@ benefit, or the checkout link changes.
 
 Polar (https://polar.sh) is the merchant of record. Both environments have
 the same three products. Each product has its **own** License Keys benefit,
-because Blanc decides what a key unlocks from the key's `benefit_id`.
+because Gupta decides what a key unlocks from the key's `benefit_id`.
 
-| Product | Price | Benefit | Blanc kind |
+| Product | Price | Benefit | Gupta kind |
 |---|---|---|---|
-| Blanc Patron — Monthly | $4/month | Blanc Patron Monthly License | `subscription` |
-| Blanc Patron — Annual | $30/year | Blanc Patron Annual License | `subscription` |
-| Blanc Supporter (retired) | $19 one-time | Blanc Supporter License | `founding` |
+| Gupta Patron — Monthly | $4/month | Gupta Patron Monthly License | `subscription` |
+| Gupta Patron — Annual | $30/year | Gupta Patron Annual License | `subscription` |
+| Gupta Supporter (retired) | $19 one-time | Gupta Supporter License | `founding` |
 
 - **Production** organization: slug `bnfy` (`.github/FUNDING.yml` points
   at it). **Sandbox** (https://sandbox.polar.sh) organization: slug
   `bananify-creative`. The two have different organization ids.
 - The Patron License Keys benefits were configured on 2026-08-18 with the
-  `BLANC-PATRON` prefix, no expiry, a limit of 5 activations, and
-  customer-manageable activations. Every activation in Blanc uses one
-  activation, and Blanc never deactivates, so the customer portal is how a
+  `GUPTA-PATRON` prefix, no expiry, a limit of 5 activations, and
+  customer-manageable activations. Every activation in Gupta uses one
+  activation, and Gupta never deactivates, so the customer portal is how a
   customer frees one.
 - The $19 Supporter is no longer for sale (no checkout link, public
   storefront disabled). Its product and benefit must stay **active** so
@@ -30,7 +30,7 @@ because Blanc decides what a key unlocks from the key's `benefit_id`.
 - One checkout link sells both Patron plans (the buyer chooses monthly or
   annual).
 
-## Where Blanc keeps the values
+## Where Gupta keeps the values
 
 All in `src/main/patron.js`. Packaged builds use production values and
 `api.polar.sh`; development runs use sandbox values and
@@ -50,11 +50,11 @@ The checkout link appears in Settings (`#patronCheckout` in
 (`site/src/pages/index.astro`, `about.astro`, `features.astro`,
 `support.astro`). Search for `buy.polar.sh` to find every copy.
 
-## How Blanc uses Polar
+## How Gupta uses Polar
 
 - **Activation** (Settings → Patron): `POST
   /v1/customer-portal/license-keys/activate` with the key, the organization
-  id and the label `Blanc`. A subscription key must come back `granted` and
+  id and the label `Gupta`. A subscription key must come back `granted` and
   unexpired.
 - **Validation**, for subscription keys only: at startup and then at most
   once a day, `POST /v1/customer-portal/license-keys/validate` with the
@@ -64,9 +64,9 @@ The checkout link appears in Settings (`#patronCheckout` in
   successful validation (`GRACE_MS` in `src/main/patron-model.js`).
 - Founding Supporter keys are never revalidated.
 - Renderers see only `patronActive`. Patron is support and unlocks nothing:
-  Blanc Spaces became free for everyone in October 2026.
+  Gupta Spaces became free for everyone in October 2026.
 
-If the data Blanc sends to Polar changes, update the `patron-license` flow
+If the data Gupta sends to Polar changes, update the `patron-license` flow
 in `security/network-data-inventory.json` and the Patron paragraph in
 `site/src/pages/privacy.astro` in the same change.
 

@@ -69,7 +69,7 @@ a { color: inherit; }
 
 /* Footer Privacy choices opens a non-modal measurement dialog. It stays separate from
    both the page footer and the bottom navigation island, while its material
-   treatment belongs to the same translucent Blanc family. */
+   treatment belongs to the same translucent Gupta family. */
 .consent {
   position: fixed; inset: max(12px, env(safe-area-inset-top, 0px)) 16px auto auto; z-index: 100;
   isolation: isolate;
@@ -164,7 +164,7 @@ a { color: inherit; }
 .demo-cursor-shape::after { inset: 1.5px auto auto 1.5px; width: 16px; height: 22px; background: #111; }
 
 /* Expanded panels keep their deeper popover rim. The resting face below uses
-   the exact website-nav shadow now shipped by Blanc. */
+   the exact website-nav shadow now shipped by Gupta. */
 .demo-island {
   position: absolute; top: 20px; left: 50%; transform: translateX(-50%); z-index: 5; white-space: nowrap;
   --rim-panel:
@@ -222,8 +222,8 @@ a { color: inherit; }
 /* Inter, not mono, since 1.1.0 — the URL is read, not typed at. */
 .demo-island .domain { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; font-family: var(--font-ui); font-size: calc(12.5px / var(--pill-zoom)); font-weight: 400; }
 
-/* Blanc Blocker. The app draws a 16px shield inside a 24px circle, cut edge to
-   edge by the diagonal from Blanc's own mark, with the blocked count lifted out
+/* Gupta Blocker. The app draws a 16px shield inside a 24px circle, cut edge to
+   edge by the diagonal from Gupta's own mark, with the blocked count lifted out
    of the flow onto the shield's shoulder. Reproduced here at the demo pill's
    slightly larger scale — the badge keeps the same overlap with the glyph, and
    is anchored from the left so a two-digit count grows outward instead of back
@@ -252,7 +252,7 @@ a { color: inherit; }
 .demo-island .pill-shortcut:hover::before { border-color: var(--accent); }
 .demo-island .pill-slash[hidden] { display: none; }
 /* Internal pages show no favicon at all: since 1.12.0 the app hides the pill's
-   slot on blanc:// pages (the chrome already reads as Blanc), so the demo does too. */
+   slot on gupta:// pages (the chrome already reads as Gupta), so the demo does too. */
 .demo-island .pill-fav.internal { display: none; }
 .demo-island .domain.placeholder {
   color: var(--text-dim);
@@ -697,7 +697,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--site-accent); o
 .about-proof-row > div > p:first-of-type { margin-top: 0; }
 .about-proof-row > div > .text-link { justify-self: start; margin-top: 16px; }
 .about-proof-row.about-supporter { padding: 44px 40px 48px; }
-/* The one line about who makes Blanc sits quietly between the content and the close. */
+/* The one line about who makes Gupta sits quietly between the content and the close. */
 .about-maker { max-width: 72ch; margin: 56px auto 0; color: var(--site-text-dim); font-size: 13px; line-height: 1.7; text-align: center; text-wrap: balance; }
 .about-maker a { color: inherit; text-decoration: none; border-bottom: 1px solid var(--site-border); padding-bottom: 1px; transition: color 0.15s, border-color 0.15s; }
 .about-maker a:is(:hover, :focus-visible) { color: var(--site-gold); border-color: var(--site-gold); }
@@ -939,7 +939,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--site-accent); o
   .site-header .site-nav { height: 52px; padding: 0 12px; gap: 8px; background: rgba(var(--site-bg-rgb), 0.96); border-bottom-color: var(--site-border); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
   .site-brand { width: 44px; height: 44px; margin-right: auto; }
   .site-brand-mark { width: 28px; height: 28px; }
-  .site-header .blanc-mark.site-brand-mark { background: url("/sunrise-hero-mark.png") center / contain no-repeat; -webkit-mask: none; mask: none; }
+  .site-header .gupta-mark.site-brand-mark { background: url("/sunrise-hero-mark.png") center / contain no-repeat; -webkit-mask: none; mask: none; }
   .site-brand::after { display: none; }
   .site-brand:is(:hover, :focus-visible) .site-brand-mark { opacity: 1; }
   .site-nav-cta { display: none; }
@@ -1128,7 +1128,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--site-accent); o
   63%, 100% { transform: scale(1); }
 }
 
-/* ---------- resting-pill figures: model the real Blanc window ----------
+/* ---------- resting-pill figures: model the real Gupta window ----------
    In the app the resting pill lives in a slim top strip and the web page
    begins BELOW it (page never sits behind the pill); the strip is color-
    matched to the page's top edge so it reads as the page's own top margin,
@@ -1189,7 +1189,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--site-accent); o
 .sr-only { position: absolute !important; width: 1px !important; height: 1px !important; padding: 0 !important; margin: -1px !important; overflow: hidden !important; clip: rect(0, 0, 0, 0) !important; white-space: nowrap !important; border: 0 !important; }
 /* ---------- measured memory comparison (media + ad-blocking feature) ---------- */
 /* One measure across five browsers, so the chart is a single-series emphasis
-   rather than five competing colours: Blanc in --accent, everyone else in one
+   rather than five competing colours: Gupta in --accent, everyone else in one
    muted neutral. The muted bar sits below 3:1 on the surface by design (it is
    meant to recede), so every bar carries a visible value and the markup is a
    real table — the value is never colour- or length-only. */
@@ -1226,9 +1226,9 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--site-accent); o
   font-variant-numeric: tabular-nums; font-size: 1rem; font-weight: 600;
   color: var(--site-text); white-space: nowrap; text-align: right;
 }
-.memchart-table .is-blanc th[scope="row"] { font-weight: 700; }
-.memchart-table .is-blanc .memchart-bar { background: var(--site-accent); }
-.memchart-table .is-blanc .memchart-val { font-size: 1.35rem; font-weight: 700; letter-spacing: -0.01em; }
+.memchart-table .is-gupta th[scope="row"] { font-weight: 700; }
+.memchart-table .is-gupta .memchart-bar { background: var(--site-accent); }
+.memchart-table .is-gupta .memchart-val { font-size: 1.35rem; font-weight: 700; letter-spacing: -0.01em; }
 
 .memchart-note {
   font-size: 0.85rem; line-height: 1.65; color: var(--site-text-dim);
@@ -1239,7 +1239,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--site-accent); o
   .memchart-table td { grid-template-columns: 1fr 4rem; gap: 12px; }
   .memchart-table th[scope="row"] { width: 5.5rem; padding-right: 12px; font-size: 0.95rem; }
   .memchart-bar { height: 24px; }
-  .memchart-table .is-blanc .memchart-val { font-size: 1.15rem; }
+  .memchart-table .is-gupta .memchart-val { font-size: 1.15rem; }
 }
 
 /* ---------- display headings ---------- */

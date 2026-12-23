@@ -8,24 +8,24 @@
 - Reference combo evidence: `/private/tmp/mahjong-blast-combo-3.jpg` and `/private/tmp/mahjong-blast-combo-3-settled.jpg`.
 - Reference board-to-rack and match recording: `/private/tmp/mahjong-blast-tray-match-detailed.mov`; frame-level evidence in `/private/tmp/blast-match-detailed-frames/` captures lift, flight, landing, pair separation, fragment burst, score count-up, and combo callout.
 - Reference hint evidence: `/private/tmp/mahjong-blast-hint.jpg` and `/private/tmp/mahjong-blast-hint-pulse.jpg`.
-- Blanc Burst hint: `/private/tmp/blanc-burst-hint.jpg`.
-- Blanc animated ×5 milestone: `/private/tmp/blanc-burst-combo-5-final.jpg`.
-- Blanc final prominent score and high-visibility rack: `/private/tmp/blanc-burst-score-rack-final.png`.
-- Blanc final layered score material and ambient twinkle treatment: `/private/tmp/blanc-burst-score-depth-final.png`.
-- Blanc filled-slot ink regression check, including a vector character tile beside raster faces: `/private/tmp/blanc-burst-filled-ink-final.png`.
-- Blanc final icon-first desktop rail: `/private/tmp/blanc-mahjong-icon-rail-final.png`; keyboard-focus tooltip and live score/wind-badge check: `/private/tmp/blanc-mahjong-icon-tooltip-final.png`.
-- Blanc elevated rescue and setup surfaces: `/private/tmp/blanc-mahjong-dialog-polish-final.png` and `/private/tmp/blanc-mahjong-setup-polish-final.png`.
-- Final header polish: `/private/tmp/blanc-mahjong-header-polish-final.png`; the live reload confirms the enlarged Daily/layout/Burst identity and grouped pairs, time, score, and combo lacquer status surface remain balanced above the board.
-- Rebuilt hidden-footer state: `/private/tmp/blanc-mahjong-footer-hidden-final.png`; the device-local preference survives a full Electron restart, the game reclaims the full 64px band, and the ivory `SHOW FOOTER` handle remains visible and keyboard accessible.
-- Blanc reduced-motion hint and ×5 milestone: `/private/tmp/blanc-burst-hint-reduced-motion.jpg` and `/private/tmp/blanc-burst-combo-5-reduced-motion-final.jpg`.
+- Gupta Burst hint: `/private/tmp/gupta-burst-hint.jpg`.
+- Gupta animated ×5 milestone: `/private/tmp/gupta-burst-combo-5-final.jpg`.
+- Gupta final prominent score and high-visibility rack: `/private/tmp/gupta-burst-score-rack-final.png`.
+- Gupta final layered score material and ambient twinkle treatment: `/private/tmp/gupta-burst-score-depth-final.png`.
+- Gupta filled-slot ink regression check, including a vector character tile beside raster faces: `/private/tmp/gupta-burst-filled-ink-final.png`.
+- Gupta final icon-first desktop rail: `/private/tmp/gupta-mahjong-icon-rail-final.png`; keyboard-focus tooltip and live score/wind-badge check: `/private/tmp/gupta-mahjong-icon-tooltip-final.png`.
+- Gupta elevated rescue and setup surfaces: `/private/tmp/gupta-mahjong-dialog-polish-final.png` and `/private/tmp/gupta-mahjong-setup-polish-final.png`.
+- Final header polish: `/private/tmp/gupta-mahjong-header-polish-final.png`; the live reload confirms the enlarged Daily/layout/Burst identity and grouped pairs, time, score, and combo lacquer status surface remain balanced above the board.
+- Rebuilt hidden-footer state: `/private/tmp/gupta-mahjong-footer-hidden-final.png`; the device-local preference survives a full Electron restart, the game reclaims the full 64px band, and the ivory `SHOW FOOTER` handle remains visible and keyboard accessible.
+- Gupta reduced-motion hint and ×5 milestone: `/private/tmp/gupta-burst-hint-reduced-motion.jpg` and `/private/tmp/gupta-burst-combo-5-reduced-motion-final.jpg`.
 
 ## Findings
 
 There are no remaining actionable P0, P1, or P2 findings.
 
-- Mahjong Blast makes consecutive matches legible through rising points, a white-to-gold score transition, persistent sparkles, and broad tile-fragment bursts. Blanc now gives every Burst pair a lighter particle impact, heats the score and rack as the combo grows, and retains stronger FLOWING, BRILLIANT, and MASTERFUL milestones with automatic clears.
-- Mahjong Blast treats the board-to-rack move as a full-size, high-z tile flight into a brightly acknowledged well; matching tiles briefly hold, separate, then shatter at the rack. Blanc now follows that readable sequence with a 320ms arcing tile flight, mint/brass receiving glow, pair separation, and a locally bundled rack-centered fragment burst. The interaction remains immediate under reduced motion.
-- Mahjong Blast's rack tiles are proportionally larger and far higher contrast than Blanc's prior miniature faces. Burst now uses 64×74px desktop tiles with complete ivory bodies, lacquer-edge depth, stronger ink, more separation, and a deeper inset rack. A live pass also caught and fixed the vector character tiles inheriting the empty-slot color at 22% opacity; every filled rack tile now uses full-strength face ink.
+- Mahjong Blast makes consecutive matches legible through rising points, a white-to-gold score transition, persistent sparkles, and broad tile-fragment bursts. Gupta now gives every Burst pair a lighter particle impact, heats the score and rack as the combo grows, and retains stronger FLOWING, BRILLIANT, and MASTERFUL milestones with automatic clears.
+- Mahjong Blast treats the board-to-rack move as a full-size, high-z tile flight into a brightly acknowledged well; matching tiles briefly hold, separate, then shatter at the rack. Gupta now follows that readable sequence with a 320ms arcing tile flight, mint/brass receiving glow, pair separation, and a locally bundled rack-centered fragment burst. The interaction remains immediate under reduced motion.
+- Mahjong Blast's rack tiles are proportionally larger and far higher contrast than Gupta's prior miniature faces. Burst now uses 64×74px desktop tiles with complete ivory bodies, lacquer-edge depth, stronger ink, more separation, and a deeper inset rack. A live pass also caught and fixed the vector character tiles inheriting the empty-slot color at 22% opacity; every filled rack tile now uses full-strength face ink.
 - Rotated compass artwork alone did not distinguish opposing wind-seal variants at rack size. Each seal now carries a high-contrast, direction-colored N/E/S/W badge so similar silhouettes cannot be mistaken for a pair.
 - The score now sits directly above the Burst rack as a large tabular number, counts upward during the arrival, receives a visible `+points` flight, and turns increasingly gold and sparkled as the streak heats. Its ivory-to-brass face, outlined engraving, dark extruded edge, soft halo, ambient twinkles, and point-impact lift give the number depth even before a streak begins. The redundant large `SCORE` label was removed after live visual review; the compact header keeps the semantic label and the rack number remains assistively hidden to avoid duplicate announcements.
 - The desktop control rail is now icon-first: labels remain in the accessibility tree, the SVG icons grow from 22px to 34px inside the circles, and styled lacquer tooltips appear on hover or keyboard focus. Sound tooltip/name state follows the toggle.
@@ -33,8 +33,8 @@ There are no remaining actionable P0, P1, or P2 findings.
 - The celebration pass now avoids expensive full-surface screen blending and per-slot layout flushes. Particle/glint motion stays on isolated transform/opacity layers, the rack burst attacks in 60ms and clears in 500ms, and ordinary/milestone tails finish in 560–760ms instead of lingering for 820–1250ms.
 - The animated combo callout is now a tier-aware reward capsule with a separate uppercase label and dimensional `×N`, rather than a single flat text string. The persistent header uses larger numeric type, grouped lacquer surfaces, stronger dividers, and a thicker countdown rail to match the elevated board and rack.
 - Mahjong mode can now collapse the start-page footer and expand into the recovered space. The choice is device-local, survives restart, exposes a reversible show/hide control only in Mahjong, and uses a 260ms snapshot transition so the embedded game lays out only at stable endpoints instead of reflowing every animation frame. Hover and focus retain high-contrast ivory text and icon color.
-- Mahjong Blast hints both members of a pair with a bright cyan underglow and a repeated lift/rock gesture. Blanc now uses an equivalently distinct cyan pair pulse for two board tiles and for a board tile paired with one already in the Burst rack.
-- Mahjong Blast resets its multiplier on a blocked-tile mistake but does not expose a timer. Blanc deliberately keeps its five-second actionable-time window because speed is the differentiating promise of Burst; blocked taps gain a clear red × and shake without adding a second hidden combo-reset rule.
+- Mahjong Blast hints both members of a pair with a bright cyan underglow and a repeated lift/rock gesture. Gupta now uses an equivalently distinct cyan pair pulse for two board tiles and for a board tile paired with one already in the Burst rack.
+- Mahjong Blast resets its multiplier on a blocked-tile mistake but does not expose a timer. Gupta deliberately keeps its five-second actionable-time window because speed is the differentiating promise of Burst; blocked taps gain a clear red × and shake without adding a second hidden combo-reset rule.
 - The public label is now **Burst** everywhere visible and assistive. The persisted/internal identifier remains `tray` so existing saves, records, duplicate-tab recovery, and telemetry stay compatible.
 - Reduced motion removes travel, particles, glints, shaking, and pulsing while retaining static cyan hint rings, heated score color, milestone labeling, and the red blocked mark.
 
@@ -79,7 +79,7 @@ There are no remaining actionable P0, P1, or P2 findings.
 - Fonts and typography: the final header uses the approved single-row
   `GLANCE | favicon + title` hierarchy. Picker heading, filter, rows, metadata,
   and keyboard hint now match the source's comfortable density while retaining
-  Blanc's bundled UI and mono families. Long live titles truncate without
+  Gupta's bundled UI and mono families. Long live titles truncate without
   moving the actions.
 - Spacing and layout rhythm: the Island remains centered over the dominant
   pane; the reference has one flat header; the picker is a compact 420px-max
@@ -98,7 +98,7 @@ There are no remaining actionable P0, P1, or P2 findings.
   `Filter open tabs`, empty/error strings, and keyboard hints are coherent and
   match the approved interaction contract. Extra dynamic metadata (`quiet`,
   host) is real tab state rather than design-prompt leakage.
-- Icons and affordances: existing Blanc close, direction, favicon, and private
+- Icons and affordances: existing Gupta close, direction, favicon, and private
   marks retain the product's stroke and sizing language. The small visible
   picker close control is an intentional accessibility/usability refinement;
   Escape and outside-click cancellation remain available.
@@ -218,12 +218,12 @@ There are no remaining actionable P0, P1, or P2 findings in the implemented desk
 - Tabs: source windows, duplicate tabs, pin/group metadata, selected count, and unsupported-tab
   copy are readable without exposing full URLs. The sheet scrolls vertically at compact heights.
 - Organize: preserved group names are visibly labelled **from source**; group rename, create,
-  remove, and move controls use the existing Blanc form language. Compact group headers remain
+  remove, and move controls use the existing Gupta form language. Compact group headers remain
   one line and row actions stack without stretching header controls.
 - Review: exact tab/group/ungrouped consequences are prominent. Desktop uses three compact metric
   columns; the 700×600 layout stacks them and exposes a clear scroll affordance.
 - Quit safeguard: the prompt appears only with a proven saved/restorable session count, asks for a
-  normal quit, says Blanc only reads and never removes source tabs, and avoids promising automatic
+  normal quit, says Gupta only reads and never removes source tabs, and avoids promising automatic
   reopening. While the gate is open, every profile row is disabled and the selected row replaces
   its chevron with **Waiting…**, leaving the explicit **check again** button as the sole primary
   continuation. Post-quit verification refuses an incomplete newest session rather than falling
@@ -291,11 +291,11 @@ as a second dead F39 UI, and its design and plan are explicitly non-normative su
 ## Comparison target
 
 - Source visual truth: `/Users/anthonyjloria/.codex/generated_images/01a06387-2951-7463-80ea-a9de3678b46d/exec-441b237d-270e-43fe-844b-0a9b08f089a2.png`.
-- Final desktop implementation: `/private/tmp/blanc-consent-final-1487.png`.
-- Full-view comparison: `/private/tmp/blanc-consent-final-qa-side-by-side.png`.
-- Focused toast comparison: `/private/tmp/blanc-consent-final-focus-side-by-side.png`.
-- Default-window implementation: `/private/tmp/blanc-consent-finished.png`.
-- Responsive implementation: `/private/tmp/blanc-consent-final-mobile.png`.
+- Final desktop implementation: `/private/tmp/gupta-consent-final-1487.png`.
+- Full-view comparison: `/private/tmp/gupta-consent-final-qa-side-by-side.png`.
+- Focused toast comparison: `/private/tmp/gupta-consent-final-focus-side-by-side.png`.
+- Default-window implementation: `/private/tmp/gupta-consent-finished.png`.
+- Responsive implementation: `/private/tmp/gupta-consent-final-mobile.png`.
 
 ## Normalization and state
 
@@ -310,9 +310,9 @@ No actionable P0, P1, or P2 findings remain.
 
 - Fonts and typography: the toast uses bundled Inter throughout. The final 15.5px semibold heading, 12.5px body, and 12px actions retain a readable hierarchy without turning the consent choice into a large editorial card.
 - Spacing and layout rhythm: the final desktop card is 330 × 144.2 CSS pixels, fixed 12px from the top and 16px from the right edge. Its 16px padding, 16px radius, compact internal gaps, and 34px actions are intentionally smaller than the generated concept following direct user review. At 390px the card keeps 16px side gutters, stays below the mobile navigation, and all three actions remain visible.
-- Colors and visual tokens: the face is `rgba(255,255,255,.96)` over 16px backdrop blur, with the shared `#dedede` border and a quiet three-layer Blanc shadow. The black Allow action leads without hiding or shrinking No thanks.
+- Colors and visual tokens: the face is `rgba(255,255,255,.96)` over 16px backdrop blur, with the shared `#dedede` border and a quiet three-layer Gupta shadow. The black Allow action leads without hiding or shrinking No thanks.
 - Image quality and asset fidelity: the toast contains no imagery or new icon assets. The existing Sunrise mark and page imagery remain untouched; no placeholder or code-drawn replacement was introduced.
-- Copy and content: final copy is `Help improve Blanc` and `Allow analytics and limited ad measurement to see what visitors explore.` It is concise, product-centered, and explicitly names measurement without sympathy framing. `Privacy details` remains in the action row.
+- Copy and content: final copy is `Help improve Gupta` and `Allow analytics and limited ad measurement to see what visitors explore.` It is concise, product-centered, and explicitly names measurement without sympathy framing. `Privacy details` remains in the action row.
 - Affordances and accessibility: the choice is a labelled non-modal dialog. Allow and No thanks are full buttons, Privacy details is a visible link, and the footer's Privacy choices button reopens the dialog and focuses Allow.
 
 ## Comparison history
@@ -329,9 +329,9 @@ Fix: reduced the card to 330px, tightened its type and controls, removed the sep
 
 ### Iteration 3 — blocked
 
-- [P2] `Help a small independent browser see what’s working` sounded attention-seeking and weakened Blanc's confidence.
+- [P2] `Help a small independent browser see what’s working` sounded attention-seeking and weakened Gupta's confidence.
 
-Fix: replaced the sympathy framing with the direct `Help improve Blanc` and tied the request to visitor exploration.
+Fix: replaced the sympathy framing with the direct `Help improve Gupta` and tied the request to visitor exploration.
 
 ### Iteration 4 — blocked
 
@@ -343,9 +343,9 @@ Fix: removed the eyebrow and shortened the body to one direct measurement senten
 
 Post-fix evidence:
 
-- `/private/tmp/blanc-consent-final-qa-side-by-side.png`
-- `/private/tmp/blanc-consent-final-focus-side-by-side.png`
-- `/private/tmp/blanc-consent-final-mobile.png`
+- `/private/tmp/gupta-consent-final-qa-side-by-side.png`
+- `/private/tmp/gupta-consent-final-focus-side-by-side.png`
+- `/private/tmp/gupta-consent-final-mobile.png`
 
 The final matched-scale and focused comparisons show the same restrained upper-right treatment as the selected direction, with the user-requested reductions in size and language. No actionable P0/P1/P2 drift remains.
 
@@ -372,12 +372,12 @@ final result: passed
 
 ## Comparison target
 
-- Source visual truth: `/Users/anthonyjloria/Desktop/Blanc/Screenshot 2026-09-02 at 3.09.47 PM.png`.
-- Final full-window implementation: `/private/tmp/blanc-island-resting-final-window.png`.
-- Final focused resting implementation: `/private/tmp/blanc-island-focused-final-2x.png`.
-- Final focused hover implementation: `/private/tmp/blanc-island-hover-2x.png`.
-- Expanded-state implementation: `/private/tmp/blanc-island-expanded-final.png`.
-- Narrow-state implementation: `/private/tmp/blanc-island-narrow-2x.png`.
+- Source visual truth: `/Users/anthonyjloria/Desktop/Gupta/Screenshot 2026-09-02 at 3.09.47 PM.png`.
+- Final full-window implementation: `/private/tmp/gupta-island-resting-final-window.png`.
+- Final focused resting implementation: `/private/tmp/gupta-island-focused-final-2x.png`.
+- Final focused hover implementation: `/private/tmp/gupta-island-hover-2x.png`.
+- Expanded-state implementation: `/private/tmp/gupta-island-expanded-final.png`.
+- Narrow-state implementation: `/private/tmp/gupta-island-narrow-2x.png`.
 
 ## Normalization and state
 
@@ -418,9 +418,9 @@ Fix: restored the unified 2% rise/grow transform to `#islandPill`, gated it behi
 
 Post-fix evidence:
 
-- `/private/tmp/blanc-island-focused-final-2x.png`
-- `/private/tmp/blanc-island-hover-2x.png`
-- `/private/tmp/blanc-island-resting-final-window.png`
+- `/private/tmp/gupta-island-focused-final-2x.png`
+- `/private/tmp/gupta-island-hover-2x.png`
+- `/private/tmp/gupta-island-resting-final-window.png`
 
 The final resting capture is crisp, and measured child geometry confirms the full Island scales as one object during proximity hover. The supplied website source and final focused capture were opened together in the same comparison input; no actionable P0/P1/P2 visual drift remains within the approved 44px/17px app geometry.
 
@@ -453,23 +453,23 @@ final result: passed
 
 ---
 
-# Blanc Mahjong-inspired brand mark rollout — 2026-08-31
+# Gupta Mahjong-inspired brand mark rollout — 2026-08-31
 
 ## Comparison target
 
 - Source visual truth: the approved right-hand Dock candidate in
   `/Users/anthonyjloria/Desktop/Screenshot 2026-08-31 at 12.50.06 PM.png`
   and its exact supplied vector at
-  `/Users/anthonyjloria/Projects/Blanc Browser/brand/SVG/Asset 12.svg`.
-- Canonical checked-in source: `assets/blanc-mark.svg`.
+  `/Users/anthonyjloria/Projects/Gupta Browser/brand/SVG/Asset 12.svg`.
+- Canonical checked-in source: `assets/gupta-mark.svg`.
 - Focused source-and-Paper comparison:
-  `/private/tmp/blanc-brand-focused-comparison.png`.
+  `/private/tmp/gupta-brand-focused-comparison.png`.
 - Full source, colorway, app, website, OpenGraph, press, article, launch, and
-  social comparison: `/private/tmp/blanc-brand-full-comparison.png`.
-- Focused app implementation: `/private/tmp/blanc-brand-settings-preview.png`.
+  social comparison: `/private/tmp/gupta-brand-full-comparison.png`.
+- Focused app implementation: `/private/tmp/gupta-brand-settings-preview.png`.
 - Browser-rendered website implementation:
-  `/private/tmp/blanc-site-brand-home.png`.
-- Rollout surface sheet: `/private/tmp/blanc-brand-rollout-surfaces.png`.
+  `/private/tmp/gupta-site-brand-home.png`.
+- Rollout surface sheet: `/private/tmp/gupta-brand-rollout-surfaces.png`.
 
 ## Normalization
 
@@ -478,7 +478,7 @@ final result: passed
   changing its aspect ratio. The supplied SVG remains the geometry authority.
 - The Paper icon is generated at 1024×1024 and normalized to 512×512 beside
   the approved candidate. It retains the existing 824 px tile, a 544 px-high
-  mark, and Blanc's established optical offset.
+  mark, and Gupta's established optical offset.
 - The in-app Browser rendered the site at a 1280×720 CSS viewport with device
   pixel ratio 2. Its screenshot transport produced a 981×720 normalized JPEG;
   no further crop or scale was used for the site evidence.
@@ -493,7 +493,7 @@ final result: passed
 
 There are no remaining actionable P0, P1, or P2 findings.
 
-- Fonts and typography: unaffected. Existing Blanc UI, mono, marketing, and
+- Fonts and typography: unaffected. Existing Gupta UI, mono, marketing, and
   editorial type systems remain unchanged; only the mark geometry changed.
 - Spacing and layout rhythm: the wider mark keeps the existing optical center
   in the Dock tile, app chrome, Settings rail, site navigation, footer, press
@@ -518,7 +518,7 @@ There are no remaining actionable P0, P1, or P2 findings.
   inspection returned no errors.
 - Generated and retained outward-facing assets now cover the website favicon
   family, Apple touch icon, OpenGraph cards, press cards, Product Hunt
-  thumbnail, article covers and embedded Blanc captures, social stills, and
+  thumbnail, article covers and embedded Gupta captures, social stills, and
   retained social-video end cards. Historical QA screenshots remain evidence
   of the states they recorded and are not treated as current brand exports.
 
@@ -539,11 +539,11 @@ sheet.
 
 Post-fix evidence:
 
-- `/private/tmp/blanc-brand-focused-comparison.png`
-- `/private/tmp/blanc-brand-full-comparison.png`
-- `/private/tmp/blanc-brand-rollout-surfaces.png`
-- `/private/tmp/blanc-brand-settings-preview.png`
-- `/private/tmp/blanc-site-brand-home.png`
+- `/private/tmp/gupta-brand-focused-comparison.png`
+- `/private/tmp/gupta-brand-full-comparison.png`
+- `/private/tmp/gupta-brand-rollout-surfaces.png`
+- `/private/tmp/gupta-brand-settings-preview.png`
+- `/private/tmp/gupta-site-brand-home.png`
 
 The selected silhouette, distress, perceived scale, and optical position now
 remain consistent across active app, website, launch, press, editorial, and
@@ -560,7 +560,7 @@ social surfaces with no actionable fidelity drift.
   unit suite pass.
 - `git diff --check` passes.
 - The rebuilt development process remains running from the feature worktree;
-  neither the installed Blanc application nor the primary checkout was
+  neither the installed Gupta application nor the primary checkout was
   modified by the preview relaunch.
 
 ## Follow-up polish
@@ -593,7 +593,7 @@ final result: passed
   `/private/tmp/mahjong-unified-focus-comparison.png`.
 - Post-fix button-state implementation:
   `/private/tmp/mahjong-hover-focus-final.png`.
-- Viewport: isolated live Blanc development window at 1229×768 CSS px,
+- Viewport: isolated live Gupta development window at 1229×768 CSS px,
   light chrome, lacquer game surface, 1× capture density.
 
 ## Normalization
@@ -697,7 +697,7 @@ final result: passed
   `/Users/anthonyjloria/Desktop/Screenshot 2026-08-31 at 12.41.39 AM.png`.
 - Seven-motif art-direction source:
   `/var/folders/4x/r7mr2b5d4q53x8nbf_trvcxw0000gn/T/codex-clipboard-09c20896-38cb-4e96-a41f-126a7b888db9.png`.
-- Final live Blanc capture:
+- Final live Gupta capture:
   `/private/tmp/mahjong-complete-lacquer-suits.png`.
 - Final board crop:
   `/private/tmp/mahjong-complete-lacquer-board-crop.png`.
@@ -707,7 +707,7 @@ final result: passed
   `/private/tmp/mahjong-complete-lacquer-comparison.png`.
 - Final asset contact sheet:
   `/private/tmp/mahjong-final-lacquer-assets.png`.
-- Viewport: live Blanc development window at 1229×768 CSS px, Turtle layout,
+- Viewport: live Gupta development window at 1229×768 CSS px, Turtle layout,
   Classic mode, light chrome and lacquer game surface.
 
 ## Normalization
@@ -791,10 +791,10 @@ final result: passed
   `/private/tmp/mahjong-final-design-comparison.png`.
 - Focused source-and-board evidence:
   `/private/tmp/mahjong-final-focus-comparison.png`.
-- Viewport: live Blanc development window at 1229×768 CSS px and 1× capture
+- Viewport: live Gupta development window at 1229×768 CSS px and 1× capture
   density, Turtle layout, Classic mode, light chrome and lacquer game surface.
 - State: a solvable shuffle exposes the mountain, sunrise, sun, moon-and-wave,
-  flame, jade flourish, and Blanc-mark motifs across free and blocked tiles.
+  flame, jade flourish, and Gupta-mark motifs across free and blocked tiles.
 
 ## Normalization
 
@@ -826,7 +826,7 @@ There are no remaining actionable P0, P1, or P2 findings.
   filter produces an intentional subdued state without losing motif identity.
 - Image quality and asset fidelity: all seven visible designs are real local
   transparent raster assets, not text glyphs or code-drawn approximations.
-  Alpha edges are clean at actual game scale and the Blanc mark remains
+  Alpha edges are clean at actual game scale and the Gupta mark remains
   recognizable.
 - Copy and content: no user-facing copy changed. The semantic names `north
   wind`, `east wind`, `south wind`, `west wind`, and the three dragon names are
@@ -847,7 +847,7 @@ There are no remaining actionable P0, P1, or P2 findings.
   than the selected mockup.
 
 Fix: replaced that set with seven separate source-matched assets—mountain,
-sunrise, sun, moon-and-wave, flame, jade flourish, and Blanc mark—and increased
+sunrise, sun, moon-and-wave, flame, jade flourish, and Gupta mark—and increased
 their common image box to 42×48.
 
 ### Iteration 2 — passed
@@ -890,7 +890,7 @@ final result: passed
   `/private/tmp/mahjong-asset2-implementation-crop.png`.
 - Combined source-and-implementation evidence:
   `/private/tmp/mahjong-asset2-design-comparison.png`.
-- Viewport: live Blanc development window at 1229×768 CSS px, Turtle layout,
+- Viewport: live Gupta development window at 1229×768 CSS px, Turtle layout,
   Classic mode, light chrome and lacquer game surface.
 
 ## Normalization
@@ -968,11 +968,11 @@ final result: passed
 - Problem reference:
   `/Users/anthonyjloria/Desktop/Screenshot 2026-08-28 at 6.03.55 PM.png`.
 - Revised desktop implementation:
-  `/private/tmp/blanc-home-separation-desktop.png`.
+  `/private/tmp/gupta-home-separation-desktop.png`.
 - Side-by-side full-view comparison:
-  `/private/tmp/blanc-home-separation-comparison.png`.
+  `/private/tmp/gupta-home-separation-comparison.png`.
 - Responsive evidence:
-  `/private/tmp/blanc-home-separation-mobile-top.png`.
+  `/private/tmp/gupta-home-separation-mobile-top.png`.
 - Viewport and normalization: source and desktop implementation are both
   1810×1322 pixels at a matching 1810×1322 CSS viewport. No density or crop
   normalization was required. Mobile was checked separately at 390×844.
@@ -1055,7 +1055,7 @@ final result: passed
 
 There are no remaining actionable P0, P1, or P2 findings.
 
-- Fonts and typography: row titles retain Blanc's Inter hierarchy, with the
+- Fonts and typography: row titles retain Gupta's Inter hierarchy, with the
   active row at weight 600 and ordinary rows at 400. The Quiet row changes
   opacity only; it gains no label or alternate type treatment.
 - Spacing and layout rhythm: the 620px shipped panel proportions are scaled to
@@ -1065,9 +1065,9 @@ There are no remaining actionable P0, P1, or P2 findings.
 - Colors and visual tokens: the campaign uses the shipped dark surface,
   raised-surface, border, text, and text-dim values. The Quiet row is exactly
   50% opacity, matching `.island-row.quiet` in v1.9.1.
-- Image quality and asset fidelity: the Blanc, MDN, and Notion favicons are
-  raster source assets. The Blanc mark remains black on white. No accent color
-  was applied to the Blanc mark or surrounding campaign treatment.
+- Image quality and asset fidelity: the Gupta, MDN, and Notion favicons are
+  raster source assets. The Gupta mark remains black on white. No accent color
+  was applied to the Gupta mark or surrounding campaign treatment.
 - Copy and content: the invented “PAGE UNLOADED → RELOAD” card is gone. The
   visual now supports the release-backed instruction “Click the dimmed tab to
   wake it up” with the real dim-only row convention.
@@ -1102,12 +1102,12 @@ final result: passed
 - Source visual truth:
   `/Users/anthonyjloria/Desktop/Screenshot 2026-08-25 at 9.55.40 PM.png`.
 - Rendered implementation states:
-  `/private/tmp/blanc-accurate-group-menu-qa/existing-group-choice.png` and
-  `/private/tmp/blanc-accurate-group-menu-qa/checked-group-state.png`.
+  `/private/tmp/gupta-accurate-group-menu-qa/existing-group-choice.png` and
+  `/private/tmp/gupta-accurate-group-menu-qa/checked-group-state.png`.
 - Focused side-by-side evidence:
-  `/private/tmp/blanc-accurate-group-menu-qa/source-vs-demo-focused.jpg`.
+  `/private/tmp/gupta-accurate-group-menu-qa/source-vs-demo-focused.jpg`.
 - Viewport: 912×802 CSS pixels at device scale 1 for the implementation. The
-  source is a 1404×1602 native Blanc capture.
+  source is a 1404×1602 native Gupta capture.
 - State: light appearance, an inactive tab row's native context menu open,
   Move to Group expanded, followed by the checked membership state.
 
@@ -1182,16 +1182,16 @@ final result: passed
 ## Comparison target
 
 - Source visual truth: the pre-fix Named Groups submenu capture at
-  `/private/tmp/blanc-named-group-audit/12-revised-choice.jpg`, corroborated by
+  `/private/tmp/gupta-named-group-audit/12-revised-choice.jpg`, corroborated by
   the user's attached 9:47:54 PM screenshot. In both, Netflix follows three
   loose tabs and falls at the panel's clipped lower edge.
 - Rendered implementation:
-  `/private/tmp/blanc-grouping-visibility-qa/implementation-submenu-top.png`.
+  `/private/tmp/gupta-grouping-visibility-qa/implementation-submenu-top.png`.
 - Normalized full-view comparison:
-  `/private/tmp/blanc-grouping-visibility-qa/normalized-old-vs-new.jpg`.
+  `/private/tmp/gupta-grouping-visibility-qa/normalized-old-vs-new.jpg`.
 - Focused interaction evidence:
-  `/private/tmp/blanc-grouping-visibility-qa/implementation-root.png` and
-  `/private/tmp/blanc-grouping-visibility-qa/implementation-submenu.png`.
+  `/private/tmp/gupta-grouping-visibility-qa/implementation-root.png` and
+  `/private/tmp/gupta-grouping-visibility-qa/implementation-submenu.png`.
 
 ## Normalization
 
@@ -1264,9 +1264,9 @@ final result: passed
 There are no remaining actionable P0, P1, or P2 findings.
 
 - Narrative hierarchy: the 20-scene, roughly 85-second loop is now a 15-scene,
-  roughly 59-second story. Island, Glance, and Blanc Blocker arrive first;
+  roughly 59-second story. Island, Glance, and Gupta Blocker arrive first;
   command search, Named Groups, and Patron Workspaces follow. The expected
-  private-tab beat is intentionally omitted in favor of Blanc-specific proof.
+  private-tab beat is intentionally omitted in favor of Gupta-specific proof.
 - Interaction fidelity: the Glance pane appears directly after the row action,
   the cursor continues toward the divider, resizing begins without an idle
   beat, and Make main remains a separate readable action. The Blocker popover
@@ -1306,7 +1306,7 @@ final result: passed
 - Focused implementation crop: `/private/tmp/mahjong-bamboo-source-final-crop.png`.
 - Combined source-and-implementation evidence:
   `/private/tmp/mahjong-bamboo-design-comparison.png`.
-- Viewport: live Blanc development window at 1229×768 CSS px, Turtle layout,
+- Viewport: live Gupta development window at 1229×768 CSS px, Turtle layout,
   Classic mode, light chrome and lacquer game surface.
 
 ## Normalization
@@ -1388,7 +1388,7 @@ final result: passed
 - Focused final crop: `/private/tmp/mahjong-panda-focus-final.png`.
 - Combined source-and-implementation evidence:
   `/private/tmp/mahjong-panda-design-comparison.png`.
-- Viewport: live Blanc development window at 1229×768 CSS px, Turtle layout,
+- Viewport: live Gupta development window at 1229×768 CSS px, Turtle layout,
   Classic mode, light chrome and lacquer game surface.
 
 ## Normalization
@@ -1475,7 +1475,7 @@ final result: passed
   `/private/tmp/mahjong-supplied-bamboo-implementation-crop.png`.
 - Combined source-and-implementation evidence:
   `/private/tmp/mahjong-bamboo-blast-design-comparison.png`.
-- Viewport: live Blanc development window at 1229×768 CSS px, Turtle layout,
+- Viewport: live Gupta development window at 1229×768 CSS px, Turtle layout,
   Classic mode, light chrome and lacquer game surface.
 
 ## Normalization
@@ -1563,7 +1563,7 @@ final result: passed
   `/private/tmp/mahjong-dot-ring-implementation-crop.png`.
 - Combined source-pip-and-implementation evidence:
   `/private/tmp/mahjong-dot-ring-design-comparison.png`.
-- Viewport: live Blanc development window at 1229×768 CSS px, Turtle layout,
+- Viewport: live Gupta development window at 1229×768 CSS px, Turtle layout,
   Classic mode, light chrome and lacquer game surface.
 
 ## Normalization
@@ -1644,9 +1644,9 @@ final result: passed
 # Design QA — macOS Settings app icons
 
 - Source visual truth path: `/Users/anthonyjloria/Desktop/Screenshot 2026-09-02 at 1.02.25 PM.png` (conversation attachment Image #1; the original desktop file was no longer present after attachment).
-- Implementation full-view screenshot: `/private/tmp/blanc-settings-icon-qa.png`.
-- Implementation focused-region screenshot: `/private/tmp/blanc-settings-icon-qa-crop.png`.
-- Viewport: 1280 × 736 CSS px Settings WebContentsView inside a 1280 × 800 Blanc window.
+- Implementation full-view screenshot: `/private/tmp/gupta-settings-icon-qa.png`.
+- Implementation focused-region screenshot: `/private/tmp/gupta-settings-icon-qa-crop.png`.
+- Viewport: 1280 × 736 CSS px Settings WebContentsView inside a 1280 × 800 Gupta window.
 - Pixels and density: source attachment 1374 × 282 px focused crop; implementation full view 2560 × 1472 px and focused crop 1252 × 244 px at macOS 2× density. The focused implementation bounds were 626 × 122 CSS px. Comparison used the app-icon row as the common content region rather than scaling either raster.
 - State: light appearance, General Settings, Sunrise selected and keyboard-focused.
 
@@ -1665,7 +1665,7 @@ No actionable P0, P1, or P2 findings remain.
 
 - Initial source findings: P1 — the picker exposed more than the four requested variants, including Patron-only choices; P2 — the chosen icon showed stacked square active/focus outlines.
 - Fixes made: reduced the authoritative selectable catalog and packaged adaptive icon definitions to Sunrise, Sunrise Dark, Paper, and Ink; removed Patron gating and carousel carets; replaced the two outlines with one rounded preview halo.
-- Post-fix evidence: `/private/tmp/blanc-settings-icon-qa-crop.png` shows four variants, no arrows or Patron tags, and one rounded halo around focused Sunrise. `/private/tmp/blanc-settings-icon-qa.png` confirms the row remains aligned within the complete Settings sheet.
+- Post-fix evidence: `/private/tmp/gupta-settings-icon-qa-crop.png` shows four variants, no arrows or Patron tags, and one rounded halo around focused Sunrise. `/private/tmp/gupta-settings-icon-qa.png` confirms the row remains aligned within the complete Settings sheet.
 
 ## Implementation checklist
 
@@ -1686,10 +1686,10 @@ final result: passed
 
 # Design QA — Billboard frequent sites
 
-- Source visual truth: `/private/tmp/blanc-billboard-source.png`, copied from the supplied `/Users/anthonyjloria/Desktop/Screenshot 2026-09-02 at 1.33.42 PM.png`.
-- Implementation screenshot: `/private/tmp/blanc-billboard-top-sites-qa-normalized.png`.
-- Focused interaction screenshot: `/private/tmp/blanc-billboard-top-sites-focus.png`.
-- Side-by-side comparison: `/private/tmp/blanc-billboard-top-sites-comparison.png` (source left, implementation right).
+- Source visual truth: `/private/tmp/gupta-billboard-source.png`, copied from the supplied `/Users/anthonyjloria/Desktop/Screenshot 2026-09-02 at 1.33.42 PM.png`.
+- Implementation screenshot: `/private/tmp/gupta-billboard-top-sites-qa-normalized.png`.
+- Focused interaction screenshot: `/private/tmp/gupta-billboard-top-sites-focus.png`.
+- Side-by-side comparison: `/private/tmp/gupta-billboard-top-sites-comparison.png` (source left, implementation right).
 - Viewport and density: both full views are 1680 × 1028 px at the supplied Retina viewport; the implementation used 840 × 514 CSS px captured at macOS 2× density. The focused row is 1608 × 210 px.
 - State: light appearance, Billboard selected, six ranked local-history fixtures, first dismiss control keyboard-focused. Group chips and nonzero blocker data were intentionally absent from the isolated fixture and were excluded from this focused comparison.
 
@@ -1702,7 +1702,7 @@ No actionable P0, P1, or P2 findings remain.
 - Visual treatment: the close control is hidden at rest, appears on hover or focus, and uses a compact circular surface with a one-pixel theme-aware focus halo. Dark and private themes invert the reused close mark.
 - Content behavior: the row now presents hostname-level frequent sites instead of Favorites, preserves the six-item cap, and fills a dismissed slot from lower-ranked candidates.
 - Interaction and accessibility: every site remains a direct link. Each dismiss control is a native button with a site-specific accessible label, visible keyboard focus, an aria-live confirmation, and deterministic focus recovery after removal.
-- Privacy: ranking is derived on demand from the active profile's existing local history. Dismissals store only a bounded hostname list in `blanc://newtab` localStorage; private tabs receive no candidates, and no sync, telemetry, remote favicon, or dismissal IPC path was added.
+- Privacy: ranking is derived on demand from the active profile's existing local history. Dismissals store only a bounded hostname list in `gupta://newtab` localStorage; private tabs receive no candidates, and no sync, telemetry, remote favicon, or dismissal IPC path was added.
 
 ## Comparison history
 
@@ -1729,10 +1729,10 @@ final result: passed
 
 # Design QA — Billboard full titles and local icons
 
-- Correction source: `/private/tmp/blanc-billboard-short-labels-source.png`, copied from the supplied `/Users/anthonyjloria/Desktop/Screenshot 2026-09-02 at 1.48.51 PM.png`.
-- Final resting row: `/private/tmp/blanc-billboard-full-titles-row.png`.
-- Final keyboard-focus row: `/private/tmp/blanc-billboard-top-sites-focus.png`.
-- Side-by-side comparison: `/private/tmp/blanc-billboard-full-titles-comparison.png` (correction source left, implementation right).
+- Correction source: `/private/tmp/gupta-billboard-short-labels-source.png`, copied from the supplied `/Users/anthonyjloria/Desktop/Screenshot 2026-09-02 at 1.48.51 PM.png`.
+- Final resting row: `/private/tmp/gupta-billboard-full-titles-row.png`.
+- Final keyboard-focus row: `/private/tmp/gupta-billboard-top-sites-focus.png`.
+- Side-by-side comparison: `/private/tmp/gupta-billboard-full-titles-comparison.png` (correction source left, implementation right).
 - Viewport and density: source and final comparison rows are both 1654 × 322 px at macOS Retina density. The implementation used an 827 CSS px-wide Billboard view at 2× density.
 - State: light appearance, six frequent-site fixtures with real local favicon rasters; the resting capture has no visible dismiss controls and the focus capture exposes the first one.
 
@@ -1741,7 +1741,7 @@ final result: passed
 No actionable P0, P1, or P2 findings remain.
 
 - Content: the hostname-token labels called out in the source are gone. Tiles now use the complete locally recorded page title, bounded to 120 characters and visibly clamped to two lines; the full value remains available as the native title and accessible name.
-- Image quality: production reuses only inert 32 px PNG pixels Blanc already sanitized while the user visited the site. The QA fixtures use real checked-in favicon artwork rather than letter or placeholder assets.
+- Image quality: production reuses only inert 32 px PNG pixels Gupta already sanitized while the user visited the site. The QA fixtures use real checked-in favicon artwork rather than letter or placeholder assets.
 - Layout: 112 px title slots and a 20 px inter-item gap preserve the original six-icon center rhythm while making room for descriptive two-line titles. Long titles clamp cleanly without changing tile alignment or overlapping adjacent items.
 - Interaction: the close control remains hidden in the resting comparison and appears without reflow on hover or keyboard focus. Its one-pixel halo stays clear of the favicon tile.
 - Privacy: the new profile-local icon cache is capped at 256 hostnames, contains no count or timestamp, never syncs, never performs a request, and is cleared with local history. Existing local Favorite and same-profile tab icons provide immediate fallback when available.
@@ -1751,7 +1751,7 @@ No actionable P0, P1, or P2 findings remain.
 ### User-reviewed iteration — failed
 
 - [P1] The first implementation reduced every label to a short hostname token, losing the page's useful local title.
-- [P2] Non-Favorite sites fell back to bare letters even after Blanc had already loaded and sanitized their favicons during normal browsing.
+- [P2] Non-Favorite sites fell back to bare letters even after Gupta had already loaded and sanitized their favicons during normal browsing.
 
 ### Corrected iteration — passed
 
@@ -1779,11 +1779,11 @@ final result: passed
 
 - Rejected CTA source: `/Users/anthonyjloria/Desktop/Screenshot 2026-09-02 at 3.56.22 PM.png`.
 - Spacing and color refinement source: `/Users/anthonyjloria/Desktop/Screenshot 2026-09-02 at 4.05.07 PM.png`.
-- Final full-window implementation: `/private/tmp/blanc-island-plus-keycap-tight-window.jpg`.
-- Final focused resting implementation: `/private/tmp/blanc-island-plus-keycap-resting-2x.png`.
-- Final focused proximity implementation: `/private/tmp/blanc-island-plus-keycap-hover-2x.png`.
-- Final keyboard-focus implementation: `/private/tmp/blanc-island-plus-keycap-focus-2x.png`.
-- Final matched-keycap crop: `/private/tmp/blanc-keycap-parity.png`.
+- Final full-window implementation: `/private/tmp/gupta-island-plus-keycap-tight-window.jpg`.
+- Final focused resting implementation: `/private/tmp/gupta-island-plus-keycap-resting-2x.png`.
+- Final focused proximity implementation: `/private/tmp/gupta-island-plus-keycap-hover-2x.png`.
+- Final keyboard-focus implementation: `/private/tmp/gupta-island-plus-keycap-focus-2x.png`.
+- Final matched-keycap crop: `/private/tmp/gupta-keycap-parity.png`.
 - Viewport and density: focused captures use the live 1280 × 800 CSS-pixel chrome renderer at macOS device scale factor 2. The resting Island measures 406.98 × 44 CSS pixels; Slash and Plus now share identical 25.30 × 25.30 CSS-pixel rendered hit targets and identical centered 18 × 17 CSS-pixel outlined faces before proximity scaling.
 - State: horizontal light appearance on a blank tab at rest and at proximity `k=1`; additional computed checks cover a regular page, private theme, vertical tabs, reduced motion, and a 640px viewport with a long domain.
 
@@ -1840,12 +1840,12 @@ final result: passed
 
 # Design QA — v1.14 Island website refresh
 
-- Material reference: `/Users/anthonyjloria/Desktop/Blanc/Screenshot 2026-09-02 at 3.09.47 PM.png`.
+- Material reference: `/Users/anthonyjloria/Desktop/Gupta/Screenshot 2026-09-02 at 3.09.47 PM.png`.
 - Placement and page-context reference: `/Users/anthonyjloria/Desktop/Screenshot 2026-09-02 at 6.23.57 PM.png`.
-- Final desktop homepage: `/private/tmp/blanc-site-home-desktop-final.png`.
-- Final mobile homepage: `/private/tmp/blanc-site-mobile-final.png`.
-- Final desktop Glance state: `/private/tmp/blanc-site-glance-final.png`.
-- Final expanded press Island: `/private/tmp/blanc-site-press-final.png`.
+- Final desktop homepage: `/private/tmp/gupta-site-home-desktop-final.png`.
+- Final mobile homepage: `/private/tmp/gupta-site-mobile-final.png`.
+- Final desktop Glance state: `/private/tmp/gupta-site-glance-final.png`.
+- Final expanded press Island: `/private/tmp/gupta-site-press-final.png`.
 - Normalization: desktop was checked at 1440 × 1000 CSS pixels and mobile at 390 × 844. The source material, placement reference, and desktop implementation were opened together in one visual comparison input. The homepage demo used its authored 900px stage; the Glance split was measured against the primary page boundary rather than the full stage.
 
 ## Findings
@@ -1866,7 +1866,7 @@ No actionable P0, P1, or P2 findings remain.
 ### Superseded website state — failed
 
 - Island replicas used an older, taller stadium silhouette and longer shadow.
-- The desktop navigation occupied the same upper page zone as Blanc's real Island.
+- The desktop navigation occupied the same upper page zone as Gupta's real Island.
 - The Glance demo centered the Island across the whole stage, allowing it to cross the active pane divider.
 - The homepage had no primary Sunrise mark above the opening message.
 
@@ -1934,8 +1934,8 @@ so its recent-site row and dismissal controls retain the lower canvas. Its
 compact panel expands downward from that trigger; the other layouts expand
 above the footer.
 
-Each informational layout also replaces the vague “Support Blanc” footer link
-with a compact **Upgrade to Blanc Patron →** pill. The final treatment uses the
+Each informational layout also replaces the vague “Support Gupta” footer link
+with a compact **Upgrade to Gupta Patron →** pill. The final treatment uses the
 original local gold Sunrise artwork on Patron warm ink, with an ivory label and
 gold arrow. The copy names the product and action directly, retains the
 existing Patron Settings target, and stays hidden for active Patrons. Hover
@@ -2004,9 +2004,9 @@ unchanged.
 
 ## Comparison history
 
-- First pass: the vague text-only “Support Blanc” link had weak affordance.
+- First pass: the vague text-only “Support Gupta” link had weak affordance.
   It was replaced by an explicit upgrade pill.
-- Second pass: a flat gold fill felt generic and did not carry Blanc’s brand
+- Second pass: a flat gold fill felt generic and did not carry Gupta’s brand
   mark. It was replaced by the original Sunrise artwork on Patron warm ink.
 - Third pass: hover changed the capsule material, then its lift/shadow and
   border-color changes made the capsule appear to shrink. Hover now preserves
@@ -2160,7 +2160,7 @@ The normal native overlay is 404×460 CSS pixels at device scale factor 2,
 producing an 808×920 screenshot; its 760×842 card crop starts at (24,20).
 Both card crops were downsampled to 380 pixels wide and placed together on a
 792×441 comparison canvas. The mockup's surrounding canvas/shadow is excluded.
-State is light appearance, Blanc active, uBO selected as an unconfirmed draft.
+State is light appearance, Gupta active, uBO selected as an unconfirmed draft.
 The whole dialog is legible in this normalized comparison, so a separate focused
 crop is unnecessary; the original captures were also inspected at full density.
 
@@ -2179,7 +2179,7 @@ crop is unnecessary; the original captures were also inspected at full density.
 - Dark and private states use existing Sunrise tokens, retain clear selection
   and focus indicators, and were inspected in native captures. The mockup only
   specifies light mode. Private mode retains a dashed border and explicit
-  Blanc-only guidance.
+  Gupta-only guidance.
 - At a 640×480 content window, the card scrolls within the native view. Keyboard
   navigation brings both confirmation and Cancel fully into view, with enabled
   and hit-testable controls. The short-window capture is intentionally scrolled
@@ -2217,7 +2217,7 @@ confirmation, Back/Cancel/Close cancellation, both provider changes and actual
 restarts, unavailable/private guards, theme propagation, small-window action
 reachability, original uBO popup opening/Escape, popup-to-panel teardown and
 focus restoration. Provider selection does not reload the fixture page. No
-uncaught Blanc chrome renderer errors were recorded.
+uncaught Gupta chrome renderer errors were recorded.
 
 The four existing shield scenarios (31 steps) pass, including site exceptions,
 connection information, reanchoring and returning focus to the invoking control.
@@ -2258,7 +2258,7 @@ inset layers also removes the bottom bevel visible in the owner's screenshot.
 - Combined full-view comparison: `output/playwright/shield-shadow-comparison.png`,
   original left and corrected right, composited on white to expose clipped edges.
 - Both captures are 808×920 pixels (404×460 CSS, density 2), light chooser with
-  Blanc active and uBO draft. The after capture retains the user's visible radio
+  Gupta active and uBO draft. The after capture retains the user's visible radio
   focus outline; that interaction-state difference does not affect the shadow.
 - Maximum alpha in the outer two pixel rows/columns before: top 5, right 8,
   bottom 5, left 8 (of 255). After: **0 on every edge**. The shadow now fully fades
@@ -2374,7 +2374,7 @@ are superseded and are not final design evidence. Short shield connection and
 existing shield glyph remain intact. Native capture outer edges were transparent.
 
 Done closes an unchanged selection (or cancels a pending provider selection by
-saving the active provider). Restart Blanc saves synchronously, then requests
+saving the active provider). Restart Gupta saves synchronously, then requests
 normal app quit and schedules relaunch only after quit succeeds. Selecting a
 radio alone never saves or restarts. Failed persistence restores the previous
 selection and keeps the app open. Stay cancels the restart intent without
@@ -2401,8 +2401,8 @@ final result: passed
 
 The chooser, regular shield scope note, private shield status and Privacy &
 Security settings now explain the current private-session restriction. The
-private shield identifies Blanc's browser engine as the limitation and confirms
-Blanc Blocker protects the tab. Settings explains that private sessions remain
+private shield identifies Gupta's browser engine as the limitation and confirms
+Gupta Blocker protects the tab. Settings explains that private sessions remain
 in memory, while the native extension host supports only saved sessions.
 No layout or visual treatment changed. Reviewed native chooser and private
 shield captures: longer copy wraps cleanly and actions remain visible.
@@ -2448,7 +2448,7 @@ Focused header, tools and footer are readable in the combined comparison.
   Native dynamic-rule colors retain their upstream semantic meaning.
 - Assets: existing reserved Sunrise PNG, bundled Inter, exact Lucide SVGs with
   upstream license. No generated logo approximation or image halo. Native site
-  switch follows Blanc's existing switch styling.
+  switch follows Gupta's existing switch styling.
 - Copy: the selected Pick/Zap explanations, Logger, Dashboard and More controls
   are present. Counts and host are live. More becomes Fewer controls when open.
 
@@ -2460,7 +2460,7 @@ provider restart, private/unavailable guards and small windows. More does not
 activate advanced-user mode. The real-blocking uBO suite covers original picker,
 zapper, dashboard panels, backups and requests. Pure tests reject foreign sessions,
 frames, tabs, URLs and malformed popup IPC. New HTTP-token test covers ordinary
-insecure origins. Native popup/Blanc chrome recorded no uncaught UI errors.
+insecure origins. Native popup/Gupta chrome recorded no uncaught UI errors.
 
 Full Dashboard/settings styling and installed Windows/Linux/native input acceptance
 remain outside this popup QA. The support and distribution gates remain closed.
@@ -2547,7 +2547,7 @@ final result: passed
 The owner's live screenshot exposed a sizing error in the previous QA conclusion:
 normalizing the presentation mockup to a large CSS viewport produced oversized
 48 px headings and 20 px body text. This section supersedes that sizing approval.
-Blanc's existing pages.css uses 13 px body text and 20 px headings; the uBO
+Gupta's existing pages.css uses 13 px body text and 20 px headings; the uBO
 Dashboard now uses 14 px body text, 24 px page headings, 16–18 px sections,
 36 px buttons, 16 px checkboxes, a 28 px Sunrise, and 28 px content gutters.
 The approved layout and neutral palette remain; native editor text stays 14 px.

@@ -1,7 +1,7 @@
 'use strict';
 
 // Bananify runs sync, usage counting, and the tab-import relay for official
-// Blanc builds. A build published under another product name stops calling
+// Gupta builds. A build published under another product name stops calling
 // them on its own, while any server that build runs itself is unaffected.
 // This is not a security boundary: anyone can edit it out of a fork, and the
 // Workers' own rate limits stay the defense against deliberate misuse.
@@ -10,7 +10,7 @@
 // Electron uses for app.getName(), so plain `node --test` can load this file.
 const { productName } = require('../../package.json');
 
-const OFFICIAL_APP_NAME = 'Blanc';
+const OFFICIAL_APP_NAME = 'Gupta';
 
 function isBananifyServiceUrl(url) {
   let host;

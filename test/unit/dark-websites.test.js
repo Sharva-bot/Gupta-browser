@@ -21,7 +21,7 @@ test('only http(s) pages have a dark-site hostname', () => {
   }
 });
 
-test('pages are darkened only when on, Blanc is dark, and the site is not excepted', () => {
+test('pages are darkened only when on, Gupta is dark, and the site is not excepted', () => {
   const base = { url: 'https://example.com/', enabled: true, exceptions: [], systemDark: true };
   assert.equal(policy.shouldDarken(base), true);
   assert.equal(policy.shouldDarken({ ...base, enabled: false }), false);
@@ -38,7 +38,7 @@ test('private overrides apply only to private tabs', () => {
   assert.equal(policy.shouldDarken({ ...base, url: 'https://example.com/', isPrivate: false }), true);
   assert.equal(policy.shouldDarken({ ...base, url: 'https://kept.example/', isPrivate: true }), true);
   assert.equal(policy.shouldDarken({ ...base, url: 'https://kept.example/', isPrivate: false }), false);
-  // Overrides never bypass the global switch or Blanc's appearance.
+  // Overrides never bypass the global switch or Gupta's appearance.
   assert.equal(policy.shouldDarken({ ...base, url: 'https://kept.example/', isPrivate: true, enabled: false }), false);
   assert.equal(policy.shouldDarken({ ...base, url: 'https://kept.example/', isPrivate: true, systemDark: false }), false);
 });
@@ -289,7 +289,7 @@ test('the shield popover switch shows the site\'s state while dark, in normal an
   const h = serviceHarness({ darkWebsites: false, dark: false });
   assert.equal(h.service.siteState(null), null);
   assert.equal(h.service.siteState({ url: 'gupta://newtab/' }), null);
-  // Feature off: every site reads off, and the note shows while Blanc is light.
+  // Feature off: every site reads off, and the note shows while Gupta is light.
   assert.deepEqual(h.service.siteState({ url: 'https://example.com/' }), { on: false, appliesNow: false });
 
   // Flipping from the popover is /dark-site: it turns the feature on for the site.
@@ -341,7 +341,7 @@ test('the preload runs the engine only in a darkened http(s) main frame, in its 
   assert.equal(on.sync, policy.GET_CHANNEL);
   assert.equal(on.expose.length, 1);
   assert.equal(on.expose[0][0], policy.DARK_WEBSITES_WORLD_ID);
-  assert.equal(on.expose[0][1], '__blancDarkWebsitesBridge');
+  assert.equal(on.expose[0][1], '__guptaDarkWebsitesBridge');
   assert.deepEqual(Object.keys(on.expose[0][2]), ['fetchCss']);
   assert.equal(on.info[0][0], policy.DARK_WEBSITES_WORLD_ID);
   assert.match(on.info[0][1].csp, /style-src 'unsafe-inline'/);
@@ -371,7 +371,7 @@ test('the preload runs the engine only in a darkened http(s) main frame, in its 
 test('Dark websites settings are validated, device-local and never synced', () => {
   const electronId = require.resolve('electron');
   const original = require.cache[electronId];
-  const userData = fs.mkdtempSync(path.join(os.tmpdir(), 'blanc-dark-websites-'));
+  const userData = fs.mkdtempSync(path.join(os.tmpdir(), 'gupta-dark-websites-'));
   require.cache[electronId] = { id: electronId, filename: electronId, loaded: true, exports: { app: { getPath: () => userData, on: () => {} } } };
   try {
     delete require.cache[require.resolve('../../src/main/settings')];

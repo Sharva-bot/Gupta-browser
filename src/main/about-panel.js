@@ -2,8 +2,8 @@ const path = require('node:path');
 
 const ABOUT_APPLICATION_NAME = 'Gupta';
 const ABOUT_WEBSITE = 'https://github.com/Sharva-bot/Gupta-browser';
-const ABOUT_COPYRIGHT = '© 2026 Sharva Gavalkar (Gupta modifications) · © 2026 Bananify Creative (original Blanc)';
-const ABOUT_AUTHORS = ['Sharva Gavalkar', 'Bananify Creative (original Blanc)'];
+const ABOUT_COPYRIGHT = '© 2026 Sharva Gavalkar (Gupta modifications) · © 2026 Bananify Creative (original Gupta)';
+const ABOUT_AUTHORS = ['Sharva Gavalkar', 'Bananify Creative (original Gupta)'];
 
 // `t` is the interface translator; the name and copyright are fixed.
 function aboutPanelOptions({ app, iconPath, t } = {}) {

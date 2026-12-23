@@ -72,7 +72,7 @@ test('every fill kind resolves every key in every language (strict: a missing ke
 
 test('the fill capsule and its native fallback never use a hard-coded table', () => {
   const capsule = fs.readFileSync(path.join(renderer, 'fill-status.js'), 'utf8');
-  assert.match(capsule, /window\.blancFillCopy/);
+  assert.match(capsule, /window\.guptaFillCopy/);
   const main = fs.readFileSync(path.join(__dirname, '../../src/main/main.js'), 'utf8');
   const fallback = main.match(/async function showFillFallbackDialog[\s\S]*?\n\}/)?.[0];
   assert.ok(fallback, 'lift found showFillFallbackDialog');

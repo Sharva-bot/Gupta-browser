@@ -12,7 +12,7 @@ Kotlin repos, it belongs here instead.
 
 ## S1 — Filter-rule pipeline (highest value)
 
-**Source:** EasyList + EasyPrivacy (upstream), plus any Blanc-curated additions,
+**Source:** EasyList + EasyPrivacy (upstream), plus any Gupta-curated additions,
 in one repo/pipeline.
 
 **Emits, from that single source:**
@@ -77,7 +77,7 @@ permission prompts (F13), the "private" chip, colorway labels (F17), etc.
 is the most common silent parity failure and the easiest to prevent.
 
 **Status — full message catalog (F44).** `copy/messages/en.json` holds every
-Blanc-authored interface string under stable keys; `de.json` (and later
+Gupta-authored interface string under stable keys; `de.json` (and later
 languages) carry translations with per-entry source hashes that only
 `npm run copy:ack` advances. `npm run copy:build` emits the desktop runtime
 catalogs (`src/renderer/pages/strings.<locale>.js`), the locale registry, iOS
@@ -89,13 +89,13 @@ they move to `t()`. See `copy/README.md`.
 
 ---
 
-## S4 — Internal `blanc://` pages as a shared web bundle
+## S4 — Internal `gupta://` pages as a shared web bundle
 
 **Source:** the existing `pages/*` HTML/CSS/JS (newtab ledger, favorites, history,
 downloads, settings, shortcuts, error, auth).
 
 **Consumed by:** a web view on **every** platform, served over the privileged
-internal scheme, backed by a thin native data bridge (the `bowserPages`-equivalent)
+internal scheme, backed by a thin native data bridge (the `guptaPages`-equivalent)
 per platform.
 
 **Why shared:** these pages are already web tech; rendering the *same bundle*
@@ -123,8 +123,8 @@ id another rejects). The **sanitize-on-read == validate-on-write** rule for
 `appIcon` must be identical everywhere.
 
 **Status — built (`settings-schema/`).** `settings-schema/schema.json` is the
-source; `npm run settings:build` emits `generated/BlancSettings.{swift,kt}` (the
-`BlancSearchEngine` / `BlancThemePreference` / `BlancAppIcon` enums + defaults),
+source; `npm run settings:build` emits `generated/GuptaSettings.{swift,kt}` (the
+`GuptaSearchEngine` / `GuptaThemePreference` / `GuptaAppIcon` enums + defaults),
 and `npm run settings:check` guards `src/main/settings.js` against drift from it
 (ids, labels, and defaults). Same guard-not-overwrite posture as S2. The
 imperative validation logic (`setSettings`) stays prose in the schema + F14
@@ -159,7 +159,7 @@ fails on one, that's exactly where the drift is.
    prompts) follows the same pattern.
 2. **S2 design tokens** — ✅ built (`tokens/`); guards desktop, generates mobile.
 3. **S4 internal pages bundle** — biggest single parity win; do it before
-   reimplementing any `blanc://` page natively.
+   reimplementing any `gupta://` page natively.
 4. **S1 filter pipeline** — the differentiator; backend design specced in
    [`blocking-backends.md`](./blocking-backends.md); the compile pipeline itself is
    still to build.

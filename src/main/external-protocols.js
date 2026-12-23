@@ -16,7 +16,7 @@ const BROWSER_PROTOCOLS = new Set([
 // Chromium cannot try a second, unreviewed route after our OS handoff declines.
 const BLOCKED_OS_PROTOCOLS = new Set([
   'chrome:', 'chrome-extension:', 'devtools:', 'gupta-chrome:',
-  'blanc-import:', 'file:', 'view-source:',
+  'gupta-import:', 'blanc-import:', 'file:', 'view-source:',
   'afp:', 'applescript:', 'disk:', 'disks:', 'hcp:', 'ie.http:', 'mk:',
   'ms-help:', 'nntp:', 'res:', 'shell:', 'vnd.ms.radio:',
   // System-command, installer, settings and network-file handlers are not

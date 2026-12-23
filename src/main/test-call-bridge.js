@@ -10,7 +10,7 @@
 function installTestCallBridge(target, methods, { maxEntries = 4096 } = {}) {
   const calls = new Map();
 
-  target.__blancCall = (id, method, args) => {
+  target.__guptaCall = (id, method, args) => {
     if (calls.has(id)) return calls.get(id).promise;
     if (!Number.isSafeInteger(id) || id < 1) return Promise.reject(new Error('invalid test call id'));
     if (typeof method !== 'string' || typeof methods[method] !== 'function') {
@@ -29,7 +29,7 @@ function installTestCallBridge(target, methods, { maxEntries = 4096 } = {}) {
     return promise;
   };
 
-  return target.__blancCall;
+  return target.__guptaCall;
 }
 
 module.exports = { installTestCallBridge };

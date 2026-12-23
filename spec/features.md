@@ -101,15 +101,15 @@ toolbar (Bowser Design System "Island Chrome").
   and reopen-closed (F2). Children (`window.open`, context menu) inherit privacy.
 - Private tabs share a dedicated **non-persistent web session** with one another,
   isolated from normal tabs. Cookies, storage, cache, service workers, HTTP auth,
-  and permission decisions remain memory-only and disappear when Blanc quits.
+  and permission decisions remain memory-only and disappear when Gupta quits.
 - While the active tab is private, chrome uses the **private theme** (F15): dashed
   pill border, hollow dots, and a "private" chip that closes the tab (quick exit).
 - Shield counts and downloads behave normally. Existing Favorites can be
-  opened in private tabs, but Blanc does not add Favorites from private
+  opened in private tabs, but Gupta does not add Favorites from private
   browsing because that would create a persistent record.
 - On desktop, device-bound passkeys follow the session split: private tabs can't
   see the normal profile's passkeys, and passkeys *created* in a private tab are
-  **ephemeral** — unusable after Blanc quits (D16).
+  **ephemeral** — unusable after Gupta quits (D16).
 - **Acceptance:** Open a private tab, visit a site → it does not appear in history
   or share normal-session site data; closing and reopen-closed does not bring it
   back; the pill shows the private chip and dashed styling.
@@ -274,7 +274,7 @@ Typed into the command bar. Names + hints are the shared-copy contract below;
   any surface holds the microphone or camera, the chrome shows a capture
   indicator with per-surface stop controls (desktop draws its own chip; mobile
   defers to the OS indicator — D24).
-- **Acceptance:** A site requesting geolocation raises the Blanc permission prompt
+- **Acceptance:** A site requesting geolocation raises the Gupta permission prompt
   with the shared copy; deny persists for that origin. A site capturing the mic
   lights the capture indicator; stopping it from the indicator ends capture.
 
@@ -289,7 +289,7 @@ From the desktop `DEFAULTS`:
 | `searchEngineTemplate` | `""` | the custom address, exactly one `%s` after the host and port, `https://` or local-network `http://`, ≤ 2048 characters; synced with `searchEngine` |
 | `searchSuggestions` | `true` | boolean; device-local, never synced, private tabs override off |
 | `adblockEnabled` | `true` | boolean |
-| `homePage` | `""` | empty = `blanc://newtab`; else a URL |
+| `homePage` | `""` | empty = `gupta://newtab`; else a URL |
 | `theme` | `system` | system/light/dark |
 | `tabLayout` | `island` | desktop-only `island`/`vertical`; device-local, never synced (F28/D19) |
 | `verticalTabsWidth` | `248` | desktop-only preferred rail width, clamped to 200–360px; device-local, never synced (F28/D19) |
@@ -319,15 +319,15 @@ From the desktop `DEFAULTS`:
   content **together, live, no restart**.
 - Token *names and values* are shared (→ substrate: design tokens) — do not let the
   palettes fork between platforms.
-- A second themed palette, `sunrise-*`, dresses Blanc's own pages and prompts
+- A second themed palette, `sunrise-*`, dresses Gupta's own pages and prompts
   (utility pages first); surfaces remap the semantic tokens to it rather than
   hard-coding colors. The frame around the Island stays on the neutral palette.
-- **Acceptance:** Switching to dark recolors chrome, an open `blanc://` page, and
+- **Acceptance:** Switching to dark recolors chrome, an open `gupta://` page, and
   chrome all at once; entering a private tab applies the private scope.
 
-## F16 — Internal `blanc://` pages
+## F16 — Internal `gupta://` pages
 
-- Pages: **newtab** (the "ledger" start page), **favorites** (`blanc://bookmarks/`),
+- Pages: **newtab** (the "ledger" start page), **favorites** (`gupta://bookmarks/`),
   **history**, **downloads**, **settings**, **shortcuts**, **error**.
 - **Presentation split:** the five *utility* pages (favorites, history, downloads,
   settings, shortcuts) present as a **transient chrome surface** — on desktop a
@@ -343,7 +343,7 @@ From the desktop `DEFAULTS`:
 - **Strong reuse opportunity:** ship these as **one shared web bundle** rendered in
   a web view on every platform, so they stay pixel-identical for free (→ substrate).
 - **Acceptance:** newtab shows today's date, favorites, resumable groups, and the
-  weekly blocked count; each page's nav links resolve within `blanc://`; utility
+  weekly blocked count; each page's nav links resolve within `gupta://`; utility
   pages open in the transient surface leaving the tab set untouched, and
   activating a favorite from the surface opens exactly one real tab; utility
   pages wear the Sunrise palette.
@@ -394,10 +394,10 @@ From the desktop `DEFAULTS`:
 
 ## F20 — HTTP authentication policy
 
-- HTTP basic/digest challenges never present a separate Blanc credential
+- HTTP basic/digest challenges never present a separate Gupta credential
   prompt. Website sign-in forms remain the website's own UI.
 - **Acceptance:** Navigating to a basic-auth-protected URL does not raise a
-  Blanc prompt; the authentication challenge is cancelled and the protected
+  Gupta prompt; the authentication challenge is cancelled and the protected
   navigation fails. Subresource and proxy challenges are cancelled silently.
 
 ## F21 — Telemetry (bounded usage measurement)
@@ -419,7 +419,7 @@ From the desktop `DEFAULTS`:
   a random per-install token stored in its own
   `install.json` (not in settings, never synced) — it maps to a device install,
   never a person. `sessionId` is a random 32-bit integer per launch for GA4
-  session tracking. The shared `blanc-ping` worker dedupes launches and each
+  session tracking. The shared `gupta-ping` worker dedupes launches and each
   fixed metric into DAU/WAU/MAU via TTL'd keyed seen flags, retains aggregate
   event totals, and optionally mirrors the same bounded fields to GA4.
 - **Pseudonymity guarantees (2026-07-11 audit):** the worker never stores or
@@ -465,11 +465,11 @@ From the desktop `DEFAULTS`:
   and **platform passkeys/WebAuthn** work inside the web view — the desktop
   limitation (vendor code-signature allowlists) does not apply (D12). `N/A` on
   desktop for credential providers; desktop *does* offer **device-bound Secure
-  Enclave passkeys** via Touch ID in signed builds (Blanc's own keychain access
+  Enclave passkeys** via Touch ID in signed builds (Gupta's own keychain access
   group, not iCloud-synced), with private-tab passkeys ephemeral per D16. F38's
   explicit 1Password SDK bridge is separate from system credential-provider
   AutoFill.
-- **Acceptance:** On a login form in a Blanc tab, the OS AutoFill affordance offers
+- **Acceptance:** On a login form in a Gupta tab, the OS AutoFill affordance offers
   saved credentials; a passkey sign-in invokes the platform authenticator.
 
 ## F25 — Encrypted DNS (DoH)
@@ -508,7 +508,7 @@ From the desktop `DEFAULTS`:
   candidates. In a new call begun with Stable selected, each audio receiver
   reports a 400 ms `jitterBufferTarget` while Resilient reports 1000 ms and
   video receivers remain unchanged;
-  returning to Automatic writes `null` to receivers managed by Blanc and a new
+  returning to Automatic writes `null` to receivers managed by Gupta and a new
   call resumes engine-default buffering. A new call started after changing
   either setting uses the new policy.
 
@@ -595,7 +595,7 @@ From the desktop `DEFAULTS`:
 
 - A fresh profile offers to bring Favorites across during first run, and the
   Favorites sheet keeps the same import available afterward. **Discovery is
-  itself user-initiated:** Blanc never reads another browser's profile
+  itself user-initiated:** Gupta never reads another browser's profile
   directory until the person asks it to look, so opening the Favorites sheet or
   reaching the first-run walkthrough's import step (F36) touches nothing on its
   own. The existing universal
@@ -616,7 +616,7 @@ From the desktop `DEFAULTS`:
 - Source discovery diverges by platform (D22), but every implementation must
   keep imports user-initiated, data-scoped, deduplicated, and path-isolated.
 - **Acceptance:** Import a detected profile containing nested folders,
-  unsupported internal URLs, and existing Favorites. Blanc copies only the
+  unsupported internal URLs, and existing Favorites. Gupta copies only the
   supported web Favorites, keeps their immediate folders, and a second import
   creates no duplicates.
 
@@ -677,7 +677,7 @@ From the desktop `DEFAULTS`:
   macOS workspace retains the existing dock-reopen behavior. Windows and Linux
   have no Dock reopen, so closing the primary window while another window is
   open destroys it like a secondary. On Windows and Linux, closing the last
-  open window quits Blanc, so that window keeps its saved tabs for the next
+  open window quits Gupta, so that window keeps its saved tabs for the next
   launch exactly as Quit keeps them (F18).
 - `session.json` persists all non-private window workspaces in its v2 `windows`
   array plus `activeWindowId`. The exact five-key flat mirror remains the
@@ -767,7 +767,7 @@ From the desktop `DEFAULTS`:
   normal visits;
   rendering the row never starts a favicon request. A
   hover/focus dismiss button stores only a bounded hostname list in that
-  profile's `blanc://newtab` localStorage; it does not delete history, sync,
+  profile's `gupta://newtab` localStorage; it does not delete history, sync,
   emit telemetry, or contact a favicon service. Clearing history also clears
   its cached Billboard artwork. Private Billboard tabs receive
   no history-derived sites. All four re-ink under the light, dark, and private themes.
@@ -788,9 +788,9 @@ From the desktop `DEFAULTS`:
   change made anywhere reaches every open start page. It travels with the
   profile the way the theme does.
 - Every layout footer has a separate Mahjong link, beside the Customize
-  button. It opens `blanc://mahjong/` in a new managed tab and leaves the
+  button. It opens `gupta://mahjong/` in a new managed tab and leaves the
   start page and selected layout intact. Private tabs open
-  `blanc://mahjong/?private=1` in the private session. Direct game URLs remain
+  `gupta://mahjong/?private=1` in the private session. Direct game URLs remain
   valid. A stored `newtabLayout: mahjong` migrates once to Billboard with a
   fresh Sync clock; later Mahjong values from old clients are rejected. Saved
   boards remain in local game storage and are offered by Mahjong's Continue
@@ -891,17 +891,17 @@ From the desktop `DEFAULTS`:
 
 ## F38 — Fill a login from 1Password (desktop)
 
-- On macOS, Windows, and Linux, Blanc can ask the user's installed 1Password app for Login items that
+- On macOS, Windows, and Linux, Gupta can ask the user's installed 1Password app for Login items that
   match the active HTTP(S) page, then fill the selected item's built-in username
   and current-password fields. This is an explicit bridge to the user's existing
-  1Password account, not a Blanc password store: Blanc cannot provide the
+  1Password account, not a Gupta password store: Gupta cannot provide the
   feature without that account and app (D26).
 - The integration is off by default, device-local, and never Profile Synced.
   It starts only from **View → Fill Login from 1Password**, the platform shortcut
   where one is safe, or `/1password`; there is no background lookup, automatic
   fill, save/update, password generation, TOTP, passkey, payment-card, bulk
   export, or service-account flow.
-- Before asking 1Password for anything, Blanc must find a safe login target in
+- Before asking 1Password for anything, Gupta must find a safe login target in
   the focused top-level document. It honors each saved website's
   `AnywhereOnWebsite`, `ExactDomain`, or `Never` behavior, keeps matching
   one-way from a saved parent site to its subdomains, and never guesses across
@@ -952,23 +952,23 @@ PR #205 originally used F39 for migration. F40 resolves its collision with the
 existing certificate-safety scenario; historical PR evidence retains its old IDs.
 
 - A person explicitly chooses a supported Chromium-family browser profile.
-  Blanc reads that profile's newest restorable open-tab session only after the
+  Gupta reads that profile's newest restorable open-tab session only after the
   selection; it does not use bookmarks or require source-browser preparation.
 - The Tabs step preserves source-window/tab order, exact duplicates, pins, and
   named source groups. The renderer receives bounded titles, hostnames, opaque
   candidate IDs, source-window/group labels, and selection state—never full
   URLs or source filesystem paths. Inputs are bounded to 500 candidates.
 - A normal source-browser quit is requested only when a read-only preflight
-  proves a saved/restorable session exists. Blanc never force-quits or modifies
+  proves a saved/restorable session exists. Gupta never force-quits or modifies
   the source profile, never promises automatic reopening, and never imports an
   older snapshot after post-quit verification fails.
-- Eligible source groups seed editable Blanc Named Groups. Everything else
+- Eligible source groups seed editable Gupta Named Groups. Everything else
   remains ungrouped until the person creates, renames, or moves it; no bookmark
   folders, placeholder groups, cloud organizer, or hidden semantic-model promise
   participates in v1.
 - Apply creates tabs/groups transactionally in preview order and never writes
   Favorites. Imported tabs are quiet and viewless; only the first selected tab
-  wakes. Only after that successful apply does Blanc mark the device-local
+  wakes. Only after that successful apply does Gupta mark the device-local
   moving-in checklist task complete. Saving the result as a space (F41)
   remains a separate gesture. (F45 Arc Spaces import is the one exception: it
   creates spaces directly.)
@@ -978,7 +978,7 @@ existing certificate-safety scenario; historical PR evidence retains its old IDs
   opaque renderer projection, transactional apply, ownership/cancellation,
   onboarding, and the separate workspace handoff.
 
-## F41 — Blanc Spaces (desktop)
+## F41 — Gupta Spaces (desktop)
 
 - A **space** is a named, saved set of one window's tabs and groups in the
   current profile; a profile holds at most 25. Creating, saving, importing,
@@ -1022,17 +1022,17 @@ existing certificate-safety scenario; historical PR evidence retains its old IDs
 
 ## F42 — Dark websites
 
-- When the person turns on **Dark websites** and Blanc is dark (the Dark
-  theme, or System on a dark OS), Blanc darkens http(s) pages from their first
+- When the person turns on **Dark websites** and Gupta is dark (the Dark
+  theme, or System on a dark OS), Gupta darkens http(s) pages from their first
   paint using the pinned, unmodified Dark Reader engine. Sites that already
   honour `prefers-color-scheme: dark` stay dark rather than being inverted.
   Off by default; the setting and its site list are device-local and never
   Profile Synced.
 - `/dark-site`, or the **Dark website** switch in the site's shield popover,
   flips the current site between darkened and as drawn, and turns the feature
-  on if it was off. The switch shows the site's state while Blanc is dark, and
-  says so while Blanc is light. In a private tab the choice lasts only until
-  Blanc quits and is never written to settings; the site list is edited in
+  on if it was off. The switch shows the site's state while Gupta is dark, and
+  says so while Gupta is light. In a private tab the choice lasts only until
+  Gupta quits and is never written to settings; the site list is edited in
   Settings → General.
 - The engine runs in its own isolated world: the page cannot see or call it,
   and the page's CSP cannot block its styles. That world's only capability is
@@ -1040,8 +1040,8 @@ existing certificate-safety scenario; historical PR evidence retains its old IDs
   tab's blocker would allow it, and only public http(s) `text/css`, without
   cookies, redirects or private-network addresses, within size, time and rate
   limits.
-- Internal `blanc://` pages, Blanc's chrome, extension pages and iframes are
-  never darkened. Iframes are a known gap: Blanc runs session preloads only in
+- Internal `gupta://` pages, Gupta's chrome, extension pages and iframes are
+  never darkened. Iframes are a known gap: Gupta runs session preloads only in
   main frames, as the capture indicator does.
 - **Acceptance:**
   [`acceptance/settings-and-theming.feature`](./acceptance/settings-and-theming.feature)
@@ -1049,7 +1049,7 @@ existing certificate-safety scenario; historical PR evidence retains its old IDs
 
 ## F44 — Interface language
 
-**Contract.** Every Blanc-authored interface string comes from the shared
+**Contract.** Every Gupta-authored interface string comes from the shared
 catalog (`copy/messages/`). Brand names, slash command names and macOS modifier
 symbols are never translated. A missing translation falls back to English text,
 never to a key. The user can use a supported language different from the OS
@@ -1067,11 +1067,11 @@ catalog, same fixed terms, same fallback, same selectable set.
 
 ## F45 — Arc Spaces import (desktop)
 
-People leaving Arc can bring their Spaces into Blanc in one explicit step from
+People leaving Arc can bring their Spaces into Gupta in one explicit step from
 Bring Your Tabs.
 
 - **Source.** Arc keeps every Space, its pinned and Today sections, folders,
-  split views and top-row Favorites in `StorableSidebar.json`. Blanc reads it
+  split views and top-row Favorites in `StorableSidebar.json`. Gupta reads it
   only after the person asks: Arc's own file on macOS and Windows, or a file
   they choose (the only path on Linux, where Arc never shipped). The read is
   bounded (32 MiB, 100,000 items, depth 32, 100 Spaces), read-only, refused
@@ -1081,7 +1081,7 @@ Bring Your Tabs.
   Today tabs follow ungrouped. Only http(s) tabs come across; notes, Easels
   and other kinds are counted and skipped. At most 500 tabs and 50 groups per
   Space; extra tabs are counted, never silently dropped.
-- **Spaces.** Each selected Space becomes one Blanc space, for everyone, all
+- **Spaces.** Each selected Space becomes one Gupta space, for everyone, all
   in one durable write: every space or none. Names avoid this profile's
   existing spaces (`Name (Arc)`, `Name (Arc 2)`…); untitled Spaces become
   `Space N`. A selection that does not fit the free space slots (25 per
@@ -1093,7 +1093,7 @@ Bring Your Tabs.
   separate-profile flag and opaque ids, never URLs, paths, Arc ids or Arc
   profile names, and closing the sheet drops what was read. Sign-ins,
   passwords, history and archived tabs stay in Arc.
-- Every Space lands in the current Blanc profile; a Space that used its own
+- Every Space lands in the current Gupta profile; a Space that used its own
   Arc profile is marked because its sign-ins will differ.
 - **Acceptance:**
   [`acceptance/arc-spaces-import.feature`](./acceptance/arc-spaces-import.feature)

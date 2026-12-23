@@ -1,6 +1,6 @@
 # Marketing claim verification
 
-This is the required pre-publication check for Blanc articles, social posts,
+This is the required pre-publication check for Gupta articles, social posts,
 ads, demos, outreach, comparisons, press copy, and text embedded in imagery.
 
 ## The release boundary
@@ -29,7 +29,7 @@ Before drafting, extract every falsifiable product or comparison claim. For
 each one, record:
 
 - the exact wording;
-- whether it describes Blanc, another product, or an opinion/inference;
+- whether it describes Gupta, another product, or an opinion/inference;
 - the release-tag code, test, release record, or current first-party external
   source that supports it;
 - any qualification that must travel with the claim;
@@ -41,9 +41,9 @@ as a present capability, or while the evidence describes a different release.
 ## Explicit feature and benefit message gate
 
 **Standing owner direction, October 4, 2026:** Be explicit throughout the
-website and all other Blanc communications. Assume readers are new to Blanc.
+website and all other Gupta communications. Assume readers are new to Gupta.
 They should understand which feature is being discussed, what it does and why
-it matters without relying on an image, prior page or familiarity with Blanc.
+it matters without relying on an image, prior page or familiarity with Gupta.
 This applies to headings, supporting copy, social posts, email, release notes,
 support replies, demos and product messages.
 
@@ -77,7 +77,7 @@ Do not turn the emotional payoff into an unsupported speed, productivity,
 memory-savings, privacy, security, or wellbeing guarantee. The mechanism and
 its qualifications remain subject to the release-backed claim gate above.
 
-## Current Blanc capability boundaries
+## Current Gupta capability boundaries
 
 These boundaries describe public v1.33.0; its scope, publication evidence and
 owner-confirmed adjacent public-feed updater handoffs are recorded in
@@ -92,13 +92,13 @@ original reports:
 - **Optional uBlock Origin:** Public v1.33.0 offers full uBO 1.75.0 on
   Apple Silicon, native Intel Mac, Windows x64 and Linux x64, on official
   Electron 44.5.1. Click the Island shield to choose a blocker and restart
-  Blanc to apply it. Blanc Blocker stays the default and protects private
-  tabs; Rosetta uses Blanc Blocker. Profile configuration is separate and
+  Gupta to apply it. Gupta Blocker stays the default and protects private
+  tabs; Rosetta uses Gupta Blocker. Profile configuration is separate and
   outside Sync. Filter data can update, while executable resources remain
   pinned to reviewed releases. This does not provide general extension-store
   installation. Keep the [support matrix](ublock-origin-support-matrix-2026-10-03.md)
   and its limits beside broader compatibility claims.
-  If uBO fails mid-session, Blanc restarts it automatically (at most three
+  If uBO fails mid-session, Gupta restarts it automatically (at most three
   times per profile in 10 minutes) while holding requests, then offers a
   manual restart; do not claim uBO can never fail or that pages load
   unfiltered while it restarts.
@@ -107,24 +107,24 @@ original reports:
   provenance. It makes no network request. It does not itself verify the
   Sigstore manifest or prove the build is untampered; do not describe it as
   a security audit.
-- **Dark websites:** Off by default and device-local. While Blanc is dark it
+- **Dark websites:** Off by default and device-local. While Gupta is dark it
   darkens http(s) pages that have no dark mode of their own, using the bundled,
   pinned Dark Reader engine; there is no runtime download. Embedded frames
   keep their original colors. Do not claim every site renders correctly dark,
-  that it works while Blanc is light, or that it darkens iframes.
+  that it works while Gupta is light, or that it darkens iframes.
 - **Local certificate warnings:** Only local and private-network addresses
   offer Advanced and a way to continue, for that origin and certificate until
-  Blanc quits; the choice is never saved or synced. Public sites keep the hard
+  Gupta quits; the choice is never saved or synced. Public sites keep the hard
   stop. Do not describe this as a general certificate bypass.
 - **Downloads:** Interrupted downloads offer Resume when Chromium can continue
   them and Retry (http/https) otherwise. Retry restarts from the source URL;
   do not promise that every interrupted download can be completed.
-- **Island:** Blanc replaces the permanent horizontal tab strip and
+- **Island:** Gupta replaces the permanent horizontal tab strip and
   conventional toolbar with a compact Island. Its resting controls occupy a
   reserved 68px band above the page; its expanded panel overlays the page.
   Do not claim the resting Island floats over the web content or reserves no
   toolbar space. The user opens its panel for navigation, switching, search,
-  and commands. Blanc does not understand what the user is working on.
+  and commands. Gupta does not understand what the user is working on.
 - **Quick Switcher search:** For search text, Enter opens the highlighted
   result, which can be a strong match from tabs, Favorites, history or groups.
   The user can choose the exact-text web-search result explicitly. Do not
@@ -135,8 +135,8 @@ original reports:
   the user saves their choices; either can be turned off before continuing
   or later in Settings. Saved choices are retained on upgrades. Do not imply
   these features default off or that optional means no network connections.
-- **First-day signals:** Since v1.31.0, with usage measurement on, Blanc
-  sends at most two events in an install's first 24 hours: whether Blanc is
+- **First-day signals:** Since v1.31.0, with usage measurement on, Gupta
+  sends at most two events in an install's first 24 hours: whether Gupta is
   the default browser, and that three web pages were opened in regular tabs.
   No URL, title or page content is sent, and private tabs never count. Do not
   describe these as tracking browsing, or claim they apply to older builds.
@@ -154,7 +154,7 @@ original reports:
   keycap and is hidden in vertical-tabs mode, where the rail already has a New
   tab control. Do not describe it as creating private or grouped tabs.
 - **Named Groups:** The user explicitly creates or assigns a tab to a named
-  group through `/group` or the grouping UI. Blanc does not infer group names,
+  group through `/group` or the grouping UI. Gupta does not infer group names,
   categorize tabs semantically, or organize them automatically.
 - **Drag to reorder:** Since v1.30.0 the user can drag tabs and group headers
   in the expanded Island and in vertical tabs, or use Alt/Option+Shift+Up and
@@ -172,14 +172,14 @@ original reports:
   `src/renderer/pages/bookmarks.js`, `src/renderer/pages/pages.css`, and
   `test/desktop/favorites-folder-picker-smoke.mjs`, the published release notes,
   and the 12-layout macOS/Linux regression evidence in the release report.
-- **Blanc Spaces:** Since v1.33.0 Blanc Spaces is free for everyone; Blanc
+- **Gupta Spaces:** Since v1.33.0 Gupta Spaces is free for everyone; Gupta
   Patron is optional support and unlocks nothing. Anyone can explicitly save a
   window or create a blank space. A bound space saves its tabs and groups as
   the user browses and can later replace the current window's set. Each space
   has a colour and a symbol, shown at the start of the Island, where a click
   opens the Spaces menu to switch, edit, reorder or delete (with Undo).
   Switching between spaces is never refused for a limit; to keep memory in
-  check Blanc may free up memory from tabs in spaces left a while ago, and
+  check Gupta may free up memory from tabs in spaces left a while ago, and
   those tabs reload on return. This is not automatic task detection, an AI
   workspace, or an agent session, and spaces are not synced.
 - **Quiet Tabs:** Eligible inactive background tabs may give back their
@@ -187,7 +187,7 @@ original reports:
   uncertain, active, recording, or otherwise ineligible tabs remain awake.
   A quiet tab reloads; it does not promise exact resumption of all live page
   state.
-- **Reopen Closed Tab:** Blanc records eligible ordinary tabs in a bounded,
+- **Reopen Closed Tab:** Gupta records eligible ordinary tabs in a bounded,
   per-window Recently Closed undo buffer. At most one eligible closed page per
   window may keep its same live view for about 30 seconds; reopening it during
   that window can avoid a reload. After the live hold ends, a still-recent
@@ -195,25 +195,25 @@ original reports:
   the buffer is capped, and private tabs never enter Recently Closed. Do not
   promise exact state recovery, permanent retention, or recovery of every tab.
 - **1Password on macOS:** The optional integration depends on the installed
-  1Password app and account. Blanc may show a small device-local hint when the
+  1Password app and account. Gupta may show a small device-local hint when the
   visible page has a current-password field, and Settings can verify the saved
   1Password account identifier. The hint uses bounded structure-only page
   metadata, never field values or page text, and does not contact 1Password.
   Credential lookup and fill remain explicit user actions. This is not
-  automatic fill, a general extension runtime, or a Blanc password manager.
-- **1Password on Windows and Linux:** Since v1.32.0 public Blanc enables the
+  automatic fill, a general extension runtime, or a Gupta password manager.
+- **1Password on Windows and Linux:** Since v1.32.0 public Gupta enables the
   same fill on Windows and Linux, but it is deliberately unannounced. Its evidence comes
-  from x64 Windows Blanc and 1Password under Arm emulation in a VM, and an
+  from x64 Windows Gupta and 1Password under Arm emulation in a VM, and an
   ARM64 Linux development build, under the waiver in
   [the 1Password integration doc](1password-integration.md). Do not announce
   or list it as shipped until the real-account matrix passes on a real x64
   Windows PC and a packaged x64 Linux AppImage.
-- **Interface languages:** Blanc's own interface is available in German,
+- **Interface languages:** Gupta's own interface is available in German,
   Spanish, French and Portuguese (Brazil) since v1.32.0, and in Italian since
-  v1.33.0, all machine-translated. Blanc
+  v1.33.0, all machine-translated. Gupta
   follows a matching system language (any Portuguese system gets Brazilian
   Portuguese), and Settings → General → Language chooses any of them or
-  English; a change applies after a relaunch. Blanc does not translate web
+  English; a change applies after a relaunch. Gupta does not translate web
   pages. Do not call the translations human or professional, or name other
   languages as available.
 - **Mahjong:** Mahjong opens from every start-page footer into its own managed
@@ -247,7 +247,7 @@ original reports:
   local. Private tabs do not contribute or receive this row. Do not describe
   the feature as synced, account-based, remotely retained, or semantically
   organized.
-- **Screen and system-audio sharing:** A site request opens Blanc's centered
+- **Screen and system-audio sharing:** A site request opens Gupta's centered
   confirmation before capture begins. The user chooses a surface, separately
   approves computer audio, and can stop each share from the Island while its
   tab is in the background. Linux continues into its system chooser. Direct
@@ -256,16 +256,16 @@ original reports:
   beyond the dated release evidence.
 - **App icons:** Public v1.21.0 offers Sunrise and Sunrise Dark. Public copy
   must not present app icons as a paid benefit.
-- **AI:** Blanc ships no AI assistant or agent browser. It does not understand
+- **AI:** Gupta ships no AI assistant or agent browser. It does not understand
   assignments, detect semantic task boundaries, automatically organize tabs
   by meaning, or isolate automated browsing work from a person's session.
 - **Bring Your Tabs and open-tab handoff:** Both are available in public
   v1.21.0. They are complementary, not interchangeable. Bring Your Tabs
-  starts inside Blanc, reads a user-selected Chromium profile's saved session
+  starts inside Gupta, reads a user-selected Chromium profile's saved session
   locally, supports selection and Named Group editing, and can preserve eligible
   source groups and pins. The one-time handoff starts in ChatGPT or the
   Firefox/Safari companion and copies only URL, title, order, and active-tab
-  status from one live source window into the current Blanc window. It has a
+  status from one live source window into the current Gupta window. It has a
   100-tab limit and a simpler review screen; it does not transfer groups or
   pins. Copy must preserve those distinctions, excluded private/internal tabs,
   and the fact that OpenAI processes selected
@@ -275,8 +275,8 @@ original reports:
 - **Arc Spaces import:** Since v1.32.0 Bring Your Tabs can read Arc's
   sidebar file on the device, without changing it, and bring each Space the
   user picks: pinned tabs, Today tabs, and folders as tab groups. Since
-  v1.33.0 each Space becomes a space in Blanc Spaces for everyone (in v1.32.0,
-  without Blanc Patron, each opened in its own window). Tabs load only when
+  v1.33.0 each Space becomes a space in Gupta Spaces for everyone (in v1.32.0,
+  without Gupta Patron, each opened in its own window). Tabs load only when
   opened. Arc's top-row Favorites can be
   added to one Favorites folder named Arc. Sign-ins, passwords, history,
   archived tabs, Notes and Easels stay in Arc. On Linux the user chooses a
@@ -296,15 +296,15 @@ changes.
 
 Do not use present-tense wording such as:
 
-- "Blanc understands the assignment/task/context";
-- "Blanc automatically organizes or groups your tabs";
-- "Blanc gives every task its own AI workspace";
-- "Blanc isolates agent browsing from your browser";
+- "Gupta understands the assignment/task/context";
+- "Gupta automatically organizes or groups your tabs";
+- "Gupta gives every task its own AI workspace";
+- "Gupta isolates agent browsing from your browser";
 - "Quiet Tabs resumes every page exactly where you left it";
 - unqualified superiority, privacy, security, or memory claims.
 
 An editorial opinion may discuss what browsers *should* do, but the transition
-to Blanc must state what Blanc actually does today and must not imply that the
+to Gupta must state what Gupta actually does today and must not imply that the
 opinion is an implemented capability.
 
 ## External comparisons
@@ -320,9 +320,9 @@ post, third-party summary, or the name of a feature.
 Text inside an image is a product claim and follows the same gate. Product UI
 must come from the current public build or a clearly labelled preview build.
 Do not let generated imagery invent controls, automatic behavior, names, or
-states that Blanc does not ship.
+states that Gupta does not ship.
 
 Visual identity follows `docs/brand-usage.md`, including its explicit
 website-only Sunrise palette and mark treatments. Outside those website
-exceptions, the Blanc mark is black on white or white on black and is never
+exceptions, the Gupta mark is black on white or white on black and is never
 placed on, inside, or visually backed by an accent-colored treatment.

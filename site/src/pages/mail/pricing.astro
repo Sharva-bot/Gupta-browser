@@ -4,15 +4,15 @@ import MailBar from '../../components/MailBar.astro';
 import { checkoutHrefFor, priceFor } from '../../data/mail-commerce.mjs';
 import '../../styles/mail.css';
 const plans = [
-  { key: 'mail', name: 'Blanc Mail', features: ['Blanc Mail on macOS', 'Gmail-first native app', '14-day local trial'] },
-  { key: 'suite', name: 'Blanc Suite', features: ['Blanc Browser Patron on macOS, Windows, and Linux', 'Blanc Mail on macOS', 'Your Browser and Mail license keys in one subscription'] },
+  { key: 'mail', name: 'Gupta Mail', features: ['Gupta Mail on macOS', 'Gmail-first native app', '14-day local trial'] },
+  { key: 'suite', name: 'Gupta Suite', features: ['Gupta Browser Patron on macOS, Windows, and Linux', 'Gupta Mail on macOS', 'Your Browser and Mail license keys in one subscription'] },
 ];
 ---
-<BaseLayout title="Blanc Mail pricing — macOS" description="Planned Blanc Mail and Blanc Suite pricing. Mail is coming soon for macOS, with a 14-day local trial." path="/mail/pricing" header="solid">
+<BaseLayout title="Gupta Mail pricing — macOS" description="Planned Gupta Mail and Gupta Suite pricing. Mail is coming soon for macOS, with a 14-day local trial." path="/mail/pricing" header="solid">
   <MailBar />
   <main id="main-content" class="mail-page mail-pricing">
     <header class="mail-page-head">
-      <p class="mail-eyebrow">Blanc Mail · Planned pricing</p>
+      <p class="mail-eyebrow">Gupta Mail · Planned pricing</p>
       <h1>A good home for your mail.</h1>
       <p class="mail-lead">Start with a 14-day local trial when Mail launches. No card is needed to begin.</p>
     </header>
@@ -29,6 +29,6 @@ const plans = [
         })}
       </article>)}
     </div>
-    <section class="mail-quiet"><h2>What happens when a subscription ends?</h2><p>Blanc Mail keeps your mail readable, searchable, and exportable. Composing and sending pause until a valid license is available. Browser's free features remain free.</p></section>
+    <section class="mail-quiet"><h2>What happens when a subscription ends?</h2><p>Gupta Mail keeps your mail readable, searchable, and exportable. Composing and sending pause until a valid license is available. Browser's free features remain free.</p></section>
   </main>
 </BaseLayout>

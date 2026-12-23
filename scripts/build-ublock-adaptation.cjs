@@ -38,7 +38,7 @@ for (const [name, bytes] of adapted) {
   for (let i = oldLines.length - suffix; i < oldEnd; i++) patch += ' ' + oldLines[i] + '\n';
 }
 const manifest = { format: 1, version: upstream.pin.version,
-  modifiedBy: 'Blanc, 2026-10-02',
+  modifiedBy: 'Gupta, 2026-10-02',
   host: host.map(name => ({ path: name, sha256: hash(read(name)) })), changes,
   patchSha256: hash(Buffer.from(patch)),
 };

@@ -92,5 +92,5 @@ test('sessionTabMeta persists an EMPTY title for a tab sitting on our error page
     title: 'This page did not load',
   }));
   assert.deepEqual(meta, { title: '', favicon: null },
-    'persistableUrl unwraps to the site; the title there is Blanc error page copy');
+    'persistableUrl unwraps to the site; the title there is Gupta error page copy');
 });

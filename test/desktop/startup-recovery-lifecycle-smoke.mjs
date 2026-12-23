@@ -14,7 +14,7 @@ const repo = path.resolve('.');
 const { ELECTRON_RUN_AS_NODE: ignored, ...env } = process.env;
 
 async function withRecovery(windows, check) {
-  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'blanc-recovery-lifecycle-'));
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'gupta-recovery-lifecycle-'));
   const userData = path.join(root, 'profile');
   const profile = `${userData}-Dev`;
   fs.mkdirSync(profile);
@@ -30,7 +30,7 @@ async function withRecovery(windows, check) {
   let app;
   try {
     app = await _electron.launch({ chromiumSandbox: true, args: [repo, `--user-data-dir=${userData}`],
-      env: { ...env, BLANC_TEST: '1', BLANC_TEST_UNCAUGHT_LOG: uncaughtLog } });
+      env: { ...env, GUPTA_TEST: '1', GUPTA_TEST_UNCAUGHT_LOG: uncaughtLog } });
     const page = await recoveryPage(app);
     await check(app, page, profile);
   } finally {
@@ -43,8 +43,8 @@ async function withRecovery(windows, check) {
 
 async function recoveryPage(app) {
   const page = await waitForValue(async () => (await app.windows()).find((p) => p.url() === 'gupta://newtab/'), Boolean, 'recovery page');
-  await page.waitForFunction(() => window.bowserPages?.start);
-  await waitForValue(() => page.evaluate(async () => (await window.bowserPages.start.data()).recovery.required), Boolean, 'recovery pending');
+  await page.waitForFunction(() => window.guptaPages?.start);
+  await waitForValue(() => page.evaluate(async () => (await window.guptaPages.start.data()).recovery.required), Boolean, 'recovery pending');
   return page;
 }
 
@@ -59,10 +59,10 @@ async function holdNextChrome(app) {
     const require = process.getBuiltinModule('module').createRequire(`${repo}/package.json`);
     const { createChromeProtocolHandler } = require('./src/main/chrome-protocol');
     const original = createChromeProtocolHandler({ net });
-    const chrome = session.fromPartition('blanc-chrome');
-    chrome.protocol.unhandle('blanc-chrome');
+    const chrome = session.fromPartition('gupta-chrome');
+    chrome.protocol.unhandle('gupta-chrome');
     let first = true;
-    chrome.protocol.handle('blanc-chrome', async (request) => {
+    chrome.protocol.handle('gupta-chrome', async (request) => {
       if (request.url === 'gupta-chrome://index/' && first) {
         first = false;
         await new Promise((resolve) => { globalThis.releaseRecoveryTestChrome = resolve; });
@@ -93,7 +93,7 @@ if (process.platform === 'darwin') {
     assert.equal(retained.profileId, 'default', 'Existing Personal tab keeps its window identity');
     const work = rows.find((r) => r.profileId === 'profile_work');
     assert.ok(work?.attached, 'Saved Work window restored separately');
-    assert.equal(work.title, 'Work — Blanc');
+    assert.equal(work.title, 'Work — Gupta');
     assert.equal(work.tabs.length, 1);
     assert.equal(work.tabs[0].url, 'https://example.test/work');
     for (const id of [originalTabId, work.tabs[0].id]) {

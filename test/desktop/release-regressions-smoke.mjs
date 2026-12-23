@@ -8,12 +8,12 @@ import sharp from 'sharp';
 import { launchPackagedOverCdp } from './support/packaged-cdp.mjs';
 
 const defaultExecutable = process.platform === 'darwin'
-  ? path.resolve('dist/mac-arm64/Gupta.app/Contents/MacOS/Blanc')
+  ? path.resolve('dist/mac-arm64/Gupta.app/Contents/MacOS/Gupta')
   : null;
-const executablePath = process.env.BLANC_PACKAGED_EXECUTABLE || defaultExecutable;
+const executablePath = process.env.GUPTA_PACKAGED_EXECUTABLE || defaultExecutable;
 if (!executablePath || !fs.existsSync(executablePath)) {
   throw new Error(
-    'Packaged Blanc executable not found. Set BLANC_PACKAGED_EXECUTABLE or build dist/mac-arm64 first.'
+    'Packaged Gupta executable not found. Set GUPTA_PACKAGED_EXECUTABLE or build dist/mac-arm64 first.'
   );
 }
 
@@ -72,7 +72,7 @@ const server = http.createServer((request, response) => {
   response.setHeader('Content-Type', 'text/html; charset=utf-8');
   if (request.url === '/favicon.ico') {
     // App Store Connect serves this exact combination: valid ICO bytes under
-    // a generic binary label. Blanc must sniff only after the bounded
+    // a generic binary label. Gupta must sniff only after the bounded
     // container validates, then rasterize it for local and synced surfaces.
     response.setHeader('Content-Type', 'application/octet-stream');
     setTimeout(() => response.end(GENERIC_ICO), 300);
@@ -154,7 +154,7 @@ const baseSettings = {
 };
 
 const withPackagedApp = async ({ label, launchArgs = [], prepare }, run) => {
-  const userDataDir = fs.mkdtempSync(path.join(os.tmpdir(), `blanc-${label}-`));
+  const userDataDir = fs.mkdtempSync(path.join(os.tmpdir(), `gupta-${label}-`));
   let app;
   try {
     fs.writeFileSync(
@@ -165,7 +165,7 @@ const withPackagedApp = async ({ label, launchArgs = [], prepare }, run) => {
     app = await launchPackagedOverCdp({
       executablePath,
       args: [`--user-data-dir=${userDataDir}`, ...launchArgs],
-      env: { ...process.env, BLANC_TEST: '0' },
+      env: { ...process.env, GUPTA_TEST: '0' },
     });
     await run(app);
   } finally {
@@ -255,7 +255,7 @@ try {
 
   await withPackagedApp({
     label: 'release-regressions-microphone',
-    // This scenario verifies Blanc's site prompt, live PermissionStatus, and
+    // This scenario verifies Gupta's site prompt, live PermissionStatus, and
     // stream instrumentation deterministically. macOS TCC is a separate,
     // human-gated packaged check covered structurally/unit-wise in
     // native-media-{access,permission-policy,packaging}.test.js and exercised
@@ -301,7 +301,7 @@ try {
         app.pages().find((page) => page.url() === 'gupta-chrome://permission/') ?? null
       ),
       Boolean,
-      'Blanc did not show its microphone permission prompt'
+      'Gupta did not show its microphone permission prompt'
     );
     await permissionPage.locator('#permAllowBtn').click();
 

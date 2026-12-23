@@ -1679,7 +1679,7 @@
   .home-revamp .tabs-layout { grid-template-columns: 1fr; gap: 32px; }
   .home-revamp .tabs-capture { max-width: 720px; }
 }
-/* Blanc Spaces: a raised card right after the hero, with the copy beside the
+/* Gupta Spaces: a raised card right after the hero, with the copy beside the
    drawn Island and Spaces menu (SpacesDemo.astro). */
 .home-revamp #spaces .frame-inner {
   padding-top: 20px;

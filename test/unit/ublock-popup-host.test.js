@@ -46,7 +46,7 @@ test('upstream close targets its own sender-validated popup instead of a profile
   const method = source.match(/closePopup\(\) \{[^}]+\}/)?.[0];
   assert(method);
   let closed = 0;
-  vm.runInNewContext(`({ ${method} }).closePopup()`, { self: { blancUboPopup: { close: () => closed++ } } });
+  vm.runInNewContext(`({ ${method} }).closePopup()`, { self: { guptaUboPopup: { close: () => closed++ } } });
   assert.equal(closed, 1);
   assert.doesNotThrow(() => vm.runInNewContext(`({ ${method} }).closePopup()`, { self: {} }));
   const f = fixture(), oldEvent = f.event;

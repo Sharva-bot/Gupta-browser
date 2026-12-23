@@ -47,7 +47,7 @@ test.after(() => {
 });
 
 test('the start-page layout defaults to billboard, validates its enum, and syncs', (t) => {
-  const userData = fs.mkdtempSync(path.join(os.tmpdir(), 'blanc-newtab-layout-'));
+  const userData = fs.mkdtempSync(path.join(os.tmpdir(), 'gupta-newtab-layout-'));
   t.after(() => removeUserData(userData));
   const settings = loadSettings(userData);
 
@@ -78,7 +78,7 @@ test('the start-page layout defaults to billboard, validates its enum, and syncs
 });
 
 test('a local layout choice outranks a future-dated preference already observed from sync', (t) => {
-  const userData = fs.mkdtempSync(path.join(os.tmpdir(), 'blanc-newtab-layout-clock-'));
+  const userData = fs.mkdtempSync(path.join(os.tmpdir(), 'gupta-newtab-layout-clock-'));
   t.after(() => removeUserData(userData));
   const settings = loadSettings(userData);
   const remoteTimestamp = Date.now() + 60_000;
@@ -101,8 +101,8 @@ test('a local layout choice outranks a future-dated preference already observed 
 });
 
 test('concurrent equal-clock layout choices converge deterministically', (t) => {
-  const deviceADir = fs.mkdtempSync(path.join(os.tmpdir(), 'blanc-layout-device-a-'));
-  const deviceBDir = fs.mkdtempSync(path.join(os.tmpdir(), 'blanc-layout-device-b-'));
+  const deviceADir = fs.mkdtempSync(path.join(os.tmpdir(), 'gupta-layout-device-a-'));
+  const deviceBDir = fs.mkdtempSync(path.join(os.tmpdir(), 'gupta-layout-device-b-'));
   t.after(() => {
     removeUserData(deviceADir);
     removeUserData(deviceBDir);
@@ -141,7 +141,7 @@ test('concurrent equal-clock layout choices converge deterministically', (t) => 
 });
 
 test('unsafe remote timestamps are ignored and never re-exported', (t) => {
-  const userData = fs.mkdtempSync(path.join(os.tmpdir(), 'blanc-layout-invalid-clock-'));
+  const userData = fs.mkdtempSync(path.join(os.tmpdir(), 'gupta-layout-invalid-clock-'));
   t.after(() => removeUserData(userData));
   fs.writeFileSync(path.join(userData, 'settings.json'), JSON.stringify({
     onboardingVersion: 1,
@@ -190,19 +190,19 @@ test('the layout enum reaches the schema and both generated mobile artifacts', (
 
   const generated = (name) =>
     fs.readFileSync(path.join(__dirname, '../../settings-schema/generated/', name), 'utf8');
-  const swift = generated('BlancSettings.swift');
-  const kotlin = generated('BlancSettings.kt');
+  const swift = generated('GuptaSettings.swift');
+  const kotlin = generated('GuptaSettings.kt');
 
   assert.match(
     swift,
-    /public enum BlancNewtabLayout: String, CaseIterable \{ case ledger, billboard, shelf, tally \}/
+    /public enum GuptaNewtabLayout: String, CaseIterable \{ case ledger, billboard, shelf, tally \}/
   );
-  assert.match(swift, /public static let newtabLayout: BlancNewtabLayout = \.billboard/);
+  assert.match(swift, /public static let newtabLayout: GuptaNewtabLayout = \.billboard/);
   assert.match(
     kotlin,
-    /enum class BlancNewtabLayout\(val id: String\) \{ LEDGER\("ledger"\), BILLBOARD\("billboard"\), SHELF\("shelf"\), TALLY\("tally"\) \}/
+    /enum class GuptaNewtabLayout\(val id: String\) \{ LEDGER\("ledger"\), BILLBOARD\("billboard"\), SHELF\("shelf"\), TALLY\("tally"\) \}/
   );
-  assert.match(kotlin, /val newtabLayout = BlancNewtabLayout\.BILLBOARD/);
+  assert.match(kotlin, /val newtabLayout = GuptaNewtabLayout\.BILLBOARD/);
 });
 
 test('Settings offers every supported start-page layout', () => {
@@ -222,7 +222,7 @@ test('Settings offers every supported start-page layout', () => {
 });
 
 test('retired Mahjong layout migrates durably to Billboard and rejects old synced values', (t) => {
-  const userData = fs.mkdtempSync(path.join(os.tmpdir(), 'blanc-mahjong-layout-migrate-'));
+  const userData = fs.mkdtempSync(path.join(os.tmpdir(), 'gupta-mahjong-layout-migrate-'));
   t.after(() => removeUserData(userData));
   const previousClock = Date.now() + 60_000;
   fs.writeFileSync(path.join(userData, 'settings.json'), JSON.stringify({
@@ -265,7 +265,7 @@ test('each start page has a separate Mahjong link and no iframe', () => {
 });
 
 test('privacy choices re-save after first run completes (tour replay)', (t) => {
-  const userData = fs.mkdtempSync(path.join(os.tmpdir(), 'blanc-privacy-resave-'));
+  const userData = fs.mkdtempSync(path.join(os.tmpdir(), 'gupta-privacy-resave-'));
   t.after(() => removeUserData(userData));
   const settings = loadSettings(userData);
 
@@ -299,7 +299,7 @@ test('privacy choices re-save after first run completes (tour replay)', (t) => {
 
 
 test('time-of-day wallpaper is free, strict, persistent and synced without its local phase', async (t) => {
-  const userData = fs.mkdtempSync(path.join(os.tmpdir(), 'blanc-wallpaper-'));
+  const userData = fs.mkdtempSync(path.join(os.tmpdir(), 'gupta-wallpaper-'));
   t.after(() => removeUserData(userData));
   let settings = loadSettings(userData);
   assert.equal(settings.getSettings().newtabDynamicWallpaper, false);

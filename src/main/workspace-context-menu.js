@@ -34,8 +34,8 @@ function toElectronTemplate(modelItems, { workspace, actions }) {
 // live workspace state via resolveWorkspace.
 async function readRowWorkspaceId(wc) {
   return wc.executeJavaScript(`(() => {
-    const id = window.__blancCtxWorkspaceId ?? null;
-    window.__blancCtxWorkspaceId = null;
+    const id = window.__guptaCtxWorkspaceId ?? null;
+    window.__guptaCtxWorkspaceId = null;
     return id;
   })()`);
 }

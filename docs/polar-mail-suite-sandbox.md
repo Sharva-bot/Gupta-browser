@@ -1,6 +1,6 @@
 # Mail and Suite licensing — updated October 13, 2026
 
-## Hold until Blanc Mail ships
+## Hold until Gupta Mail ships
 
 The owner confirmed Mail is not released and that licensing is complete.
 Keep all four Mail/Suite products Private and all public checkout gates false.
@@ -46,9 +46,9 @@ theirs and authorized replacing their Browser keys while keeping Kiren's key
 unchanged. This limited exception supersedes the earlier migration blocker
 below; no external customer's key replacement was authorized.
 
-Both production Browser benefits matched: BLANC-PATRON prefix, no expiry,
+Both production Browser benefits matched: GUPTA-PATRON prefix, no expiry,
 five activations, customer-managed activation removal, unlimited usage.
-Retained `ed1cce8c-d87e-4d27-b9d7-d30bda2de402` and renamed it “Blanc Browser
+Retained `ed1cce8c-d87e-4d27-b9d7-d30bda2de402` and renamed it “Gupta Browser
 License”. Patron Monthly now carries only that benefit; Suite Monthly carries
 it plus Mail. Annual products were not edited and already carry that benefit.
 Mail-only products were not edited. Suite products remain Private.
@@ -90,17 +90,17 @@ and purchase/key-continuity gates remain false; no release or launch occurred.
 ## October 13 production setup (checkout remains closed)
 
 The owner approved and created the Mail benefit and four private products in
-Blanc Browser production (`bnfy`). A fresh **All** catalogue check included
+Gupta Browser production (`bnfy`). A fresh **All** catalogue check included
 archived products and found exactly one of each; the unfiltered benefits list
 contained exactly one Mail benefit. Kiren's and Anthony's existing Patron
 subscriptions were unchanged. No migration or deletion was needed.
 
 | Product | Production ID | USD price | Benefits |
 | --- | --- | --- | --- |
-| Blanc Mail — Monthly | `b39dbdde-a607-4b94-bbba-f20c5acd6439` | $4.99/month | Mail |
-| Blanc Mail — Annual | `72c489be-30a0-4dee-9a02-2a482458f17b` | $49.99/year | Mail |
-| Blanc Suite — Monthly | `bb3a14c5-7fab-4f64-a7b2-718aafec9966` | $7/month | Browser + Mail |
-| Blanc Suite — Annual | `28957184-d99d-4954-bdb6-56397a606816` | $70/year | Browser + Mail |
+| Gupta Mail — Monthly | `b39dbdde-a607-4b94-bbba-f20c5acd6439` | $4.99/month | Mail |
+| Gupta Mail — Annual | `72c489be-30a0-4dee-9a02-2a482458f17b` | $49.99/year | Mail |
+| Gupta Suite — Monthly | `bb3a14c5-7fab-4f64-a7b2-718aafec9966` | $7/month | Browser + Mail |
+| Gupta Suite — Annual | `28957184-d99d-4954-bdb6-56397a606816` | $70/year | Browser + Mail |
 
 Mail benefit: `93a4fbc5-b7b0-4a0b-8817-46f62814181c`, visible license keys
 with no prefix, no fixed expiry, unlimited activations and usage.
@@ -116,7 +116,7 @@ no purchase test passed, and no public checkout or deployment is implied.
 Keep all four Polar products Private until the purchase matrix passes;
 private visibility alone does not prevent purchase through a direct link.
 
-Blanc Mail's `native/Config/Shared.xcconfig` embeds the production Mail benefit
+Gupta Mail's `native/Config/Shared.xcconfig` embeds the production Mail benefit
 for Release validation and purchase-email sign-in. Debug keeps the separate
 sandbox benefit. The Mail repository's `docs/POLAR_MAIL_SUITE_PRODUCTION.md`
 records the corresponding configuration and remaining gates. Existing public
@@ -144,9 +144,9 @@ tax. No real payment was processed. The seller dashboard showed Paid order
 
 | App check | Observed result |
 | --- | --- |
-| Browser development build at `9cdf21c6`, isolated `/private/tmp/blanc-suite-sandbox-browser-Dev` profile | Purchased Patron Monthly key activated through Settings; “You're a Patron — thank you.” |
+| Browser development build at `9cdf21c6`, isolated `/private/tmp/gupta-suite-sandbox-browser-Dev` profile | Purchased Patron Monthly key activated through Settings; “You're a Patron — thank you.” |
 | Mail Debug at `ba1e26c0` plus the production configuration change | Required `run-dev.sh` launch, Apple Development signed `com.bnfy.PostelMail`, team `XYGUCY4498`, strict deep signature passed; actual app plist embeds sandbox Mail benefit |
-| Mail isolated QA Keychain namespace `3df26af4-97a1-45da-9fa0-8610e86180e2`, demo mail, no development-authoring bypass | Purchased Mail key changed Trial ended to Licensed · Blanc Mail; New Message enabled and read-only strip removed |
+| Mail isolated QA Keychain namespace `3df26af4-97a1-45da-9fa0-8610e86180e2`, demo mail, no development-authoring bypass | Purchased Mail key changed Trial ended to Licensed · Gupta Mail; New Message enabled and read-only strip removed |
 
 No currently active sandbox Patron Monthly subscription was available, so the
 new Suite test subscription was switched to Patron Monthly (prorate on next
@@ -155,7 +155,7 @@ fixtures were untouched. Patron key ID `3688c4f4-2864-4f2d-8add-3bf36a747004`
 and its exact value remained unchanged and Granted on both plans. Mail key ID
 `d48cfa99-5289-410b-bf1e-6fd068304568` was Revoked on Patron-only; Mail's
 explicit Check Again showed License needed. The Suite upgrade restored the
-same Mail key and its exact value; Check Again restored Licensed · Blanc Mail
+same Mail key and its exact value; Check Again restored Licensed · Gupta Mail
 using the stored key without re-entry. Full key values were kept only in
 memory/isolated app licensing storage and never printed or recorded here.
 
@@ -182,7 +182,7 @@ isolated QA app/profile, accepted the production Patron Monthly key and showed
 launched through `native/scripts/run-dev.sh` with
 `POSTEL_BUILD_CONFIGURATION=Release`; its actual plist embeds production Mail
 benefit `93a4fbc5-b7b0-4a0b-8817-46f62814181c`, and strict deep codesign
-verification passed outside the sandbox. It showed “Licensed · Blanc Mail” and
+verification passed outside the sandbox. It showed “Licensed · Gupta Mail” and
 enabled New Message. This is an Apple Development-signed local Release build,
 not a notarized or distributed Mail release. No full key values are recorded.
 
@@ -236,7 +236,7 @@ matrix, Mail release/distribution and public launch remain pending.
 ## October 13 sandbox unification and period-switch test
 
 The owner reported unifying all four sandbox Patron/Suite products on benefit
-`27ecc7d8-f31e-4951-8235-22dda51327c4`, renamed “Blanc Browser License”, and
+`27ecc7d8-f31e-4951-8235-22dda51327c4`, renamed “Gupta Browser License”, and
 removing `2f5e210c-7d63-4ba6-8818-45f3b7fc9b93` from the monthly products.
 Dashboard read-back confirms the shared benefit is on Patron Monthly, Patron
 Annual, Suite Monthly and Suite Annual, with no expiry and five activations.
@@ -287,11 +287,11 @@ existing per-app benefits instead:
 
 | Product | Benefits it must carry |
 | --- | --- |
-| Patron Monthly | Blanc Patron Monthly License (unchanged) |
-| Patron Annual | Blanc Patron Annual License (unchanged) |
+| Patron Monthly | Gupta Patron Monthly License (unchanged) |
+| Patron Annual | Gupta Patron Annual License (unchanged) |
 | Mail Monthly, Mail Annual | Mail license `819e65da-…` (unchanged) |
-| Suite Monthly | Blanc Patron Monthly License + Mail license |
-| Suite Annual | Blanc Patron Annual License + Mail license |
+| Suite Monthly | Gupta Patron Monthly License + Mail license |
+| Suite Annual | Gupta Patron Annual License + Mail license |
 
 Browser accepts only its Patron and founding benefits; Mail accepts only the
 Mail benefit plus its legacy `PM1-` keys. Neither app has a Suite allowlist.
@@ -307,8 +307,8 @@ production catalog is unchanged.
 
 | Product | Before | After |
 | --- | --- | --- |
-| Blanc Suite — Monthly `286767b6-7f5c-45b7-94f6-89faa905879c` ($7/month) | Blanc Suite License `c5ebb27b-…` | Blanc Patron Monthly License `2f5e210c-7d63-4ba6-8818-45f3b7fc9b93` + Blanc Mail License `819e65da-…` |
-| Blanc Suite — Annual `578a6b00-20f5-4fce-bd72-f53805caa8b9` ($70/year) | Blanc Suite License `c5ebb27b-…` | Blanc Patron Annual License `27ecc7d8-f31e-4951-8235-22dda51327c4` + Blanc Mail License `819e65da-…` |
+| Gupta Suite — Monthly `286767b6-7f5c-45b7-94f6-89faa905879c` ($7/month) | Gupta Suite License `c5ebb27b-…` | Gupta Patron Monthly License `2f5e210c-7d63-4ba6-8818-45f3b7fc9b93` + Gupta Mail License `819e65da-…` |
+| Gupta Suite — Annual `578a6b00-20f5-4fce-bd72-f53805caa8b9` ($70/year) | Gupta Suite License `c5ebb27b-…` | Gupta Patron Annual License `27ecc7d8-f31e-4951-8235-22dda51327c4` + Gupta Mail License `819e65da-…` |
 
 Both products read back with exactly those two benefits. Polar then revoked
 both Suite-benefit grants (subscriptions `eda7e167-…` and `3155fa61-…`, at
@@ -329,7 +329,7 @@ rather than being replaced. The token could not read license keys (403), so
 the key value and activation state were not inspected; confirm in Browser that
 the original key validates.
 
-At the owner's direction the unused Blanc Suite License benefit
+At the owner's direction the unused Gupta Suite License benefit
 `c5ebb27b-…` was then deleted (no grant was active; `DELETE` returned 204 and a
 later `GET` 404).
 
@@ -409,7 +409,7 @@ The Suite monthly sandbox purchase completed for that alias: paid order
 `3155fa61-6baa-4ca3-88a4-3f7cffe2d821`, and granted Suite license-key ID
 `34350fe1-75eb-4d45-b2ae-2876cf17741c`. A fake New York billing address
 produced $0.62 sandbox tax, for a $7.62 displayed total. The full key is not
-committed. The actual key displayed **Licensed · Blanc Suite** and enabled
+committed. The actual key displayed **Licensed · Gupta Suite** and enabled
 compose/reply in signed Mail QA. In an isolated, unpackaged Browser development
 build, the same key activated through the real sandbox path and displayed
 **You’re a Patron — thank you**. A production-signed Browser and its production
@@ -433,7 +433,7 @@ was granted. The next invoice shows $7.62 including test tax on October 29.
 No full license key or card data is committed.
 
 The upgraded key activated an Apple Development-signed Mail QA build from
-`eb3c4655` with an in-memory expired trial, showing **Licensed · Blanc Suite**
+`eb3c4655` with an in-memory expired trial, showing **Licensed · Gupta Suite**
 and enabling compose/reply. It also activated Patron in an isolated, unpackaged
 Browser v1.23.0 PR build and hid checkout and activation controls. Shipping
 Mail Keychain migration and production-signed Browser behavior remain unverified.
@@ -444,7 +444,7 @@ outage after relaunch kept reading available and authoring disabled. This
 exposed and fixed misleading Settings text: Mail now says **License check
 needed** and explains reconnect/Check Again, rather than suggesting renewal
 while claiming a check is still running. Online relaunch of Mail `3b75ae6d`
-restored **Licensed · Blanc Suite** and authoring without re-entering the key.
+restored **Licensed · Gupta Suite** and authoring without re-entering the key.
 All 26 focused licensing tests and source audits passed. These observations
 cover development-signed QA persistence and recovery, not physical network
 loss, shipping Keychain migration, or a paid-through/offline-grace guarantee.

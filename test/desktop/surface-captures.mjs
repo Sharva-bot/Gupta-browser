@@ -1,6 +1,6 @@
 // Dev-only design-review tool: photographs every utility sheet on a throwaway
 // test profile. Usage: node test/desktop/surface-captures.mjs --out <dir>
-// macOS only (screencapture -l or view rendering, sips, ImageMagick). A Blanc window opens and closes while
+// macOS only (screencapture -l or view rendering, sips, ImageMagick). A Gupta window opens and closes while
 // it runs. Images are downscaled to 1024px wide so review sets stay small.
 import fs from 'node:fs';
 import os from 'node:os';
@@ -17,7 +17,7 @@ const outIndex = process.argv.indexOf('--out');
 const outDir = path.resolve(outIndex > 0 ? process.argv[outIndex + 1] : 'surface-captures');
 fs.mkdirSync(outDir, { recursive: true });
 
-const root = fs.mkdtempSync(path.join(os.tmpdir(), 'blanc-surface-captures-'));
+const root = fs.mkdtempSync(path.join(os.tmpdir(), 'gupta-surface-captures-'));
 const userDataDir = path.join(root, 'profile');
 const profile = `${userDataDir}-Dev`;
 fs.mkdirSync(profile);
@@ -29,7 +29,7 @@ write('settings.json', { onboardingVersion: 1, usagePing: false, searchSuggestio
 write('history.json', {
   entries: [
     ['https://news.ycombinator.com/', 'Hacker News', 0.1],
-    ['https://github.com/bnfy/blanc', 'bnfy/blanc: A little less browser', 0.2],
+    ['https://github.com/bnfy/gupta', 'bnfy/gupta: A little less browser', 0.2],
     ['https://developer.mozilla.org/en-US/docs/Web/CSS', 'CSS: Cascading Style Sheets | MDN', 0.3],
     ['https://www.nytimes.com/', 'The New York Times', 1.2],
     ['https://en.wikipedia.org/wiki/Sunrise', 'Sunrise - Wikipedia', 1.4],
@@ -45,7 +45,7 @@ const download = (i, filename, state, totalBytes) => ({
 });
 write('downloads.json', { items: [
   download(1, 'annual-report-2026.pdf', 'completed', 2_400_000),
-  download(2, 'Blanc-1.22.0-arm64.dmg', 'completed', 148_000_000),
+  download(2, 'Gupta-1.22.0-arm64.dmg', 'completed', 148_000_000),
   download(3, 'holiday-photos.zip', 'cancelled', 88_000_000),
   download(4, 'invoice_0931.pdf', 'interrupted', 310_000),
   download(5, 'a-really-long-file-name-that-keeps-going-for-layout-testing-final.tar.gz', 'completed', 5_000_000),
@@ -57,7 +57,7 @@ const app = await _electron.launch({ chromiumSandbox: true,
   args: [path.resolve('.'), `--user-data-dir=${userDataDir}`],
   // An empty browser home: Bring Your Tabs must never list the real browsers
   // and profile names on the machine that runs this.
-  env: { ...env, BLANC_TEST: '1', BLANC_TEST_BROWSER_HOME: path.join(root, 'browser-home') },
+  env: { ...env, GUPTA_TEST: '1', GUPTA_TEST_BROWSER_HOME: path.join(root, 'browser-home') },
 });
 const call = (method, ...args) => callTestHook(app, method, args);
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
@@ -65,7 +65,7 @@ try {
   // Same readiness gate as the acceptance hooks: the call bridge and the
   // blocker-gated workspace restore both exist before any hook runs.
   await waitForValue(
-    () => app.evaluate(() => Boolean(globalThis.__blancCall && globalThis.__blanc?.startupReady?.())),
+    () => app.evaluate(() => Boolean(globalThis.__guptaCall && globalThis.__gupta?.startupReady?.())),
     Boolean,
     'startup',
   );
@@ -76,7 +76,7 @@ try {
   const windowNumber = await app.evaluate(({ BrowserWindow }) =>
     Number(BrowserWindow.getAllWindows().find((w) => w.isVisible()).getMediaSourceId().split(':')[1]));
   // Window capture needs an unlocked, awake display. When macOS refuses it,
-  // fall back to Blanc rendering its own views (strip, tab, sheet, overlay)
+  // fall back to Gupta rendering its own views (strip, tab, sheet, overlay)
   // and stack them in their real z-order and bounds.
   const layersDir = path.join(root, 'layers');
   fs.mkdirSync(layersDir);
@@ -129,7 +129,7 @@ try {
     }
   }, scheme);
   const inSheet = (script) => app.evaluate(async ({ webContents }, code) => {
-    const id = globalThis.__blanc.utilitySheetContentsId();
+    const id = globalThis.__gupta.utilitySheetContentsId();
     return id ? webContents.fromId(id).executeJavaScript(code) : null;
   }, script);
   const viaSheet = async (url) => {

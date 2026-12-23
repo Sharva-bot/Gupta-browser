@@ -21,7 +21,7 @@ or multi-user needs.
 
 ## Product Purpose
 
-Gupta is a personal fork of the Blanc browser (upstream v1.34.0) — a minimal
+Gupta is a personal fork of the Gupta browser (upstream v1.34.0) — a minimal
 Electron browser shell with a custom-drawn "Island" chrome (a single floating
 command pill instead of a traditional tab strip + toolbar) and built-in
 ad/tracker blocking wired in at the network layer, independent of the
@@ -31,7 +31,7 @@ browser and shape its look and interaction to his own taste.
 ## Positioning
 
 Deliberately undecided. The owner answered "not sure yet" when asked how far
-Gupta should diverge from upstream Blanc. Until that changes, treat Gupta as a
+Gupta should diverge from upstream Gupta. Until that changes, treat Gupta as a
 preserve-and-extend project: keep the incumbent product truth, functions, and
 Island design, and add only explicitly requested changes; do not invent a new
 market position or a distinct product identity.
@@ -50,7 +50,7 @@ market position or a distinct product identity.
   green; the copy pipeline requires re-acking changed English strings per locale.
 - The Patron tier was removed from this fork: no entitlement modules, settings,
   activation UI, or substrates remain. Upstream telemetry, sync, and updater
-  code still reference Blanc infrastructure; their disposition for Gupta is not
+  code still reference Gupta infrastructure; their disposition for Gupta is not
   yet decided.
 
 ## Capabilities and Constraints
@@ -79,8 +79,8 @@ Requested (not yet built): five selectable tab navigation layouts; a
 Ctrl+Shift+Tab MRU switcher, already implemented behind Ctrl+Alt+V as an
 "always chosen layout" but not yet enabled as a general setting.
 
-Confirmed constraints: it is a fork, so upstream naming (`blanc://` scheme,
-`bowserPages` bridge, internal identifiers) may persist internally while
+Confirmed constraints: it is a fork, so upstream naming (`gupta://` scheme,
+`guptaPages` bridge, internal identifiers) may persist internally while
 user-facing surfaces say Gupta; the flat-serving constraint means internal page
 assets must live flush in `src/renderer/pages/`; the desktop CSS is guarded, not
 generated, so substrate JSON must change alongside desktop CSS/JS or
@@ -93,13 +93,13 @@ generated, so substrate JSON must change alongside desktop CSS/JS or
   already set to Gupta). Voice and casing beyond the name are not yet fixed.
 - Attribution: "Independent browser by Sharva Gavalkar."
 - The incumbent identity is the Island chrome and the Sunrise mark/theme from
-  the Blanc lineage; whether Gupta keeps or replaces that visual identity is
+  the Gupta lineage; whether Gupta keeps or replaces that visual identity is
   undecided (see Positioning) and belongs to later visual-world work, not here.
 
 ## Evidence on Hand
 
 A complete, working incumbent implementation in this repository (the forked
-Blanc v1.34.0 source), including its design tokens, generated mobile artifacts,
+Gupta v1.34.0 source), including its design tokens, generated mobile artifacts,
 copy catalogs, tests, and the Sunrise brand assets. No user testimonials,
 metrics, or public-release evidence are on hand; future work must not fabricate
 any.

@@ -8,7 +8,7 @@ const { contextBridge, ipcRenderer } = require('electron');
 // (test/unit/onepassword-availability.test.js compares them).
 const ONE_PASSWORD_AVAILABLE = ['darwin', 'win32', 'linux'].includes(process.platform);
 
-// This preload is intentionally attached only to Blanc's three privileged
+// This preload is intentionally attached only to Gupta's three privileged
 // chrome surfaces. Re-check the committed document before exposing anything:
 // a future accidental reuse of this preload must fail closed.
 const TRUSTED_CHROME_DOCUMENTS = new Set([

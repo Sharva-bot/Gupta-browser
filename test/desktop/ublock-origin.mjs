@@ -1,4 +1,4 @@
-// Dedicated uBO suite: BLANC_TEST exposes fixture controls; the additional
+// Dedicated uBO suite: GUPTA_TEST exposes fixture controls; the additional
 // unpackaged-only flag explicitly keeps real network/cosmetic blocking ON.
 // Original controls are driven through their DOM handlers inside actual native
 // extension documents. Installed-platform mouse/keyboard acceptance is separate.
@@ -12,7 +12,7 @@ import poll from './support/poll.js';
 import popupFocusTrace from './support/popup-focus-trace.js';
 import testCalls from './support/test-hook-call.js';
 const { waitForValue, expectPageClose } = poll;
-const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'blanc-ubo-desktop-'));
+const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'gupta-ubo-desktop-'));
 fs.mkdirSync(dir + '-Dev', { recursive: true });
 fs.writeFileSync(path.join(dir + '-Dev', 'settings.json'), JSON.stringify({
   onboardingVersion: 1, adblockProvider: 'ublock-origin', adblockEnabled: true,
@@ -51,7 +51,7 @@ const server = http.createServer((request, response) => {
   if (pathname === '/dynamic-fixture') { response.end('<!doctype html><script src="/dynamic-target.js"></script><p>Dynamic fixture</p>'); return; }
   if (pathname === '/post-form') { response.end('<!doctype html><form method="post" action="/post-result"><input name="token" value="test"><button>Submit</button></form>'); return; }
   if (pathname === '/oauth-opener') { response.end('<!doctype html><button onclick="window.open(\'/oauth-child\',\'OAuth\',\'popup,width=480,height=500\')">Sign in</button>'); return; }
-  if (pathname === '/fixture-list.txt') { subscriptionResponses.push(subscriptionRevision); response.end('! Title: Blanc fixture list\n! Expires: 1 hour\n/subscription-blocked.js$script\n' + (subscriptionRevision > 1 ? '/subscription-new.js$script\n' : '')); return; }
+  if (pathname === '/fixture-list.txt') { subscriptionResponses.push(subscriptionRevision); response.end('! Title: Gupta fixture list\n! Expires: 1 hour\n/subscription-blocked.js$script\n' + (subscriptionRevision > 1 ? '/subscription-new.js$script\n' : '')); return; }
   if (pathname === '/subscription-fixture') { response.end('<!doctype html><script src="/subscription-blocked.js"></script><p>Subscription fixture</p>'); return; }
   response.end('<!doctype html><title>uBO acceptance fixture</title><div id="ad">Cosmetic fixture</div><div id="procedure">Procedural fixture</div><div id="control">Allowed</div><script src="/blocked-ubo.js"></script><script src="/redirect-ubo.js"></script><script src="/allowed-control.js"></script>' + (request.url.includes('private-marker') ? '<script src="/ads/cbr.js?private-network-marker"></script>' : ''));
 });
@@ -94,11 +94,11 @@ function adoptElectron(app) {
 }
 try {
   adoptElectron(await _electron.launch({
-    ...(process.env.BLANC_UBLOCK_ELECTRON ? { executablePath: process.env.BLANC_UBLOCK_ELECTRON } : {}),
+    ...(process.env.GUPTA_UBLOCK_ELECTRON ? { executablePath: process.env.GUPTA_UBLOCK_ELECTRON } : {}),
     // Keep fixture updates deterministic: external first-install lists use
     // their bundled cache, while the local subscription still updates over HTTP.
     args: [path.resolve('.'), `--user-data-dir=${dir}`, '--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1, EXCLUDE localhost'], chromiumSandbox: true,
-    env: { ...env, BLANC_TEST: '1', BLANC_UBLOCK_TEST: '1', BLANC_TEST_UNCAUGHT_LOG: uncaughtLog }, timeout: 30000,
+    env: { ...env, GUPTA_TEST: '1', GUPTA_UBLOCK_TEST: '1', GUPTA_TEST_UNCAUGHT_LOG: uncaughtLog }, timeout: 30000,
   }));
   electron.context().setDefaultTimeout(10000);
   electron.context().setDefaultNavigationTimeout(15000);
@@ -216,7 +216,7 @@ try {
   const popup = await waitForValue(async () => (await electron.windows()).find(item => item.url().includes('/popup-fenix.html')), Boolean, 'original popup');
   await popup.locator('body:not(.loading)').waitFor();
   await popup.waitForFunction(() => {
-    const mark = document.querySelector('#blancMark');
+    const mark = document.querySelector('#guptaMark');
     return mark?.src === 'gupta://ubo-brand/sunrise.png' && mark.complete && mark.naturalWidth > 0;
   });
   await popup.locator('#switch').waitFor();
@@ -265,7 +265,7 @@ try {
       for (const frame of document.querySelectorAll('iframe')) {
         const channel = new MessageChannel();
         channel.port1.onmessage = () => { window.uboForgedPortReplies++; };
-        frame.contentWindow.postMessage({ what: 'epickerStart', blancToolCapability: '0'.repeat(32) }, '*', [channel.port2]);
+        frame.contentWindow.postMessage({ what: 'epickerStart', guptaToolCapability: '0'.repeat(32) }, '*', [channel.port2]);
         window.uboForgedPortAttempts++;
         setTimeout(() => channel.port1.close(), 1000);
       }
@@ -591,7 +591,7 @@ try {
   await waitForValue(() => hits.filter(url => new URL(url, fixture).pathname === '/fixture-list.txt').length, count => count > listRequests, 'original list update fetched', 30000);
   await waitForValue(() => electron.evaluate(async ({ webContents }, url) => webContents.getAllWebContents().find(wc => wc.getType() === 'backgroundPage')
     .executeJavaScript(`µBlock.availableFilterLists[${JSON.stringify(url)}]?.entryCount || 0`), fixture + 'fixture-list.txt'), count => count > 1, 'updated subscription compiled', 30000);
-  if (process.env.BLANC_UBLOCK_UPDATE_TRACE) console.log('Subscription update trace:', await electron.evaluate(async ({ webContents }) => webContents.getAllWebContents().find(wc => wc.getType() === 'backgroundPage').executeJavaScript('self.fixtureUpdateTrace')));
+  if (process.env.GUPTA_UBLOCK_UPDATE_TRACE) console.log('Subscription update trace:', await electron.evaluate(async ({ webContents }) => webContents.getAllWebContents().find(wc => wc.getType() === 'backgroundPage').executeJavaScript('self.fixtureUpdateTrace')));
   const beforeUpdated = hits.filter(url => url === '/subscription-new.js').length;
   await subscriptionPage.evaluate(() => new Promise(resolve => { const script = document.createElement('script'); script.src = '/subscription-new.js'; script.onload = script.onerror = resolve; document.body.append(script); }));
   assert.equal(hits.filter(url => url === '/subscription-new.js').length, beforeUpdated);
@@ -681,7 +681,7 @@ try {
   // Optional isolated native diagnostics: repeat the same original import and
   // immediate webpage reload to expose rare teardown races. Default CI keeps
   // the original single pass; no assertion or provider deadline is changed.
-  const restorePasses = process.env.BLANC_UBLOCK_RESTORE_STRESS === '1' ? 30 : 1;
+  const restorePasses = process.env.GUPTA_UBLOCK_RESTORE_STRESS === '1' ? 30 : 1;
   const nativeToolRoots = () => electron.evaluate(({ BrowserWindow, WebContentsView, session }) => {
     const windows = BrowserWindow.getAllWindows();
     const views = windows.flatMap(win => win.contentView.children).filter(view => view instanceof WebContentsView);
@@ -783,7 +783,7 @@ try {
   const deletionPrincipal = await electron.evaluate(async ({ webContents }, url) => {
     const page = webContents.getAllWebContents().find(wc => wc.getURL() === url);
     const background = webContents.getAllWebContents().find(wc => wc.session === page.session && wc.getType() === 'backgroundPage');
-    await background.executeJavaScript("chrome.storage.local.set({blancDeletionFixture:'must-be-erased'})");
+    await background.executeJavaScript("chrome.storage.local.set({guptaDeletionFixture:'must-be-erased'})");
     return { id: background.getURL().split('/')[2], path: page.session.storagePath };
   }, namedUrl);
   console.log('named profile isolated; deleting');
@@ -823,12 +823,12 @@ try {
     const require = process.getBuiltinModule('node:module').createRequire(path.join(app.getAppPath(), 'package.json'));
     const packageApi = require(path.join(app.getAppPath(), 'src/main/ublock-package'));
     // Install with the async API the provider uses. The sync variant blocks
-    // Blanc's main process (up to ~2.6 s on hosted Windows runners) while the
+    // Gupta's main process (up to ~2.6 s on hosted Windows runners) while the
     // default profile's uBO is live, which can trip its 2 s decision deadline.
     const installed = await packageApi.installVerifiedPackageAsync({ root: path.join(app.getAppPath(), 'ublock'),
       destination: path.join(app.getPath('userData'), 'managed-ublock', profileId, 'extension'),
       hostSources: await packageApi.readHostSourcesAsync(app.getAppPath()) });
-    const owned = session.fromPartition('persist:blanc-profile-' + profileId);
+    const owned = session.fromPartition('persist:gupta-profile-' + profileId);
     const extension = await owned.extensions.loadExtension(installed.path);
     if (extension.id !== expectedId) throw new Error('Deleted native principal identity changed');
     const deadline = Date.now() + 5000; let background;
@@ -837,10 +837,10 @@ try {
       if (background?.getURL().includes('/background.html')) break;
       await new Promise(resolve => setTimeout(resolve, 20));
     }
-    try { return await background.executeJavaScript("chrome.storage.local.get('blancDeletionFixture')"); }
+    try { return await background.executeJavaScript("chrome.storage.local.get('guptaDeletionFixture')"); }
     finally { owned.extensions.removeExtension(extension.id); fs.rmSync(path.join(app.getPath('userData'), 'managed-ublock', profileId), { recursive: true, force: true }); }
   }, { profileId: named.profile.id, expectedId: deletionPrincipal.id });
-  assert.equal(erased.blancDeletionFixture, undefined, 'Deleted profile native uBO storage must be empty');
+  assert.equal(erased.guptaDeletionFixture, undefined, 'Deleted profile native uBO storage must be empty');
   console.log('named profile deleted with native storage erased; checking OAuth child');
   await call('openTabInWindow', primaryRuntime, fixture + 'oauth-opener');
   const opener = await waitForValue(async () => (await electron.windows()).find(item => item.url() === fixture + 'oauth-opener'), Boolean, 'OAuth opener');
@@ -984,7 +984,7 @@ try {
   assert(!errors.includes('preloadScripts'));
   assert(!(await electron.evaluate(() => uboDesktopLog)).some(item => item.message.includes('getUserMedia')));
   assert.equal(await electron.evaluate(({ session }) => session.defaultSession.extensions.getAllExtensions().length), 2);
-  assert.equal(await electron.evaluate(({ webContents }) => webContents.getAllWebContents().filter(wc => wc.getType() === 'backgroundPage' || /\/(blanc-bridge|bridge)\.html$/.test(wc.getURL())).length), 3);
+  assert.equal(await electron.evaluate(({ webContents }) => webContents.getAllWebContents().filter(wc => wc.getType() === 'backgroundPage' || /\/(gupta-bridge|bridge)\.html$/.test(wc.getURL())).length), 3);
   timing.rendererMemoryKiB = await electron.evaluate(({ app }) => app.getAppMetrics().filter(item => item.type === 'Tab').reduce((total, item) => total + (item.memory?.workingSetSize || 0), 0));
   timing.allowedRequestMs = await awake.evaluate(() => performance.getEntriesByType('resource').find(item => item.name.endsWith('/allowed-control.js'))?.duration ?? null);
   await awake.evaluate(async () => { await navigator.serviceWorker.register('/fixture-sw.js'); await navigator.serviceWorker.ready; });
@@ -1027,9 +1027,9 @@ try {
   // The closed handle is disposed; never let the failure path reuse it.
   electron = undefined;
   adoptElectron(await _electron.launch({
-    ...(process.env.BLANC_UBLOCK_ELECTRON ? { executablePath: process.env.BLANC_UBLOCK_ELECTRON } : {}),
+    ...(process.env.GUPTA_UBLOCK_ELECTRON ? { executablePath: process.env.GUPTA_UBLOCK_ELECTRON } : {}),
     args: [path.resolve('.'), `--user-data-dir=${dir}`, '--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1, EXCLUDE localhost'], chromiumSandbox: true,
-    env: { ...env, BLANC_TEST: '1', BLANC_UBLOCK_TEST: '1', BLANC_TEST_UNCAUGHT_LOG: uncaughtLog }, timeout: 30000,
+    env: { ...env, GUPTA_TEST: '1', GUPTA_UBLOCK_TEST: '1', GUPTA_TEST_UNCAUGHT_LOG: uncaughtLog }, timeout: 30000,
   }));
   electron.context().setDefaultTimeout(10000);
   electron.context().setDefaultNavigationTimeout(15000);
@@ -1087,7 +1087,7 @@ try {
   })()`)).catch(() => null));
   if (electron) console.error('Provider state:', await testCalls.callTestHook(electron, 'blockingStatus', []).catch(() => null));
   console.error(errors);
-  if (electron) console.log(await electron.evaluate(({ app, BrowserWindow }) => ({ ready: app.isReady(), userData: app.getPath('userData'), hook: typeof __blanc, windows: BrowserWindow.getAllWindows().length })).catch(() => ({ processClosed: true })));
+  if (electron) console.log(await electron.evaluate(({ app, BrowserWindow }) => ({ ready: app.isReady(), userData: app.getPath('userData'), hook: typeof __gupta, windows: BrowserWindow.getAllWindows().length })).catch(() => ({ processClosed: true })));
   if (electron) console.log(JSON.stringify(await electron.evaluate(async ({webContents}) => ({
     log: globalThis.uboDesktopLog,
     contents: await Promise.all(webContents.getAllWebContents().filter(wc=>wc.getURL().startsWith('chrome-extension://')).map(async wc=>({

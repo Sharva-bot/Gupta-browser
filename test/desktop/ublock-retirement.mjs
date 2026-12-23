@@ -1,4 +1,4 @@
-// Exercise the whole app with real Blanc filtering after a reviewed runtime
+// Exercise the whole app with real Gupta filtering after a reviewed runtime
 // retirement or a disabled platform. The bootstrap changes only this child process;
 // no production test override or on-disk release flag is introduced.
 import assert from 'node:assert/strict';
@@ -14,7 +14,7 @@ const { waitForValue, clickWhenSettled } = poll;
 const root = path.resolve('.');
 const unavailable = process.argv.includes('--unavailable');
 const expectedFallback = unavailable ? 'ublock-unavailable' : 'manifest-v2-retired';
-const temp = fs.mkdtempSync(path.join(os.tmpdir(), 'blanc-ubo-retirement-'));
+const temp = fs.mkdtempSync(path.join(os.tmpdir(), 'gupta-ubo-retirement-'));
 const appDir = path.join(temp, 'app'); fs.mkdirSync(appDir);
 for (const member of ['src', 'ublock', 'node_modules', 'build', 'assets', 'adblock', 'scripts']) {
   fs.symlinkSync(path.join(root, member), path.join(appDir, member), process.platform === 'win32' ? 'junction' : 'dir');
@@ -34,10 +34,10 @@ const bootstrap = unavailable ? `
   manager.createBlockingProviders = options => {
     // Keep the whole app's real-blocking test flag, but do not let the manager's
     // usual test bypass override the disabled platform we are exercising.
-    const flag = process.env.BLANC_UBLOCK_TEST;
-    delete process.env.BLANC_UBLOCK_TEST;
+    const flag = process.env.GUPTA_UBLOCK_TEST;
+    delete process.env.GUPTA_UBLOCK_TEST;
     try { return create(options); }
-    finally { if (flag !== undefined) process.env.BLANC_UBLOCK_TEST = flag; }
+    finally { if (flag !== undefined) process.env.GUPTA_UBLOCK_TEST = flag; }
   };
 ` : `require(${matrixPath}).manifestV2 = 'retired';`;
 fs.writeFileSync(path.join(appDir, 'retirement.cjs'), bootstrap + `
@@ -54,7 +54,7 @@ const server = http.createServer((request, response) => {
   response.setHeader('Cache-Control', 'no-store');
   if (request.url.startsWith('/adsbygoogle.js')) { response.setHeader('Content-Type', 'application/javascript'); response.end('window.adReached = true;'); return; }
   response.setHeader('Content-Type', 'text/html');
-  response.end(`<!doctype html><title>Retirement fixture</title><p id="ready">Real Blanc blocker fixture</p><script src="http://pagead2.googlesyndication.com:${server.address().port}/adsbygoogle.js"></script>`);
+  response.end(`<!doctype html><title>Retirement fixture</title><p id="ready">Real Gupta blocker fixture</p><script src="http://pagead2.googlesyndication.com:${server.address().port}/adsbygoogle.js"></script>`);
 });
 await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
 origin = `http://127.0.0.1:${server.address().port}`;
@@ -68,13 +68,13 @@ const call = (method, ...args) => hooks.callTestHook(electron, method, args);
 const watchdog = setTimeout(() => electronProcess?.kill('SIGKILL'), 90000);
 try {
   electron = await _electron.launch({ args: [appDir, `--user-data-dir=${profile}`, '--host-resolver-rules=MAP pagead2.googlesyndication.com 127.0.0.1'], chromiumSandbox: true,
-    env: { ...env, BLANC_TEST: '1', BLANC_UBLOCK_TEST: '1' } });
+    env: { ...env, GUPTA_TEST: '1', GUPTA_UBLOCK_TEST: '1' } });
   electronProcess = electron.process();
   electronProcess.stderr.on('data', data => { stderr = (stderr + data).slice(-6000); });
   await electron.firstWindow();
-  const state = await waitForValue(() => call('blockingStatus'), value => value.phase === 'ready', 'real Blanc fallback ready', 20000);
+  const state = await waitForValue(() => call('blockingStatus'), value => value.phase === 'ready', 'real Gupta fallback ready', 20000);
   await waitForValue(() => call('startupReady'), Boolean, 'startup navigation gate released', 20000);
-  assert.equal(state.active, 'blanc'); assert.equal(state.selected, 'ublock-origin');
+  assert.equal(state.active, 'gupta'); assert.equal(state.selected, 'ublock-origin');
   assert.equal(state.fallback, expectedFallback); assert.equal(state.restartPending, false);
   assert.equal(state.supported, false);
   assert.equal(await electron.evaluate(({ webContents }) => webContents.getAllWebContents().some(wc => wc.getType() === 'backgroundPage')), false, 'no native uBO background loaded');
@@ -113,7 +113,7 @@ try {
   assert((await overlay.locator('#shieldPop').innerText()).includes('Your uBO settings are saved.'));
   if (unavailable) assert((await overlay.locator('#shieldPop').innerText()).includes('uBlock Origin isn’t available in this build.'));
   await clickWhenSettled(overlay.locator('#shieldPopChangeProvider'), 'Change blocker');
-  assert(await overlay.locator('[name="shieldProvider"][value="blanc"]').isChecked());
+  assert(await overlay.locator('[name="shieldProvider"][value="gupta"]').isChecked());
   assert.equal(await overlay.locator('#shieldPopApply').innerText(), 'Done');
   await clickWhenSettled(overlay.locator('#shieldPopClose'), 'shield popover close');
   assert.equal(JSON.parse(fs.readFileSync(settingsFile, 'utf8')).adblockProvider, 'ublock-origin', 'opening/closing the chooser preserves uBO preference');
@@ -122,7 +122,7 @@ try {
   await waitForValue(() => off.evaluate(() => window.adReached), Boolean, 'explicit global-off permits the control request');
   assert(hits.some(url => url.startsWith('/adsbygoogle.js')));
   assert.equal((await call('blockingStatus')).enabled, false);
-  console.log(`${unavailable ? 'Unavailable uBO fallback' : 'MV2 retirement'} passed: full-app startup, real Blanc network blocking in regular/private tabs, truthful shield/Done, saved uBO choice, no uBO background, explicit global-off.`);
+  console.log(`${unavailable ? 'Unavailable uBO fallback' : 'MV2 retirement'} passed: full-app startup, real Gupta network blocking in regular/private tabs, truthful shield/Done, saved uBO choice, no uBO background, explicit global-off.`);
 } catch (error) { console.error(stderr); throw error; }
 finally {
   clearTimeout(watchdog);

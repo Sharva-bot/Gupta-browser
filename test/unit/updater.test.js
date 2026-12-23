@@ -18,7 +18,7 @@ const originalSetInterval = global.setInterval;
 
 // A stable logs dir (created once) so we can assert diagnostics actually land on
 // disk, not merely that some logger object exists.
-const logsDir = fs.mkdtempSync(path.join(os.tmpdir(), 'blanc-upd-logs-'));
+const logsDir = fs.mkdtempSync(path.join(os.tmpdir(), 'gupta-upd-logs-'));
 
 const app = new EventEmitter();
 app.isPackaged = true;
@@ -153,14 +153,14 @@ test('manual checks confirm when the installed build is current', async () => {
   await updater.checkForUpdatesManually();
 
   assert.equal(dialogs.at(-1).message, 'You’re up to date');
-  assert.match(dialogs.at(-1).detail, /Blanc 1\.5\.0/);
+  assert.match(dialogs.at(-1).detail, /Gupta 1\.5\.0/);
 });
 
 test('manual checks explain that a newer build is downloading', async () => {
   checkResult = { updateInfo: { version: '1.5.1' } };
   await updater.checkForUpdatesManually();
 
-  assert.equal(dialogs.at(-1).message, 'Downloading Blanc 1.5.1');
+  assert.equal(dialogs.at(-1).message, 'Downloading Gupta 1.5.1');
   assert.match(dialogs.at(-1).detail, /downloading in the background/);
 });
 

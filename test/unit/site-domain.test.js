@@ -1,7 +1,7 @@
 'use strict';
 
 // The website moved to blanc.day on October 13, 2026
-// (docs/superpowers/specs/2026-10-13-blanc-day-domain-design.md). Its pages,
+// (docs/superpowers/specs/2026-10-13-gupta-day-domain-design.md). Its pages,
 // public files, scripts and Workers, the browser's own links and copy, the
 // docs readers use today and the tab-import companions name the site's origin
 // and contact address only through blanc.day.
@@ -38,8 +38,8 @@ const ALLOWED = {
   'site/CLAUDE.md': ['`blancbrowser.com` redirects there path for path'],
   'README.md': ['`blancbrowser.com` redirects there path for path'],
   'SECURITY.md': ['(including the former blancbrowser.com)'],
-  'extensions/blanc-tab-import/README.md': ['`tab-import@blancbrowser.com`'],
-  'extensions/blanc-tab-import/web-extension/manifest.json': ['"id": "tab-import@blancbrowser.com"'],
+  'extensions/gupta-tab-import/README.md': ['`tab-import@blancbrowser.com`'],
+  'extensions/gupta-tab-import/web-extension/manifest.json': ['"id": "tab-import@blancbrowser.com"'],
 };
 
 // Records of past work and generated font metadata keep what they shipped with.
@@ -91,20 +91,20 @@ const CURRENT_DOCS = [
   'AGENTS.md', 'CLAUDE.md', 'site/CLAUDE.md', '.bestpractices.json', '.github/ISSUE_TEMPLATE',
   'docs/user-guide.md', 'docs/release-verification.md',
   'docs/press/fact-sheet.md', 'docs/press/release-ownership.md',
-  'extensions/blanc-tab-import', 'plugins/blanc-tab-import',
+  'extensions/gupta-tab-import', 'plugins/gupta-tab-import',
 ];
 
 test('current docs and the tab-import companions name blanc.day', async () => {
   const files = tracked(CURRENT_DOCS);
-  assert.ok(files.includes('.github/ISSUE_TEMPLATE/config.yml') && files.includes('plugins/blanc-tab-import/.codex-plugin/plugin.json'));
+  assert.ok(files.includes('.github/ISSUE_TEMPLATE/config.yml') && files.includes('plugins/gupta-tab-import/.codex-plugin/plugin.json'));
   assert.deepEqual(offendersIn(files), []);
   // The companions open the landing page on blanc.day; the relay they call stays put.
-  for (const file of ['extensions/blanc-tab-import/web-extension/handoff.mjs',
-    'extensions/blanc-tab-import/safari/Blanc Tab Importer/Blanc Tab Importer Extension/Resources/handoff.mjs']) {
+  for (const file of ['extensions/gupta-tab-import/web-extension/handoff.mjs',
+    'extensions/gupta-tab-import/safari/Gupta Tab Importer/Gupta Tab Importer Extension/Resources/handoff.mjs']) {
     const { LANDING_ORIGIN } = await import(pathToFileURL(path.join(ROOT, file)).href);
     assert.equal(LANDING_ORIGIN, 'https://blanc.day', file);
   }
-  const manifest = JSON.parse(read('extensions/blanc-tab-import/web-extension/manifest.json'));
+  const manifest = JSON.parse(read('extensions/gupta-tab-import/web-extension/manifest.json'));
   assert.deepEqual(manifest.host_permissions, ['https://tabs.blancbrowser.com/*']);
 });
 
@@ -112,7 +112,7 @@ test('every blanc.day link in the browser opens a page the site builds, not a le
   const legacy = JSON.parse(read('site/src/data/legacy-routes.json'));
   const links = new Set();
   for (const file of tracked(['src']).filter((name) => !/\/strings\.[\w-]+\.js$/.test(name))) {
-    for (const [, pathname = '/'] of read(file).matchAll(/https:\/\/blanc\.day(\/[^"'`#?\s)]*)?/g)) links.add(pathname);
+    for (const [, pathname = '/'] of read(file).matchAll(/https:\/\/gupta\.day(\/[^"'`#?\s)]*)?/g)) links.add(pathname);
   }
   assert.ok(links.has('/trust') && links.has('/privacy') && links.has('/changelog'), [...links].join(', '));
   for (const pathname of links) {
@@ -128,18 +128,18 @@ test('one constant holds the site origin, and the build reads it', async () => {
   assert.equal(SITE_ORIGIN, 'https://blanc.day');
   assert.equal(FORMER_SITE_ORIGIN, 'https://blancbrowser.com');
   assert.match(read('site/astro.config.mjs'), /\bsite: SITE_ORIGIN,/);
-  assert.match(read('site/public/robots.txt'), /^Sitemap: https:\/\/blanc\.day\/sitemap\.xml$/m);
-  assert.match(read('site/public/.well-known/security.txt'), /^Canonical: https:\/\/blanc\.day\/\.well-known\/security\.txt$/m);
+  assert.match(read('site/public/robots.txt'), /^Sitemap: https:\/\/gupta\.day\/sitemap\.xml$/m);
+  assert.match(read('site/public/.well-known/security.txt'), /^Canonical: https:\/\/gupta\.day\/\.well-known\/security\.txt$/m);
 });
 
 test('the Workers serve and link the site on blanc.day', async () => {
   const pingRoutes = read('cloudflare/ping-worker/wrangler.toml');
-  assert.match(pingRoutes, /\{ pattern = "blanc\.day\/dl\/\*", zone_name = "blanc\.day" \}/);
-  assert.match(pingRoutes, /\{ pattern = "www\.blanc\.day\/dl\/\*", zone_name = "blanc\.day" \}/);
+  assert.match(pingRoutes, /\{ pattern = "gupta\.day\/dl\/\*", zone_name = "gupta\.day" \}/);
+  assert.match(pingRoutes, /\{ pattern = "www\.gupta\.day\/dl\/\*", zone_name = "gupta\.day" \}/);
   const { LANDING_ORIGIN, launchUrlFor } = await import(pathToFileURL(path.join(ROOT, 'cloudflare/tab-import-worker/src/model.js')).href);
   assert.equal(LANDING_ORIGIN, 'https://blanc.day');
   const capability = { id: Buffer.alloc(16, 1).toString('base64url'), key: Buffer.alloc(32, 2).toString('base64url') };
-  assert.match(launchUrlFor(capability), /^https:\/\/blanc\.day\/import-tabs\/#v=1&id=/);
+  assert.match(launchUrlFor(capability), /^https:\/\/gupta\.day\/import-tabs\/#v=1&id=/);
   // The relay itself stays where shipped browsers and store extensions call it.
   assert.match(read('cloudflare/tab-import-worker/wrangler.toml'), /^pattern = "tabs\.blancbrowser\.com"$/m);
 });

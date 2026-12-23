@@ -1,5 +1,5 @@
 'use strict';
-// Blanc interface strings: an ICU MessageFormat subset (placeholders, one
+// Gupta interface strings: an ICU MessageFormat subset (placeholders, one
 // plural per message, numbered non-nesting tags) plus the DOM applier.
 // Served flat to every gupta-chrome:// and gupta:// document AND required by
 // main and by node tests. Output is always plain text: callers assign it with
@@ -8,8 +8,9 @@
   const api = factory();
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else {
-    root.blancI18n = api;
-    if (root.document && root.blancStrings) api.bootstrap(root);
+    root.guptaI18n = api;
+    root.blancI18n = api; // legacy alias for pre-rename cached pages
+    if (root.document && root.guptaStrings) api.bootstrap(root);
   }
 })(typeof self !== 'undefined' ? self : this, function () {
   const SELECTOR = /^\s*(=\d+|zero|one|two|few|many|other)\s*\{/;
@@ -239,7 +240,7 @@
   const api = { parseMessage, analyzeMessage, maxLiteralLength, stringifyMessage, createTranslator, applyElement, applyDocument };
 
   api.bootstrap = function bootstrap(scope) {
-    const data = scope.blancStrings;
+    const data = scope.guptaStrings;
     const doc = scope.document;
     const t = createTranslator({
       locale: data.locale,

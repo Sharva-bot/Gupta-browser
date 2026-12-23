@@ -13,9 +13,9 @@
 // and Chromium overwrites /proc/<pid>/environ with its process title, so a
 // second real update is the only reliable proof the relaunch knows its new file.
 //
-// Blanc's staging status file is only allowed in auto-install mode, so
+// Gupta's staging status file is only allowed in auto-install mode, so
 // progress is observed from the feed's request log, the prompt windows, and
-// Blanc's updater.log. Each hop must replace the file, relaunch a main process
+// Gupta's updater.log. Each hop must replace the file, relaunch a main process
 // running from the new image (its mounted X-AppImage-Version), and stay up.
 // The default userData path is kept (isolated through HOME/XDG_*), so every
 // relaunch contends for the same single-instance lock a real user's would.
@@ -53,10 +53,10 @@ const evidenceDir = path.resolve(required('--evidence'));
 
 const home = path.join(root, 'home');
 const installDir = path.join(root, 'Applications');
-const updaterLog = path.join(home, '.config', 'Blanc', 'logs', 'updater.log');
+const updaterLog = path.join(home, '.config', 'Gupta', 'logs', 'updater.log');
 const display = ':99';
 const cdpPort = 9223;
-const installedPath = (version) => path.join(installDir, `Blanc-${version}.AppImage`);
+const installedPath = (version) => path.join(installDir, `Gupta-${version}.AppImage`);
 
 for (const dir of [home, installDir, evidenceDir]) fs.mkdirSync(dir, { recursive: true });
 
@@ -343,10 +343,10 @@ try {
     XDG_CACHE_HOME: path.join(home, '.cache'),
     XDG_DATA_HOME: path.join(home, '.local', 'share'),
     ...(busAddress ? { DBUS_SESSION_BUS_ADDRESS: busAddress } : {}),
-    BLANC_UPDATE_CHANNEL: 'staging',
-    BLANC_UPDATE_STAGING_URL: feedUrl,
-    BLANC_UPDATE_STAGING_ALLOW_HTTP: '1',
-    // BLANC_UPDATE_STAGING_AUTO_INSTALL and the status file are deliberately
+    GUPTA_UPDATE_CHANNEL: 'staging',
+    GUPTA_UPDATE_STAGING_URL: feedUrl,
+    GUPTA_UPDATE_STAGING_ALLOW_HTTP: '1',
+    // GUPTA_UPDATE_STAGING_AUTO_INSTALL and the status file are deliberately
     // unset: the ordinary prompt must appear and be accepted.
   };
 
@@ -400,7 +400,7 @@ try {
     try { process.kill(proc.pid, 'SIGTERM'); } catch { /* gone */ }
   }
 
-  for (const dir of [path.join(home, '.config', 'Blanc'), path.dirname(updaterLog)]) {
+  for (const dir of [path.join(home, '.config', 'Gupta'), path.dirname(updaterLog)]) {
     if (!fs.existsSync(dir)) continue;
     for (const name of fs.readdirSync(dir)) {
       if (name.endsWith('.log')) fs.copyFileSync(path.join(dir, name), path.join(evidenceDir, `userdata-${name}`));

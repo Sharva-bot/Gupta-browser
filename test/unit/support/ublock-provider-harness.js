@@ -41,7 +41,7 @@ function createProviderHarness(t, { install = realPackage.installVerifiedPackage
       setWindowOpenHandler() {}, setBackgroundThrottling() {},
       async loadURL(url) {
         wc.url = url;
-        const bridge = url.endsWith('/blanc-bridge.html');
+        const bridge = url.endsWith('/gupta-bridge.html');
         const css = url.endsWith('/bridge.html');
         if (bridge) await pass('bridgeLoad');
         if (css) await pass('cssBridgeLoad');
@@ -93,7 +93,7 @@ function createProviderHarness(t, { install = realPackage.installVerifiedPackage
     ...(recovery ? { recovery } : {}),
   });
   const helper = () => created.views.map(view => view.webContents)
-    .filter(wc => wc.url.endsWith('/blanc-bridge.html') && !wc.destroyed).at(-1);
+    .filter(wc => wc.url.endsWith('/gupta-bridge.html') && !wc.destroyed).at(-1);
   return {
     provider, userData, created, sent, background, states, stall,
     release: step => { releases.get(step)?.(); releases.delete(step); },

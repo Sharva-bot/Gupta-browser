@@ -34,7 +34,7 @@ test('every built-in search engine has a fixed HTTPS suggestion provider', () =>
     settingsSchema.searchEngines.map(({ id }) => id).filter((id) => id !== 'custom'),
   );
 
-  const query = 'blanc browser & tabs';
+  const query = 'gupta browser & tabs';
   const cases = {
     duckduckgo: ['duckduckgo.com', '/ac/', 'q'],
     google: ['www.google.com', '/complete/search', 'q'],
@@ -66,7 +66,7 @@ test('unknown engines and invalid query values cannot choose a request URL', () 
 });
 
 test('suggestion eligibility keeps navigational and narrowly sensitive text local', () => {
-  assert.equal(isSuggestionEligible('blanc browser'), true);
+  assert.equal(isSuggestionEligible('gupta browser'), true);
   assert.equal(isSuggestionEligible('a'), false);
   assert.equal(isSuggestionEligible('/history'), false);
   assert.equal(isSuggestionEligible('https://example.com/private'), false);
@@ -113,10 +113,10 @@ test('suggestion eligibility keeps navigational and narrowly sensitive text loca
 test('OpenSearch parsing trims, deduplicates, bounds, and rejects malformed values', () => {
   const long = 'x'.repeat(201);
   const parsed = parseOpenSearchSuggestions([
-    'blanc',
-    ['  Blanc browser  ', 'blanc browser', 'tab\n groups', '', 42, long, 'third', 'fourth'],
+    'gupta',
+    ['  Gupta browser  ', 'gupta browser', 'tab\n groups', '', 42, long, 'third', 'fourth'],
   ], 3);
-  assert.deepEqual(parsed, ['Blanc browser', 'tab groups', 'third']);
+  assert.deepEqual(parsed, ['Gupta browser', 'tab groups', 'third']);
   assert.deepEqual(parseOpenSearchSuggestions({ suggestions: [] }), []);
   assert.deepEqual(parseOpenSearchSuggestions(['query', 'not-an-array']), []);
 });
@@ -129,23 +129,23 @@ test('service fetches with privacy-preserving options and caches a bounded resul
   const fetchImpl = async (url, options) => {
     calls += 1;
     captured = { url, options };
-    return response(JSON.stringify(['blanc', ['blanc browser', 'blanc tabs']]));
+    return response(JSON.stringify(['gupta', ['gupta browser', 'gupta tabs']]));
   };
 
   const first = await service.get({
     engine: 'duckduckgo',
-    query: 'blanc',
+    query: 'gupta',
     locale: 'en-US',
     fetchImpl,
   });
   const cached = await service.get({
     engine: 'duckduckgo',
-    query: 'blanc',
+    query: 'gupta',
     locale: 'en-US',
     fetchImpl,
   });
 
-  assert.deepEqual(first, ['blanc browser', 'blanc tabs']);
+  assert.deepEqual(first, ['gupta browser', 'gupta tabs']);
   assert.deepEqual(cached, first);
   assert.equal(calls, 1);
   assert.equal(new URL(captured.url).host, 'duckduckgo.com');
@@ -157,7 +157,7 @@ test('service fetches with privacy-preserving options and caches a bounded resul
   assert.ok(captured.options.signal instanceof AbortSignal);
 
   clock += 101;
-  await service.get({ engine: 'duckduckgo', query: 'blanc', locale: 'en-US', fetchImpl });
+  await service.get({ engine: 'duckduckgo', query: 'gupta', locale: 'en-US', fetchImpl });
   assert.equal(calls, 2);
 });
 

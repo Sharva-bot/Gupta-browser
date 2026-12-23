@@ -20,25 +20,25 @@ const { verifyLinuxDesktopEntry } = require('../../scripts/verify-linux-desktop-
 // http/https chooser) when the Default Programs contract is registered:
 // RegisteredApplications -> Capabilities -> ProgId. These keys live in the
 // NSIS installer, so a static scan is the only cross-platform guard.
-test('Windows installer registers Blanc as a browser under the Default Programs contract', () => {
+test('Windows installer registers Gupta as a browser under the Default Programs contract', () => {
   const clientKey = 'Software\\Clients\\StartMenuInternet\\${PRODUCT_NAME}';
   assert.match(installer, /!macro customInstall\b/);
   assert.match(installer, /!macro customUnInstall\b/);
-  assert.ok(installer.includes(`!define BLANC_CLIENT_KEY "${clientKey}"`));
+  assert.ok(installer.includes(`!define GUPTA_CLIENT_KEY "${clientKey}"`));
   // The runtime UserChoice check compares against the ProgId the installer registers.
-  assert.ok(installer.includes(`!define BLANC_URL_PROGID "${WINDOWS_URL_PROGID}"`));
+  assert.ok(installer.includes(`!define GUPTA_URL_PROGID "${WINDOWS_URL_PROGID}"`));
 
   const install = installer.slice(installer.indexOf('!macro customInstall'), installer.indexOf('!macro customUnInstall'));
   const uninstall = installer.slice(installer.indexOf('!macro customUnInstall'));
 
   for (const line of [
-    'WriteRegStr SHELL_CONTEXT "Software\\RegisteredApplications" "${PRODUCT_NAME}" "${BLANC_CLIENT_KEY}\\Capabilities"',
-    'WriteRegStr SHELL_CONTEXT "${BLANC_CLIENT_KEY}\\Capabilities\\URLAssociations" "http" "${BLANC_URL_PROGID}"',
-    'WriteRegStr SHELL_CONTEXT "${BLANC_CLIENT_KEY}\\Capabilities\\URLAssociations" "https" "${BLANC_URL_PROGID}"',
-    'WriteRegStr SHELL_CONTEXT "${BLANC_CLIENT_KEY}\\Capabilities\\StartMenu" "StartMenuInternet" "${PRODUCT_NAME}"',
-    'WriteRegStr SHELL_CONTEXT "${BLANC_CLIENT_KEY}\\shell\\open\\command" "" \'"$INSTDIR\\${APP_EXECUTABLE_FILENAME}"\'',
-    'WriteRegStr SHELL_CONTEXT "Software\\Classes\\${BLANC_URL_PROGID}" "URL Protocol" ""',
-    'WriteRegStr SHELL_CONTEXT "Software\\Classes\\${BLANC_URL_PROGID}\\shell\\open\\command" "" \'"$INSTDIR\\${APP_EXECUTABLE_FILENAME}" "%1"\'',
+    'WriteRegStr SHELL_CONTEXT "Software\\RegisteredApplications" "${PRODUCT_NAME}" "${GUPTA_CLIENT_KEY}\\Capabilities"',
+    'WriteRegStr SHELL_CONTEXT "${GUPTA_CLIENT_KEY}\\Capabilities\\URLAssociations" "http" "${GUPTA_URL_PROGID}"',
+    'WriteRegStr SHELL_CONTEXT "${GUPTA_CLIENT_KEY}\\Capabilities\\URLAssociations" "https" "${GUPTA_URL_PROGID}"',
+    'WriteRegStr SHELL_CONTEXT "${GUPTA_CLIENT_KEY}\\Capabilities\\StartMenu" "StartMenuInternet" "${PRODUCT_NAME}"',
+    'WriteRegStr SHELL_CONTEXT "${GUPTA_CLIENT_KEY}\\shell\\open\\command" "" \'"$INSTDIR\\${APP_EXECUTABLE_FILENAME}"\'',
+    'WriteRegStr SHELL_CONTEXT "Software\\Classes\\${GUPTA_URL_PROGID}" "URL Protocol" ""',
+    'WriteRegStr SHELL_CONTEXT "Software\\Classes\\${GUPTA_URL_PROGID}\\shell\\open\\command" "" \'"$INSTDIR\\${APP_EXECUTABLE_FILENAME}" "%1"\'',
   ]) {
     assert.ok(install.includes(line), `installer writes: ${line}`);
   }
@@ -47,13 +47,13 @@ test('Windows installer registers Blanc as a browser under the Default Programs 
   // a browser whose executable is gone.
   for (const line of [
     'DeleteRegValue SHELL_CONTEXT "Software\\RegisteredApplications" "${PRODUCT_NAME}"',
-    'DeleteRegKey SHELL_CONTEXT "${BLANC_CLIENT_KEY}"',
-    'DeleteRegKey SHELL_CONTEXT "Software\\Classes\\${BLANC_URL_PROGID}"',
+    'DeleteRegKey SHELL_CONTEXT "${GUPTA_CLIENT_KEY}"',
+    'DeleteRegKey SHELL_CONTEXT "Software\\Classes\\${GUPTA_URL_PROGID}"',
   ]) {
     assert.ok(uninstall.includes(line), `uninstaller removes: ${line}`);
   }
 
-  // Blanc's argv handling accepts only http(s) URLs (startup-urls.js), so the
+  // Gupta's argv handling accepts only http(s) URLs (startup-urls.js), so the
   // installer must not invite Windows to hand it local .html files.
   assert.doesNotMatch(install, /FileAssociations/);
 
@@ -88,11 +88,11 @@ test('Windows default status is read from the UserChoice ProgId, not our own han
   const regOutput = [
     '',
     'HKEY_CURRENT_USER\\Software\\Microsoft\\Windows\\Shell\\Associations\\UrlAssociations\\http\\UserChoice',
-    '    ProgId    REG_SZ    BlancURL',
+    '    ProgId    REG_SZ    GuptaURL',
     '',
   ].join('\r\n');
-  assert.equal(parseUserChoiceProgId(regOutput), 'BlancURL');
-  assert.equal(parseUserChoiceProgId(regOutput.replace('BlancURL', 'ChromeHTML')), 'ChromeHTML');
+  assert.equal(parseUserChoiceProgId(regOutput), 'GuptaURL');
+  assert.equal(parseUserChoiceProgId(regOutput.replace('GuptaURL', 'ChromeHTML')), 'ChromeHTML');
   assert.equal(parseUserChoiceProgId('ERROR: The system was unable to find the specified registry key or value.'), null);
   assert.equal(parseUserChoiceProgId(undefined), null);
 
@@ -104,14 +104,14 @@ test('Windows default status is read from the UserChoice ProgId, not our own han
   assert.equal(isWindowsDefaultBrowser({ execFileSync }), true);
   assert.deepEqual(calls[0], ['reg.exe', ['query', USER_CHOICE_KEY('http'), '/v', 'ProgId']]);
   assert.deepEqual(calls[1], ['reg.exe', ['query', USER_CHOICE_KEY('https'), '/v', 'ProgId']]);
-  assert.equal(isWindowsDefaultBrowser({ execFileSync: () => regOutput.replace('BlancURL', 'MSEdgeHTM') }), false);
+  assert.equal(isWindowsDefaultBrowser({ execFileSync: () => regOutput.replace('GuptaURL', 'MSEdgeHTM') }), false);
   assert.equal(isWindowsDefaultBrowser({ execFileSync: () => { throw new Error('exit 1'); } }), false);
 });
 
-test('Windows requires both HTTP and HTTPS choices to call Blanc the default browser', () => {
+test('Windows requires both HTTP and HTTPS choices to call Gupta the default browser', () => {
   const execFileSync = (_file, args) => [
     '    ProgId    REG_SZ    ',
-    args[1].includes('https') ? 'MSEdgeHTM' : 'BlancURL',
+    args[1].includes('https') ? 'MSEdgeHTM' : 'GuptaURL',
   ].join('');
   assert.equal(isWindowsDefaultBrowser({ execFileSync }), false);
 });
@@ -130,12 +130,12 @@ test('native Windows validation installs, inspects, and uninstalls the candidate
 });
 
 test('packaged Linux desktop entry verifier requires browser URL handlers', (t) => {
-  const directory = fs.mkdtempSync(path.join(os.tmpdir(), 'blanc-desktop-entry-'));
+  const directory = fs.mkdtempSync(path.join(os.tmpdir(), 'gupta-desktop-entry-'));
   t.after(() => fs.rmSync(directory, { recursive: true, force: true }));
-  const entry = path.join(directory, 'blanc.desktop');
+  const entry = path.join(directory, 'gupta.desktop');
   fs.writeFileSync(entry, [
     '[Desktop Entry]',
-    'Name=Blanc',
+    'Name=Gupta',
     'Exec=AppRun %U',
     'Categories=Network;WebBrowser;',
     'MimeType=x-scheme-handler/http;x-scheme-handler/https;',

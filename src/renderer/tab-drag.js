@@ -157,29 +157,29 @@
   }
 
   // Announcements come from the interface catalog: i18n.js publishes
-  // blancI18n on every chrome document; tests inject an English translator.
+  // guptaI18n on every chrome document; tests inject an English translator.
   function describeMove(snapshot, intent) {
     const groups = snapshot?.groups || [];
     const tabs = snapshot?.tabs || [];
     const nameOf = (gid) => groups.find((g) => g.id === gid)?.name ?? '';
-    if (intent.kind === 'group') return globalThis.blancI18n.t('drag.movedGroup', { group: nameOf(intent.id) });
+    if (intent.kind === 'group') return globalThis.guptaI18n.t('drag.movedGroup', { group: nameOf(intent.id) });
     const tab = tabs.find((t) => t.id === intent.id);
     const from = tab?.groupId ?? null;
     const to = intent.groupId ?? null;
     if (from === to) {
       return tab?.title
-        ? globalThis.blancI18n.t('drag.movedTab', { title: tab.title })
-        : globalThis.blancI18n.t('drag.movedTabUntitled');
+        ? globalThis.guptaI18n.t('drag.movedTab', { title: tab.title })
+        : globalThis.guptaI18n.t('drag.movedTabUntitled');
     }
     const dissolves = from && tabs.filter((t) => t.groupId === from).length === 1;
     if (to) {
       return dissolves
-        ? globalThis.blancI18n.t('drag.movedToRemoved', { group: nameOf(to), from: nameOf(from) })
-        : globalThis.blancI18n.t('drag.movedTo', { group: nameOf(to) });
+        ? globalThis.guptaI18n.t('drag.movedToRemoved', { group: nameOf(to), from: nameOf(from) })
+        : globalThis.guptaI18n.t('drag.movedTo', { group: nameOf(to) });
     }
     return dissolves
-      ? globalThis.blancI18n.t('drag.movedOutOfRemoved', { from: nameOf(from) })
-      : globalThis.blancI18n.t('drag.movedOutOf', { group: nameOf(from) });
+      ? globalThis.guptaI18n.t('drag.movedOutOfRemoved', { from: nameOf(from) })
+      : globalThis.guptaI18n.t('drag.movedOutOf', { group: nameOf(from) });
   }
 
   function createDragSession(fx) {
@@ -277,8 +277,8 @@
     function drop() {
       const intent = hit?.intent;
       if (!intent) { end(); return; }
-      const failedMessage = source.title ? globalThis.blancI18n.t('drag.failed', { title: source.title })
-        : source.kind === 'group' ? globalThis.blancI18n.t('drag.failedGroup') : globalThis.blancI18n.t('drag.failedTab');
+      const failedMessage = source.title ? globalThis.guptaI18n.t('drag.failed', { title: source.title })
+        : source.kind === 'group' ? globalThis.guptaI18n.t('drag.failedGroup') : globalThis.guptaI18n.t('drag.failedTab');
       // Settling first: releasing capture can fire lostpointercapture
       // synchronously, and that must not cancel the drop being committed.
       phase = 'settling';
@@ -487,13 +487,15 @@
         if (!movedEls.length) return;
         win.requestAnimationFrame(() => {
           for (const el of movedEls) {
-            el.style.transition = `transform var(--drag-spring-ms, 430ms) var(--drag-spring, cubic-bezier(0.22, 1.4, 0.4, 1))`;
+            el.style.transition = `transform var(--drag-spring-ms, 180ms) var(--drag-spring, cubic-bezier(0.16, 1, 0.3, 1))`;
+            el.style.willChange = 'transform';
             el.style.transform = '';
           }
           const settled = movedEls.slice();
           win.setTimeout(() => {
             for (const el of settled) {
               el.style.removeProperty('transition');
+              el.style.removeProperty('will-change');
               el.classList.remove('tab-drag-landed');
             }
           }, 640);
@@ -677,7 +679,7 @@
     };
   }
 
-  globalThis.blancTabDrag = {
+  globalThis.guptaTabDrag = {
     constants, resolveTabDrop, resolveGroupDrop, keyboardTabMove, keyboardGroupMove, describeMove,
     createDragSession, attach,
   };

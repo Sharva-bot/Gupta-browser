@@ -13,7 +13,7 @@ import sessionFixture from '../support/chromium-session-fixture.js';
 
 const { callTestHook } = testHookCall;
 const { waitForValue } = poll;
-const profile = fs.mkdtempSync(path.join(os.tmpdir(), 'blanc-tab-handoff-'));
+const profile = fs.mkdtempSync(path.join(os.tmpdir(), 'gupta-tab-handoff-'));
 const envelopes = new Map();
 const claims = new Map();
 const pageLoads = new Map();
@@ -61,7 +61,7 @@ const closeServer = () => new Promise((resolve) => {
   if (!server.listening) return resolve();
   server.close(resolve);
 });
-const deepLinkFor = (handoff) => `blanc-import://tabs?v=1&id=${handoff.id}&key=${handoff.key}`;
+const deepLinkFor = (handoff) => `gupta-import://tabs?v=1&id=${handoff.id}&key=${handoff.key}`;
 // Page titles and wake completion can change independently while another
 // window imports; ownership, order, selection, and membership must not.
 const windowIdentity = (window) => ({
@@ -126,9 +126,9 @@ try {
     args: [path.resolve('.'), `--user-data-dir=${profile}`, deepLinkFor(first)],
     env: {
       ...cleanEnv,
-      BLANC_TEST: '1',
-      BLANC_TEST_TAB_IMPORT_RELAY: relayOrigin,
-      BLANC_TEST_BROWSER_HOME: browserHome,
+      GUPTA_TEST: '1',
+      GUPTA_TEST_TAB_IMPORT_RELAY: relayOrigin,
+      GUPTA_TEST_BROWSER_HOME: browserHome,
     },
   });
   await app.firstWindow();
@@ -216,7 +216,7 @@ try {
   assert.equal(afterCancel.pending.state, 'empty');
   assert.equal(afterCancel.windows.length, beforeCancel);
 
-  const wrongKeyLink = `blanc-import://tabs?v=1&id=${wrongKeyTarget.id}&key=${unrelatedKey.key}`;
+  const wrongKeyLink = `gupta-import://tabs?v=1&id=${wrongKeyTarget.id}&key=${unrelatedKey.key}`;
   assert.equal(await callTestHook(app, 'queueTabHandoff', [wrongKeyLink]), true);
   const wrongKey = await waitForValue(
     () => callTestHook(app, 'tabHandoffState'),
@@ -340,7 +340,7 @@ try {
   assert.match(await reviewDom('document.getElementById("summary").textContent'), /a new Handoff test window/);
   await reviewDom('document.getElementById("newWindow").click()');
   await callTestHook(app, 'focusWindow');
-  const namedAccepted = await reviewDom('window.bowserPages.tabHandoff.accept()');
+  const namedAccepted = await reviewDom('window.guptaPages.tabHandoff.accept()');
   assert.equal(namedAccepted.ok, true);
   assert.equal(namedAccepted.runtimeId, named.runtimeId);
   const namedAfter = await callTestHook(app, 'tabHandoffState');

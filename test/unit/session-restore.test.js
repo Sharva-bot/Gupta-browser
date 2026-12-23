@@ -12,7 +12,7 @@ const path = require('node:path');
 const drop = (url) => url.startsWith('gupta://settings');
 
 test('local file grants stay zipped while ungranted and missing files are dropped', () => {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'blanc-session-html-'));
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'gupta-session-html-'));
   const file = path.join(dir, 'opened.html');
   try {
     fs.writeFileSync(file, '<title>Opened</title>');

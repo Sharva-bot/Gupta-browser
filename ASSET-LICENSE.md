@@ -12,18 +12,18 @@ third-party imagery that was never Bananify Creative's to license. Other
 redistributed components are listed in
 [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md) and in adjacent licence files.
 
-## Blanc identity artwork — all rights reserved
+## Gupta identity artwork — all rights reserved
 
-The following files are the Blanc logo, app-icon compositions, and product
+The following files are the Gupta logo, app-icon compositions, and product
 marks. They are the visual identity of the software rather than part of it, and are reserved by
-Bananify Creative. They may be reproduced to refer to Blanc — press coverage,
+Bananify Creative. They may be reproduced to refer to Gupta — press coverage,
 reviews, articles, store listings — but not as the identity of a modified or
 derivative build, and not modified into a new mark.
 
 Source mark:
 
 - `build/app-icons/Icon.icon/` — the Icon Composer document, including
-  `Assets/blanc-mark.svg`
+  `Assets/gupta-mark.svg`
 - `assets/sunrise-app-icon.png` — the static Sunrise platform source
 - `build/icon.png` — 1024×1024 raster template
 
@@ -47,34 +47,34 @@ App-icon colorways:
 Platform-packaged forms of the same mark:
 
 - `build/windows-icons/icon-gupta.ico`
-- `ios/Blanc/Blanc/Assets.xcassets/AppIcon.appiconset/icon-sunrise.png`
+- `ios/Gupta/Gupta/Assets.xcassets/AppIcon.appiconset/icon-sunrise.png`
 - `src/renderer/pages/icon.svg`
 - `site/public/sunrise-hero-mark.png` and `src/renderer/sunrise-hero-mark.png` —
   the original gold Sunrise mark for the website and blocker dialog
 - `site/public/logo.png`, `site/public/favicon.svg`,
   `site/public/favicon.ico`, `site/public/favicon-16x16.png`,
   `site/public/favicon-32x32.png`, and `site/public/apple-touch-icon.png`
-- `site/public/blanc-email-signature.png` and
-  `site/public/blanc-email-signature-48.png` — transparent monochrome Sunrise
+- `site/public/gupta-email-signature.png` and
+  `site/public/gupta-email-signature-48.png` — transparent monochrome Sunrise
   signature marks, with light edging for dark backgrounds
-- `site/public/blanc-signature.png` — clean ink Sunrise signature mark at
+- `site/public/gupta-signature.png` — clean ink Sunrise signature mark at
   its native 48×48 display size
-- `site/public/blanc-signature-hires.png` — transparent 1024×1024 ink Sunrise
+- `site/public/gupta-signature-hires.png` — transparent 1024×1024 ink Sunrise
   signature mark for resizing in an email editor
 - `export/app-icons-1024-square/contact-sheet.png`
 
-Blanc Mail app icon (the Sunrise in a gold envelope; its Icon Composer source
-lives with the Blanc Mail app, outside this repository):
+Gupta Mail app icon (the Sunrise in a gold envelope; its Icon Composer source
+lives with the Gupta Mail app, outside this repository):
 
-- `site/public/blanc-mail-icon.webp` — website rendering
-- `site/public/press/blanc-mail-icon{,-dark}-1024.png` — media-kit downloads,
+- `site/public/gupta-mail-icon.webp` — website rendering
+- `site/public/press/gupta-mail-icon{,-dark}-1024.png` — media-kit downloads,
   light and dark appearances
-- `site/public/press/blanc-mail-icon{,-dark}-1024{,-600}.webp` — media-kit
+- `site/public/press/gupta-mail-icon{,-dark}-1024{,-600}.webp` — media-kit
   previews
 
 A build that replaces these files with its own artwork is unencumbered by this
-statement. Rebuilding Blanc from source without modification reproduces them,
-which is expected and permitted; redistributing that build under the Blanc name
+statement. Rebuilding Gupta from source without modification reproduces them,
+which is expected and permitted; redistributing that build under the Gupta name
 and mark as though it were an official release is not — see
 [TRADEMARKS.md](TRADEMARKS.md).
 
@@ -82,19 +82,19 @@ and mark as though it were an official release is not — see
 
 - `site/public/favicons/*.ico` — favicons of third-party websites, used on the
   marketing site to illustrate the browser in use. Each remains the property and
-  trademark of its respective owner. They are not licensed under Blanc's MIT
+  trademark of its respective owner. They are not licensed under Gupta's MIT
   grant and are not redistributable as part of a derivative work on the strength
   of it.
 - `site/public/revamp/glance-nyhavn.webp`, `glance-kusama.jpg`,
   `visit-copenhagen-favicon.ico`, and `louisiana-favicon.ico` — third-party
   photography, depicted artwork, and website marks used in the Glance demo.
-  Their owners retain their rights; these files are not covered by Blanc’s MIT
+  Their owners retain their rights; these files are not covered by Gupta’s MIT
   grant. Credits and source pages are recorded in
   `site/public/revamp/credits.txt` and `docs/website-revamp-assets.json`.
 - `src/renderer/pages/bg/photo01.jpg` through `bg/photo20.webp` — bundled
   start-page wallpaper photography sourced from [Unsplash](https://unsplash.com).
   Each photo remains the property of its photographer and is covered by the
-  [Unsplash License](https://unsplash.com/license), not Blanc's MIT grant.
+  [Unsplash License](https://unsplash.com/license), not Gupta's MIT grant.
   Photographer credits are shown beside each thumbnail in Settings and recorded
   per file in `src/renderer/pages/bg/themes.json`.
 - Screenshots, videos, demos, and other media in this repository may reproduce

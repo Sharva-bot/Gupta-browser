@@ -5,13 +5,13 @@ Status: implemented on PR #305; release and deployment remain pending.
 ## Relationship to Bring Your Tabs
 
 This live handoff supplements PR #205's Bring Your Tabs workflow; it does not
-replace it. Bring Your Tabs remains the in-Blanc migration and organization
+replace it. Bring Your Tabs remains the in-Gupta migration and organization
 experience for saved Chromium sessions, including eligible source groups and
 pins. The handoff is an additional source path for live metadata from ChatGPT,
 Firefox, and Safari, with its deliberately smaller payload and confirmation UI.
 
-The routes are separate: Bring Your Tabs owns `blanc://tab-import/`, while the
-relay confirmation owns `blanc://tab-handoff/`. Both converge on the same
+The routes are separate: Bring Your Tabs owns `gupta://tab-import/`, while the
+relay confirmation owns `gupta://tab-handoff/`. Both converge on the same
 transactional quiet-tab batch primitives in `tab-import-apply.js`,
 `tab-import-batch.js`, and `createQuietTabsBatch` in main. Batch creation and
 rollback are shared; each entry path owns its destination, activation choice,
@@ -40,7 +40,7 @@ Duplicates and fragments are preserved. Titles and URLs are always untrusted
 data and are rendered with text-only DOM operations.
 
 The ChatGPT path necessarily exposes the selected metadata to ChatGPT/OpenAI
-and to the Blanc MCP request handler. The handler validates and encrypts it
+and to the Gupta MCP request handler. The handler validates and encrypts it
 immediately and must not enable request-body logging. The Firefox and Safari
 WebExtension paths encrypt in the source browser before upload and request only
 the `tabs` permission plus access to the relay origin; they have no content
@@ -52,15 +52,15 @@ Each source generates an independent random 128-bit ID, 256-bit AES-GCM key,
 and 96-bit IV. The relay stores only the versioned ciphertext envelope and its
 expiry. The storage relay never receives the key; the MCP handler necessarily
 generates the ChatGPT path's key transiently before staging ciphertext. The ID and key travel in the HTTPS landing
-page fragment and then as opaque values in `blanc-import://tabs`; tab metadata
+page fragment and then as opaque values in `gupta-import://tabs`; tab metadata
 never appears in either URL.
 
 The v2 ciphertext envelope has an integer `expiresAt` (Unix milliseconds).
 AES-GCM authenticates the UTF-8 JSON tuple
-`["blanc-tab-handoff",2,id,expiresAt]` as additional data. Payload and launch-link
+`["gupta-tab-handoff",2,id,expiresAt]` as additional data. Payload and launch-link
 versions remain v1; legacy ciphertext envelopes are rejected. Sources choose
 expiry ten minutes ahead; neither upload nor retries extend it. The relay
-rejects past expiries and expiries more than ten minutes ahead. Blanc verifies
+rejects past expiries and expiries more than ten minutes ahead. Gupta verifies
 authentication and expiry before presenting metadata; a clock mismatch asks
 the user to check their device clock and create a new handoff.
 
@@ -83,9 +83,9 @@ minute-bucket retention and contain no tab data.
 
 ## Desktop trust boundary
 
-Only the packaged app registers `blanc-import`. Cold-start arguments, macOS
+Only the packaged app registers `gupta-import`. Cold-start arguments, macOS
 `open-url`, and running-app second-instance delivery enter the same strict
-parser. Import links never go through ordinary tab navigation. Blanc allows
+parser. Import links never go through ordinary tab navigation. Gupta allows
 one pending import globally; another valid invocation only focuses the current
 review and remains unclaimed so it can be retried before expiry.
 If the previous sheet was canceled while its retrieval is still settling, one
@@ -167,27 +167,27 @@ exact Windows publisher/timestamp gate. Validation mode uploaded short-lived
 workflow artifacts only; it did not create or modify a GitHub Release. A local
 macOS arm64 directory build passed the signing preflight, deep strict signature
 verification, embedded-profile/entitlement checks, and packaged-resource check.
-Its Info.plist retained the existing HTTP/HTTPS handler and added `blanc-import`
+Its Info.plist retained the existing HTTP/HTTPS handler and added `gupta-import`
 as a separate URL type.
 
 `npm run test:packaged:tab-handoff-protocol` then launched that signed local app
 through LaunchServices with a synthetic handoff URL. The production relay host
 was resolver-pinned to loopback, so the run contacted no production handoff
-record. Blanc accepted the cold-start `open-url`, rendered only
-`blanc://tab-handoff/`, reported the expected offline retrieval error, and never
-navigated an ordinary tab to `blanc-import:`. This is macOS packaged protocol
+record. Gupta accepted the cold-start `open-url`, rendered only
+`gupta://tab-handoff/`, reported the expected offline retrieval error, and never
+navigated an ordinary tab to `gupta-import:`. This is macOS packaged protocol
 acceptance for the local candidate, not notarization or release evidence.
 
 Installed-protocol validation run 34163183471 then passed on both native CI
 platforms. The Windows test silently installed the Authenticode-signed NSIS
 candidate, launched the installed executable, verified its per-user
-`blanc-import` registry command, invoked the synthetic URI through Windows, and
+`gupta-import` registry command, invoked the synthetic URI through Windows, and
 observed the offline handoff sheet in the original instance. This gate exposed
 and fixed a real omission: `build.protocols` did not create the Windows handler,
 so packaged Windows now calls Electron's protocol-client registration on
 startup. Development, macOS, and Linux do not take that registry-only path.
 The Linux test verified the AppImage's embedded
-`x-scheme-handler/blanc-import` declaration, installed a derived desktop entry
+`x-scheme-handler/gupta-import` declaration, installed a derived desktop entry
 inside an isolated XDG directory, invoked it through `xdg-open`, and observed
 the same sheet. Both asserted that no ordinary tab received the custom scheme.
 The run again uploaded only three-day validation artifacts and touched no
@@ -198,5 +198,5 @@ AMO-signed Firefox output, and the separately signed and notarized Safari
 containing app plus its independently hosted update metadata. Repeat all three
 packaged protocol checks against the final release artifacts, including the
 notarized macOS app. The compatible desktop version must be public before the
-plugin or companions. Those steps remain subject to Blanc's immutable release,
+plugin or companions. Those steps remain subject to Gupta's immutable release,
 signing, updater-handoff, packaged-payload, and dated-evidence process.

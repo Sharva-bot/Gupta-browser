@@ -10,7 +10,7 @@ import runtime from '../../scripts/preflight-electron-runtime.js';
 const { callTestHook: call } = hook;
 const { waitForValue: wait } = polling;
 const expected = runtime.verifyElectronRuntime().locked;
-const root = fs.mkdtempSync(path.join(os.tmpdir(), 'blanc-shortcuts-'));
+const root = fs.mkdtempSync(path.join(os.tmpdir(), 'gupta-shortcuts-'));
 const userData = path.join(root, 'profile');
 fs.mkdirSync(`${userData}-Dev`);
 fs.writeFileSync(path.join(`${userData}-Dev`, 'settings.json'), JSON.stringify({ onboardingVersion: 1, adblockEnabled: false, searchSuggestions: false, usagePing: false }));
@@ -53,10 +53,10 @@ const press = async (command, key, modifiers, surface = 'active') => {
       return;
     }
     const id = surface === 'chrome' || surface === 'otherChrome' ? window.webContents.id
-      : surface === 'sheet' ? globalThis.__blanc.utilitySheetContentsId()
+      : surface === 'sheet' ? globalThis.__gupta.utilitySheetContentsId()
       : surface === 'overlay' ? webContents.getAllWebContents().find(wc => wc.getURL() === 'gupta-chrome://overlay/')?.id
       : surface === 'permission' ? webContents.getAllWebContents().find(wc => wc.getURL() === 'gupta-chrome://permission/')?.id
-      : globalThis.__blanc.activeWebContentsId();
+      : globalThis.__gupta.activeWebContentsId();
     const wc = webContents.fromId(id);
     if (!wc) throw new Error(`Missing input surface ${surface}`);
     wc.focus();
@@ -73,7 +73,7 @@ const press = async (command, key, modifiers, surface = 'active') => {
 const state = () => call(app, 'state');
 const sheetReady = () => wait(() => call(app, 'utilitySurface'), value => value?.ready && value.url.startsWith('gupta://settings/'), 'Settings ready');
 try {
-  app = await _electron.launch({ args: [path.resolve('.'), `--user-data-dir=${userData}`], env: { ...env, BLANC_TEST: '1', BLANC_TEST_UNCAUGHT_LOG: uncaught }, chromiumSandbox: true });
+  app = await _electron.launch({ args: [path.resolve('.'), `--user-data-dir=${userData}`], env: { ...env, GUPTA_TEST: '1', GUPTA_TEST_UNCAUGHT_LOG: uncaught }, chromiumSandbox: true });
   appProcess = app.process();
   for (const stream of [appProcess.stdout, appProcess.stderr]) {
     stream?.on('data', data => { electronOutput = (electronOutput + data.toString()).slice(-128 * 1024); });
@@ -123,7 +123,7 @@ try {
   await press('close-tab', 'W', ['control'], 'overlay');
   await wait(state, value => value.tabOrder.length === count, 'typed blank tab closed');
   // A repeated request in the same turn must remain one visible pending sheet.
-  await app.evaluate(() => { globalThis.__blanc.openSettings(); globalThis.__blanc.openSettings(); });
+  await app.evaluate(() => { globalThis.__gupta.openSettings(); globalThis.__gupta.openSettings(); });
   await sheetReady();
   await press('settings', ',', ['control'], 'sheet');
   await wait(() => call(app, 'utilitySurface'), value => !value.visible, 'loaded sheet toggles closed');

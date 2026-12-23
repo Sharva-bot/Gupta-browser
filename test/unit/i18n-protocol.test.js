@@ -36,7 +36,7 @@ test('without a hook the chrome handler serves English with an en formatting loc
   const handler = createChromeProtocolHandler({ net: { fetch: () => { throw new Error('unexpected'); } } });
   const text = await (await handler({ url: 'gupta-chrome://display-capture-helper/strings.js' })).text();
   assert.match(text, /"locale":"en"/);
-  assert.match(text, /self\.blancStrings\.formatLocale="en";/);
+  assert.match(text, /self\.guptaStrings\.formatLocale="en";/);
 });
 
 test('gupta:// pages resolve strings.js specially and every other name as before', () => {

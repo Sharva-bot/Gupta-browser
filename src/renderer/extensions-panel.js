@@ -183,5 +183,5 @@
     render();
   });
 
-  window.blancExtensionsPanel = { render: refresh };
+  window.guptaExtensionsPanel = { render: refresh };
 })();

@@ -2969,8 +2969,8 @@
     "source": "sha256:6cf50e27d54a296ea9937e4fc7588eddd2ab710fb8a7da239fc3ff3a3eed18db"
   },
   "about.credits": {
-    "message": "Browser indipendente di Sharva Gavalkar, basato su Blanc di Bananify Creative.",
-    "source": "sha256:f9d24e3da9998f12e159b4816c413b400d44dd73ad8c4ee75cb61e688b275dd4"
+    "message": "Browser indipendente di Sharva Gavalkar, basato su Gupta di Bananify Creative.",
+    "source": "sha256:7db3be277b1eb7ffe82a26427be566fc7f5369029c6782d8e6ad5d9bf8f7a045"
   },
   "settings.page.title": {
     "message": "Impostazioni",
@@ -3481,7 +3481,7 @@
     "message": "Riprova",
     "source": "sha256:bc881f32a58a66dd168a3944b90eb81d100750574165a109a22f1f38e031ec7b"
   },
-  "settings.privacy.ublockUseBlanc": {
+  "settings.privacy.ublockUseGupta": {
     "message": "Usa Gupta Blocker dopo il riavvio",
     "source": "sha256:2ac482dfde31cfbfb1487c1694deaae8410f1ea8e6786c70c18e1f7ab98ef743"
   },
@@ -3670,12 +3670,12 @@
     "source": "sha256:2f1f3b1a9b73613df21655071ec61930366e02bcaba4a8a71200d71e48457bbb"
   },
   "settings.legal.intro": {
-    "message": "Gupta Browser è un browser desktop indipendente sviluppato e mantenuto da Sharva Gavalkar (github.com/Sharva-bot/Gupta-browser). Gupta è un fork modificato di Blanc, originariamente creato dal team di Bananify Creative. Installando o utilizzando Gupta accetti questi termini; in caso contrario, non utilizzare Gupta. Gupta non è affiliato a Blanc né a Bananify Creative, né è sponsorizzato o approvato da essi.",
-    "source": "sha256:5b8e1c8292f3c57aef7c4a1c0c367cd2bbedf45c3cbb1132f5454fb00bdae9ec"
+    "message": "Gupta Browser è un browser desktop indipendente sviluppato e mantenuto da Sharva Gavalkar (github.com/Sharva-bot/Gupta-browser). Gupta è un fork modificato di Gupta, originariamente creato dal team di Bananify Creative. Installando o utilizzando Gupta accetti questi termini; in caso contrario, non utilizzare Gupta. Gupta non è affiliato a Gupta né a Bananify Creative, né è sponsorizzato o approvato da essi.",
+    "source": "sha256:39bcdade7acf0856f3a0b42a00ce319283f5b86457c3a66ce305290b1698bbe9"
   },
   "settings.legal.license": {
-    "message": "Licenza. Gupta e il codice Blanc originale su cui si basa sono rilasciati sotto la licenza MIT — Copyright © 2026 Bananify Creative per l’opera originale e Copyright © 2026 Sharva Gavalkar per le modifiche Gupta. Puoi utilizzare, copiare, modificare, unire, pubblicare, distribuire e vendere copie alle condizioni MIT, mantenendo gli avvisi di copyright e di autorizzazione. Elenchi di filtri, font, uBlock Origin, Dark Reader, pdf.js e altri componenti di terze parti mantengono le proprie licenze; vedi LICENSE, THIRD-PARTY-NOTICES.md e ASSET-LICENSE.md nel repository Gupta.",
-    "source": "sha256:1886dce6e265c67327af491ff686d8fadf8df26f4619642d10f079119d868e2b"
+    "message": "Licenza. Gupta e il codice Gupta originale su cui si basa sono rilasciati sotto la licenza MIT — Copyright © 2026 Bananify Creative per l’opera originale e Copyright © 2026 Sharva Gavalkar per le modifiche Gupta. Puoi utilizzare, copiare, modificare, unire, pubblicare, distribuire e vendere copie alle condizioni MIT, mantenendo gli avvisi di copyright e di autorizzazione. Elenchi di filtri, font, uBlock Origin, Dark Reader, pdf.js e altri componenti di terze parti mantengono le proprie licenze; vedi LICENSE, THIRD-PARTY-NOTICES.md e ASSET-LICENSE.md nel repository Gupta.",
+    "source": "sha256:2b8a773e954d098c92e26fa4013adcdb450a0e9352a8df7a2d554e4b51649bc6"
   },
   "settings.legal.warranty": {
     "message": "Nessuna garanzia. Gupta è fornito « così com’è », senza garanzie di alcun tipo, esplicite o implicite, incluse idoneità a uno scopo particolare e non violazione. Nella misura massima consentita dalla legge, Sharva Gavalkar e i contributori di Bananify Creative non sono responsabili per reclami, danni o altre responsabilità derivanti dall’uso di Gupta o dei suoi dati, o dall’impossibilità di utilizzarli, anche se informati di tale possibilità.",
@@ -3690,8 +3690,8 @@
     "source": "sha256:c025f1c2e8d9071700b36a902e1dc8674437e591de4f3c9288c49c5eec7fe52d"
   },
   "settings.legal.trademarks": {
-    "message": "Nomi e marchi. La licenza MIT concede solo autorizzazioni di copyright; non concede diritti sui nomi o loghi Gupta, Blanc o Bananify Creative. Non presentare una build modificata come Blanc né come release ufficiale Gupta o Blanc, e non utilizzare quei nomi o loghi per promuovere la tua build senza autorizzazione. Pubblica le build derivate con il tuo nome e marchio.",
-    "source": "sha256:b0eb7c7ee5bcd7cb519bf85141d4488ac567d7fc234224804bc579ab28991729"
+    "message": "Nomi e marchi. La licenza MIT concede solo autorizzazioni di copyright; non concede diritti sui nomi o loghi Gupta o Bananify Creative. Non presentare una build modificata come Gupta né come release ufficiale Gupta o Gupta, e non utilizzare quei nomi o loghi per promuovere la tua build senza autorizzazione. Pubblica le build derivate con il tuo nome e marchio.",
+    "source": "sha256:4ffb84f85615a1edfe87ea0a5f78ef52bb6075b8d91b7bef50f6beff6c4acf4b"
   },
   "settings.legal.changes": {
     "message": "Modifiche. Questi termini si applicano alla versione di Gupta in uso e possono essere aggiornati in una release futura. Il testo vigente è sempre mostrato qui, in Impostazioni → Informazioni e fiducia, e come TERMS.md nel repository Gupta. L’uso continuato dopo un aggiornamento implica l’accettazione dei termini aggiornati.",
@@ -3701,13 +3701,13 @@
     "message": "Crediti",
     "source": "sha256:eb754b2faff6e86987b5756aae0fdcf7d7be5643cc373f1a10fd7460be81efb0"
   },
-  "settings.credits.blanc": {
-    "message": "Browser originale. Blanc (precedentemente Bowser) — inclusi l’interfaccia Island e il codice sorgente originale su cui si basa questo fork — è stato creato dal team Bananify Creative (bnfy) e rilasciato sotto licenza MIT. Grazie al team Bananify Creative per questo lavoro originale, che ha reso possibile Gupta.",
-    "source": "sha256:5396498ae50470df3233ca4ac2aa246463bb322c72fad70deb6975450079301e"
+  "settings.credits.upstream": {
+    "message": "Browser originale. Gupta (precedentemente Bowser) — inclusi l’interfaccia Island e il codice sorgente originale su cui si basa questo fork — è stato creato dal team Bananify Creative (bnfy) e rilasciato sotto licenza MIT. Grazie al team Bananify Creative per questo lavoro originale, che ha reso possibile Gupta.",
+    "source": "sha256:8d07706e65b204d733518a5d06f4bad86cfec338feccc2660c469638223569c2"
   },
   "settings.credits.gupta": {
-    "message": "Gupta. Il rebranding in Gupta, le modifiche all’interfaccia e alle funzionalità costruite su Blanc e la manutenzione continua di questo fork sono opera di Sharva Gavalkar.",
-    "source": "sha256:cb372ee6988b30de74d55ffdc4eee65e130cc979347793953318d08b2e2c2acd"
+    "message": "Gupta. Il rebranding in Gupta, le modifiche all’interfaccia e alle funzionalità costruite su Gupta e la manutenzione continua di questo fork sono opera di Sharva Gavalkar.",
+    "source": "sha256:e2c367744fd58f5e0cfebc86e194dddb57dd916e70fde1ac9bcf4f02a4ecf542"
   },
   "settings.credits.thirdParty": {
     "message": "Crediti di terze parti. Basato su Electron e Chromium; blocco con Ghostery e gli elenchi EasyList ed EasyPrivacy di The EasyList authors (CC BY-SA 3.0 o successiva); uBlock Origin opzionale di Raymond Hill e contributori (GPL-3.0-or-later); Dark Reader (MIT); pdf.js di Mozilla (Apache-2.0); font Inter, JetBrains Mono, Caveat e Newsreader (SIL OFL 1.1); icone Lucide (ISC); e l’SDK JavaScript 1Password (MIT). Avvisi completi: THIRD-PARTY-NOTICES.md nel repository.",
@@ -3721,15 +3721,15 @@
     "message": "Codice sorgente di Gupta",
     "source": "sha256:55d3e0e780332922422e320e3502f70862c8ce1e16f0a5f72f68629717e67879"
   },
-  "settings.legal.blancRepo": {
-    "message": "Codice sorgente originale di Blanc (Bananify Creative)",
-    "source": "sha256:ae3b9d0146ad2032947aaf713f683fbd8e17ce729252e8f8a6afc0e82458dee4"
+  "settings.legal.upstreamRepo": {
+    "message": "Codice sorgente originale di Gupta (Bananify Creative)",
+    "source": "sha256:7af3bb19dfad23ae10d0d4b9afc2e61d9827cece7c90b949e4a0cccf91d96415"
   },
   "settings.diagnostics.title": {
     "message": "Diagnostica",
     "source": "sha256:68cfcd0a0c29d43908053a2649c0e147e54825d72ce43f9b9edb267d600c6649"
   },
-  "settings.diagnostics.blancKeepsALocal": {
+  "settings.diagnostics.guptaKeepsALocal": {
     "message": "Gupta conserva un registro locale degli arresti anomali di 50 eventi con data e ora, tipo di processo e motivo dell’errore. Non include mai URL, titoli delle pagine, cronologia, nomi dei profili, dati degli account, identificatori, stato delle schede in riposo o delle schede chiuse, e niente viene inviato automaticamente.",
     "source": "sha256:267cb369c57c909169c62fbc1a1de7ee86f5645245d2a2b0f08bb5c0badf87d6"
   },
@@ -3749,7 +3749,7 @@
     "message": "Aiuto",
     "source": "sha256:de09c1700c7ed8017e95215a9bb7865292f6342cc85bae9b8ad7f7588a536cdc"
   },
-  "settings.help.aboutBlanc.title": {
+  "settings.help.aboutGupta.title": {
     "message": "Informazioni su Gupta",
     "source": "sha256:98b7d9d027fe86172b25a20c03328d2fa5af1df33ea1f675c71b0c4980e6d1e0"
   },
@@ -3761,7 +3761,7 @@
     "message": "Architettura",
     "source": "sha256:77d378181383baab5a91ab49840f3e99edb8d83e07e3e5fb16da5feff6df5245"
   },
-  "settings.help.blancUsesChromiumThrough": {
+  "settings.help.guptaUsesChromiumThrough": {
     "message": "Gupta usa Chromium tramite Electron per mostrare i siti web. Gli aggiornamenti di Electron e Chromium arrivano con le nuove versioni di Gupta e sostituiscono l’intera app. Per applicare un aggiornamento bisogna riavviare Gupta.",
     "source": "sha256:4f23615440a84212f8da3cb5c4da0ccf2252a946a55130d1372a5da647615f41"
   },
@@ -3769,7 +3769,7 @@
     "message": "Cerca aggiornamenti…",
     "source": "sha256:03d0300c82c8dd4b535d48a9f4cf6665cb2d56b1b609a6229eaa480c78a406c9"
   },
-  "settings.help.howBlancWorks": {
+  "settings.help.howGuptaWorks": {
     "message": "Come funziona Gupta",
     "source": "sha256:7741516fe533b49ad79cace98c93dcdb1c108d89c8a99d337f873bb25b3a8fed"
   },
@@ -3797,11 +3797,11 @@
     "message": "Su macOS, Windows e Linux, Gupta compila gli accessi su richiesta dall’app 1Password installata. Questa integrazione non salva password e non compila automaticamente.",
     "source": "sha256:844076ddb1f2c892e817c94b586f2830c5cd6a1a733b1e770bc49e4311049b81"
   },
-  "settings.help.connectionsBlancCanMake.title": {
+  "settings.help.connectionsGuptaCanMake.title": {
     "message": "Connessioni che Gupta può effettuare",
     "source": "sha256:50e245ba84df42f16b7e677002fa10dc6755b10a44322785b818179bd60c6df8"
   },
-  "settings.help.blancConnectsToWebsites": {
+  "settings.help.guptaConnectsToWebsites": {
     "message": "Gupta si connette ai siti web che apri e a GitHub per gli aggiornamenti dell’app. Le ricerche e i suggerimenti attivati vanno al motore di ricerca scelto; le ricerche DNS usano il sistema o il provider DNS scelto. Se scegli Google, le ricerche e i prefissi idonei per i suggerimenti vengono inviati a Google.",
     "source": "sha256:640e7c3a9e6de920b9e58fef3794192a66e3eacff284aa3ee64787d15cb6c339"
   },
@@ -6305,7 +6305,7 @@
     "message": "ghirigoro",
     "source": "sha256:b68da143e73e6d42eddc3dd177b6b995873fd78e304927ce8135f45049797f44"
   },
-  "mahjong.tile.motif.blancMark": {
+  "mahjong.tile.motif.guptaMark": {
     "message": "logo di Gupta",
     "source": "sha256:d0b656edacfaf8acbc56aa8489fae5258f71e9b44807edbab1b3abd6082246f5"
   },
@@ -7097,26 +7097,6 @@
     "note": "Scelta del layout dei tab: tab in una fascia orizzontale.",
     "source": "sha256:0f3f1327f5b70210e46312c696e23eab872a48243ed3c0dadfe3349b47894d3b"
   },
-  "settings.general.chromeAppearance.label": {
-    "message": "Effetti vetro",
-    "note": "Settings → General: glass/chrome appearance setting.",
-    "source": "sha256:a1100280394be6ddefcf3a0e5df1d981bba35725d239749940618cb158f3538a"
-  },
-  "settings.general.chromeAppearance.hint": {
-    "message": "Come è materializzata la barra tab: una sfocatura traslucida di vetro satinato. Regola in Personalizza.",
-    "note": "Settings → General: glass/chrome appearance setting.",
-    "source": "sha256:5fcfb2dd4c8f3218be559c012036025c968791c9bf044aef302a838b9bfd5343"
-  },
-  "settings.general.chromeAppearance.plain": {
-    "message": "Plain",
-    "note": "Settings → General: glass/chrome appearance setting.",
-    "source": "sha256:98f9f7fc9608da89c4725632d1ed197ebcb566fcec4363a631ec9ff0db183d1f"
-  },
-  "settings.general.chromeAppearance.frosted": {
-    "message": "Vetro satinato",
-    "note": "Settings → General: glass/chrome appearance setting.",
-    "source": "sha256:ec7b65cd937e774c10ff549046fe97f91fd35b4003d194b7025eb92393ef4fba"
-  },
   "settings.general.accentColor.label": {
     "message": "Colore accento",
     "note": "Settings → General: glass/chrome appearance setting.",
@@ -7159,39 +7139,9 @@
     "source": "sha256:b424765574dc3285be9dd4b7bd03289ea64c7ce5a7f6d165099771ad600872b1"
   },
   "settings.customize.hint": {
-    "message": "Regola il materiale di vetro. Ogni controllo mostra un’anteprima dal vivo sull’interfaccia del browser mentre trascini, e viene salvato al rilascio. I valori predefiniti riproducono l’aspetto originale.",
+    "message": "Personalizza la chrome del browser. Ogni controllo mostra un’anteprima dal vivo mentre trascini e viene salvato al rilascio. I valori predefiniti riproducono l’aspetto originale.",
     "note": "Settings → Customize: section hint.",
-    "source": "sha256:7f60941b51d569122f8802409c67a5048aef93f4d85f5b3b43db8cee63cbc116"
-  },
-  "settings.customize.glassStrength.label": {
-    "message": "Intensità del vetro",
-    "note": "Settings → Customize: slider that scales the glass blur.",
-    "source": "sha256:4050f35a5020a20e0f6c12de56904fce2efa47f230dd51c2b0ceaddcafe77c26"
-  },
-  "settings.customize.glassStrength.hint": {
-    "message": "Regola quanto il materiale di vetro sfoca ciò che sta dietro",
-    "note": "Settings → Customize: slider that scales the glass blur.",
-    "source": "sha256:802d9d133e9607e6a48f071ed838e854996355dc891c11fc116d5c9e2f6fa272"
-  },
-  "settings.customize.chromeOpacity.label": {
-    "message": "Trasparenza",
-    "note": "Settings → Customize: slider for how see-through the chrome material is.",
-    "source": "sha256:a044e996bc467194afe71bc4fa28c096c125ff2bcca16b389646f1c241da9607"
-  },
-  "settings.customize.chromeOpacity.hint": {
-    "message": "Quanto è trasparente la superficie. Più basso è più chiaro, più alto è più lattiginoso",
-    "note": "Settings → Customize: slider for how see-through the chrome material is.",
-    "source": "sha256:0b6d0096a0eaaead15ce2c2e840f225eef52590f54550e85cb99ea830d8264a0"
-  },
-  "settings.customize.chromeGlow.label": {
-    "message": "Bagliore e ombra",
-    "note": "Settings → Customize: slider for the inner highlight and drop shadow.",
-    "source": "sha256:6ce7d14c9c7b48b946321696ee81f360d581c41f8989146c5c20539862822ed8"
-  },
-  "settings.customize.chromeGlow.hint": {
-    "message": "Intensità del bagliore interno e dell’ombra proiettata sotto la superficie",
-    "note": "Settings → Customize: slider for the inner highlight and drop shadow.",
-    "source": "sha256:5b040eefc00ee5395debc415ddfaa5f561e274366bdc229b15397df0c72a2c09"
+    "source": "sha256:4210f0ebe8e12c2c719eb7dc82a59a8f9162c525e912ec48795f998060719d4c"
   },
   "settings.customize.chromeRadius.label": {
     "message": "Raggio degli angoli",

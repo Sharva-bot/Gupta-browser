@@ -8,20 +8,20 @@ import polling from './support/poll.js';
 import runtime from '../../scripts/preflight-electron-runtime.js';
 const { waitForValue: wait } = polling;
 const expected = runtime.lockedElectronVersion();
-const executablePath = process.env.BLANC_PACKAGED_EXECUTABLE || path.resolve('dist/mac-arm64/Gupta.app/Contents/MacOS/Blanc');
-const scratch = fs.mkdtempSync(path.join(os.tmpdir(), 'blanc-packaged-browser-'));
+const executablePath = process.env.GUPTA_PACKAGED_EXECUTABLE || path.resolve('dist/mac-arm64/Gupta.app/Contents/MacOS/Gupta');
+const scratch = fs.mkdtempSync(path.join(os.tmpdir(), 'gupta-packaged-browser-'));
 fs.writeFileSync(path.join(scratch, 'settings.json'), JSON.stringify({ onboardingVersion: 1, adblockEnabled: false, usagePing: false, searchSuggestions: false }));
 const server = http.createServer((_req, res) => { res.setHeader('Content-Type', 'text/html'); res.end('<!doctype html><title>Packaged browser fixture</title><input>'); });
 await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
 const origin = `http://127.0.0.1:${server.address().port}`;
 let app;
 try {
-  app = await launchPackagedOverCdp({ executablePath, args: [`--user-data-dir=${scratch}`, `${origin}/one`], env: { ...process.env, BLANC_TEST: '0' } });
+  app = await launchPackagedOverCdp({ executablePath, args: [`--user-data-dir=${scratch}`, `${origin}/one`], env: { ...process.env, GUPTA_TEST: '0' } });
   const chrome = await wait(() => Promise.resolve(app.pages().find(page => page.url() === 'gupta-chrome://index/')), Boolean, 'packaged chrome');
   const state = () => chrome.evaluate(() => window.browserAPI.getAllTabs());
   await wait(state, value => value.tabs.some(tab => tab.url === `${origin}/one`), 'initial packaged tab');
   const initialCount = (await state()).tabs.length;
-  // Exercise actual input with production blur policy (BLANC_TEST=0). Main
+  // Exercise actual input with production blur policy (GUPTA_TEST=0). Main
   // process evaluation in the source harness deliberately suppresses blur.
   await chrome.evaluate(() => window.browserAPI.createTab());
   const typedTab = await wait(state, value => value.tabs.length === initialCount + 1 && value, 'typed packaged tab');
@@ -40,7 +40,7 @@ try {
     await chrome.evaluate(() => window.browserAPI.createTab('gupta://settings/'));
     const page = await wait(() => Promise.resolve(app.pages().find(page => page.url().startsWith('gupta://settings/'))), Boolean, 'packaged Settings');
     await page.locator('#aboutElectron').waitFor({ state: 'attached' });
-    const info = await page.evaluate(() => window.bowserPages.settings.get());
+    const info = await page.evaluate(() => window.guptaPages.settings.get());
     assert.equal(info.appInfo.electronVersion, expected, 'actual packaged runtime matches the lock');
     await page.locator('a[data-group="help"]').click();
     await page.locator('#browserCompatibilityCard').waitFor({ state: 'visible' });
@@ -51,7 +51,7 @@ try {
     const id = await chrome.evaluate(url => window.browserAPI.createTab(url), `${origin}/tab-${iteration}`);
     await wait(state, value => value.tabs.length === initialCount + 1 && value.activeTabId === id, 'packaged new tab');
     const sheet = await openSettings();
-    await sheet.evaluate(() => window.bowserPages.surface.close());
+    await sheet.evaluate(() => window.guptaPages.surface.close());
     await chrome.evaluate(id => window.browserAPI.closeTab(id), id);
     await wait(state, value => value.tabs.length === initialCount, 'packaged tab closed');
   }

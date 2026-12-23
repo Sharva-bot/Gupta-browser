@@ -385,7 +385,7 @@ test('uses the fixed Gupta ICO only for unpackaged Windows development', () => {
   }), null);
 });
 
-test('sets Blanc’s packaged Windows AppUserModelID before creating taskbar buttons', () => {
+test('sets Gupta’s packaged Windows AppUserModelID before creating taskbar buttons', () => {
   const calls = [];
   assert.equal(setWindowsAppUserModelId({
     app: { isPackaged: true, setAppUserModelId: (id) => calls.push(id) },

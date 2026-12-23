@@ -32,7 +32,7 @@ test('packaged UI excludes retired B app icons and keeps Sunrise and Mahjong til
 
 test('UI code does not reference retired monogram assets or embed their geometry', () => {
   const renderer = path.join(ROOT, 'src/renderer');
-  const retired = /(?:icon-(?:paper|ink|graphite|default|midnight|cream|forest|sage|ember|plum|gold)\.png|icon\.svg|ob-blanc-mark|M232\.18,150\.8|M153\.05,123\.49)/;
+  const retired = /(?:icon-(?:paper|ink|graphite|default|midnight|cream|forest|sage|ember|plum|gold)\.png|icon\.svg|ob-gupta-mark|M232\.18,150\.8|M153\.05,123\.49)/;
   for (const file of fs.readdirSync(renderer, { recursive: true }).filter((name) => /\.(?:html|css|js)$/.test(name))) {
     assert.doesNotMatch(fs.readFileSync(path.join(renderer, file), 'utf8'), retired, file);
   }
@@ -60,7 +60,7 @@ async function boundsOf(input, predicate) {
 }
 
 test('the supplied B mark remains available as heritage source artwork', () => {
-  const canonical = source('assets/blanc-mark.svg');
+  const canonical = source('assets/gupta-mark.svg');
   assert.match(canonical, /viewBox="0 0 290\.91 344"/);
   assert.match(canonical, new RegExp(NEW_GEOMETRY.replace('.', '\\.')));
   assert.match(canonical, /class="cls-1"/, 'source preserves the supplied distressed highlights');
@@ -76,18 +76,18 @@ test('the supplied B mark remains available as heritage source artwork', () => {
 test('archived monogram vectors preserve their supplied geometry as transparent cutouts', () => {
   const generated = [
     'src/renderer/pages/icon.svg',
-    'build/app-icons/Icon.icon/Assets/blanc-mark.svg',
+    'build/app-icons/Icon.icon/Assets/gupta-mark.svg',
   ];
   for (const relativePath of generated) {
     const text = source(relativePath);
     assert.match(text, new RegExp(NEW_GEOMETRY.replace('.', '\\.')), `${relativePath} has the new mark`);
     assert.doesNotMatch(text, new RegExp(OLD_GEOMETRY.replace('.', '\\.')), `${relativePath} drops the old mark`);
     assert.match(text, /mask/, `${relativePath} keeps distress as negative space`);
-    assert.match(text, /blanc-cutout/, `${relativePath} identifies the supplied white cutouts`);
+    assert.match(text, /gupta-cutout/, `${relativePath} identifies the supplied white cutouts`);
   }
 
   const onboarding = source('src/renderer/pages/newtab.html');
-  assert.doesNotMatch(onboarding, /ob-blanc-mark|icon\.svg/);
+  assert.doesNotMatch(onboarding, /ob-gupta-mark|icon\.svg/);
   assert.equal((onboarding.match(/srcset="icon-sunrise-dark\.png"/g) ?? []).length, 0);
   assert.equal((onboarding.match(/src="gupta-logo\.png"/g) ?? []).length, 3);
   assert.doesNotMatch(onboarding, new RegExp(OLD_GEOMETRY.replace('.', '\\.')));
@@ -164,9 +164,9 @@ test('website identity, OpenGraph, press, and retained social outputs are all co
     'site/public/feature-command-palette.png',
     'site/public/feature-private-tabs.png',
     'site/public/feature-tab-groups.png',
-    'site/public/press/blanc-press-card.png',
-    'site/public/press/blanc-1.0-launch-card-v2.png',
-    'site/public/press/blanc-1.0-launch-card-v3.png',
+    'site/public/press/gupta-press-card.png',
+    'site/public/press/gupta-1.0-launch-card-v2.png',
+    'site/public/press/gupta-1.0-launch-card-v3.png',
     'docs/superpowers/plans/assets/product-hunt/thumbnail-240x240.png',
     'marketing/article-assets/ai-clean-browser/ai-clean-workspace-header-5x2.jpg',
     'marketing/article-assets/ai-clean-browser/ai-clean-workspace-cover-3x2.jpg',
@@ -205,7 +205,7 @@ test('the website brand component paints the Sunrise silhouette in currentColor'
   assert.match(component, /mask/, 'paints through the alpha as a mask');
   assert.match(component, /currentColor/, 'takes the page ink');
   assert.doesNotMatch(component, new RegExp(NEW_GEOMETRY.replace('.', '\\.')), 'drops the retired B');
-  assert.doesNotMatch(component, /blanc-cutout/);
+  assert.doesNotMatch(component, /gupta-cutout/);
 });
 
 test('the website favicon carries the Sunrise silhouette on the white tile', () => {
@@ -222,10 +222,10 @@ test('logo.png keeps the press-kit geometry with the square Sunrise mark', async
 });
 
 test('the launch cards carry the square Sunrise mark at the old placements', async () => {
-  const v2 = await regionBounds('site/public/press/blanc-1.0-launch-card-v2.png', { left: 121, top: 110, width: 62, height: 72 }, isInk);
+  const v2 = await regionBounds('site/public/press/gupta-1.0-launch-card-v2.png', { left: 121, top: 110, width: 62, height: 72 }, isInk);
   assert.ok(v2.height >= 60 && v2.height <= 64, `v2 mark height ${v2.height}px`);
   assert.ok(v2.width >= 58, `v2 mark is near-square, got ${v2.width}px wide`);
-  const v3 = await regionBounds('site/public/press/blanc-1.0-launch-card-v3.png', { left: 111, top: 93, width: 36, height: 43 }, isInk);
+  const v3 = await regionBounds('site/public/press/gupta-1.0-launch-card-v3.png', { left: 111, top: 93, width: 36, height: 43 }, isInk);
   assert.ok(v3.height >= 34 && v3.height <= 38, `v3 mark height ${v3.height}px`);
   assert.ok(v3.width >= 33, `v3 mark is near-square, got ${v3.width}px wide`);
 });

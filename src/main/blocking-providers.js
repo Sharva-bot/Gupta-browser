@@ -18,9 +18,9 @@ function createBlockingProviders({ settings, hooks, onStateChange, onBlocked }) 
   const profiles = new Map();
   const sessions = new Map();
   const metadata = app.isPackaged ? require('../../package.json') : {};
-  const bundled = !app.isPackaged || metadata.blancUblockBundled === true;
-  const internalCandidate = app.isPackaged && metadata.blancUblockInternalValidation === true;
-  const test = !app.isPackaged && process.env.BLANC_UBLOCK_TEST === '1';
+  const bundled = !app.isPackaged || metadata.guptaUblockBundled === true;
+  const internalCandidate = app.isPackaged && metadata.guptaUblockInternalValidation === true;
+  const test = !app.isPackaged && process.env.GUPTA_UBLOCK_TEST === '1';
   const platform = matrix.platforms[`${process.platform}-${process.arch}`];
   // Exact signed x64 acceptance is native Intel. The same bytes repeatedly
   // time out under Rosetta; use the unavailable-build fallback on that host.
@@ -28,7 +28,7 @@ function createBlockingProviders({ settings, hooks, onStateChange, onBlocked }) 
   const supported = !retired && !translated && !!(test || bundled && ((internalCandidate && platform && matrix.electron === process.versions.electron) || (platform?.enabled === true && matrix.electron === process.versions.electron)));
   // Build availability is fixed at startup. Runtime failures of an available
   // uBO never change this selection: its provider remains fail closed.
-  const effective = selected => selected === 'ublock-origin' && !supported ? 'blanc' : selected;
+  const effective = selected => selected === 'ublock-origin' && !supported ? 'gupta' : selected;
   const active = effective(requested);
   const fallback = retired ? 'manifest-v2-retired' : 'ublock-unavailable';
   function status(profileId) {
@@ -47,7 +47,7 @@ function createBlockingProviders({ settings, hooks, onStateChange, onBlocked }) 
       enabled: settings.getSettings().adblockEnabled,
       ...provider?.status(),
       phase: active === 'ublock-origin' ? provider?.status().phase ?? (startupFailed ? 'failed' : 'initializing') : builtinPhase,
-      error: provider?.status().error ?? (startupFailed ? 'blanc-initialization-failed' : null),
+      error: provider?.status().error ?? (startupFailed ? 'gupta-initialization-failed' : null),
       electron: process.versions.electron, ublock: matrix.ublock, diagnostics: diagnostics.slice(-16),
     };
   }
@@ -55,7 +55,7 @@ function createBlockingProviders({ settings, hooks, onStateChange, onBlocked }) 
   function effectiveForTab(tab) {
     if (!tab) return null;
     const owned = sessions.get(tab.profileId);
-    return tab.private || active === 'blanc' ? (owned ? builtin.providerForSession(tab.private ? owned.private : owned.normal) : null) : forTab(tab);
+    return tab.private || active === 'gupta' ? (owned ? builtin.providerForSession(tab.private ? owned.private : owned.normal) : null) : forTab(tab);
   }
   function refresh() { for (const entry of profiles.values()) entry.provider?.refresh(); }
   function prepare(profileId, owned) {

@@ -1,12 +1,12 @@
-// Applies main's chrome-appearance projection: the glass material mode, the
-// Settings → Customize sliders, and the accent color. Both trusted chrome
-// documents (strip and overlay) include this script and call apply() from their
-// tabs:updated handlers, so every surface moves in the same frame as the
-// payload that changed it.
+// Applies main's chrome-appearance projection: the Settings → Customize
+// sliders and the accent color. Both trusted chrome documents (strip and
+// overlay) include this script and call apply() from their tabs:updated
+// handlers, so every surface moves in the same frame as the payload that
+// changed it. (The former glass material mode and its strength/opacity/glow
+// factors are gone — chrome is solid now.)
 (() => {
   'use strict';
 
-  const MODES = new Set(['frosted']);
   const CURSORS = new Set(['system', 'ink', 'snow', 'sunrise']);
   const hex3 = /^#[0-9a-fA-F]{3}$/;
   const hex6 = /^#[0-9a-fA-F]{6}$/;
@@ -16,9 +16,6 @@
   // material; anything else scales around it. Out-of-range or non-numeric
   // values fall back to the neutral before they reach the stylesheet.
   const FACTORS = {
-    glassStrength: ['--glass-strength', 0, 100],
-    chromeOpacity: ['--glass-opacity', 0, 100],
-    chromeGlow: ['--glass-glow', 0, 100],
     chromeDensity: ['--chrome-density', 80, 120],
   };
 
@@ -29,8 +26,6 @@
 
   function apply(payload) {
     const root = document.documentElement;
-    const mode = MODES.has(payload?.chromeAppearance) ? payload.chromeAppearance : 'frosted';
-    root.dataset.appearance = mode;
 
     const custom = payload?.chromeCustomization ?? {};
     for (const [key, [prop, min, max]] of Object.entries(FACTORS)) {
@@ -54,5 +49,5 @@
     else root.style.removeProperty('--accent-user');
   }
 
-  window.blancChromeAppearance = Object.freeze({ apply });
+  window.guptaChromeAppearance = Object.freeze({ apply });
 })();

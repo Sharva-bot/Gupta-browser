@@ -1,6 +1,6 @@
-# Blanc compatibility evidence
+# Gupta compatibility evidence
 
-This matrix records evidence for public Blanc 1.27.0 (v1.27.0, `602a1a85a9b80453b2561b3e10c5e5795c3ff659`). It is not a blanket compatibility promise. Each platform has its own result; source coverage and synthetic-device checks do not establish real-device or signed-in website compatibility.
+This matrix records evidence for public Gupta 1.27.0 (v1.27.0, `602a1a85a9b80453b2561b3e10c5e5795c3ff659`). It is not a blanket compatibility promise. Each platform has its own result; source coverage and synthetic-device checks do not establish real-device or signed-in website compatibility.
 
 Publication binding: [publication: docs/evidence/ublock-public-release-2026-10-03.json](https://github.com/sharvagavalkar/gupta/blob/7ca557b04dc723ca6158cce3ef4ea8aeb29f03da/docs/evidence/ublock-public-release-2026-10-03.json).
 
@@ -101,7 +101,7 @@ Generated from [manifest.json](manifest.json) on 2026-10-04. Run `npm run compat
 
 - **pass:** direct execution evidence covers the stated scenario on the named release and platform.
 - **partial:** the notes state exactly what was checked and what remains untested.
-- **unsupported:** Blanc does not provide the capability.
+- **unsupported:** Gupta does not provide the capability.
 - **blocked:** the check could not complete for a recorded external or environmental reason.
 - **not-run:** no applicable current-release execution result has been recorded. Its date is the evidence-review date, not a test date.
 

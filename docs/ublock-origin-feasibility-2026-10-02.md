@@ -1,8 +1,8 @@
-# uBlock Origin inside Blanc: feasibility investigation
+# uBlock Origin inside Gupta: feasibility investigation
 
 Investigated October 2, 2026 at the owner's request.
 
-**The core of full uBlock Origin can run inside Blanc's existing Electron shell
+**The core of full uBlock Origin can run inside Gupta's existing Electron shell
 with a narrow compatibility adapter and request bridge. An unmodified extension
 install does not work. The proof is experimental, with substantial integration
 and release work still required.**
@@ -17,7 +17,7 @@ and release work still required.**
   **152.0.7977.130**, on macOS. The working package and lockfile request
   **44.4.5**; the installed dependency is stale. These runtime results must not
   be attributed to 44.4.5 until repeated on that exact binary.
-- Actual Blanc working checkout at HEAD
+- Actual Gupta working checkout at HEAD
   `444fb9a8c6b1310bcdbd72d30764095743aadf3c`, including its pre-existing local
   changes. This is a working-checkout investigation, not public-release evidence.
 - Fresh temporary profiles, sandboxed webpage/UI views, existing tab model and
@@ -38,14 +38,14 @@ that runtime or either removed dependency.
 | Start original uBO's engine | Fails: missing `browserAction` is the first module error |
 | Native required API availability | `webRequest`, storage, alarms, runtime messaging exist; several shell APIs are missing |
 | Start engine with shell adapter | Succeeds, including uBO's first-install self-reload |
-| Native extension requests with Blanc handlers installed | No request events delivered to uBO; filtered script reaches server |
-| Native extension requests after clearing all three Blanc handlers | Test script blocked; native request events report `tabId: -1` |
-| Narrow request bridge using Blanc WebContents IDs | Test script blocked before it reaches the server; allowed control script runs |
+| Native extension requests with Gupta handlers installed | No request events delivered to uBO; filtered script reaches server |
+| Native extension requests after clearing all three Gupta handlers | Test script blocked; native request events report `tabId: -1` |
+| Narrow request bridge using Gupta WebContents IDs | Test script blocked before it reaches the server; allowed control script runs |
 | uBO cosmetic filtering through content-script messaging/CSS adapter | Test element hidden; control element remains visible |
 | Original uBO popup | Loads, identifies the fixture hostname, reports the correct tab's blocked script with the bridge |
 | Original popup power switch | Clicking it restores the script and cosmetic element on reload |
 | Dashboard | Outer navigation loads; inner panel remains `blank.html`, unresolved |
-| Load extension in Blanc's in-memory private session | Rejected: `Extensions cannot be loaded in a temporary session` |
+| Load extension in Gupta's in-memory private session | Rejected: `Extensions cannot be loaded in a temporary session` |
 | Webpage and popup/dashboard preferences | `sandbox: true`, `contextIsolation: true`, `nodeIntegration: false` |
 | Native extension background preferences | Electron returns `null`; background isolation/sandbox must be independently verified |
 
@@ -71,7 +71,7 @@ Chromium exposes distinct `chrome` and `browser` namespaces here. uBO prefers
 
 ### Request interception and tab identity
 
-Blanc currently installs session handlers for the Web Store crash guard/blocker,
+Gupta currently installs session handlers for the Web Store crash guard/blocker,
 response-header filtering, and client-hints rewriting plus main-frame method
 tracking. Native extension events remain suppressed even after clearing only
 the first two handlers. Clearing the client-hints handler as well enables them.
@@ -81,9 +81,9 @@ uBO therefore sees them as background requests. A global blocking rule can work,
 while per-site controls, accounting, and contextual filtering remain wrong.
 
 The successful prototype instead owns Electron's request callbacks and passes
-normalized request metadata, including Blanc's actual WebContents IDs, to uBO's
+normalized request metadata, including Gupta's actual WebContents IDs, to uBO's
 unmodified listeners. Its decisions become Electron callback responses. This
-also makes one composition point possible for Blanc's existing request policies.
+also makes one composition point possible for Gupta's existing request policies.
 
 The experiment simplifies frames and commit ordering. Production must implement
 accurate frame IDs, initiators, navigation generations, redirects, request bodies
@@ -92,22 +92,22 @@ RPC pump and match-pattern implementation are unsuitable as production code.
 
 ### Background/preload incompatibility
 
-Both minimal Electron and Blanc emit a native extension-background startup error:
+Both minimal Electron and Gupta emit a native extension-background startup error:
 `Cannot destructure property 'preloadScripts' of 'binding.startupData' as it is null`.
-Blanc additionally applies `badge-api-preload.js` to that page, where
+Gupta additionally applies `badge-api-preload.js` to that page, where
 `contextBridge` reports that context isolation is not enabled. The engine can
 run despite these errors, but they remain unresolved release blockers.
 
 The native background exposes neither `require` nor `process` in the probe.
 That observation is not a substitute for independently verifying its sandbox.
-No relaxation of Blanc's webpage or chrome sandbox was used.
+No relaxation of Gupta's webpage or chrome sandbox was used.
 
 ### Private sessions and storage lifecycle
 
 Electron rejects extensions in nonpersistent sessions. Creating a persistent
-partition for private browsing would change Blanc's privacy contract and is not
+partition for private browsing would change Gupta's privacy contract and is not
 an acceptable invisible workaround. An initial product scope could limit uBO to
-ordinary tabs while retaining Blanc Blocker in private tabs, clearly disclosed.
+ordinary tabs while retaining Gupta Blocker in private tabs, clearly disclosed.
 Equivalent uBO behavior in private tabs remains a separate unresolved problem.
 
 Each ordinary local profile needs isolated extension settings and lifetime. The
@@ -125,7 +125,7 @@ The official uBO project still publishes Chromium Manifest V2 packages outside
 the Chrome Web Store. Lite targets Manifest V3 and browser-managed declarative
 network filtering. Its official FAQ treats it as a separate product with
 different capabilities, rather than an automatic replacement for full uBO.
-Chrome's MV2 removal does not by itself establish which option Blanc can host.
+Chrome's MV2 removal does not by itself establish which option Gupta can host.
 The runtime evidence above covers full uBO only; Lite's required Electron APIs
 and actual behavior still need a separate compatibility test before choosing a
 production integration.
@@ -148,7 +148,7 @@ same page or restore a general Chrome Web Store extension host for this feature.
    Island, and finish the original dashboard, filter lists, custom filters,
    rules, logger, picker/zapper, and export/import behavior.
 4. Resolve background/preload errors and privacy-setting ownership. Preserve
-   Blanc's explicit permission policy; extension-page requests must not bypass
+   Gupta's explicit permission policy; extension-page requests must not bypass
    it. Handle private tabs, profiles, quiet/woken tabs, held/closed tabs, new
    windows, and profile deletion explicitly.
 5. Test exact Electron 44.4.5, performance under real request load, clean/unclean
@@ -157,7 +157,7 @@ same page or restore a general Chrome Web Store extension host for this feature.
 
 Upstream uBO retains its GPL-3.0-or-later terms. Packaging/adaptation needs its
 own notices, source, and distribution review; do not describe the resulting
-repository as blanket MIT or change Blanc's deliberate first-party MIT baseline.
+repository as blanket MIT or change Gupta's deliberate first-party MIT baseline.
 No upstream code or extension package was committed by this investigation.
 
 ## Evidence and sources

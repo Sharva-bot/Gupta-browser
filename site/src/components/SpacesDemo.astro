@@ -1,5 +1,5 @@
 ---
-// Blanc Spaces on the homepage: the resting Island in a space with its Spaces
+// Gupta Spaces on the homepage: the resting Island in a space with its Spaces
 // menu open below the mark, drawn from the app's own markup, CSS, palette and
 // symbols (site/src/lib/native-island-art.mjs), with four sample spaces.
 // spaces-demo.js switches between them as renderer.js does in the app.
@@ -49,11 +49,11 @@ const raw = `<div class="native-stage"><div class="native-pill-row" aria-hidden=
 const { html, css } = namespaceNativeArt({ html: raw, css: art.css + presentation }, 'spaces-demo-');
 ---
 <style is:inline set:html={`@font-face {font-family:Inter;src:url('${nativeFont}') format('woff2');font-style:normal;font-weight:100 900;font-display:swap;}`} />
-<blanc-spaces-demo class="spaces-native-demo" data-appearance="light">
+<gupta-spaces-demo class="spaces-native-demo" data-appearance="light">
   <template shadowrootmode="open">
     <style is:inline set:html={css} />
     <Fragment set:html={html} />
   </template>
-</blanc-spaces-demo>
+</gupta-spaces-demo>
 <script is:inline set:html={`(() => { const host = document.currentScript.previousElementSibling; host.dataset.appearance = document.documentElement.dataset.homeAppearance === 'dark' ? 'dark' : 'light'; (${fitSpacesDemo.toString()})(host, window); })();`} />
 <script src="../scripts/spaces-demo.js"></script>

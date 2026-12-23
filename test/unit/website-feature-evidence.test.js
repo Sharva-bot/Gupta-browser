@@ -124,7 +124,7 @@ test('v1.32.0 Arc import, interface-language and /space copy resolves to verifie
       for (const file of group.evidence) execFileSync('git', ['cat-file', '-e', `${v132Ledger.publicRelease}:${file}`], { cwd: root });
     }
   }
-  // Any sentence on these pages about importing from Arc or about Blanc's
+  // Any sentence on these pages about importing from Arc or about Gupta's
   // interface languages must be a recorded claim in this ledger or the v1.27 one.
   const recorded = [...v132Ledger.claims, ...v133Ledger.claims, ...ledger.claims].map(claim => claim.exactWording);
   const topic = /\bArc\b.*\b(Spaces?|import|sidebar|Favorites|StorableSidebar)\b|\b(German|Spanish|French|Portuguese|Italian|Dutch|Polish|Russian|Ukrainian|Turkish|Arabic|Hebrew|Hindi|Chinese|Japanese|Korean|Swedish|Danish|Norwegian|Finnish)\b|\binterface languages?\b|\btranslat(e|ed|ion|ions)\b/i;
@@ -142,7 +142,7 @@ test('v1.32.0 Arc import, interface-language and /space copy resolves to verifie
   assert.doesNotMatch(read('site/src/pages/arc-alternative.astro'), /does not import directly from Arc|import your Arc data/);
 });
 
-test('v1.33.0 free Blanc Spaces copy resolves to verified public v1.33.0 evidence', () => {
+test('v1.33.0 free Gupta Spaces copy resolves to verified public v1.33.0 evidence', () => {
   assert.equal(v133Ledger.publicRelease, 'v1.33.0');
   assert.equal(execFileSync('git', ['rev-parse', `${v133Ledger.publicRelease}^{commit}`], { cwd: root, encoding: 'utf8' }).trim(), v133Ledger.sourceSha);
   assert.ok(read(v133Ledger.releaseEvidence).includes(v133Ledger.sourceSha));
@@ -158,10 +158,10 @@ test('v1.33.0 free Blanc Spaces copy resolves to verified public v1.33.0 evidenc
     }
   }
   // Since v1.33.0 Patron unlocks nothing: no page this ledger covers may tie
-  // Patron to Blanc Spaces, its creation gate or its lapse rules again.
+  // Patron to Gupta Spaces, its creation gate or its lapse rules again.
   for (const file of new Set(v133Ledger.claims.map(claim => claim.source))) {
     const text = file.endsWith('.json') ? JSON.parse(read(file)).flatMap(entry => [entry.q, ...entry.a]).join(' ') : normalize(read(file));
-    assert.doesNotMatch(text, /Patron adds|with Blanc Patron,|Active Patrons can|requires an active Patron|active Patron membership|Blanc Spaces is a Patron feature|If membership lapses/i, `${file}: retired Patron gate`);
+    assert.doesNotMatch(text, /Patron adds|with Gupta Patron,|Active Patrons can|requires an active Patron|active Patron membership|Gupta Spaces is a Patron feature|If membership lapses/i, `${file}: retired Patron gate`);
   }
 });
 
@@ -268,7 +268,7 @@ test('the new homepage capture is tied to public v1.25.0 and its faithful export
   const homepage = read('site/src/pages/index.astro');
   const wallpaper = JSON.parse(read('docs/website-wallpaper-captures-v1.31.0.json'));
   assert.ok(homepage.includes(wallpaper.captures[0].displayAsset.file.replace('site/public', '')));
-  assert.match(homepage, /aria-label="Blanc v1\.31\.0 Billboard Start Page/);
+  assert.match(homepage, /aria-label="Gupta v1\.31\.0 Billboard Start Page/);
 });
 
 

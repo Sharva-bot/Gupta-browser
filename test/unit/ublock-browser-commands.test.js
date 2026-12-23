@@ -13,7 +13,7 @@ function allowFixture({ url = 'https://site.test/', phase = 'ready', privateTab 
     async setSite(...args) { calls.push(args); if (rejected) throw new Error('ubo-not-ready'); } };
   const settings = { getSettings: () => ({ adblockExceptions: [] }), setSettings: value => changes.push(value) };
   const context = { tabs: new Map([['a', tab]]), rt: () => ({ activeTabId: 'a' }), blockableHostname, settings,
-    blockingProviders: { active, forTab: () => privateTab || missing || active === 'blanc' ? null : provider },
+    blockingProviders: { active, forTab: () => privateTab || missing || active === 'gupta' ? null : provider },
     openSettingsSection: section => recoveries.push(section), reloadTabAfterSettingsFanout: value => reloads.push(value), broadcastTabs() {} };
   vm.runInNewContext(source.match(/async function runAllowAdsCommand\(\) \{[\s\S]*?\n\}/)[0] + '\nthis.run = runAllowAdsCommand;', context);
   return { run: context.run, changes, recoveries, calls, reloads };
@@ -31,10 +31,10 @@ test('/allow-ads opens recovery for failed, initializing, unsupported, or reject
     if (!options.rejected) assert.deepEqual(f.calls, []);
   }
 });
-test('/allow-ads preserves provider-owned exceptions and private Blanc exceptions', async () => {
+test('/allow-ads preserves provider-owned exceptions and private Gupta exceptions', async () => {
   const f = allowFixture(); assert.equal(await f.run(), 'site.test');
   assert.deepEqual(f.calls, [[1, 'https://site.test/', false]]); assert.equal(f.reloads.length, 1); assert.deepEqual(f.changes, []);
-  for (const options of [{ privateTab: true }, { active: 'blanc' }]) {
+  for (const options of [{ privateTab: true }, { active: 'gupta' }]) {
     const b = allowFixture(options); assert.equal(await b.run(), 'site.test');
     assert.deepEqual(b.calls, []); assert.deepEqual(JSON.parse(JSON.stringify(b.changes)), [{ adblockExceptions: ['site.test'] }]);
   }

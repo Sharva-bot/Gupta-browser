@@ -30,7 +30,7 @@ const ICO_BYTES = (() => {
   dib.copy(bytes, 22);
   return bytes;
 })();
-const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'blanc-tabicons-'));
+const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'gupta-tabicons-'));
 const requests = [];
 let decodeCount = 0;
 let lastResizeOptions = null;

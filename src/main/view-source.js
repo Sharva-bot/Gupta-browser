@@ -15,7 +15,7 @@ const VIEW_SOURCE_PREFIX = 'view-source:';
  *
  * http(s) ONLY, and that restriction is load-bearing rather than cosmetic:
  * a main-process `view-source:file:///…` navigation genuinely loads, so
- * without this gate the item would expose local files on any page Blanc
+ * without this gate the item would expose local files on any page Gupta
  * opened from disk. `gupta://` internal pages ship with the app and the
  * blank new tab has no source at all — Chrome excludes its own `chrome://`
  * pages the same way. Already-wrapped `view-source:` URLs are excluded too,

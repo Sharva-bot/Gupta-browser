@@ -8,7 +8,7 @@ const source = fs.readFileSync(path.join(__dirname, '../../scripts/before-pack-u
 function pack({ retired = false, internal = false, configuration = {}, embedded = {}, gate = {}, runtime = require('../../src/main/ublock-platforms.json').electron, files = require('../../package.json').build.files.slice() } = {}) {
   const checked = [];
   const module = { exports: {} };
-  vm.runInNewContext(source, { module, process: { env: internal ? { BLANC_UBLOCK_INTERNAL_BUILD: '1' } : {} },
+  vm.runInNewContext(source, { module, process: { env: internal ? { GUPTA_UBLOCK_INTERNAL_BUILD: '1' } : {} },
     require: name => {
       if (name === '../ublock/distribution.json') return gate;
       if (name === '../src/main/ublock-platforms.json') return { manifestV2: retired ? 'retired' : 'supported' };
@@ -22,31 +22,31 @@ function pack({ retired = false, internal = false, configuration = {}, embedded 
   const context = { packager: { config: { extraMetadata: configuration, files }, info: { metadata: embedded, framework: { version: runtime } } } };
   return { execute: () => module.exports(context), checked, context };
 }
-test('ordinary packaging excludes uncleared upstream assets while Blanc builds remain usable', () => {
+test('ordinary packaging excludes uncleared upstream assets while Gupta builds remain usable', () => {
   const candidate = pack(); candidate.execute();
-  assert.equal(candidate.context.packager.info.metadata.blancUblockBundled, false);
+  assert.equal(candidate.context.packager.info.metadata.guptaUblockBundled, false);
   assert(candidate.context.packager.config.files.every(set => set.filter.includes('!ublock{,/**/*}')));
   assert.equal(candidate.checked.length, 0);
 });
 test('public packaging rejects stale validation markers from both metadata sources', () => {
   const gate = { cleared: true, assessment: true, correspondingSource: true, noticeReview: true };
   for (const source of ['configuration', 'embedded']) {
-    const candidate = pack({ gate, [source]: { blancUblockInternalValidation: true } });
+    const candidate = pack({ gate, [source]: { guptaUblockInternalValidation: true } });
     assert.throws(candidate.execute, /marker forbidden/);
   }
 });
 test('an explicit internal package embeds its marker without clearing the public distribution gate', () => {
   const candidate = pack({ internal: true, configuration: { retained: 1 }, embedded: { version: 'candidate' } });
   candidate.execute();
-  assert.equal(candidate.context.packager.config.extraMetadata.blancUblockInternalValidation, true);
-  assert.equal(candidate.context.packager.info.metadata.blancUblockInternalValidation, true);
+  assert.equal(candidate.context.packager.config.extraMetadata.guptaUblockInternalValidation, true);
+  assert.equal(candidate.context.packager.info.metadata.guptaUblockInternalValidation, true);
   assert.equal(candidate.context.packager.config.extraMetadata.retained, 1);
   assert.equal(candidate.context.packager.info.metadata.version, 'candidate');
   assert.equal(candidate.checked.length, 2);
 });
 
 function publicGate({ internal = false, cleared = false, enabled = false, bundled = false } = {}) {
-  const process = { argv: bundled ? ['node', 'check', '--bundled'] : [], env: internal ? { BLANC_UBLOCK_INTERNAL_BUILD: '1' } : {}, exitCode: 0 };
+  const process = { argv: bundled ? ['node', 'check', '--bundled'] : [], env: internal ? { GUPTA_UBLOCK_INTERNAL_BUILD: '1' } : {}, exitCode: 0 };
   vm.runInNewContext(fs.readFileSync(path.join(__dirname, '../../scripts/check-ublock-distribution.cjs'), 'utf8'), {
     process, console: { log() {}, error() {} }, require: name => name.includes('distribution')
       ? { cleared, assessment: cleared, correspondingSource: cleared, noticeReview: cleared }
@@ -93,7 +93,7 @@ test('ASAR verification rejects unexpected first-party files even if a matcher r
   const os = require('node:os');
   const { createPackage, listPackage, uncache } = require('@electron/asar');
   const { verifyDesktopAllowlist } = require('../../scripts/verify-packaged-ublock');
-  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'blanc-payload-'));
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'gupta-payload-'));
   t.after(() => fs.rmSync(root, { recursive: true, force: true }));
   const input = path.join(root, 'input'); fs.mkdirSync(input);
   fs.writeFileSync(path.join(input, 'LICENSE'), 'fixture');
@@ -121,8 +121,8 @@ test('signed bundled candidates require concrete clearance even when every publi
   const preflight = workflow.jobs['validate-inputs'].steps.find(step => step.run?.includes('check-ublock-distribution.cjs --bundled'));
   assert(preflight); assert(preflight.if.includes('inputs.ublock_candidate'));
   for (const job of ['windows', 'linux', 'linux-sandbox']) {
-    const build = workflow.jobs[job].steps.find(step => step.env?.BLANC_UBLOCK_INTERNAL_BUILD);
-    assert(build.env.BLANC_UBLOCK_INTERNAL_BUILD.includes('inputs.ublock_candidate'), job);
+    const build = workflow.jobs[job].steps.find(step => step.env?.GUPTA_UBLOCK_INTERNAL_BUILD);
+    assert(build.env.GUPTA_UBLOCK_INTERNAL_BUILD.includes('inputs.ublock_candidate'), job);
     assert(workflow.jobs[job].needs.includes('validate-inputs'), job);
   }
 });
@@ -130,7 +130,7 @@ test('signed bundled candidates require concrete clearance even when every publi
 test('retired MV2 releases omit the unusable extension even with previous distribution clearance', () => {
   const candidate = pack({ retired: true, gate: { cleared: true, assessment: true, correspondingSource: true, noticeReview: true } });
   candidate.execute();
-  assert.equal(candidate.context.packager.info.metadata.blancUblockBundled, false);
+  assert.equal(candidate.context.packager.info.metadata.guptaUblockBundled, false);
   assert.equal(candidate.checked.length, 0);
   assert(candidate.context.packager.config.files.every(set => set.filter.includes('!ublock{,/**/*}')));
 });

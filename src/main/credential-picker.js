@@ -30,12 +30,12 @@ function credentialMenuLabels(row, platform = process.platform) {
   };
 }
 
-/** The picker closed without a choice because Blanc's window lost focus
+/** The picker closed without a choice because Gupta's window lost focus
  * (a native menu closes with its window's focus), not because the user
  * dismissed it. */
 const PICKER_FOCUS_LOST = 'focus-lost';
 
-// On Windows the menu can close before Blanc's window reports losing focus
+// On Windows the menu can close before Gupta's window reports losing focus
 // (#739), so a close without a choice waits this long for a blur before it
 // counts as a cancel.
 const FOCUS_SETTLE_MS = 150;
@@ -57,7 +57,7 @@ function pickCredential({ Menu, window, rows, point = {}, focusSettleMs = FOCUS_
     const settle = () => {
       if (settled) return;
       settled = true;
-      // Esc or a click inside Blanc closes the menu with the window still
+      // Esc or a click inside Gupta closes the menu with the window still
       // focused; another app taking focus (1Password's approval dialog
       // closing, #693) closes it too, and that is not an answer.
       if (chosen !== null) return resolve(chosen);

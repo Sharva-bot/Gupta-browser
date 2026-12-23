@@ -29,12 +29,12 @@ const presentation = `
 // Namespace extracted IDs so source-level document checks can distinguish instances.
 const { html, css } = namespaceNativeArt({ html: sampleHtml, css: art.css + presentation }, `glance-${page}-`);
 ---
-<blanc-glance-island class="glance-native-island" data-page={page} data-appearance="light" aria-hidden="true" inert>
+<gupta-glance-island class="glance-native-island" data-page={page} data-appearance="light" aria-hidden="true" inert>
   <template shadowrootmode="open">
     <style is:inline set:html={css} />
     <div class="native-stage" set:html={html}></div>
   </template>
-</blanc-glance-island>
+</gupta-glance-island>
 <script is:inline>
   document.currentScript.previousElementSibling.dataset.appearance = document.documentElement.dataset.homeAppearance === 'dark' ? 'dark' : 'light';
 </script>

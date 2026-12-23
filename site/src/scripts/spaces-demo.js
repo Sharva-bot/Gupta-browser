@@ -1,4 +1,4 @@
-// The Blanc Spaces demo on the homepage (SpacesDemo.astro). Choosing a sample
+// The Gupta Spaces demo on the homepage (SpacesDemo.astro). Choosing a sample
 // space moves the menu's checkmark and repaints the Island's space mark, dots,
 // favicon and domain the way renderer.js does in the app (renderSpaceMark,
 // animateSpaceSwitch). Once mostly visible it walks through every space and
@@ -115,5 +115,5 @@ export function initSpacesDemo(host, { view = window } = {}) {
 }
 
 if (typeof document !== 'undefined') {
-  document.querySelectorAll('blanc-spaces-demo').forEach(host => initSpacesDemo(host));
+  document.querySelectorAll('gupta-spaces-demo').forEach(host => initSpacesDemo(host));
 }

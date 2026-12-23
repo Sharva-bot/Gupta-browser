@@ -1,4 +1,4 @@
-// Measures the shield count installed public Blanc shows for each page, for
+// Measures the shield count installed public Gupta shows for each page, for
 // release-backed website copy (docs/website-blocking-count-v1.30.1.json).
 //
 //   node scripts/measure-installed-blocked-count.mjs https://www.nytimes.com/ [...]
@@ -14,15 +14,15 @@ import os from 'node:os';
 import path from 'node:path';
 import { launchPackagedOverCdp } from '../test/desktop/support/packaged-cdp.mjs';
 
-const expectedVersion = process.env.BLANC_CAPTURE_VERSION || '1.30.1';
+const expectedVersion = process.env.GUPTA_CAPTURE_VERSION || '1.30.1';
 const urls = process.argv.slice(2);
 assert.ok(urls.length, 'Pass at least one page URL.');
 assert.equal(process.platform, 'darwin', 'This measurement reads the installed macOS app.');
-const executablePath = process.env.BLANC_PACKAGED_EXECUTABLE || '/Applications/Blanc.app/Contents/MacOS/Blanc';
+const executablePath = process.env.GUPTA_PACKAGED_EXECUTABLE || '/Applications/Gupta.app/Contents/MacOS/Gupta';
 const plist = path.join(executablePath, '../../Info.plist');
 const plistValue = key => execFileSync('/usr/libexec/PlistBuddy', ['-c', `Print :${key}`, plist], { encoding: 'utf8' }).trim();
 const version = plistValue('CFBundleShortVersionString'), build = plistValue('CFBundleVersion');
-assert.equal(version, expectedVersion, `Installed Blanc must be ${expectedVersion}; found ${version}`);
+assert.equal(version, expectedVersion, `Installed Gupta must be ${expectedVersion}; found ${version}`);
 
 const writeJson = (profile, name, value) => fs.writeFileSync(path.join(profile, `${name}.json`), JSON.stringify(value));
 const wait = ms => new Promise(resolve => setTimeout(resolve, ms));
@@ -36,19 +36,19 @@ async function poll(read, label, timeoutMs = 60_000) {
 
 const runs = [];
 for (const url of urls) for (let run = 1; run <= 3; run++) {
-  const profile = fs.mkdtempSync(path.join(os.tmpdir(), 'blanc-measure-'));
+  const profile = fs.mkdtempSync(path.join(os.tmpdir(), 'gupta-measure-'));
   const tab = { urls: [url], activeIndex: 0, groups: [], groupIds: [null], pinned: [false] };
   writeJson(profile, 'settings', { onboardingVersion: 1, migrationChecklistDismissed: true, searchSuggestions: false, usagePing: false, presentationDefaultsResetVersion: 1 });
   writeJson(profile, 'session', { version: 2, activeWindowId: 'w', windows: [{ id: 'w', profileId: 'default', workspaceId: null, ...tab, meta: [{ title: '', favicon: null }] }], ...tab });
   let app;
   try {
-    app = await launchPackagedOverCdp({ executablePath, args: [`--user-data-dir=${profile}`], env: { ...process.env, BLANC_TEST: '0' }, launchViaOpen: true });
+    app = await launchPackagedOverCdp({ executablePath, args: [`--user-data-dir=${profile}`], env: { ...process.env, GUPTA_TEST: '0' }, launchViaOpen: true });
     const chrome = await poll(async () => {
       for (const page of app.pages()) {
         if (page.url().startsWith('gupta-chrome://') && await page.evaluate(() => !!document.getElementById('pillShield')).catch(() => false)) return page;
       }
       return null;
-    }, 'Blanc chrome document did not appear');
+    }, 'Gupta chrome document did not appear');
     const page = await poll(async () => app.pages().find(candidate => candidate.url().includes(new URL(url).hostname)) || null, `${url} did not open`);
     await wait(10_000);
     const { text, title } = await chrome.evaluate(() => {

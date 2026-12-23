@@ -4,6 +4,7 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const {
   TAB_IMPORT_SCHEME,
+  LEGACY_TAB_IMPORT_SCHEME,
   registerWindowsTabImportProtocol,
 } = require('../../src/main/tab-import-protocol');
 
@@ -17,8 +18,9 @@ test('packaged Windows registers the private tab-import scheme', () => {
     },
   }, { platform: 'win32' });
   assert.deepEqual(result, { attempted: true, registered: true });
-  assert.deepEqual(calls, [TAB_IMPORT_SCHEME]);
-  assert.equal(TAB_IMPORT_SCHEME, 'blanc-import');
+  assert.deepEqual(calls, [TAB_IMPORT_SCHEME, LEGACY_TAB_IMPORT_SCHEME]);
+  assert.equal(TAB_IMPORT_SCHEME, 'gupta-import');
+  assert.equal(LEGACY_TAB_IMPORT_SCHEME, 'blanc-import');
 });
 
 test('development and non-Windows builds do not mutate protocol ownership', () => {

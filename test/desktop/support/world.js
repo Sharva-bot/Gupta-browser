@@ -3,11 +3,11 @@ const ctx = require('./context');
 const { callTestHook } = require('./test-hook-call');
 
 // The World is the per-scenario `this` in steps. It wraps the running Electron
-// app with a generic bridge into the test hook (globalThis.__blanc) plus a few
+// app with a generic bridge into the test hook (globalThis.__gupta) plus a few
 // polling helpers for the parts of app state that settle asynchronously
 // (a WebContentsView's URL isn't final until its navigation commits).
-class BlancWorld {
-  /** Invoke a globalThis.__blanc method in the Electron main process. */
+class GuptaWorld {
+  /** Invoke a globalThis.__gupta method in the Electron main process. */
   async call(method, ...args) {
     return callTestHook(ctx.app, method, args);
   }
@@ -63,4 +63,4 @@ class BlancWorld {
   }
 }
 
-setWorldConstructor(BlancWorld);
+setWorldConstructor(GuptaWorld);

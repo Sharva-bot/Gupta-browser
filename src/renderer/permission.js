@@ -42,17 +42,17 @@
     if (permission === 'media') {
       const wantsAudio = mediaTypes.includes('audio');
       const wantsVideo = mediaTypes.includes('video');
-      if (wantsAudio && wantsVideo) return blancI18n.parts('permission.prompt.cameraMicrophone', { host });
-      if (wantsVideo) return blancI18n.parts('permission.prompt.camera', { host });
-      return blancI18n.parts('permission.prompt.microphone', { host });
+      if (wantsAudio && wantsVideo) return guptaI18n.parts('permission.prompt.cameraMicrophone', { host });
+      if (wantsVideo) return guptaI18n.parts('permission.prompt.camera', { host });
+      return guptaI18n.parts('permission.prompt.microphone', { host });
     }
-    if (permission === 'geolocation') return blancI18n.parts('permission.prompt.geolocation', { host });
-    if (permission === 'notifications') return blancI18n.parts('permission.prompt.notifications', { host });
+    if (permission === 'geolocation') return guptaI18n.parts('permission.prompt.geolocation', { host });
+    if (permission === 'notifications') return guptaI18n.parts('permission.prompt.notifications', { host });
     if (permission === 'speaker-selection' || permission === 'audio') {
-      return blancI18n.parts('permission.prompt.speaker', { host });
+      return guptaI18n.parts('permission.prompt.speaker', { host });
     }
-    if (permission === 'openExternal') return blancI18n.parts('permission.prompt.openExternal', { host });
-    return blancI18n.parts('permission.prompt.other', { host, permission });
+    if (permission === 'openExternal') return guptaI18n.parts('permission.prompt.openExternal', { host });
+    return guptaI18n.parts('permission.prompt.other', { host, permission });
   }
 
   function renderPrompt(prompt) {

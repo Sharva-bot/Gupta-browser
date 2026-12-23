@@ -1195,12 +1195,8 @@
           "closed": [],
           "tabLayout": "island",
           "tabLayoutsEnabled": true,
-          "chromeAppearance": "frosted",
           "chromeCustomization": {
-            "glassStrength": 1,
             "chromeRadius": 1,
-            "chromeOpacity": 1,
-            "chromeGlow": 1,
             "chromeDensity": 1
           },
           "cursorStyle": "system",
@@ -1286,12 +1282,8 @@
           ],
           "tabLayout": "island",
           "tabLayoutsEnabled": true,
-          "chromeAppearance": "frosted",
           "chromeCustomization": {
-            "glassStrength": 1,
             "chromeRadius": 1,
-            "chromeOpacity": 1,
-            "chromeGlow": 1,
             "chromeDensity": 1
           },
           "cursorStyle": "system",
@@ -4892,12 +4884,8 @@
               "closed": [],
               "tabLayout": "island",
               "tabLayoutsEnabled": true,
-              "chromeAppearance": "frosted",
               "chromeCustomization": {
-                "glassStrength": 1,
                 "chromeRadius": 1,
-                "chromeOpacity": 1,
-                "chromeGlow": 1,
                 "chromeDensity": 1
               },
               "cursorStyle": "system",
@@ -4912,9 +4900,9 @@
                 "countLine": "shield-popover-1",
                 "connection": "https",
                 "controls": {
-                  "active": "blanc",
-                  "selected": "blanc",
-                  "choice": "blanc",
+                  "active": "gupta",
+                  "selected": "gupta",
+                  "choice": "gupta",
                   "restartPending": true,
                   "hidden": true,
                   "disabled": true,
@@ -4959,12 +4947,8 @@
                 "closed": [],
                 "tabLayout": "island",
                 "tabLayoutsEnabled": true,
-                "chromeAppearance": "frosted",
                 "chromeCustomization": {
-                  "glassStrength": 1,
                   "chromeRadius": 1,
-                  "chromeOpacity": 1,
-                  "chromeGlow": 1,
                   "chromeDensity": 1
                 },
                 "cursorStyle": "system",
@@ -4979,9 +4963,9 @@
                   "countLine": "shield-popover-1",
                   "connection": "https",
                   "controls": {
-                    "active": "blanc",
-                    "selected": "blanc",
-                    "choice": "blanc",
+                    "active": "gupta",
+                    "selected": "gupta",
+                    "choice": "gupta",
                     "restartPending": true,
                     "hidden": true,
                     "disabled": true,
@@ -5093,12 +5077,8 @@
               ],
               "tabLayout": "island",
               "tabLayoutsEnabled": true,
-              "chromeAppearance": "frosted",
               "chromeCustomization": {
-                "glassStrength": 1,
                 "chromeRadius": 1,
-                "chromeOpacity": 1,
-                "chromeGlow": 1,
                 "chromeDensity": 1
               },
               "cursorStyle": "system",
@@ -5113,9 +5093,9 @@
                 "countLine": "shield-popover-1",
                 "connection": "https",
                 "controls": {
-                  "active": "blanc",
-                  "selected": "blanc",
-                  "choice": "blanc",
+                  "active": "gupta",
+                  "selected": "gupta",
+                  "choice": "gupta",
                   "restartPending": true,
                   "hidden": true,
                   "disabled": true,
@@ -5243,12 +5223,8 @@
                 ],
                 "tabLayout": "island",
                 "tabLayoutsEnabled": true,
-                "chromeAppearance": "frosted",
                 "chromeCustomization": {
-                  "glassStrength": 1,
                   "chromeRadius": 1,
-                  "chromeOpacity": 1,
-                  "chromeGlow": 1,
                   "chromeDensity": 1
                 },
                 "cursorStyle": "system",
@@ -5263,9 +5239,9 @@
                   "countLine": "shield-popover-1",
                   "connection": "https",
                   "controls": {
-                    "active": "blanc",
-                    "selected": "blanc",
-                    "choice": "blanc",
+                    "active": "gupta",
+                    "selected": "gupta",
+                    "choice": "gupta",
                     "restartPending": true,
                     "hidden": true,
                     "disabled": true,

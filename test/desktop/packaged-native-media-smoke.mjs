@@ -17,11 +17,11 @@ if (!['microphone', 'camera'].includes(mediaKind)) {
 }
 const isCamera = mediaKind === 'camera';
 
-const defaultExecutable = path.resolve('dist/mac-arm64/Gupta.app/Contents/MacOS/Blanc');
-const executablePath = process.env.BLANC_PACKAGED_EXECUTABLE || defaultExecutable;
+const defaultExecutable = path.resolve('dist/mac-arm64/Gupta.app/Contents/MacOS/Gupta');
+const executablePath = process.env.GUPTA_PACKAGED_EXECUTABLE || defaultExecutable;
 if (!fs.existsSync(executablePath)) {
   throw new Error(
-    'Packaged Blanc executable not found. Set BLANC_PACKAGED_EXECUTABLE or build dist/mac-arm64 first.'
+    'Packaged Gupta executable not found. Set GUPTA_PACKAGED_EXECUTABLE or build dist/mac-arm64 first.'
   );
 }
 
@@ -39,7 +39,7 @@ const poll = async (read, predicate, message, timeoutMs = 120_000) => {
 const server = http.createServer((_request, response) => {
   response.setHeader('Content-Type', 'text/html; charset=utf-8');
   response.end(`<!doctype html>
-    <title>Blanc native ${mediaKind} release check</title>
+    <title>Gupta native ${mediaKind} release check</title>
     <button id="ask" type="button">Test ${mediaKind}</button>
     <video id="preview" autoplay muted playsinline></video>
     <script>
@@ -97,7 +97,7 @@ await new Promise((resolve, reject) => {
 });
 const address = server.address();
 const probeUrl = `http://127.0.0.1:${address.port}/`;
-const userDataDir = fs.mkdtempSync(path.join(os.tmpdir(), 'blanc-native-media-'));
+const userDataDir = fs.mkdtempSync(path.join(os.tmpdir(), 'gupta-native-media-'));
 let app;
 
 try {
@@ -111,7 +111,7 @@ try {
   app = await launchPackagedOverCdp({
     executablePath,
     args: [`--user-data-dir=${userDataDir}`, probeUrl],
-    env: { ...process.env, BLANC_TEST: '0' },
+    env: { ...process.env, GUPTA_TEST: '0' },
     launchViaOpen: true,
   });
   const page = await poll(
@@ -129,7 +129,7 @@ try {
       app.pages().find((candidate) => candidate.url() === 'gupta-chrome://permission/') ?? null
     ),
     Boolean,
-    `Blanc did not show its site ${mediaKind} permission prompt`,
+    `Gupta did not show its site ${mediaKind} permission prompt`,
   );
   await permissionPage.locator('#permAllowBtn').click();
   console.log(
@@ -145,8 +145,8 @@ try {
         ? width > 0 && height > 0
         : peak >= 0.005)),
     isCamera
-      ? 'Blanc did not receive a live frame from the real camera'
-      : 'Blanc did not receive a measurable signal from the real microphone',
+      ? 'Gupta did not receive a live frame from the real camera'
+      : 'Gupta did not receive a measurable signal from the real microphone',
   );
   assert.equal(result.state, 'granted', `native ${mediaKind} request failed: ${result.state}`);
   if (isCamera) {

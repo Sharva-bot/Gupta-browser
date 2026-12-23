@@ -6,7 +6,7 @@
 // the sheet dismisses — this file never needs its own Esc handler.
 (() => {
   const page = document.querySelector('.page');
-  if (!page || !window.bowserPages?.surface) return;
+  if (!page || !window.guptaPages?.surface) return;
 
   page.setAttribute('role', 'dialog');
   page.setAttribute('aria-modal', 'true');
@@ -29,15 +29,15 @@
   const close = document.createElement('button');
   close.type = 'button';
   close.className = 'sheet-close';
-  close.setAttribute('aria-label', blancI18n.t('sheet.close'));
+  close.setAttribute('aria-label', guptaI18n.t('sheet.close'));
   close.textContent = '✕';
-  close.addEventListener('click', () => window.bowserPages.surface.close());
+  close.addEventListener('click', () => window.guptaPages.surface.close());
   // Utility sheet pages have a sticky .page-nav — the ✕ rides it so it
   // never scrolls away and never stacks under the nav band.
   nav.append(close);
 
   // Clicks on the scrim (the body itself, outside the card) dismiss.
   document.body.addEventListener('mousedown', (e) => {
-    if (e.target === document.body) window.bowserPages.surface.close();
+    if (e.target === document.body) window.guptaPages.surface.close();
   });
 })();

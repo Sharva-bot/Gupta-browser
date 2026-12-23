@@ -159,7 +159,7 @@ function buildDiagnosticsReport({ generatedAt, appInfo = {}, systemInfo = {}, ev
     schemaVersion: 1,
     generatedAt: isoTime(generatedAt) ?? new Date(0).toISOString(),
     application: {
-      name: 'Blanc',
+      name: 'Gupta',
       version: safeVersion(appInfo.version),
       packaged: !!appInfo.packaged,
       electron: safeVersion(appInfo.electron),

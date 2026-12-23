@@ -10,10 +10,10 @@ import { extractFile } from '@electron/asar';
 import { launchPackagedOverCdp } from './support/packaged-cdp.mjs';
 import poll from './support/poll.js';
 const { waitForValue, clickWhenSettled, expectPageClose } = poll;
-const executable = process.env.BLANC_PACKAGED_EXECUTABLE;
-const asar = process.env.BLANC_PACKAGED_ASAR;
-const output = process.env.BLANC_UBLOCK_EVIDENCE;
-assert(executable && asar && output, 'Set BLANC_PACKAGED_EXECUTABLE, BLANC_PACKAGED_ASAR and BLANC_UBLOCK_EVIDENCE');
+const executable = process.env.GUPTA_PACKAGED_EXECUTABLE;
+const asar = process.env.GUPTA_PACKAGED_ASAR;
+const output = process.env.GUPTA_UBLOCK_EVIDENCE;
+assert(executable && asar && output, 'Set GUPTA_PACKAGED_EXECUTABLE, GUPTA_PACKAGED_ASAR and GUPTA_UBLOCK_EVIDENCE');
 // Claim the evidence file with one exclusive create, not a separate existence
 // check: an existing file still stops the probe before any setup.
 fs.mkdirSync(path.dirname(output), { recursive: true });
@@ -28,10 +28,10 @@ const digest = bytes => createHash('sha256').update(bytes).digest('hex');
 // ASAR traverses directory components using the host platform separator.
 const readJson = member => JSON.parse(extractFile(asar, member.split('/').join(path.sep)));
 const metadata = readJson('package.json');
-assert.equal(metadata.blancUblockBundled, true, 'Packaged app must actually bundle uBO');
+assert.equal(metadata.guptaUblockBundled, true, 'Packaged app must actually bundle uBO');
 const pin = readJson('ublock/pinned.json');
 const matrix = readJson('src/main/ublock-platforms.json');
-const temp = fs.mkdtempSync(path.join(os.tmpdir(), 'blanc-packaged-noscript-'));
+const temp = fs.mkdtempSync(path.join(os.tmpdir(), 'gupta-packaged-noscript-'));
 fs.writeFileSync(path.join(temp, 'settings.json'), JSON.stringify({
   onboardingVersion: 1, adblockProvider: 'ublock-origin', adblockEnabled: true,
   searchSuggestions: false, usagePing: false, onePasswordEnabled: false,
@@ -67,7 +67,7 @@ let stage = 'launch';
 const report = {
   alert: 77, kind: 'packaged-cdp-probe', passed: false,
   package: { version: metadata.version, ublock: pin.version, electron: matrix.electron,
-    internalCandidate: metadata.blancUblockInternalValidation === true,
+    internalCandidate: metadata.guptaUblockInternalValidation === true,
     executableSha256: digest(fs.readFileSync(executable)), asarSha256: digest(fs.readFileSync(asar)) },
   os: process.platform, architecture: null, harnessArchitecture: process.arch, osRelease: os.release(),
   limits: ['Signature, notarization, installed location and OS sandbox verification require separate evidence.',
@@ -75,11 +75,11 @@ const report = {
     'This tests the listed payloads, not every possible script or HTML construct.'],
 };
 try {
-  const { ELECTRON_RUN_AS_NODE, BLANC_TEST, BLANC_UBLOCK_TEST, ...cleanEnv } = process.env;
-  void ELECTRON_RUN_AS_NODE; void BLANC_TEST; void BLANC_UBLOCK_TEST;
+  const { ELECTRON_RUN_AS_NODE, GUPTA_TEST, GUPTA_UBLOCK_TEST, ...cleanEnv } = process.env;
+  void ELECTRON_RUN_AS_NODE; void GUPTA_TEST; void GUPTA_UBLOCK_TEST;
   app = await launchPackagedOverCdp({ executablePath: executable,
     args: [`--user-data-dir=${temp}`, '--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1, EXCLUDE localhost'],
-    env: { ...cleanEnv, BLANC_TEST: '0', BLANC_UBLOCK_TEST: '0' }, timeoutMs: 40000,
+    env: { ...cleanEnv, GUPTA_TEST: '0', GUPTA_UBLOCK_TEST: '0' }, timeoutMs: 40000,
   });
   app.context.setDefaultTimeout(15000);
   const pageAt = url => waitForValue(() => app.pages().find(p => p.url() === url), Boolean, 'packaged page', 40000);
@@ -90,17 +90,17 @@ try {
     const page = await pageAt(route); await page.waitForLoadState('load'); return page;
   };
   const settings = await open('gupta://settings/');
-  const appInfo = await settings.evaluate(async () => (await window.bowserPages.settings.get()).appInfo);
-  assert.equal(appInfo.blancVersion, metadata.version);
+  const appInfo = await settings.evaluate(async () => (await window.guptaPages.settings.get()).appInfo);
+  assert.equal(appInfo.guptaVersion, metadata.version);
   assert.equal(appInfo.electronVersion, matrix.electron);
   assert.equal(appInfo.platform, process.platform);
   report.architecture = appInfo.architecture;
   report.runtimeInfo = appInfo;
-  const status = await waitForValue(() => settings.evaluate(() => window.bowserPages.settings.blockingStatus()), state => {
+  const status = await waitForValue(() => settings.evaluate(() => window.guptaPages.settings.blockingStatus()), state => {
     report.provider = { active: state.active, phase: state.phase, electron: state.electron, ublock: state.ublock };
     if (typeof state.error === 'string' && /^[a-z0-9-]{1,64}$/.test(state.error)) report.provider.error = state.error;
     assert.notEqual(state.phase, 'failed', state.error || 'provider failed');
-    assert.equal(state.active, 'ublock-origin', 'Candidate silently fell back to Blanc');
+    assert.equal(state.active, 'ublock-origin', 'Candidate silently fell back to Gupta');
     return state.phase === 'ready';
   }, 'packaged uBO ready', 40000);
   assert.equal(status.supported, true);
@@ -122,13 +122,13 @@ try {
     await overlay.locator('#shieldPopUblock').click();
     const popup = await waitForValue(() => app.pages().find(p => p.url().includes('/popup-fenix.html')), Boolean, 'real uBO popup');
     await popup.locator('body:not(.loading)').waitFor();
-    if (!await popup.locator('#no-scripting').isVisible()) await popup.locator('#blancMore').click();
+    if (!await popup.locator('#no-scripting').isVisible()) await popup.locator('#guptaMore').click();
     const toggle = popup.locator('#no-scripting');
     assert.equal(await toggle.evaluate(node => node.classList.contains('on')), !on, 'fresh popup state');
     await toggle.click();
     await popup.waitForFunction(value => document.querySelector('#no-scripting').classList.contains('on') === value, on);
     await popup.locator('body.needReload').waitFor();
-    await expectPageClose(popup, () => popup.locator('#blancClose').click());
+    await expectPageClose(popup, () => popup.locator('#guptaClose').click());
   };
   stage = 'positive controls';
   const control = await open(origin + '/active-control');
@@ -169,7 +169,7 @@ try {
   const off = await open(origin + '/off-control');
   await off.waitForFunction(() => window.originalScriptRan === true);
   report.offControl = await inspect(off);
-  assert.equal((await settings.evaluate(() => window.bowserPages.settings.blockingStatus())).phase, 'ready');
+  assert.equal((await settings.evaluate(() => window.guptaPages.settings.blockingStatus())).phase, 'ready');
   stage = 'clean shutdown';
   await app.close();
   app = null;

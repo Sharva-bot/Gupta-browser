@@ -17,7 +17,7 @@ const { callTestHook } = testHookCall;
 const includePending = process.argv.includes('--include-pending');
 const scope = JSON.parse(fs.readFileSync('copy/i18n-scope.json', 'utf8')).files;
 // Fixed terms, plus file format names, which are the same in every language.
-const allow = ['Blanc', 'Gupta Blocker', 'Blanc Patron', 'Gupta', 'Gupta Blocker', 'Gupta Patron', 'Gupta Spaces', 'Patron', 'uBlock Origin', '1Password', 'JSON', 'Electron', 'Chromium'];
+const allow = ['Gupta', 'Gupta Blocker', 'Gupta Patron', 'Gupta', 'Gupta Blocker', 'Gupta Patron', 'Gupta Spaces', 'Patron', 'uBlock Origin', '1Password', 'JSON', 'Electron', 'Chromium'];
 // Fixed terms by pattern: slash command names are never translated.
 const allowPatterns = [/^\/[a-z0-9][a-z0-9-]*$/];
 
@@ -61,7 +61,7 @@ const typeInPanel = (text, settle) => async (ctx) => {
 };
 
 // Native menus are drawn by the OS, not a page. In the test app, popup() is
-// replaced so each menu Blanc pops is recorded as label entries (radio items
+// replaced so each menu Gupta pops is recorded as label entries (radio items
 // are tab-group names, which are data); a right-click is a real context-menu
 // event sent to the webContents (an id, or a URL prefix).
 const recordMenus = (app) => app.evaluate(({ Menu }) => {
@@ -97,7 +97,7 @@ const NATIVE_MENU_SURFACES = [
       return [
         ...await rightClick(app, id, {}),
         ...await rightClick(app, id, { linkURL: 'https://example.com/', srcURL: 'https://example.com/a.png', mediaType: 'image', isEditable: true, misspelledWord: 'teh' }),
-        ...await rightClick(app, id, { selectionText: 'blanc' }),
+        ...await rightClick(app, id, { selectionText: 'gupta' }),
       ];
     },
   },
@@ -108,7 +108,7 @@ const NATIVE_MENU_SURFACES = [
     native: async ({ app, chrome }) => {
       const { activeTabId, tabs } = await callTestHook(app, 'state');
       const other = tabs.find((t) => t.id !== activeTabId && t.groupId) ?? tabs.find((t) => t.id !== activeTabId);
-      await chrome.evaluate((id) => { window.__blancCtxRowTabId = id; }, other.id);
+      await chrome.evaluate((id) => { window.__guptaCtxRowTabId = id; }, other.id);
       return rightClick(app, 'gupta-chrome://index/', {});
     },
   },
@@ -181,14 +181,14 @@ const NATIVE_DIALOG_SURFACES = [
     const { webContentsId } = await activeTab(app);
     await app.evaluate(({ webContents }, id) => { webContents.fromId(id).emit('will-prevent-unload', { preventDefault() {} }); }, webContentsId);
   }),
-  // A scheme no application handles: Blanc says so instead of launching.
+  // A scheme no application handles: Gupta says so instead of launching.
   dialogSurface('external application dialog', ['src/main/external-protocols.js'], async ({ app, chrome }) => {
     const { id } = await activeTab(app);
-    await chrome.evaluate((tabId) => window.browserAPI.navigate(tabId, 'zzzblancsweep://test'), id);
+    await chrome.evaluate((tabId) => window.browserAPI.navigate(tabId, 'zzzguptasweep://test'), id);
   }),
   dialogSurface('import favorites dialog', ['src/main/pages.js'], async ({ app }) => {
     const page = await findPage(app, 'gupta://newtab/', 'new tab');
-    await page.evaluate(() => { window.bowserPages.bookmarks.import(); });
+    await page.evaluate(() => { window.guptaPages.bookmarks.import(); });
   }),
   // Unnamed passkeys, so every button is interface text. macOS only.
   dialogSurface('passkey picker', ['src/main/webauthn.js'], ({ app }) => app.evaluate(({ session }) =>
@@ -197,13 +197,13 @@ const NATIVE_DIALOG_SURFACES = [
   dialogSurface('diagnostics export dialog', ['src/main/diagnostics.js'], async ({ app, chrome }) => {
     await chrome.evaluate(() => window.browserAPI.createTab('gupta://settings/'));
     const page = await findPage(app, 'gupta://settings', 'settings sheet');
-    await page.waitForFunction(() => window.bowserPages?.diagnostics);
-    await page.evaluate(() => { window.bowserPages.diagnostics.export(); });
+    await page.waitForFunction(() => window.guptaPages?.diagnostics);
+    await page.evaluate(() => { window.guptaPages.diagnostics.export(); });
   }),
   // A development build cannot update, so a check says so in a dialog.
   dialogSurface('update check dialog', ['src/main/updater.js'], async ({ app }) => {
     const page = await findPage(app, 'gupta://settings', 'settings sheet');
-    await page.evaluate(() => { window.bowserPages.settings.checkForUpdates(); });
+    await page.evaluate(() => { window.guptaPages.settings.checkForUpdates(); });
   }),
 ];
 
@@ -285,7 +285,7 @@ WORKSPACE_SURFACES.push({
   native: async (ctx) => {
     const { items } = await callTestHook(ctx.app, 'workspaceAction', ['list']);
     const overlay = await openIslandPanel(ctx);
-    await overlay.evaluate((id) => { window.__blancCtxWorkspaceId = id; }, items[0].id);
+    await overlay.evaluate((id) => { window.__guptaCtxWorkspaceId = id; }, items[0].id);
     const labels = await rightClick(ctx.app, 'gupta-chrome://overlay/', {});
     await overlay.evaluate(() => window.browserAPI.closeOverlay());
     return labels;
@@ -345,15 +345,15 @@ const ERROR_SURFACES = [
   {
     name: 'error page',
     open: async ({ app, chrome }) => {
-      await chrome.evaluate(() => window.browserAPI.createTab('https://blanc-sweep.invalid/'));
+      await chrome.evaluate(() => window.browserAPI.createTab('https://gupta-sweep.invalid/'));
       return findPage(app, 'gupta://error/', 'error page');
     },
   },
   {
     name: 'error page (certificate)',
     open: async ({ app }) => {
-      const query = new URLSearchParams({ kind: 'certificate', url: 'https://blanc-sweep.invalid/', continue: '1',
-        subject: 'blanc-sweep.invalid', issuer: 'Sweep Fixture CA', validTo: String(Date.UTC(2030, 0, 1)) });
+      const query = new URLSearchParams({ kind: 'certificate', url: 'https://gupta-sweep.invalid/', continue: '1',
+        subject: 'gupta-sweep.invalid', issuer: 'Sweep Fixture CA', validTo: String(Date.UTC(2030, 0, 1)) });
       await app.evaluate(({ webContents }, url) => webContents.getAllWebContents()
         .find((wc) => wc.getURL().startsWith('gupta://error/')).loadURL(url), `gupta://error/?${query}`);
       const page = await findPage(app, 'gupta://error/?kind=certificate', 'certificate page');
@@ -426,8 +426,8 @@ const UTILITY_SURFACES = [
       await callTestHook(ctx.app, 'favoriteActive');
       const page = await openSheet(ctx, 'bookmarks', () => document.querySelector('#list .row'));
       await page.evaluate(async () => {
-        const [first] = await window.bowserPages.bookmarks.list();
-        await window.bowserPages.bookmarks.setFolder(first.id, 'zzz-folder');
+        const [first] = await window.guptaPages.bookmarks.list();
+        await window.guptaPages.bookmarks.setFolder(first.id, 'zzz-folder');
       });
       await page.reload();
       await page.waitForFunction(() => document.querySelector('.folder-section .folder-actions'));
@@ -468,7 +468,7 @@ const UTILITY_SURFACES = [
 ];
 
 // Bring Your Tabs through its four steps, reading a fixture Chrome profile
-// (BLANC_TEST_BROWSER_HOME below), and the tab handoff page with no handoff.
+// (GUPTA_TEST_BROWSER_HOME below), and the tab handoff page with no handoff.
 const TAB_IMPORT_FILES = ['src/renderer/pages/tab-import.html', 'src/renderer/pages/tab-import-open-tabs.js', 'src/renderer/pages/sheet.js'];
 const importStep = (name, ...clicks) => ({
   name,
@@ -628,7 +628,7 @@ const SURFACES = [
   ...MAHJONG_SURFACES,
 ];
 
-const root = fs.mkdtempSync(path.join(os.tmpdir(), 'blanc-pseudo-sweep-'));
+const root = fs.mkdtempSync(path.join(os.tmpdir(), 'gupta-pseudo-sweep-'));
 const profile = path.join(root, 'profile');
 fs.mkdirSync(`${profile}-Dev`);
 fs.writeFileSync(path.join(`${profile}-Dev`, 'settings.json'), JSON.stringify({
@@ -659,11 +659,11 @@ let app;
 const failures = [];
 try {
   app = await _electron.launch({ chromiumSandbox: true, args: [path.resolve('.'), `--user-data-dir=${profile}`],
-    env: { ...env, BLANC_TEST: '1', BLANC_TEST_LOCALE_STATUS: 'en-XA=selectable', BLANC_TEST_BROWSER_HOME: browserHome, BLANC_TEST_UNCAUGHT_LOG: path.join(root, 'uncaught.log') } });
+    env: { ...env, GUPTA_TEST: '1', GUPTA_TEST_LOCALE_STATUS: 'en-XA=selectable', GUPTA_TEST_BROWSER_HOME: browserHome, GUPTA_TEST_UNCAUGHT_LOG: path.join(root, 'uncaught.log') } });
   const chrome = await findPage(app, 'gupta-chrome://index/', 'chrome strip');
   // Startup opens the first tab, which would close a sheet opened before it.
-  await waitForValue(() => app.evaluate(() => globalThis.__blanc?.startupReady?.() === true), Boolean, 'startup');
-  const state = await app.evaluate(() => globalThis.__blanc.i18nState());
+  await waitForValue(() => app.evaluate(() => globalThis.__gupta?.startupReady?.() === true), Boolean, 'startup');
+  const state = await app.evaluate(() => globalThis.__gupta.i18nState());
   assert.equal(state.locale, 'en-XA', 'the sweep runs in the pseudo-locale');
   for (const surface of SURFACES) {
     const pending = surface.files.filter((f) => scope[f]?.state !== 'guarded');

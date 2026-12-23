@@ -38,8 +38,8 @@ test.after(() => {
 });
 
 test('a new profile requires first-run while a legacy settings file is promoted', () => {
-  const freshDir = fs.mkdtempSync(path.join(os.tmpdir(), 'blanc-first-run-fresh-'));
-  const existingDir = fs.mkdtempSync(path.join(os.tmpdir(), 'blanc-first-run-existing-'));
+  const freshDir = fs.mkdtempSync(path.join(os.tmpdir(), 'gupta-first-run-fresh-'));
+  const existingDir = fs.mkdtempSync(path.join(os.tmpdir(), 'gupta-first-run-existing-'));
   fs.writeFileSync(
     path.join(existingDir, 'settings.json'),
     JSON.stringify({ searchSuggestions: false, usagePing: false })
@@ -58,7 +58,7 @@ test('a new profile requires first-run while a legacy settings file is promoted'
 });
 
 test('the Sunrise and Billboard release reset runs once, then preserves later choices', () => {
-  const upgradeDir = fs.mkdtempSync(path.join(os.tmpdir(), 'blanc-presentation-reset-'));
+  const upgradeDir = fs.mkdtempSync(path.join(os.tmpdir(), 'gupta-presentation-reset-'));
   const settingsFile = path.join(upgradeDir, 'settings.json');
   const remoteTimestamp = Date.now() + 60_000;
   fs.writeFileSync(settingsFile, JSON.stringify({
@@ -93,7 +93,7 @@ test('the Sunrise and Billboard release reset runs once, then preserves later ch
 
 test('retired B icons sanitize on upgrade and cannot be selected again', () => {
   for (const appIcon of ['paper', 'ink', 'graphite', 'default', 'midnight', 'cream', 'forest', 'sage', 'ember', 'plum', 'gold']) {
-    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'blanc-retired-icon-'));
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'gupta-retired-icon-'));
     try {
       fs.writeFileSync(path.join(dir, 'settings.json'), JSON.stringify({
         appIcon, onboardingVersion: 1, presentationDefaultsResetVersion: 1, newtabLayout: 'shelf',
@@ -111,7 +111,7 @@ test('retired B icons sanitize on upgrade and cannot be selected again', () => {
 });
 
 test('an interrupted first run stays incomplete after session persistence', () => {
-  const userData = fs.mkdtempSync(path.join(os.tmpdir(), 'blanc-first-run-restart-'));
+  const userData = fs.mkdtempSync(path.join(os.tmpdir(), 'gupta-first-run-restart-'));
   let settings = loadSettings(userData, false);
   assert.equal(settings.isFirstRunComplete(), false);
   assert.equal(
@@ -127,7 +127,7 @@ test('an interrupted first run stays incomplete after session persistence', () =
 });
 
 test('an old profile without settings.json skips first-run when main supplies its marker hint', () => {
-  const userData = fs.mkdtempSync(path.join(os.tmpdir(), 'blanc-first-run-legacy-'));
+  const userData = fs.mkdtempSync(path.join(os.tmpdir(), 'gupta-first-run-legacy-'));
   fs.writeFileSync(path.join(userData, 'session.json'), JSON.stringify({ urls: [] }));
   const settings = loadSettings(userData, true);
   assert.equal(settings.isFirstRunComplete(), true);
@@ -135,7 +135,7 @@ test('an old profile without settings.json skips first-run when main supplies it
 });
 
 test('first-run choices persist atomically before completion is reported', () => {
-  const userData = fs.mkdtempSync(path.join(os.tmpdir(), 'blanc-first-run-save-'));
+  const userData = fs.mkdtempSync(path.join(os.tmpdir(), 'gupta-first-run-save-'));
   let settings = loadSettings(userData);
 
   assert.deepEqual(
@@ -156,7 +156,7 @@ test('first-run choices persist atomically before completion is reported', () =>
 });
 
 test('invalid first-run payloads cannot complete onboarding', () => {
-  const userData = fs.mkdtempSync(path.join(os.tmpdir(), 'blanc-first-run-invalid-'));
+  const userData = fs.mkdtempSync(path.join(os.tmpdir(), 'gupta-first-run-invalid-'));
   const settings = loadSettings(userData);
 
   assert.deepEqual(

@@ -37,8 +37,8 @@ test('Workspace test commands retain the locked runtime gate and runnable accept
 });
 test('Packaged Workspace smoke uses production projections and requires a graceful owned-process exit', () => {
   const source = read('test/desktop/packaged-workspace-recovery-smoke.mjs');
-  assert.match(source, /BLANC_TEST: '0'/);
-  assert.doesNotMatch(source, /__blanc|app\.evaluate|process\.kill|SIGTERM|SIGKILL/);
+  assert.match(source, /GUPTA_TEST: '0'/);
+  assert.doesNotMatch(source, /__gupta|app\.evaluate|process\.kill|SIGTERM|SIGKILL/);
   assert.match(source, /assert.equal\(owned.process.exitCode, 0/);
   assert.match(source, /fs.mkdtempSync/);
   assert.match(source, /private URL must not reach durable stores/);

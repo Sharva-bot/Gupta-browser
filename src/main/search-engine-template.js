@@ -11,7 +11,7 @@ const MAX_TEMPLATE_LENGTH = 2048;
 const PLACEHOLDER = '%s';
 // Stands in for the query while a template is parsed. Lowercase ASCII, so it
 // survives host normalization unchanged and can be found again.
-const PROBE = 'blancsearchprobe';
+const PROBE = 'guptasearchprobe';
 
 function parseTemplate(value) {
   if (typeof value !== 'string') return null;

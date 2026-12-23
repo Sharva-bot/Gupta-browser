@@ -12,29 +12,29 @@ import { promisify } from 'node:util';
 export const run = promisify(execFile);
 
 /** The installed Gupta.app, asserted to be the expected public version. */
-export async function installedBlanc(expectedVersion) {
+export async function installedGupta(expectedVersion) {
   if (process.platform !== 'darwin') throw new Error('The installed-public capture helpers currently require macOS.');
-  const executablePath = path.resolve(process.env.BLANC_PACKAGED_EXECUTABLE || '/Applications/Gupta.app/Contents/MacOS/Blanc');
+  const executablePath = path.resolve(process.env.GUPTA_PACKAGED_EXECUTABLE || '/Applications/Gupta.app/Contents/MacOS/Gupta');
   const appPath = executablePath.slice(0, executablePath.lastIndexOf('.app/') + 4);
   assert.ok(fs.existsSync(executablePath) && appPath.endsWith('.app'), 'An installed Gupta.app executable is required.');
   const plist = path.join(appPath, 'Contents/Info.plist');
   const read = async (key) => (await run('/usr/libexec/PlistBuddy', ['-c', `Print :${key}`, plist])).stdout.trim();
   const version = await read('CFBundleShortVersionString');
   const build = await read('CFBundleVersion');
-  assert.equal(version, expectedVersion, `Installed Blanc must be ${expectedVersion}; found ${version}`);
+  assert.equal(version, expectedVersion, `Installed Gupta must be ${expectedVersion}; found ${version}`);
   return { executablePath, appPath, version, build };
 }
 
 /**
  * Where captures go. Captures carry a live clock and date, so a rerun never
  * reproduces the bytes a capture ledger pins: write to a fresh temporary
- * directory unless BLANC_CAPTURE_OUTPUT_DIR asks for a specific one (for
+ * directory unless GUPTA_CAPTURE_OUTPUT_DIR asks for a specific one (for
  * example site/public/feature-captures, after the owner approves new images).
  */
 export function captureOutputDirectory(label) {
-  const directory = process.env.BLANC_CAPTURE_OUTPUT_DIR
-    ? path.resolve(process.env.BLANC_CAPTURE_OUTPUT_DIR)
-    : fs.mkdtempSync(path.join(os.tmpdir(), `blanc-${label}-captures-`));
+  const directory = process.env.GUPTA_CAPTURE_OUTPUT_DIR
+    ? path.resolve(process.env.GUPTA_CAPTURE_OUTPUT_DIR)
+    : fs.mkdtempSync(path.join(os.tmpdir(), `gupta-${label}-captures-`));
   fs.mkdirSync(directory, { recursive: true });
   return directory;
 }

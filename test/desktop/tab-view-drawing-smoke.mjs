@@ -21,7 +21,7 @@ const fixtures = require('./support/fixtures-server.js');
 
 const repo = path.resolve('.');
 const driver = path.join(repo, 'test/desktop/tab-view-drawing-driver.cjs');
-const root = fs.mkdtempSync(path.join(os.tmpdir(), 'blanc-tab-view-drawing-'));
+const root = fs.mkdtempSync(path.join(os.tmpdir(), 'gupta-tab-view-drawing-'));
 const userData = path.join(root, 'profile');
 const profile = `${userData}-Dev`;
 const resultFile = path.join(root, 'result.json');
@@ -34,7 +34,7 @@ const server = await fixtures.start();
 const { ELECTRON_RUN_AS_NODE: ignored, ...env } = process.env;
 const EXPECTED_PATHS = 15;
 const child = spawn(electron, ['-r', driver, repo, `--user-data-dir=${userData}`], {
-  env: { ...env, BLANC_TEST: '1', TAB_DRAWING_RESULT: resultFile, TAB_DRAWING_BASE: server.base },
+  env: { ...env, GUPTA_TEST: '1', TAB_DRAWING_RESULT: resultFile, TAB_DRAWING_BASE: server.base },
   detached: process.platform !== 'win32',
   stdio: ['ignore', 'pipe', 'pipe'],
 });
@@ -58,9 +58,9 @@ let report = null;
 try {
   const deadline = Date.now() + 180_000;
   while (!fs.existsSync(resultFile)) {
-    if (spawnError) throw new Error(`Blanc could not start: ${spawnError.message}`);
+    if (spawnError) throw new Error(`Gupta could not start: ${spawnError.message}`);
     if (child.exitCode !== null || child.signalCode !== null) {
-      throw new Error(`Blanc exited (${child.exitCode ?? child.signalCode}) before reporting`);
+      throw new Error(`Gupta exited (${child.exitCode ?? child.signalCode}) before reporting`);
     }
     if (Date.now() > deadline) throw new Error('timed out waiting for the driver');
     await sleep(250);
@@ -93,7 +93,7 @@ if (report) {
 }
 if (!passed) console.error(output.split('\n').slice(-40).join('\n'));
 
-// Windows can keep a child process's cache file open briefly after Blanc
+// Windows can keep a child process's cache file open briefly after Gupta
 // exits. A leftover temporary profile never fails the drawing check.
 try {
   fs.rmSync(root, { recursive: true, force: true, maxRetries: 10, retryDelay: 100 });

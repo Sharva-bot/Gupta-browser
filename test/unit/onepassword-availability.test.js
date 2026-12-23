@@ -53,11 +53,11 @@ test('the sandboxed chrome preload mirrors the supported platform list', () => {
     [...SUPPORTED_PLATFORMS]);
 });
 
-// Blanc ships x64 only on Windows. On Windows on Arm it runs translated, and
+// Gupta ships x64 only on Windows. On Windows on Arm it runs translated, and
 // the Arm version of 1Password installs an Arm64 SDK library that an x64
 // process can't load, so every fill and Verify would fail with a misleading
 // "turn on the SDK setting" message.
-test('1Password fill is unsupported only for Blanc translated to Arm64 on Windows', () => {
+test('1Password fill is unsupported only for Gupta translated to Arm64 on Windows', () => {
   assert.equal(isOnePasswordDeviceSupported({ platform: 'win32', runningUnderARM64Translation: true }), false);
   assert.equal(isOnePasswordDeviceSupported({ platform: 'win32', runningUnderARM64Translation: false }), true);
   // Rosetta on macOS loads 1Password's universal library and stays supported.

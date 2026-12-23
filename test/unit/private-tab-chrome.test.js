@@ -47,7 +47,7 @@ function buildRow(tab, { activeTabId = 'active' } = {}) {
     tabDomain: () => 'example.com',
     window: { browserAPI: {} },
     // Interface strings as every chrome document loads them (F44); English.
-    blancI18n: { t: englishT },
+    guptaI18n: { t: englishT },
   };
   vm.runInNewContext(`${tabRowSource}\nthis.__row = tabRow(${JSON.stringify(tab)});`, sandbox);
   return sandbox.__row;

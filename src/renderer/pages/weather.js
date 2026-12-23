@@ -1,6 +1,6 @@
 (async () => {
-  const { t } = blancI18n;
-  const api = window.bowserPages.weather;
+  const { t } = guptaI18n;
+  const api = window.guptaPages.weather;
   const form = document.getElementById('searchForm');
   const cityInput = document.getElementById('city');
   const errorEl = document.getElementById('error');
@@ -81,12 +81,12 @@
     card.hidden = false;
 
     const condition = conditionFor(result.code);
-    window.blancWeatherCondition = condition;
+    window.guptaWeatherCondition = condition;
     card.dataset.condition = condition;
     card.dataset.day = result.isDay ? 'day' : 'night';
     const storm = condition === 'storm';
     const rain = condition === 'rain';
-    window.blancLightning?.setOptions({
+    window.guptaLightning?.setOptions({
       opacity: storm || rain ? 1 : 0,
       paused: !storm && !rain,
       bolts: storm ? 3 : 1,
@@ -150,7 +150,7 @@
     UTC: 'UTC',
   };
   const clocks = document.getElementById('clocks');
-  const locale = blancI18n.formatLocale();
+  const locale = guptaI18n.formatLocale();
   const clockFormat = (zone) => new Intl.DateTimeFormat(locale, {
     timeZone: zone, hour: '2-digit', minute: '2-digit', hour12: false,
   });

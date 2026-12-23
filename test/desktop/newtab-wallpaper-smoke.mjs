@@ -7,7 +7,7 @@ import testHookCall from './support/test-hook-call.js';
 import poll from './support/poll.js';
 const { callTestHook } = testHookCall;
 const { waitForValue } = poll;
-const root = fs.mkdtempSync(path.join(os.tmpdir(), 'blanc-wallpaper-'));
+const root = fs.mkdtempSync(path.join(os.tmpdir(), 'gupta-wallpaper-'));
 const profile = path.join(root, 'profile');
 fs.mkdirSync(`${profile}-Dev`);
 fs.writeFileSync(path.join(`${profile}-Dev`, 'settings.json'), JSON.stringify({
@@ -15,7 +15,7 @@ fs.writeFileSync(path.join(`${profile}-Dev`, 'settings.json'), JSON.stringify({
   adblockEnabled: false, usagePing: false, searchSuggestions: false,
   newtabWallpaperCity: '5128581', // Retired dev preference must be removed.
 }));
-const output = process.env.BLANC_WALLPAPER_REVIEW_DIR;
+const output = process.env.GUPTA_WALLPAPER_REVIEW_DIR;
 if (output) fs.mkdirSync(output, { recursive: true });
 const { ELECTRON_RUN_AS_NODE: ignored, ...env } = process.env;
 const uncaught = path.join(root, 'uncaught.log');
@@ -28,25 +28,25 @@ const openCustomize = async (target) => {
   await target.waitForFunction(() => document.getElementById('customizePopover').matches(':popover-open'));
 };
 try {
-  app = await _electron.launch({ chromiumSandbox: true, args: [path.resolve('.'), `--user-data-dir=${profile}`], env: { ...env, BLANC_TEST: '1', BLANC_TEST_UNCAUGHT_LOG: uncaught } });
+  app = await _electron.launch({ chromiumSandbox: true, args: [path.resolve('.'), `--user-data-dir=${profile}`], env: { ...env, GUPTA_TEST: '1', GUPTA_TEST_UNCAUGHT_LOG: uncaught } });
   const page = await waitForValue(async () => (await app.windows()).find((p) => p.url() === 'gupta://newtab/'), Boolean, 'new tab');
   const footerToggle = page.getByRole('button', { name: 'Time-of-day wallpaper', exact: true });
   await page.waitForLoadState('domcontentloaded'); // found by URL while <head> scripts may still load
   await page.waitForFunction(() => !document.getElementById('dynamicWallpaperToggle').disabled);
-  const data = await page.evaluate(() => window.bowserPages.start.data());
+  const data = await page.evaluate(() => window.guptaPages.start.data());
   assert.equal(data.patronActive, false);
   assert.equal(data.dynamicWallpaperEnabled, false, 'wallpaper remains opt-in');
   assert.equal('newtabWallpaperCity' in JSON.parse(fs.readFileSync(path.join(`${profile}-Dev`, 'settings.json'))), false);
   await openCustomize(page);
   assert.equal(await footerToggle.getAttribute('aria-pressed'), 'false');
   for (const value of ['true', 1, null, { newtabDynamicWallpaper: true, usagePing: true }]) {
-    assert.equal(await page.evaluate((value) => window.bowserPages.start.setDynamicWallpaper(value), value), false,
+    assert.equal(await page.evaluate((value) => window.guptaPages.start.setDynamicWallpaper(value), value), false,
       'malformed footer writes cannot enable wallpaper or change other settings');
   }
   await footerToggle.click();
   await page.waitForFunction(() => document.body.dataset.wallpaperPhase);
   assert.equal(await footerToggle.getAttribute('aria-pressed'), 'true');
-  assert.equal((await page.evaluate(() => window.bowserPages.start.data())).dynamicWallpaperEnabled, true,
+  assert.equal((await page.evaluate(() => window.guptaPages.start.data())).dynamicWallpaperEnabled, true,
     'footer enables the free setting without Patron');
   assert.equal(JSON.parse(fs.readFileSync(path.join(`${profile}-Dev`, 'settings.json'))).usagePing, false);
   await app.evaluate(({ BrowserWindow }) => BrowserWindow.getAllWindows()[0].setContentSize(1200, 820));
@@ -160,7 +160,7 @@ try {
     getComputedStyle(layer).transitionDuration), '2s');
   // Resume broadcasts repeat the preference; they must leave this fade intact.
   await app.evaluate(({ powerMonitor }) => powerMonitor.emit('resume'));
-  await privatePage.evaluate(() => window.bowserPages.start.data());
+  await privatePage.evaluate(() => window.guptaPages.start.data());
   assert.equal(await privatePage.locator('.start-wallpaper-layer.is-fading').count(), 2);
   await privateSwitch.click();
   await privatePage.waitForFunction(() => document.body.dataset.wallpaperPhase === 'day'
@@ -242,7 +242,7 @@ try {
   await privatePage.waitForFunction(() => document.body.dataset.wallpaperVisible === 'true');
   assert.equal(await privatePage.evaluate(() => wallpaperMinuteTimers.size), 1);
   await app.evaluate(({ powerMonitor }) => powerMonitor.emit('resume'));
-  assert.equal((await privatePage.evaluate(() => window.bowserPages.start.data())).dynamicWallpaperEnabled, true);
+  assert.equal((await privatePage.evaluate(() => window.guptaPages.start.data())).dynamicWallpaperEnabled, true);
   if (process.platform === 'darwin') {
     const contentsId = await app.evaluate(({ webContents }) => webContents.getAllWebContents()
       .find((wc) => wc.getURL() === 'gupta://newtab/?private=1').id);
@@ -260,7 +260,7 @@ try {
     await app.evaluate(({ powerMonitor }) => powerMonitor.emit('resume'));
     // An acknowledged data request follows the resume status on the same IPC
     // connection, so the assertion observes that status handler's effect.
-    await privatePage.evaluate(() => window.bowserPages.start.data());
+    await privatePage.evaluate(() => window.guptaPages.start.data());
     assert.deepEqual(await privatePage.evaluate(() => ({
       phase: document.body.dataset.wallpaperPhase, timers: wallpaperMinuteTimers.size,
     })), { phase: 'night', timers: 0 }, 'resume must not restart a closed window’s wallpaper');

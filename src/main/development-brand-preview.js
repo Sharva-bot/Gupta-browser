@@ -3,7 +3,7 @@
 const APP_ICON_ASSET_PATTERN = /^icon-[a-z0-9-]+\.png$/;
 
 /**
- * Redirect only Blanc-owned brand assets during an explicit unpackaged
+ * Redirect only Gupta-owned brand assets during an explicit unpackaged
  * preview. Main is responsible for passing null paths in packaged builds.
  */
 function developmentBrandAssetPath({

@@ -1,6 +1,6 @@
 (async () => {
-  const { t } = blancI18n;
-  const api = window.bowserPages.alarms;
+  const { t } = guptaI18n;
+  const api = window.guptaPages.alarms;
   const form = document.getElementById('addForm');
   const timeInput = document.getElementById('time');
   const labelInput = document.getElementById('label');

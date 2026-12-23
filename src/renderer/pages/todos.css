@@ -111,8 +111,10 @@
 .todo-meta { font-size: 11px; color: var(--text-dim); }
 .todo-meta[data-overdue="true"] { color: var(--accent); }
 .todo-row[data-done="true"] .todo-text { text-decoration: line-through; color: var(--text-dim); }
-.todo-delete { padding: 4px 8px; border: none; border-radius: 7px; background: transparent; color: var(--text-dim); cursor: pointer; font: inherit; font-size: 12px; }
+.todo-delete { padding: 4px 8px; border: none; border-radius: 7px; background: transparent; color: var(--text-dim); cursor: pointer; font: inherit; font-size: 12px; transition: background-color 120ms ease, color 120ms ease; }
 .todo-delete:hover { background: var(--surface-raised); color: var(--text); }
+.todo-row { transition: background-color 140ms ease, border-color 140ms ease; }
+.todo-row:hover { background: var(--surface-raised); }
 .todo-empty { color: var(--text-dim); font-size: 13px; padding: 22px 4px; }
 .todo-empty[hidden] { display: none; }
 

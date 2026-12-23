@@ -12,7 +12,7 @@
     },
     "properties": [
       {
-        "name": "blanc:generated-from",
+        "name": "gupta:generated-from",
         "value": "committed lockfiles and compliance/policy.json"
       }
     ]
@@ -36,7 +36,7 @@
       ],
       "properties": [
         {
-          "name": "blanc:file",
+          "name": "gupta:file",
           "value": "src/main/assets/adblock-engine-seed.bin"
         }
       ],
@@ -62,11 +62,11 @@
       ],
       "properties": [
         {
-          "name": "blanc:file",
+          "name": "gupta:file",
           "value": "src/renderer/pages/caveat-latin.woff2"
         },
         {
-          "name": "blanc:licenseFile",
+          "name": "gupta:licenseFile",
           "value": "src/renderer/pages/caveat-OFL.txt"
         }
       ],
@@ -97,15 +97,15 @@
       ],
       "properties": [
         {
-          "name": "blanc:attribution",
+          "name": "gupta:attribution",
           "value": "Dark Reader Ltd. and contributors; the unmodified npm API build is embedded in src/main/dark-websites-preload.js"
         },
         {
-          "name": "blanc:file",
+          "name": "gupta:file",
           "value": "dark-reader/upstream/darkreader.js"
         },
         {
-          "name": "blanc:licenseFile",
+          "name": "gupta:licenseFile",
           "value": "dark-reader/darkreader-LICENSE.txt"
         }
       ],
@@ -137,15 +137,15 @@
       ],
       "properties": [
         {
-          "name": "blanc:attribution",
+          "name": "gupta:attribution",
           "value": "The EasyList authors (https://easylist.to/)"
         },
         {
-          "name": "blanc:file",
+          "name": "gupta:file",
           "value": "adblock/sources/easylist.txt"
         },
         {
-          "name": "blanc:licenseUrl",
+          "name": "gupta:licenseUrl",
           "value": "https://easylist.to/pages/licence.html"
         }
       ],
@@ -177,15 +177,15 @@
       ],
       "properties": [
         {
-          "name": "blanc:attribution",
+          "name": "gupta:attribution",
           "value": "The EasyList authors (https://easylist.to/)"
         },
         {
-          "name": "blanc:file",
+          "name": "gupta:file",
           "value": "adblock/sources/easyprivacy.txt"
         },
         {
-          "name": "blanc:licenseUrl",
+          "name": "gupta:licenseUrl",
           "value": "https://easylist.to/pages/licence.html"
         }
       ],
@@ -217,7 +217,7 @@
       ],
       "properties": [
         {
-          "name": "blanc:file",
+          "name": "gupta:file",
           "value": "adblock/sources/ghostery-resources.json"
         }
       ],
@@ -249,11 +249,11 @@
       ],
       "properties": [
         {
-          "name": "blanc:file",
+          "name": "gupta:file",
           "value": "src/renderer/pages/inter-latin.woff2"
         },
         {
-          "name": "blanc:licenseFile",
+          "name": "gupta:licenseFile",
           "value": "src/renderer/pages/inter-OFL.txt"
         }
       ],
@@ -284,11 +284,11 @@
       ],
       "properties": [
         {
-          "name": "blanc:file",
+          "name": "gupta:file",
           "value": "src/renderer/pages/jetbrains-mono-latin.woff2"
         },
         {
-          "name": "blanc:licenseFile",
+          "name": "gupta:licenseFile",
           "value": "src/renderer/pages/jetbrains-mono-OFL.txt"
         }
       ],
@@ -319,11 +319,11 @@
       ],
       "properties": [
         {
-          "name": "blanc:file",
+          "name": "gupta:file",
           "value": "src/renderer/pages/newsreader-condensed-latin-opsz-normal.woff2"
         },
         {
-          "name": "blanc:licenseFile",
+          "name": "gupta:licenseFile",
           "value": "src/renderer/pages/newsreader-OFL.txt"
         }
       ],
@@ -355,15 +355,15 @@
       ],
       "properties": [
         {
-          "name": "blanc:attribution",
+          "name": "gupta:attribution",
           "value": "Mozilla and pdf.js contributors."
         },
         {
-          "name": "blanc:file",
+          "name": "gupta:file",
           "value": "src/renderer/pages/pdf.min.mjs"
         },
         {
-          "name": "blanc:licenseFile",
+          "name": "gupta:licenseFile",
           "value": "src/renderer/pages/pdf-APACHE-2.0.txt"
         }
       ],
@@ -395,15 +395,15 @@
       ],
       "properties": [
         {
-          "name": "blanc:attribution",
+          "name": "gupta:attribution",
           "value": "Mozilla and pdf.js contributors."
         },
         {
-          "name": "blanc:file",
+          "name": "gupta:file",
           "value": "src/renderer/pages/pdf.worker.min.mjs"
         },
         {
-          "name": "blanc:licenseFile",
+          "name": "gupta:licenseFile",
           "value": "src/renderer/pages/pdf-APACHE-2.0.txt"
         }
       ],
@@ -435,19 +435,19 @@
       ],
       "properties": [
         {
-          "name": "blanc:additionalLicenseFiles",
+          "name": "gupta:additionalLicenseFiles",
           "value": "ublock/licenses/LGPL-3.0.txt"
         },
         {
-          "name": "blanc:attribution",
+          "name": "gupta:attribution",
           "value": "Raymond Hill and contributors; individual upstream notices remain in ublock/upstream/; adapted Swatinem diff code declares LGPLv3 (Arpad Borsos), with full license text separately included"
         },
         {
-          "name": "blanc:file",
+          "name": "gupta:file",
           "value": "ublock/pinned.json"
         },
         {
-          "name": "blanc:licenseFile",
+          "name": "gupta:licenseFile",
           "value": "ublock/LICENSE.txt"
         }
       ],
@@ -479,15 +479,15 @@
       ],
       "properties": [
         {
-          "name": "blanc:attribution",
+          "name": "gupta:attribution",
           "value": "Lucide Contributors 2022; portions by Cole Bemis 2013–2022 (Feather, MIT)"
         },
         {
-          "name": "blanc:file",
+          "name": "gupta:file",
           "value": "src/renderer/ublock-popup-icons/README.md"
         },
         {
-          "name": "blanc:licenseFile",
+          "name": "gupta:licenseFile",
           "value": "src/renderer/ublock-popup-icons/lucide-LICENSE.txt"
         }
       ],
@@ -521,19 +521,19 @@
       "purl": "pkg:npm/%401password/sdk-core@0.5.0",
       "properties": [
         {
-          "name": "blanc:development",
+          "name": "gupta:development",
           "value": "false"
         },
         {
-          "name": "blanc:lockPath",
+          "name": "gupta:lockPath",
           "value": "node_modules/@1password/sdk-core"
         },
         {
-          "name": "blanc:optional",
+          "name": "gupta:optional",
           "value": "false"
         },
         {
-          "name": "blanc:workspace",
+          "name": "gupta:workspace",
           "value": "root"
         }
       ],
@@ -566,19 +566,19 @@
       "purl": "pkg:npm/%401password/sdk@0.5.0",
       "properties": [
         {
-          "name": "blanc:development",
+          "name": "gupta:development",
           "value": "false"
         },
         {
-          "name": "blanc:lockPath",
+          "name": "gupta:lockPath",
           "value": "node_modules/@1password/sdk"
         },
         {
-          "name": "blanc:optional",
+          "name": "gupta:optional",
           "value": "false"
         },
         {
-          "name": "blanc:workspace",
+          "name": "gupta:workspace",
           "value": "root"
         }
       ],
@@ -611,19 +611,19 @@
       "purl": "pkg:npm/%40ghostery/adblocker-content@2.18.2",
       "properties": [
         {
-          "name": "blanc:development",
+          "name": "gupta:development",
           "value": "false"
         },
         {
-          "name": "blanc:lockPath",
+          "name": "gupta:lockPath",
           "value": "node_modules/@ghostery/adblocker-content"
         },
         {
-          "name": "blanc:optional",
+          "name": "gupta:optional",
           "value": "false"
         },
         {
-          "name": "blanc:workspace",
+          "name": "gupta:workspace",
           "value": "root"
         }
       ],
@@ -656,19 +656,19 @@
       "purl": "pkg:npm/%40ghostery/adblocker-electron-preload@2.18.2",
       "properties": [
         {
-          "name": "blanc:development",
+          "name": "gupta:development",
           "value": "false"
         },
         {
-          "name": "blanc:lockPath",
+          "name": "gupta:lockPath",
           "value": "node_modules/@ghostery/adblocker-electron-preload"
         },
         {
-          "name": "blanc:optional",
+          "name": "gupta:optional",
           "value": "false"
         },
         {
-          "name": "blanc:workspace",
+          "name": "gupta:workspace",
           "value": "root"
         }
       ],
@@ -701,19 +701,19 @@
       "purl": "pkg:npm/%40ghostery/adblocker-electron@2.18.2",
       "properties": [
         {
-          "name": "blanc:development",
+          "name": "gupta:development",
           "value": "false"
         },
         {
-          "name": "blanc:lockPath",
+          "name": "gupta:lockPath",
           "value": "node_modules/@ghostery/adblocker-electron"
         },
         {
-          "name": "blanc:optional",
+          "name": "gupta:optional",
           "value": "false"
         },
         {
-          "name": "blanc:workspace",
+          "name": "gupta:workspace",
           "value": "root"
         }
       ],
@@ -746,19 +746,19 @@
       "purl": "pkg:npm/%40ghostery/adblocker-extended-selectors@2.18.2",
       "properties": [
         {
-          "name": "blanc:development",
+          "name": "gupta:development",
           "value": "false"
         },
         {
-          "name": "blanc:lockPath",
+          "name": "gupta:lockPath",
           "value": "node_modules/@ghostery/adblocker-extended-selectors"
         },
         {
-          "name": "blanc:optional",
+          "name": "gupta:optional",
           "value": "false"
         },
         {
-          "name": "blanc:workspace",
+          "name": "gupta:workspace",
           "value": "root"
         }
       ],
@@ -791,19 +791,19 @@
       "purl": "pkg:npm/%40ghostery/adblocker@2.18.2",
       "properties": [
         {
-          "name": "blanc:development",
+          "name": "gupta:development",
           "value": "false"
         },
         {
-          "name": "blanc:lockPath",
+          "name": "gupta:lockPath",
           "value": "node_modules/@ghostery/adblocker"
         },
         {
-          "name": "blanc:optional",
+          "name": "gupta:optional",
           "value": "false"
         },
         {
-          "name": "blanc:workspace",
+          "name": "gupta:workspace",
           "value": "root"
         }
       ],
@@ -836,19 +836,19 @@
       "purl": "pkg:npm/%40ghostery/url-parser@1.3.1",
       "properties": [
         {
-          "name": "blanc:development",
+          "name": "gupta:development",
           "value": "false"
         },
         {
-          "name": "blanc:lockPath",
+          "name": "gupta:lockPath",
           "value": "node_modules/@ghostery/url-parser"
         },
         {
-          "name": "blanc:optional",
+          "name": "gupta:optional",
           "value": "false"
         },
         {
-          "name": "blanc:workspace",
+          "name": "gupta:workspace",
           "value": "root"
         }
       ],
@@ -881,19 +881,19 @@
       "purl": "pkg:npm/%40remusao/guess-url-type@2.1.0",
       "properties": [
         {
-          "name": "blanc:development",
+          "name": "gupta:development",
           "value": "false"
         },
         {
-          "name": "blanc:lockPath",
+          "name": "gupta:lockPath",
           "value": "node_modules/@remusao/guess-url-type"
         },
         {
-          "name": "blanc:optional",
+          "name": "gupta:optional",
           "value": "false"
         },
         {
-          "name": "blanc:workspace",
+          "name": "gupta:workspace",
           "value": "root"
         }
       ],
@@ -926,19 +926,19 @@
       "purl": "pkg:npm/%40remusao/small@2.1.0",
       "properties": [
         {
-          "name": "blanc:development",
+          "name": "gupta:development",
           "value": "false"
         },
         {
-          "name": "blanc:lockPath",
+          "name": "gupta:lockPath",
           "value": "node_modules/@remusao/small"
         },
         {
-          "name": "blanc:optional",
+          "name": "gupta:optional",
           "value": "false"
         },
         {
-          "name": "blanc:workspace",
+          "name": "gupta:workspace",
           "value": "root"
         }
       ],
@@ -971,19 +971,19 @@
       "purl": "pkg:npm/%40remusao/smaz-compress@2.2.0",
       "properties": [
         {
-          "name": "blanc:development",
+          "name": "gupta:development",
           "value": "false"
         },
         {
-          "name": "blanc:lockPath",
+          "name": "gupta:lockPath",
           "value": "node_modules/@remusao/smaz-compress"
         },
         {
-          "name": "blanc:optional",
+          "name": "gupta:optional",
           "value": "false"
         },
         {
-          "name": "blanc:workspace",
+          "name": "gupta:workspace",
           "value": "root"
         }
       ],
@@ -1016,19 +1016,19 @@
       "purl": "pkg:npm/%40remusao/smaz-decompress@2.2.0",
       "properties": [
         {
-          "name": "blanc:development",
+          "name": "gupta:development",
           "value": "false"
         },
         {
-          "name": "blanc:lockPath",
+          "name": "gupta:lockPath",
           "value": "node_modules/@remusao/smaz-decompress"
         },
         {
-          "name": "blanc:optional",
+          "name": "gupta:optional",
           "value": "false"
         },
         {
-          "name": "blanc:workspace",
+          "name": "gupta:workspace",
           "value": "root"
         }
       ],
@@ -1061,19 +1061,19 @@
       "purl": "pkg:npm/%40remusao/smaz@2.2.0",
       "properties": [
         {
-          "name": "blanc:development",
+          "name": "gupta:development",
           "value": "false"
         },
         {
-          "name": "blanc:lockPath",
+          "name": "gupta:lockPath",
           "value": "node_modules/@remusao/smaz"
         },
         {
-          "name": "blanc:optional",
+          "name": "gupta:optional",
           "value": "false"
         },
         {
-          "name": "blanc:workspace",
+          "name": "gupta:workspace",
           "value": "root"
         }
       ],
@@ -1106,19 +1106,19 @@
       "purl": "pkg:npm/%40remusao/trie@2.1.0",
       "properties": [
         {
-          "name": "blanc:development",
+          "name": "gupta:development",
           "value": "false"
         },
         {
-          "name": "blanc:lockPath",
+          "name": "gupta:lockPath",
           "value": "node_modules/@remusao/trie"
         },
         {
-          "name": "blanc:optional",
+          "name": "gupta:optional",
           "value": "false"
         },
         {
-          "name": "blanc:workspace",
+          "name": "gupta:workspace",
           "value": "root"
         }
       ],
@@ -1151,19 +1151,19 @@
       "purl": "pkg:npm/argparse@2.0.1",
       "properties": [
         {
-          "name": "blanc:development",
+          "name": "gupta:development",
           "value": "false"
         },
         {
-          "name": "blanc:lockPath",
+          "name": "gupta:lockPath",
           "value": "node_modules/argparse"
         },
         {
-          "name": "blanc:optional",
+          "name": "gupta:optional",
           "value": "false"
         },
         {
-          "name": "blanc:workspace",
+          "name": "gupta:workspace",
           "value": "root"
         }
       ],
@@ -1196,19 +1196,19 @@
       "purl": "pkg:npm/builder-util-runtime@9.7.0",
       "properties": [
         {
-          "name": "blanc:development",
+          "name": "gupta:development",
           "value": "false"
         },
         {
-          "name": "blanc:lockPath",
+          "name": "gupta:lockPath",
           "value": "node_modules/builder-util-runtime"
         },
         {
-          "name": "blanc:optional",
+          "name": "gupta:optional",
           "value": "false"
         },
         {
-          "name": "blanc:workspace",
+          "name": "gupta:workspace",
           "value": "root"
         }
       ],
@@ -1241,19 +1241,19 @@
       "purl": "pkg:npm/core-util-is@1.0.3",
       "properties": [
         {
-          "name": "blanc:development",
+          "name": "gupta:development",
           "value": "false"
         },
         {
-          "name": "blanc:lockPath",
+          "name": "gupta:lockPath",
           "value": "node_modules/core-util-is"
         },
         {
-          "name": "blanc:optional",
+          "name": "gupta:optional",
           "value": "false"
         },
         {
-          "name": "blanc:workspace",
+          "name": "gupta:workspace",
           "value": "root"
         }
       ],
@@ -1286,19 +1286,19 @@
       "purl": "pkg:npm/debug@4.4.3",
       "properties": [
         {
-          "name": "blanc:development",
+          "name": "gupta:development",
           "value": "false"
         },
         {
-          "name": "blanc:lockPath",
+          "name": "gupta:lockPath",
           "value": "node_modules/debug"
         },
         {
-          "name": "blanc:optional",
+          "name": "gupta:optional",
           "value": "false"
         },
         {
-          "name": "blanc:workspace",
+          "name": "gupta:workspace",
           "value": "root"
         }
       ],
@@ -1331,19 +1331,19 @@
       "purl": "pkg:npm/electron-chrome-extensions@4.10.0",
       "properties": [
         {
-          "name": "blanc:development",
+          "name": "gupta:development",
           "value": "false"
         },
         {
-          "name": "blanc:lockPath",
+          "name": "gupta:lockPath",
           "value": "node_modules/electron-chrome-extensions"
         },
         {
-          "name": "blanc:optional",
+          "name": "gupta:optional",
           "value": "false"
         },
         {
-          "name": "blanc:workspace",
+          "name": "gupta:workspace",
           "value": "root"
         }
       ],
@@ -1376,19 +1376,19 @@
       "purl": "pkg:npm/electron-updater@6.8.9",
       "properties": [
         {
-          "name": "blanc:development",
+          "name": "gupta:development",
           "value": "false"
         },
         {
-          "name": "blanc:lockPath",
+          "name": "gupta:lockPath",
           "value": "node_modules/electron-updater"
         },
         {
-          "name": "blanc:optional",
+          "name": "gupta:optional",
           "value": "false"
         },
         {
-          "name": "blanc:workspace",
+          "name": "gupta:workspace",
           "value": "root"
         }
       ],
@@ -1421,11 +1421,11 @@
       "purl": "pkg:npm/electron@45.6.2",
       "properties": [
         {
-          "name": "blanc:declaration",
+          "name": "gupta:declaration",
           "value": "devDependency used as the packaged application framework"
         },
         {
-          "name": "blanc:distributedRuntime",
+          "name": "gupta:distributedRuntime",
           "value": "true"
         }
       ],
@@ -1458,19 +1458,19 @@
       "purl": "pkg:npm/fs-extra@10.1.0",
       "properties": [
         {
-          "name": "blanc:development",
+          "name": "gupta:development",
           "value": "false"
         },
         {
-          "name": "blanc:lockPath",
+          "name": "gupta:lockPath",
           "value": "node_modules/fs-extra"
         },
         {
-          "name": "blanc:optional",
+          "name": "gupta:optional",
           "value": "false"
         },
         {
-          "name": "blanc:workspace",
+          "name": "gupta:workspace",
           "value": "root"
         }
       ],
@@ -1503,19 +1503,19 @@
       "purl": "pkg:npm/graceful-fs@4.2.11",
       "properties": [
         {
-          "name": "blanc:development",
+          "name": "gupta:development",
           "value": "false"
         },
         {
-          "name": "blanc:lockPath",
+          "name": "gupta:lockPath",
           "value": "node_modules/graceful-fs"
         },
         {
-          "name": "blanc:optional",
+          "name": "gupta:optional",
           "value": "false"
         },
         {
-          "name": "blanc:workspace",
+          "name": "gupta:workspace",
           "value": "root"
         }
       ],
@@ -1548,19 +1548,19 @@
       "purl": "pkg:npm/immediate@3.0.6",
       "properties": [
         {
-          "name": "blanc:development",
+          "name": "gupta:development",
           "value": "false"
         },
         {
-          "name": "blanc:lockPath",
+          "name": "gupta:lockPath",
           "value": "node_modules/immediate"
         },
         {
-          "name": "blanc:optional",
+          "name": "gupta:optional",
           "value": "false"
         },
         {
-          "name": "blanc:workspace",
+          "name": "gupta:workspace",
           "value": "root"
         }
       ],
@@ -1593,19 +1593,19 @@
       "purl": "pkg:npm/inherits@2.0.4",
       "properties": [
         {
-          "name": "blanc:development",
+          "name": "gupta:development",
           "value": "false"
         },
         {
-          "name": "blanc:lockPath",
+          "name": "gupta:lockPath",
           "value": "node_modules/inherits"
         },
         {
-          "name": "blanc:optional",
+          "name": "gupta:optional",
           "value": "false"
         },
         {
-          "name": "blanc:workspace",
+          "name": "gupta:workspace",
           "value": "root"
         }
       ],
@@ -1638,19 +1638,19 @@
       "purl": "pkg:npm/isarray@1.0.0",
       "properties": [
         {
-          "name": "blanc:development",
+          "name": "gupta:development",
           "value": "false"
         },
         {
-          "name": "blanc:lockPath",
+          "name": "gupta:lockPath",
           "value": "node_modules/isarray"
         },
         {
-          "name": "blanc:optional",
+          "name": "gupta:optional",
           "value": "false"
         },
         {
-          "name": "blanc:workspace",
+          "name": "gupta:workspace",
           "value": "root"
         }
       ],
@@ -1683,19 +1683,19 @@
       "purl": "pkg:npm/js-yaml@4.3.2",
       "properties": [
         {
-          "name": "blanc:development",
+          "name": "gupta:development",
           "value": "false"
         },
         {
-          "name": "blanc:lockPath",
+          "name": "gupta:lockPath",
           "value": "node_modules/js-yaml"
         },
         {
-          "name": "blanc:optional",
+          "name": "gupta:optional",
           "value": "false"
         },
         {
-          "name": "blanc:workspace",
+          "name": "gupta:workspace",
           "value": "root"
         }
       ],
@@ -1728,19 +1728,19 @@
       "purl": "pkg:npm/jsonfile@6.2.1",
       "properties": [
         {
-          "name": "blanc:development",
+          "name": "gupta:development",
           "value": "false"
         },
         {
-          "name": "blanc:lockPath",
+          "name": "gupta:lockPath",
           "value": "node_modules/jsonfile"
         },
         {
-          "name": "blanc:optional",
+          "name": "gupta:optional",
           "value": "false"
         },
         {
-          "name": "blanc:workspace",
+          "name": "gupta:workspace",
           "value": "root"
         }
       ],
@@ -1773,23 +1773,23 @@
       "purl": "pkg:npm/jszip@3.10.2",
       "properties": [
         {
-          "name": "blanc:development",
+          "name": "gupta:development",
           "value": "false"
         },
         {
-          "name": "blanc:licenseOverride",
+          "name": "gupta:licenseOverride",
           "value": "JSZip is explicitly dual licensed MIT OR GPLv3; Gupta exercises the MIT option through unzip-crx-3, and the package ships the choice in LICENSE.markdown."
         },
         {
-          "name": "blanc:lockPath",
+          "name": "gupta:lockPath",
           "value": "node_modules/jszip"
         },
         {
-          "name": "blanc:optional",
+          "name": "gupta:optional",
           "value": "false"
         },
         {
-          "name": "blanc:workspace",
+          "name": "gupta:workspace",
           "value": "root"
         }
       ],
@@ -1822,19 +1822,19 @@
       "purl": "pkg:npm/lazy-val@1.0.5",
       "properties": [
         {
-          "name": "blanc:development",
+          "name": "gupta:development",
           "value": "false"
         },
         {
-          "name": "blanc:lockPath",
+          "name": "gupta:lockPath",
           "value": "node_modules/lazy-val"
         },
         {
-          "name": "blanc:optional",
+          "name": "gupta:optional",
           "value": "false"
         },
         {
-          "name": "blanc:workspace",
+          "name": "gupta:workspace",
           "value": "root"
         }
       ],
@@ -1867,19 +1867,19 @@
       "purl": "pkg:npm/lie@3.3.0",
       "properties": [
         {
-          "name": "blanc:development",
+          "name": "gupta:development",
           "value": "false"
         },
         {
-          "name": "blanc:lockPath",
+          "name": "gupta:lockPath",
           "value": "node_modules/lie"
         },
         {
-          "name": "blanc:optional",
+          "name": "gupta:optional",
           "value": "false"
         },
         {
-          "name": "blanc:workspace",
+          "name": "gupta:workspace",
           "value": "root"
         }
       ],
@@ -1912,19 +1912,19 @@
       "purl": "pkg:npm/lodash.escaperegexp@4.1.2",
       "properties": [
         {
-          "name": "blanc:development",
+          "name": "gupta:development",
           "value": "false"
         },
         {
-          "name": "blanc:lockPath",
+          "name": "gupta:lockPath",
           "value": "node_modules/lodash.escaperegexp"
         },
         {
-          "name": "blanc:optional",
+          "name": "gupta:optional",
           "value": "false"
         },
         {
-          "name": "blanc:workspace",
+          "name": "gupta:workspace",
           "value": "root"
         }
       ],
@@ -1957,19 +1957,19 @@
       "purl": "pkg:npm/lodash.isequal@4.5.0",
       "properties": [
         {
-          "name": "blanc:development",
+          "name": "gupta:development",
           "value": "false"
         },
         {
-          "name": "blanc:lockPath",
+          "name": "gupta:lockPath",
           "value": "node_modules/lodash.isequal"
         },
         {
-          "name": "blanc:optional",
+          "name": "gupta:optional",
           "value": "false"
         },
         {
-          "name": "blanc:workspace",
+          "name": "gupta:workspace",
           "value": "root"
         }
       ],
@@ -2002,19 +2002,19 @@
       "purl": "pkg:npm/minimist@1.2.8",
       "properties": [
         {
-          "name": "blanc:development",
+          "name": "gupta:development",
           "value": "false"
         },
         {
-          "name": "blanc:lockPath",
+          "name": "gupta:lockPath",
           "value": "node_modules/minimist"
         },
         {
-          "name": "blanc:optional",
+          "name": "gupta:optional",
           "value": "false"
         },
         {
-          "name": "blanc:workspace",
+          "name": "gupta:workspace",
           "value": "root"
         }
       ],
@@ -2047,19 +2047,19 @@
       "purl": "pkg:npm/mkdirp@0.5.6",
       "properties": [
         {
-          "name": "blanc:development",
+          "name": "gupta:development",
           "value": "false"
         },
         {
-          "name": "blanc:lockPath",
+          "name": "gupta:lockPath",
           "value": "node_modules/mkdirp"
         },
         {
-          "name": "blanc:optional",
+          "name": "gupta:optional",
           "value": "false"
         },
         {
-          "name": "blanc:workspace",
+          "name": "gupta:workspace",
           "value": "root"
         }
       ],
@@ -2092,19 +2092,19 @@
       "purl": "pkg:npm/ms@2.1.3",
       "properties": [
         {
-          "name": "blanc:development",
+          "name": "gupta:development",
           "value": "false"
         },
         {
-          "name": "blanc:lockPath",
+          "name": "gupta:lockPath",
           "value": "node_modules/ms"
         },
         {
-          "name": "blanc:optional",
+          "name": "gupta:optional",
           "value": "false"
         },
         {
-          "name": "blanc:workspace",
+          "name": "gupta:workspace",
           "value": "root"
         }
       ],
@@ -2135,19 +2135,19 @@
       "purl": "pkg:npm/pako@1.0.11",
       "properties": [
         {
-          "name": "blanc:development",
+          "name": "gupta:development",
           "value": "false"
         },
         {
-          "name": "blanc:lockPath",
+          "name": "gupta:lockPath",
           "value": "node_modules/pako"
         },
         {
-          "name": "blanc:optional",
+          "name": "gupta:optional",
           "value": "false"
         },
         {
-          "name": "blanc:workspace",
+          "name": "gupta:workspace",
           "value": "root"
         }
       ],
@@ -2180,19 +2180,19 @@
       "purl": "pkg:npm/process-nextick-args@2.0.1",
       "properties": [
         {
-          "name": "blanc:development",
+          "name": "gupta:development",
           "value": "false"
         },
         {
-          "name": "blanc:lockPath",
+          "name": "gupta:lockPath",
           "value": "node_modules/process-nextick-args"
         },
         {
-          "name": "blanc:optional",
+          "name": "gupta:optional",
           "value": "false"
         },
         {
-          "name": "blanc:workspace",
+          "name": "gupta:workspace",
           "value": "root"
         }
       ],
@@ -2225,19 +2225,19 @@
       "purl": "pkg:npm/qrcode-generator@2.0.4",
       "properties": [
         {
-          "name": "blanc:development",
+          "name": "gupta:development",
           "value": "false"
         },
         {
-          "name": "blanc:lockPath",
+          "name": "gupta:lockPath",
           "value": "node_modules/qrcode-generator"
         },
         {
-          "name": "blanc:optional",
+          "name": "gupta:optional",
           "value": "false"
         },
         {
-          "name": "blanc:workspace",
+          "name": "gupta:workspace",
           "value": "root"
         }
       ],
@@ -2270,19 +2270,19 @@
       "purl": "pkg:npm/readable-stream@2.3.8",
       "properties": [
         {
-          "name": "blanc:development",
+          "name": "gupta:development",
           "value": "false"
         },
         {
-          "name": "blanc:lockPath",
+          "name": "gupta:lockPath",
           "value": "node_modules/readable-stream"
         },
         {
-          "name": "blanc:optional",
+          "name": "gupta:optional",
           "value": "false"
         },
         {
-          "name": "blanc:workspace",
+          "name": "gupta:workspace",
           "value": "root"
         }
       ],
@@ -2315,19 +2315,19 @@
       "purl": "pkg:npm/safe-buffer@5.1.2",
       "properties": [
         {
-          "name": "blanc:development",
+          "name": "gupta:development",
           "value": "false"
         },
         {
-          "name": "blanc:lockPath",
+          "name": "gupta:lockPath",
           "value": "node_modules/safe-buffer"
         },
         {
-          "name": "blanc:optional",
+          "name": "gupta:optional",
           "value": "false"
         },
         {
-          "name": "blanc:workspace",
+          "name": "gupta:workspace",
           "value": "root"
         }
       ],
@@ -2360,19 +2360,19 @@
       "purl": "pkg:npm/sax@1.6.0",
       "properties": [
         {
-          "name": "blanc:development",
+          "name": "gupta:development",
           "value": "false"
         },
         {
-          "name": "blanc:lockPath",
+          "name": "gupta:lockPath",
           "value": "node_modules/sax"
         },
         {
-          "name": "blanc:optional",
+          "name": "gupta:optional",
           "value": "false"
         },
         {
-          "name": "blanc:workspace",
+          "name": "gupta:workspace",
           "value": "root"
         }
       ],
@@ -2405,19 +2405,19 @@
       "purl": "pkg:npm/semver@7.7.4",
       "properties": [
         {
-          "name": "blanc:development",
+          "name": "gupta:development",
           "value": "false"
         },
         {
-          "name": "blanc:lockPath",
+          "name": "gupta:lockPath",
           "value": "node_modules/electron-updater/node_modules/semver"
         },
         {
-          "name": "blanc:optional",
+          "name": "gupta:optional",
           "value": "false"
         },
         {
-          "name": "blanc:workspace",
+          "name": "gupta:workspace",
           "value": "root"
         }
       ],
@@ -2450,19 +2450,19 @@
       "purl": "pkg:npm/setimmediate@1.0.5",
       "properties": [
         {
-          "name": "blanc:development",
+          "name": "gupta:development",
           "value": "false"
         },
         {
-          "name": "blanc:lockPath",
+          "name": "gupta:lockPath",
           "value": "node_modules/setimmediate"
         },
         {
-          "name": "blanc:optional",
+          "name": "gupta:optional",
           "value": "false"
         },
         {
-          "name": "blanc:workspace",
+          "name": "gupta:workspace",
           "value": "root"
         }
       ],
@@ -2495,19 +2495,19 @@
       "purl": "pkg:npm/string_decoder@1.1.1",
       "properties": [
         {
-          "name": "blanc:development",
+          "name": "gupta:development",
           "value": "false"
         },
         {
-          "name": "blanc:lockPath",
+          "name": "gupta:lockPath",
           "value": "node_modules/string_decoder"
         },
         {
-          "name": "blanc:optional",
+          "name": "gupta:optional",
           "value": "false"
         },
         {
-          "name": "blanc:workspace",
+          "name": "gupta:workspace",
           "value": "root"
         }
       ],
@@ -2540,19 +2540,19 @@
       "purl": "pkg:npm/tiny-typed-emitter@2.1.0",
       "properties": [
         {
-          "name": "blanc:development",
+          "name": "gupta:development",
           "value": "false"
         },
         {
-          "name": "blanc:lockPath",
+          "name": "gupta:lockPath",
           "value": "node_modules/tiny-typed-emitter"
         },
         {
-          "name": "blanc:optional",
+          "name": "gupta:optional",
           "value": "false"
         },
         {
-          "name": "blanc:workspace",
+          "name": "gupta:workspace",
           "value": "root"
         }
       ],
@@ -2585,19 +2585,19 @@
       "purl": "pkg:npm/tldts-core@7.4.10",
       "properties": [
         {
-          "name": "blanc:development",
+          "name": "gupta:development",
           "value": "false"
         },
         {
-          "name": "blanc:lockPath",
+          "name": "gupta:lockPath",
           "value": "node_modules/tldts-core"
         },
         {
-          "name": "blanc:optional",
+          "name": "gupta:optional",
           "value": "false"
         },
         {
-          "name": "blanc:workspace",
+          "name": "gupta:workspace",
           "value": "root"
         }
       ],
@@ -2630,19 +2630,19 @@
       "purl": "pkg:npm/tldts-experimental@7.4.10",
       "properties": [
         {
-          "name": "blanc:development",
+          "name": "gupta:development",
           "value": "false"
         },
         {
-          "name": "blanc:lockPath",
+          "name": "gupta:lockPath",
           "value": "node_modules/tldts-experimental"
         },
         {
-          "name": "blanc:optional",
+          "name": "gupta:optional",
           "value": "false"
         },
         {
-          "name": "blanc:workspace",
+          "name": "gupta:workspace",
           "value": "root"
         }
       ],
@@ -2675,19 +2675,19 @@
       "purl": "pkg:npm/universalify@2.0.1",
       "properties": [
         {
-          "name": "blanc:development",
+          "name": "gupta:development",
           "value": "false"
         },
         {
-          "name": "blanc:lockPath",
+          "name": "gupta:lockPath",
           "value": "node_modules/universalify"
         },
         {
-          "name": "blanc:optional",
+          "name": "gupta:optional",
           "value": "false"
         },
         {
-          "name": "blanc:workspace",
+          "name": "gupta:workspace",
           "value": "root"
         }
       ],
@@ -2720,19 +2720,19 @@
       "purl": "pkg:npm/unzip-crx-3@0.2.0",
       "properties": [
         {
-          "name": "blanc:development",
+          "name": "gupta:development",
           "value": "false"
         },
         {
-          "name": "blanc:lockPath",
+          "name": "gupta:lockPath",
           "value": "node_modules/unzip-crx-3"
         },
         {
-          "name": "blanc:optional",
+          "name": "gupta:optional",
           "value": "false"
         },
         {
-          "name": "blanc:workspace",
+          "name": "gupta:workspace",
           "value": "root"
         }
       ],
@@ -2765,19 +2765,19 @@
       "purl": "pkg:npm/util-deprecate@1.0.2",
       "properties": [
         {
-          "name": "blanc:development",
+          "name": "gupta:development",
           "value": "false"
         },
         {
-          "name": "blanc:lockPath",
+          "name": "gupta:lockPath",
           "value": "node_modules/util-deprecate"
         },
         {
-          "name": "blanc:optional",
+          "name": "gupta:optional",
           "value": "false"
         },
         {
-          "name": "blanc:workspace",
+          "name": "gupta:workspace",
           "value": "root"
         }
       ],
@@ -2810,19 +2810,19 @@
       "purl": "pkg:npm/yaku@0.16.7",
       "properties": [
         {
-          "name": "blanc:development",
+          "name": "gupta:development",
           "value": "false"
         },
         {
-          "name": "blanc:lockPath",
+          "name": "gupta:lockPath",
           "value": "node_modules/yaku"
         },
         {
-          "name": "blanc:optional",
+          "name": "gupta:optional",
           "value": "false"
         },
         {
-          "name": "blanc:workspace",
+          "name": "gupta:workspace",
           "value": "root"
         }
       ],
@@ -2838,8 +2838,8 @@
     {
       "ref": "application:runtime:gupta-browser@1.34.0",
       "dependsOn": [
-        "asset:blanc-adblock-seed",
         "asset:caveat-font",
+        "asset:gupta-adblock-seed",
         "asset:inter-font",
         "asset:jetbrains-mono-font",
         "asset:newsreader-font",

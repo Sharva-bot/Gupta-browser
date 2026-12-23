@@ -1,6 +1,6 @@
 'use strict';
 
-const helper = window.blancDisplayCaptureHelper;
+const helper = window.guptaDisplayCaptureHelper;
 if (!helper) throw new Error('display-capture helper preload missing');
 
 const sessions = new Map();

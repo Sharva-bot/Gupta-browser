@@ -6,7 +6,7 @@ const {
   developmentBrandAssetPath,
 } = require('../../src/main/development-brand-preview');
 
-test('development brand preview redirects only the shared Blanc mark', () => {
+test('development brand preview redirects only the shared Gupta mark', () => {
   assert.equal(developmentBrandAssetPath({
     name: 'icon.svg',
     defaultPath: '/renderer/pages/icon.svg',

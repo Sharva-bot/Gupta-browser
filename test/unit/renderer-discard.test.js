@@ -82,8 +82,8 @@ const procWith = (lines) => () => lines.join('\0');
 test('on Linux a verified renderer is ended with SIGKILL, not asked to crash', () => {
   const t = rendererTarget(4242);
   const how = terminateRenderer(t.contents, {
-    platform: 'linux', execPath: '/opt/Blanc/blanc', kill: t.kill,
-    readFile: procWith(['/opt/Blanc/blanc', '--type=renderer', '--enable-crash-reporter=x']),
+    platform: 'linux', execPath: '/opt/Gupta/gupta', kill: t.kill,
+    readFile: procWith(['/opt/Gupta/gupta', '--type=renderer', '--enable-crash-reporter=x']),
   });
   assert.equal(how, 'killed');
   assert.deepEqual(t.calls, ['kill:4242:SIGKILL']);
@@ -93,8 +93,8 @@ test('on Linux the rewritten process title (one space-joined cmdline) is read to
   // Chromium rewrites a child's title, so /proc shows a single argument.
   const t = rendererTarget(4242);
   const how = terminateRenderer(t.contents, {
-    platform: 'linux', execPath: '/opt/Blanc/blanc', kill: t.kill,
-    readFile: () => '/opt/Blanc/blanc --type=renderer --enable-crash-reporter=x --user-data-dir=/p\0',
+    platform: 'linux', execPath: '/opt/Gupta/gupta', kill: t.kill,
+    readFile: () => '/opt/Gupta/gupta --type=renderer --enable-crash-reporter=x --user-data-dir=/p\0',
   });
   assert.equal(how, 'killed');
   assert.deepEqual(t.calls, ['kill:4242:SIGKILL']);
@@ -103,22 +103,22 @@ test('on Linux the rewritten process title (one space-joined cmdline) is read to
 test('on Linux a pid that is not one of our renderers only gets the crash request', () => {
   for (const argv of [
     ['/usr/bin/other', '--type=renderer'], // another program
-    ['/opt/Blanc/blanc', '--type=zygote'], // ours, but not a renderer
+    ['/opt/Gupta/gupta', '--type=zygote'], // ours, but not a renderer
   ]) {
     const t = rendererTarget(4242);
-    const how = terminateRenderer(t.contents, { platform: 'linux', execPath: '/opt/Blanc/blanc', kill: t.kill, readFile: procWith(argv) });
+    const how = terminateRenderer(t.contents, { platform: 'linux', execPath: '/opt/Gupta/gupta', kill: t.kill, readFile: procWith(argv) });
     assert.equal(how, 'crash-requested');
     assert.deepEqual(t.calls, ['crash'], argv.join(' '));
   }
   const unreadable = rendererTarget(4242);
-  terminateRenderer(unreadable.contents, { platform: 'linux', execPath: '/opt/Blanc/blanc', kill: unreadable.kill, readFile: () => { throw new Error('ENOENT'); } });
+  terminateRenderer(unreadable.contents, { platform: 'linux', execPath: '/opt/Gupta/gupta', kill: unreadable.kill, readFile: () => { throw new Error('ENOENT'); } });
   assert.deepEqual(unreadable.calls, ['crash'], 'no /proc entry: never killed blind');
 });
 
 test('on Linux a refused kill falls back to the crash request', () => {
   const t = rendererTarget(4242);
   const how = terminateRenderer(t.contents, {
-    platform: 'linux', execPath: '/opt/Blanc/blanc', readFile: procWith(['/opt/Blanc/blanc', '--type=renderer']),
+    platform: 'linux', execPath: '/opt/Gupta/gupta', readFile: procWith(['/opt/Gupta/gupta', '--type=renderer']),
     kill: () => { throw Object.assign(new Error('EPERM'), { code: 'EPERM' }); },
   });
   assert.equal(how, 'crash-requested');

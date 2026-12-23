@@ -1,5 +1,5 @@
 // #548: a utility sheet is attached, transparent and focused before its
-// document commits. If that load never settles, Blanc must remove the sheet
+// document commits. If that load never settles, Gupta must remove the sheet
 // at the deadline instead of leaving an invisible layer over the page.
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -10,7 +10,7 @@ import testHookCall from './support/test-hook-call.js';
 import poll from './support/poll.js';
 const { callTestHook } = testHookCall;
 const { waitForValue } = poll;
-const root = fs.mkdtempSync(path.join(os.tmpdir(), 'blanc-sheet-deadline-'));
+const root = fs.mkdtempSync(path.join(os.tmpdir(), 'gupta-sheet-deadline-'));
 const profile = path.join(root, 'profile');
 fs.mkdirSync(`${profile}-Dev`);
 fs.writeFileSync(path.join(`${profile}-Dev`, 'settings.json'), JSON.stringify({
@@ -19,8 +19,8 @@ fs.writeFileSync(path.join(`${profile}-Dev`, 'settings.json'), JSON.stringify({
 const { ELECTRON_RUN_AS_NODE: ignored, ...env } = process.env;
 let app;
 try {
-  app = await _electron.launch({ chromiumSandbox: true, args: [path.resolve('.'), `--user-data-dir=${profile}`], env: { ...env, BLANC_TEST: '1' } });
-  await waitForValue(() => app.evaluate(() => globalThis.__blanc?.startupReady()), Boolean, 'startup ready', 30000);
+  app = await _electron.launch({ chromiumSandbox: true, args: [path.resolve('.'), `--user-data-dir=${profile}`], env: { ...env, GUPTA_TEST: '1' } });
+  await waitForValue(() => app.evaluate(() => globalThis.__gupta?.startupReady()), Boolean, 'startup ready', 30000);
   const attached = (id) => app.evaluate(({ BrowserWindow }, id) =>
     BrowserWindow.getAllWindows()[0].contentView.children.some(view => view.webContents?.id === id), id);
 

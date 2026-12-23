@@ -15,7 +15,7 @@ const { pickCredential, PICKER_FOCUS_LOST } = require('./credential-picker');
 
 const nextTurn = () => new Promise((resolve) => setImmediate(resolve));
 
-// A picker closed by focus loss reopens when Blanc has focus again (#693):
+// A picker closed by focus loss reopens when Gupta has focus again (#693):
 // within this wait, and at most this many times per fill.
 const REFOCUS_WAIT_MS = 2 * 60 * 1000;
 const MAX_PICKER_REOPENS = 3;
@@ -260,7 +260,7 @@ function createCredentialFillController({
           if (selectedIndex !== PICKER_FOCUS_LOST) break;
           // Another app took focus and closed the menu — on Linux, 1Password's
           // approval dialog closing right after the picker opened (#693).
-          // Reopen at the field's then-current position once Blanc has focus.
+          // Reopen at the field's then-current position once Gupta has focus.
           if (reopens >= MAX_PICKER_REOPENS || !await waitForWindowFocus(initial)) {
             return { ok: false, reason: 'cancelled' };
           }

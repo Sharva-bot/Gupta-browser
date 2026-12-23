@@ -12,10 +12,10 @@ import testHookCall from './support/test-hook-call.js';
 
 const { callTestHook } = testHookCall;
 
-const userDataDir = fs.mkdtempSync(path.join(os.tmpdir(), 'blanc-dns-smoke-'));
+const userDataDir = fs.mkdtempSync(path.join(os.tmpdir(), 'gupta-dns-smoke-'));
 const app = await _electron.launch({ chromiumSandbox: true,
   args: [path.resolve('.'), `--user-data-dir=${userDataDir}`],
-  env: { ...process.env, BLANC_TEST: '1' },
+  env: { ...process.env, GUPTA_TEST: '1' },
 });
 
 // Resolve a host through the default session's Chromium resolver, which honors the

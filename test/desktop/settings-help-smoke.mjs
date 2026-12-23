@@ -17,14 +17,14 @@ for (const capture of islandCapture.captures) {
   assert.equal(crypto.createHash('sha256').update(fs.readFileSync(capture.file)).digest('hex'), capture.sha256, capture.file);
 }
 
-const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'blanc-trust-help-'));
-const output = process.env.BLANC_REVIEW_OUTPUT_DIR || path.join(os.tmpdir(), 'blanc-trust-review'); fs.mkdirSync(output, {recursive:true});
+const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'gupta-trust-help-'));
+const output = process.env.GUPTA_REVIEW_OUTPUT_DIR || path.join(os.tmpdir(), 'gupta-trust-review'); fs.mkdirSync(output, {recursive:true});
 const server = http.createServer((_req,res)=>res.end('<!doctype html><title>Bridge boundary fixture</title><main>Ordinary website</main>'));
 await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
 const { ELECTRON_RUN_AS_NODE: ignored, ...env }=process.env;
 let app;
 try {
-  app=await _electron.launch({args:[path.resolve('.'),`--user-data-dir=${dir}`],env:{...env,BLANC_TEST:'0'}});
+  app=await _electron.launch({args:[path.resolve('.'),`--user-data-dir=${dir}`],env:{...env,GUPTA_TEST:'0'}});
   await app.firstWindow();
   const start=await waitForValue(async()=>app.windows().find(p=>p.url().startsWith('gupta://newtab/')),Boolean,'start page');
   await start.locator('#onboardDialog').waitFor({state:'visible'});
@@ -122,8 +122,8 @@ try {
   const settings=await waitForValue(async()=>app.windows().find(p=>p.url().startsWith('gupta://settings/')),Boolean,'Settings');
   await settings.locator('a[data-group="help"]').click();
   await settings.locator('#appAboutCard').waitFor({state:'visible'});
-  const info=await settings.evaluate(()=>window.bowserPages.settings.get());
-  const actual=await app.evaluate(({app})=>({blancVersion:app.getVersion(),electronVersion:process.versions.electron,chromiumVersion:process.versions.chrome,platform:process.platform,architecture:process.arch}));
+  const info=await settings.evaluate(()=>window.guptaPages.settings.get());
+  const actual=await app.evaluate(({app})=>({guptaVersion:app.getVersion(),electronVersion:process.versions.electron,chromiumVersion:process.versions.chrome,platform:process.platform,architecture:process.arch}));
   assert.deepEqual(info.appInfo,actual);
   assert.equal(info.settings.searchSuggestions,false); assert.equal(info.settings.usagePing,false);
   await settings.locator('#group-help').scrollIntoViewIfNeeded();
@@ -132,7 +132,7 @@ try {
   await settings.locator('#checkForUpdates').click();
   await waitForValue(()=>app.evaluate(()=>globalThis.__trustDialogs.at(-1)),Boolean,'manual update dialog');
   assert.match(await app.evaluate(()=>globalThis.__trustDialogs.at(-1).message),/packaged builds/);
-  await settings.evaluate(()=>window.bowserPages.settings.welcomeTour());
+  await settings.evaluate(()=>window.guptaPages.settings.welcomeTour());
   const tour=await waitForValue(async()=>app.windows().find(p=>p.url().includes('gupta://newtab/?tour=1')),Boolean,'replayed tour');
   for(let i=0;i<4;i++) await tour.locator('#obNext').click();
   assert.equal(await tour.locator('#obSuggestions').getAttribute('aria-checked'),'false');
@@ -140,7 +140,7 @@ try {
   await tour.locator('#obNext').click(); await tour.locator('#obNext').click();
   await tour.goto(`http://127.0.0.1:${server.address().port}/`);
   const web=tour;
-  assert.equal(await web.evaluate(()=>typeof window.bowserPages),'undefined');
+  assert.equal(await web.evaluate(()=>typeof window.guptaPages),'undefined');
   console.log('Settings Help smoke passed: real runtime versions, existing manual updater dialog, defaults on, unsaved choices preserved across privacy details, saved choices retained, ordinary website has no bridge.');
 } finally {
   await app?.close(); server.close();

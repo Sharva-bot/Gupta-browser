@@ -336,7 +336,7 @@ function createBrowserDataImportService({
     if (!needsNormalQuit.has(newest.error)) return newest;
 
     // Older snapshots are preflight evidence only. They are never returned as
-    // the import source. A normal-quit prompt is allowed only when Blanc can
+    // the import source. A normal-quit prompt is allowed only when Gupta can
     // already prove that this profile has a saved, restorable session.
     for (const sessionName of sessionNames.slice(1)) {
       const recovery = await readSession(sessionName);

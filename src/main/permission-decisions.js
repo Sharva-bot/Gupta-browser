@@ -11,7 +11,7 @@ function storedDecision(decisions, origin, permission, mediaType = null) {
   const exact = decisions[keyFor(origin, permission, mediaType)] ?? null;
   if (exact || permission !== 'media' || !mediaType) return exact;
 
-  // Old Blanc versions stored one broad `origin|media` decision. A legacy
+  // Old Gupta versions stored one broad `origin|media` decision. A legacy
   // deny remains safe to honor for both devices; a legacy allow is ambiguous
   // (it may have been granted for microphone only), so ask again rather than
   // silently expanding it to camera access.

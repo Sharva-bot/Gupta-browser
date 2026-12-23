@@ -8,7 +8,7 @@ const { createUpdaterLog, MAX_LOG_BYTES } = require('../../src/main/updater-log'
 
 const created = [];
 function tmpDir() {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'blanc-updater-log-'));
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'gupta-updater-log-'));
   created.push(dir);
   return dir;
 }

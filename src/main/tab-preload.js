@@ -1,4 +1,4 @@
-// Least-privilege bridge for Blanc's internal pages. Each host receives only
+// Least-privilege bridge for Gupta's internal pages. Each host receives only
 // the capabilities used by that document; main independently binds every IPC
 // call to the exact live WebContents and expected host.
 const { contextBridge, ipcRenderer } = require('electron');
@@ -314,5 +314,5 @@ if (window.location.protocol === 'gupta:') {
     };
   }
 
-  if (api) contextBridge.exposeInMainWorld('bowserPages', api);
+  if (api) contextBridge.exposeInMainWorld('guptaPages', api);
 }

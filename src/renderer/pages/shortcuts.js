@@ -2,7 +2,7 @@
 // (pages:shortcuts:list), so they can never drift from the real bindings.
 // SLASH_COMMANDS pairs each command's reference spelling with the catalog key
 // of its description; copy:check holds it to copy/slash-commands.json.
-const { t } = blancI18n;
+const { t } = guptaI18n;
 const SLASH_COMMANDS = [
   ['/favorites', 'slash.favorites.hint'],
   ['/bring-tabs', 'slash.bringTabs.hint'],
@@ -57,7 +57,7 @@ function section(title, pairs) {
 }
 
 (async () => {
-  const response = await window.bowserPages.shortcuts.list();
+  const response = await window.guptaPages.shortcuts.list();
   const rows = Array.isArray(response) ? response : (response.rows ?? []);
   const onePasswordAvailable = !Array.isArray(response) &&
     response.onePasswordAvailable === true;

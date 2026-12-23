@@ -484,7 +484,7 @@ void main() {
     refresh();
   };
 
-  window.blancLightning = {
+  window.guptaLightning = {
     setOptions,
     refresh,
     destroy() {
@@ -498,11 +498,11 @@ void main() {
       document.removeEventListener('visibilitychange', onVisibility);
       gl.deleteBuffer(buffer);
       gl.deleteProgram(program);
-      delete window.blancLightning;
+      delete window.guptaLightning;
     },
   };
 
-  const condition = window.blancWeatherCondition || 'clear';
+  const condition = window.guptaWeatherCondition || 'clear';
   const storm = condition === 'storm';
   const rain = condition === 'rain';
   setOptions({

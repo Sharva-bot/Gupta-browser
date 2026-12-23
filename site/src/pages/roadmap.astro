@@ -22,8 +22,8 @@ const updatedLabel = new Date(`${roadmap.updated}T12:00:00Z`)
   .toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
 ---
 <BaseLayout
-  title="Blanc Feature Roadmap — What we’re building next"
-  description="See what’s in the works for Blanc Browser, Blanc Mail and Blanc on mobile, and what comes after."
+  title="Gupta Feature Roadmap — What we’re building next"
+  description="See what’s in the works for Gupta Browser, Gupta Mail and Gupta on mobile, and what comes after."
   path="/roadmap"
   page="roadmap"
 >
@@ -64,7 +64,7 @@ const updatedLabel = new Date(`${roadmap.updated}T12:00:00Z`)
           <li>
             <a href={`/changelog#${release.anchor}`}>
               <span class="roadmap-shipped-names">{release.featureNames.join(' · ')}</span>
-              <span class="roadmap-shipped-version">Blanc {release.version} · {release.humanDate}</span>
+              <span class="roadmap-shipped-version">Gupta {release.version} · {release.humanDate}</span>
             </a>
           </li>
         ))}

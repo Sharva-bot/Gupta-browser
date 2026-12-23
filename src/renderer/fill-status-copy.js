@@ -2,7 +2,7 @@
 // The fill capsule's copy table: which strings each fill kind shows. The text
 // itself lives in the interface catalog (copy/messages, keys fill.<kind>.*).
 // Served to the capsule renderer over gupta-chrome:// (built with the page's
-// blancI18n) AND required by main for the native dialog fallback (built with
+// guptaI18n) AND required by main for the native dialog fallback (built with
 // mainI18n) — no other file may define fill-flow copy. Fixed strings only:
 // nothing here may ever embed page-, vault-, or account-derived data, so no
 // fill message takes a placeholder.
@@ -15,8 +15,8 @@
     api.FILL_COPY = api.fillCopy(createTranslator({ locale: 'en', messages: strings.messages }));
     module.exports = api;
   } else {
-    api.FILL_COPY = api.fillCopy(root.blancI18n.t);
-    root.blancFillCopy = api;
+    api.FILL_COPY = api.fillCopy(root.guptaI18n.t);
+    root.guptaFillCopy = api;
   }
 })(typeof self !== 'undefined' ? self : this, function () {
   // kind → catalog key segment; decision kinds also carry button labels.

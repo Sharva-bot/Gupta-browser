@@ -10,7 +10,7 @@ import runtime from '../../scripts/preflight-electron-runtime.js';
 const { callTestHook: call } = hook;
 const { waitForValue: wait } = polling;
 const expected = runtime.verifyElectronRuntime().locked;
-const root = fs.mkdtempSync(path.join(os.tmpdir(), 'blanc-web-store-'));
+const root = fs.mkdtempSync(path.join(os.tmpdir(), 'gupta-web-store-'));
 const uncaught = path.join(root, 'uncaught.log');
 const listing = 'https://chromewebstore.google.com/category/extensions';
 const detail = 'https://chromewebstore.google.com/detail/1password-%E2%80%93-password-manager/aeblfdkhhhdcdjpifhhbdiojplfjncoa';
@@ -32,7 +32,7 @@ const profile = (name, restored = false) => {
 };
 let app, cases = 0;
 const launch = async userData => {
-  const result = await _electron.launch({ args: [path.resolve('.'), `--user-data-dir=${userData}`], env: { ...env, BLANC_TEST: '1', BLANC_TEST_UNCAUGHT_LOG: uncaught }, chromiumSandbox: true });
+  const result = await _electron.launch({ args: [path.resolve('.'), `--user-data-dir=${userData}`], env: { ...env, GUPTA_TEST: '1', GUPTA_TEST_UNCAUGHT_LOG: uncaught }, chromiumSandbox: true });
   await result.firstWindow();
   assert.equal(await result.evaluate(() => process.versions.electron), expected);
   await wait(() => call(result, 'startupReady'), Boolean, 'startup', 30_000);

@@ -89,14 +89,14 @@ module.exports = async function afterPackAppIcons(context) {
 
   if (context.electronPlatformName !== 'darwin') return;
 
-  // Apple reviews the packaged Info.plist, and LaunchServices only offers Blanc
+  // Apple reviews the packaged Info.plist, and LaunchServices only offers Gupta
   // as a default browser when the built bundle claims both the web schemes and
   // HTML documents. Fail here rather than ship a bundle that cannot be default.
   verifyPackagedBrowserRole(macAppPath);
 
   const root = path.join(__dirname, '..');
   const sourceIcon = path.join(root, 'build/app-icons/Icon.icon');
-  const workDir = await fs.mkdtemp(path.join(os.tmpdir(), 'blanc-app-icons-'));
+  const workDir = await fs.mkdtemp(path.join(os.tmpdir(), 'gupta-app-icons-'));
   const outputDir = path.join(workDir, 'compiled');
 
   try {

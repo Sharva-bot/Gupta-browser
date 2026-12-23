@@ -1,6 +1,6 @@
 'use strict';
 
-// Pure geometry for Blanc's temporary second page pane. The selected product
+// Pure geometry for Gupta's temporary second page pane. The selected product
 // direction keeps the active page dominant and gives the reference an explicit
 // owned header. No Electron imports so resize behavior, header reservation, and
 // narrow-window fallbacks stay unit-testable.

@@ -13,7 +13,7 @@ test.before(async () => {
 });
 
 function fixtureRoot(t, { de = {}, scope = {} } = {}) {
-  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'blanc-i18n-cli-'));
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'gupta-i18n-cli-'));
   t.after(() => fs.rmSync(root, { recursive: true, force: true }));
   const write = (rel, value) => {
     fs.mkdirSync(path.dirname(path.join(root, rel)), { recursive: true });
@@ -118,8 +118,8 @@ test('generated runtime files and locale registry have the expected shape', (t) 
   assert.deepEqual(registry.map((l) => [l.code, l.status]), [['en', 'selectable'], ['de', 'hidden'], ['en-XA', 'pseudo']]);
   const sandbox = { self: {} };
   vm.runInNewContext(files['src/renderer/pages/strings.de.js'], sandbox);
-  assert.equal(sandbox.self.blancStrings.locale, 'de');
-  assert.equal(sandbox.self.blancStrings.fallback['slash.new.hint'], 'Open a new tab');
+  assert.equal(sandbox.self.guptaStrings.locale, 'de');
+  assert.equal(sandbox.self.guptaStrings.fallback['slash.new.hint'], 'Open a new tab');
   assert.equal(cli.slashKey('/close-group', 'hint'), 'slash.closeGroup.hint');
 });
 
@@ -160,14 +160,14 @@ test('the overlay slash table must follow the registry order and use each comman
   fs.mkdirSync(path.join(root, 'src/renderer'), { recursive: true });
   const write = (rows) => fs.writeFileSync(path.join(root, 'src/renderer/overlay.js'), rows.join('\n'));
   cli.runBuild(root);
-  write(["    { cmd: '/new', hint: blancI18n.t('slash.new.hint'), run: () => {} },",
-    "    { cmd: '/close-group', hint: blancI18n.t('slash.closeGroup.hint'), run: () => {} },"]);
+  write(["    { cmd: '/new', hint: guptaI18n.t('slash.new.hint'), run: () => {} },",
+    "    { cmd: '/close-group', hint: guptaI18n.t('slash.closeGroup.hint'), run: () => {} },"]);
   assert.deepEqual(cli.runCheck(root).failures.filter((f) => f.includes('overlay.js')), []);
-  write(["    { cmd: '/close-group', hint: blancI18n.t('slash.closeGroup.hint'), run: () => {} },",
-    "    { cmd: '/new', hint: blancI18n.t('slash.new.hint'), run: () => {} },"]);
+  write(["    { cmd: '/close-group', hint: guptaI18n.t('slash.closeGroup.hint'), run: () => {} },",
+    "    { cmd: '/new', hint: guptaI18n.t('slash.new.hint'), run: () => {} },"]);
   assert.ok(cli.runCheck(root).failures.some((f) => f.includes('overlay.js')), 'reordered table fails');
-  write(["    { cmd: '/new', hint: blancI18n.t('slash.closeGroup.hint'), run: () => {} },",
-    "    { cmd: '/close-group', hint: blancI18n.t('slash.closeGroup.hint'), run: () => {} },"]);
+  write(["    { cmd: '/new', hint: guptaI18n.t('slash.closeGroup.hint'), run: () => {} },",
+    "    { cmd: '/close-group', hint: guptaI18n.t('slash.closeGroup.hint'), run: () => {} },"]);
   assert.ok(cli.runCheck(root).failures.some((f) => f.includes('overlay.js')), 'wrong key fails');
 });
 

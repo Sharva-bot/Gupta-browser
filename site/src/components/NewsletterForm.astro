@@ -1,12 +1,12 @@
 ---
-// Footer newsletter signup. Posts to the blanc-newsletter Worker
+// Footer newsletter signup. Posts to the gupta-newsletter Worker
 // (cloudflare/newsletter-worker/ in the main repo) — the list lives in
 // Workers KV there; see its README for the deploy/export/unsubscribe runbook.
 // The "website" field is a honeypot: visually hidden, skipped by keyboard and
 // screen readers, and any bot that fills it is silently dropped server-side.
 ---
 <form class="foot-news" id="newsletter" data-newsletter>
-  <label class="foot-news-label sr-only" for="newsletterEmail">Updates from Blanc. Email address</label>
+  <label class="foot-news-label sr-only" for="newsletterEmail">Updates from Gupta. Email address</label>
   <span class="foot-news-controls">
     <input id="newsletterEmail" name="email" type="email" required maxlength="254" placeholder="you@example.com" autocomplete="email">
     <input class="foot-news-hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
@@ -26,7 +26,7 @@
   }
 </style>
 <script>
-  const NEWSLETTER_ENDPOINT = 'https://blanc-newsletter.bnfy-441.workers.dev/subscribe';
+  const NEWSLETTER_ENDPOINT = 'https://gupta-newsletter.bnfy-441.workers.dev/subscribe';
 
   document.querySelectorAll('form[data-newsletter]').forEach((form) => {
     const status = form.querySelector('.foot-news-status');

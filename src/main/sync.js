@@ -20,7 +20,7 @@ const {
 const { DEFAULT_PROFILE_ID } = require('./local-profile-model');
 const { bananifyServiceAllowed } = require('./bananify-services');
 
-// Blanc-hosted E2EE profile sync. This module holds the only network calls;
+// Gupta-hosted E2EE profile sync. This module holds the only network calls;
 // the Worker (cloudflare/sync-worker) stores AES-GCM ciphertext keyed by an
 // opaque accountId and can't read anything. See the design spec.
 const SYNC_ENDPOINT = 'https://blanc-sync.bnfy-441.workers.dev'; // wrangler dev -> http://127.0.0.1:8787

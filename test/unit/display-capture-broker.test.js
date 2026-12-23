@@ -181,7 +181,7 @@ async function startApproved(t, extras) {
 }
 
 test('authorize job default systemAudioProcessing is default', async (t) => {
-  delete process.env.BLANC_HELPER_SYSTEM_AUDIO_PROCESSING;
+  delete process.env.GUPTA_HELPER_SYSTEM_AUDIO_PROCESSING;
   const ctx = await startApproved(t);
   const job = ctx.helperWc.sends.find((item) => item.channel === 'display-capture-helper:authorize')?.payload;
   assert.equal(job.computerAudio, true);
@@ -189,8 +189,8 @@ test('authorize job default systemAudioProcessing is default', async (t) => {
 });
 
 test('authorize job passes systemAudioProcessing off from env', async (t) => {
-  process.env.BLANC_HELPER_SYSTEM_AUDIO_PROCESSING = 'off';
-  t.after(() => { delete process.env.BLANC_HELPER_SYSTEM_AUDIO_PROCESSING; });
+  process.env.GUPTA_HELPER_SYSTEM_AUDIO_PROCESSING = 'off';
+  t.after(() => { delete process.env.GUPTA_HELPER_SYSTEM_AUDIO_PROCESSING; });
   const ctx = await startApproved(t);
   const job = ctx.helperWc.sends.find((item) => item.channel === 'display-capture-helper:authorize')?.payload;
   assert.equal(job.systemAudioProcessing, 'off');

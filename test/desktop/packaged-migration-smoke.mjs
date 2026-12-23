@@ -5,22 +5,22 @@ import path from 'node:path';
 import process from 'node:process';
 import { launchPackagedOverCdp } from './support/packaged-cdp.mjs';
 
-const stableExecutable = process.env.BLANC_STABLE_EXECUTABLE;
+const stableExecutable = process.env.GUPTA_STABLE_EXECUTABLE;
 const candidateExecutable =
-  process.env.BLANC_CANDIDATE_EXECUTABLE ||
-  path.resolve('dist/mac-arm64/Gupta.app/Contents/MacOS/Blanc');
-const stableExpectsQuiet = process.env.BLANC_STABLE_EXPECTS_QUIET === '1';
+  process.env.GUPTA_CANDIDATE_EXECUTABLE ||
+  path.resolve('dist/mac-arm64/Gupta.app/Contents/MacOS/Gupta');
+const stableExpectsQuiet = process.env.GUPTA_STABLE_EXPECTS_QUIET === '1';
 
 for (const [label, executable] of [
-  ['BLANC_STABLE_EXECUTABLE', stableExecutable],
-  ['BLANC_CANDIDATE_EXECUTABLE', candidateExecutable],
+  ['GUPTA_STABLE_EXECUTABLE', stableExecutable],
+  ['GUPTA_CANDIDATE_EXECUTABLE', candidateExecutable],
 ]) {
   if (!executable || !fs.existsSync(executable)) {
-    throw new Error(`${label} does not point to a packaged Blanc executable`);
+    throw new Error(`${label} does not point to a packaged Gupta executable`);
   }
 }
 
-const userDataDir = fs.mkdtempSync(path.join(os.tmpdir(), 'blanc-stable-migration-'));
+const userDataDir = fs.mkdtempSync(path.join(os.tmpdir(), 'gupta-stable-migration-'));
 const favoriteUrl = 'https://example.com/favorite';
 const sessionUrls = ['https://example.com/', 'https://www.wikipedia.org/'];
 const workspaceId = 'migration_workspace';
@@ -32,7 +32,7 @@ const writeJson = (name, value) => fs.writeFileSync(
   JSON.stringify(value, null, 2)
 );
 
-// Older public Blanc builds predate the privileged gupta-chrome:// scheme and
+// Older public Gupta builds predate the privileged gupta-chrome:// scheme and
 // render packaged chrome from file://…/src/renderer/index.html. The migration
 // gate starts with a real public build, then hands the same profile to the
 // candidate, so it recognizes both trusted chrome locations.
@@ -51,7 +51,7 @@ const launch = async (executablePath) => {
   app = await launchPackagedOverCdp({
     executablePath,
     args: [`--user-data-dir=${userDataDir}`],
-    env: { ...process.env, BLANC_TEST: '0' },
+    env: { ...process.env, GUPTA_TEST: '0' },
   });
 };
 
@@ -195,7 +195,7 @@ try {
   );
 
   await launch(candidateExecutable);
-  // Current Blanc restores inactive tabs as quiet records, so they have no
+  // Current Gupta restores inactive tabs as quiet records, so they have no
   // CDP page until activated. Assert the privileged chrome's authoritative
   // tab model first, then activate the quiet record and prove it wakes to the
   // saved URL instead of weakening the migration check to the one live tab.

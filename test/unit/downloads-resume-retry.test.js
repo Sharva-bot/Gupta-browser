@@ -7,7 +7,7 @@ const os = require('node:os');
 const path = require('node:path');
 const test = require('node:test');
 
-const userData = fs.mkdtempSync(path.join(os.tmpdir(), 'blanc-downloads-resume-'));
+const userData = fs.mkdtempSync(path.join(os.tmpdir(), 'gupta-downloads-resume-'));
 const electronId = require.resolve('electron');
 const originalElectron = require.cache[electronId];
 require.cache[electronId] = {

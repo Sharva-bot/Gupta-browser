@@ -6,7 +6,7 @@ const test = require('node:test');
 const { buildStagingStatus, writeStagingStatus } = require('../../src/main/updater-staging-status');
 
 test('staging status is bounded, redacted, atomic, and owner-only', (t) => {
-  const directory = fs.mkdtempSync(path.join(os.tmpdir(), 'blanc-updater-status-'));
+  const directory = fs.mkdtempSync(path.join(os.tmpdir(), 'gupta-updater-status-'));
   t.after(() => fs.rmSync(directory, { recursive: true, force: true }));
   const file = path.join(directory, 'status.json');
   const status = buildStagingStatus('error', {

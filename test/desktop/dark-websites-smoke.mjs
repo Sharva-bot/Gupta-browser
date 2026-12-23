@@ -14,7 +14,7 @@ import focus from './support/popup-focus-trace.js';
 const { callTestHook } = testHookCall;
 const { waitForValue, clickWhenSettled } = poll;
 
-const root = fs.mkdtempSync(path.join(os.tmpdir(), 'blanc-dark-websites-'));
+const root = fs.mkdtempSync(path.join(os.tmpdir(), 'gupta-dark-websites-'));
 const profile = path.join(root, 'profile');
 fs.mkdirSync(`${profile}-Dev`);
 fs.writeFileSync(path.join(`${profile}-Dev`, 'settings.json'), JSON.stringify({
@@ -61,8 +61,8 @@ const isLight = (v) => luminance(v) > 0.8;
 const { ELECTRON_RUN_AS_NODE: ignored, ...env } = process.env;
 let app;
 try {
-  app = await _electron.launch({ chromiumSandbox: true, args: [path.resolve('.'), `--user-data-dir=${profile}`], env: { ...env, BLANC_TEST: '1' } });
-  await waitForValue(() => app.evaluate(() => globalThis.__blanc?.startupReady()), Boolean, 'startup ready', 30000);
+  app = await _electron.launch({ chromiumSandbox: true, args: [path.resolve('.'), `--user-data-dir=${profile}`], env: { ...env, GUPTA_TEST: '1' } });
+  await waitForValue(() => app.evaluate(() => globalThis.__gupta?.startupReady()), Boolean, 'startup ready', 30000);
   const chrome = await waitForValue(async () => (await app.windows()).find((p) => p.url() === 'gupta-chrome://index/'), Boolean, 'chrome');
   await app.evaluate(({ webContents }) => webContents.getAllWebContents().forEach((wc) => wc.setBackgroundThrottling(false)));
   const bg = (tabId, selector = 'body') => callTestHook(app, 'executeTab', [tabId, `getComputedStyle(document.querySelector(${JSON.stringify(selector)})).backgroundColor`]);
@@ -74,7 +74,7 @@ try {
   await waitForValue(() => bg(tabId), isDark, 'plain page darkened', 10000);
   assert.ok(isDark(await callTestHook(app, 'executeTab', [tabId, 'window.__earlyBg'])), 'dark at first paint');
   assert.ok(isDark(await bg(tabId, '#card')));
-  assert.equal(await callTestHook(app, 'executeTab', [tabId, 'typeof window.__blancDarkWebsites + typeof window.DarkReader + typeof window.__blancDarkWebsitesBridge']), 'undefinedundefinedundefined');
+  assert.equal(await callTestHook(app, 'executeTab', [tabId, 'typeof window.__guptaDarkWebsites + typeof window.DarkReader + typeof window.__guptaDarkWebsitesBridge']), 'undefinedundefinedundefined');
 
   // 2. A strict-CSP page is darkened too.
   const cspTab = await callTestHook(app, 'openTab', [`${origin}/csp`]);
@@ -98,7 +98,7 @@ try {
   await waitForValue(() => bg(tabId), isDark, 'site darkened again', 6000);
   assert.deepEqual((await settingsNow()).darkWebsitesExceptions, []);
 
-  // 5. Blanc's light theme leaves every page as drawn, live.
+  // 5. Gupta's light theme leaves every page as drawn, live.
   await chrome.evaluate(() => window.browserAPI.cycleTheme('light'));
   await waitForValue(() => bg(tabId), isLight, 'light theme restores page', 6000);
   await chrome.evaluate(() => window.browserAPI.cycleTheme('dark'));
@@ -145,7 +145,7 @@ try {
   const darkToggle = overlay.locator('#shieldPopDarkToggle');
   await darkToggle.waitFor({ state: 'visible' });
   assert.equal(await darkToggle.getAttribute('aria-checked'), 'true');
-  assert.equal(await overlay.locator('#shieldPopDarkNote').isHidden(), true, 'no light-theme note while Blanc is dark');
+  assert.equal(await overlay.locator('#shieldPopDarkNote').isHidden(), true, 'no light-theme note while Gupta is dark');
   await clickWhenSettled(darkToggle, 'Dark website switch');
   await waitForValue(() => bg(tabId), isLight, 'site restored from the shield popover', 6000);
   await waitForValue(() => darkToggle.getAttribute('aria-checked'), (v) => v === 'false', 'switch reads off');
@@ -155,7 +155,7 @@ try {
   await waitForValue(() => bg(tabId), isDark, 'site darkened from the shield popover', 6000);
   await waitForValue(() => darkToggle.getAttribute('aria-checked'), (v) => v === 'true', 'switch reads on');
   assert.deepEqual((await settingsNow()).darkWebsitesExceptions, ['example.com']);
-  // While Blanc is light the switch keeps its meaning and says when it applies.
+  // While Gupta is light the switch keeps its meaning and says when it applies.
   await chrome.evaluate(() => window.browserAPI.cycleTheme('light'));
   await waitForValue(() => overlay.locator('#shieldPopDarkNote').isVisible(), Boolean, 'light-theme note shown', 6000);
   assert.equal(await darkToggle.getAttribute('aria-checked'), 'true');

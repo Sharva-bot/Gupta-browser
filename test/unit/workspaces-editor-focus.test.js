@@ -36,5 +36,5 @@ test('a saved space with a failed binding returns to the list instead of invitin
   }) }, { items: [] });
   h.ui.begin('new'); const field = h.doc.getElementById('workspaceName'); field.value = 'Saved copy'; field.emit('input'); submit(h); await settle();
   assert.equal(h.ui.state.kind, 'list'); assert.equal(h.doc.getElementById('workspaceName').isConnected, false);
-  assert.match(h.text(), /Saved copy/); assert.match(h.text(), /was saved, but Blanc couldn’t open it/);
+  assert.match(h.text(), /Saved copy/); assert.match(h.text(), /was saved, but Gupta couldn’t open it/);
 });

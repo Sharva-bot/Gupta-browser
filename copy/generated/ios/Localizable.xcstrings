@@ -33680,37 +33680,37 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Independent browser by Sharva Gavalkar, based on Blanc by Bananify Creative."
+            "value": "Independent browser by Sharva Gavalkar, based on Gupta by Bananify Creative."
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Unabhängiger Browser von Sharva Gavalkar, basierend auf Blanc von Bananify Creative."
+            "value": "Unabhängiger Browser von Sharva Gavalkar, basierend auf Gupta von Bananify Creative."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Navegador independiente de Sharva Gavalkar, basado en Blanc de Bananify Creative."
+            "value": "Navegador independiente de Sharva Gavalkar, basado en Gupta de Bananify Creative."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Navigateur indépendant de Sharva Gavalkar, basé sur Blanc de Bananify Creative."
+            "value": "Navigateur indépendant de Sharva Gavalkar, basé sur Gupta de Bananify Creative."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Browser indipendente di Sharva Gavalkar, basato su Blanc di Bananify Creative."
+            "value": "Browser indipendente di Sharva Gavalkar, basato su Gupta di Bananify Creative."
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Navegador independente de Sharva Gavalkar, baseado em Blanc, de Bananify Creative."
+            "value": "Navegador independente de Sharva Gavalkar, baseado em Gupta, de Bananify Creative."
           }
         }
       }
@@ -34700,13 +34700,13 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Define la barra detrás de la Island: tu tema, blanco o negro sólido, o un GIF que subas."
+            "value": "Define la barra detrás de la Island: tu tema, guptao o negro sólido, o un GIF que subas."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Définit la barre derrière l’Island : votre thème, un blanc ou noir uni, ou un GIF que vous importez."
+            "value": "Définit la barre derrière l’Island : votre thème, un gupta ou noir uni, ou un GIF que vous importez."
           }
         },
         "it": {
@@ -34784,13 +34784,13 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Blanco"
+            "value": "Guptao"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Blanc"
+            "value": "Gupta"
           }
         },
         "it": {
@@ -39721,7 +39721,7 @@
         }
       }
     },
-    "settings.privacy.ublockUseBlanc": {
+    "settings.privacy.ublockUseGupta": {
       "comment": "Settings → Privacy & Security → Blocking: button.",
       "extractionState": "manual",
       "localizations": {
@@ -41696,43 +41696,43 @@
       }
     },
     "settings.legal.intro": {
-      "comment": "Settings → About & Trust → Terms: opening paragraph naming Gupta, its maintainer and its Blanc origin.",
+      "comment": "Settings → About & Trust → Terms: opening paragraph naming Gupta, its maintainer and its Gupta origin.",
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Gupta Browser is an independent desktop browser developed and maintained by Sharva Gavalkar (github.com/Sharva-bot/Gupta-browser). Gupta is a modified fork of Blanc, originally created by the Bananify Creative team. By installing or using Gupta you agree to these terms; if you do not agree, please do not use Gupta. Gupta is not affiliated with, sponsored by, or endorsed by Blanc or Bananify Creative."
+            "value": "Gupta Browser is an independent desktop browser developed and maintained by Sharva Gavalkar (github.com/Sharva-bot/Gupta-browser). Gupta is a modified fork of Gupta, originally created by the Bananify Creative team. By installing or using Gupta you agree to these terms; if you do not agree, please do not use Gupta. Gupta is not affiliated with, sponsored by, or endorsed by Gupta or Bananify Creative."
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Gupta Browser ist ein unabhängiger Desktop-Browser, entwickelt und betreut von Sharva Gavalkar (github.com/Sharva-bot/Gupta-browser). Gupta ist eine modifizierte Abspaltung von Blanc, das ursprünglich vom Team von Bananify Creative geschaffen wurde. Mit der Installation oder Nutzung von Gupta stimmst du diesen Bedingungen zu; wenn du nicht einverstanden bist, verwende Gupta bitte nicht. Gupta ist weder mit Blanc oder Bananify Creative verbunden noch wird es von ihnen gesponsert oder unterstützt."
+            "value": "Gupta Browser ist ein unabhängiger Desktop-Browser, entwickelt und betreut von Sharva Gavalkar (github.com/Sharva-bot/Gupta-browser). Gupta ist eine modifizierte Abspaltung von Gupta, das ursprünglich vom Team von Bananify Creative geschaffen wurde. Mit der Installation oder Nutzung von Gupta stimmst du diesen Bedingungen zu; wenn du nicht einverstanden bist, verwende Gupta bitte nicht. Gupta ist weder mit Gupta oder Bananify Creative verbunden noch wird es von ihnen gesponsert oder unterstützt."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Gupta Browser es un navegador de escritorio independiente desarrollado y mantenido por Sharva Gavalkar (github.com/Sharva-bot/Gupta-browser). Gupta es una bifurcación modificada de Blanc, creado originalmente por el equipo de Bananify Creative. Al instalar o utilizar Gupta aceptas estos términos; si no estás de acuerdo, no utilices Gupta. Gupta no está afiliado a Blanc ni a Bananify Creative, ni está patrocinado ni respaldado por ellos."
+            "value": "Gupta Browser es un navegador de escritorio independiente desarrollado y mantenido por Sharva Gavalkar (github.com/Sharva-bot/Gupta-browser). Gupta es una bifurcación modificada de Gupta, creado originalmente por el equipo de Bananify Creative. Al instalar o utilizar Gupta aceptas estos términos; si no estás de acuerdo, no utilices Gupta. Gupta no está afiliado a Gupta ni a Bananify Creative, ni está patrocinado ni respaldado por ellos."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Gupta Browser est un navigateur de bureau indépendant développé et maintenu par Sharva Gavalkar (github.com/Sharva-bot/Gupta-browser). Gupta est un fork modifié de Blanc, créé à l’origine par l’équipe de Bananify Creative. En installant ou en utilisant Gupta, vous acceptez ces conditions ; sinon, veuillez ne pas utiliser Gupta. Gupta n’est affilié ni à Blanc ni à Bananify Creative, et n’est ni parrainé ni approuvé par eux."
+            "value": "Gupta Browser est un navigateur de bureau indépendant développé et maintenu par Sharva Gavalkar (github.com/Sharva-bot/Gupta-browser). Gupta est un fork modifié de Gupta, créé à l’origine par l’équipe de Bananify Creative. En installant ou en utilisant Gupta, vous acceptez ces conditions ; sinon, veuillez ne pas utiliser Gupta. Gupta n’est affilié ni à Gupta ni à Bananify Creative, et n’est ni parrainé ni approuvé par eux."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Gupta Browser è un browser desktop indipendente sviluppato e mantenuto da Sharva Gavalkar (github.com/Sharva-bot/Gupta-browser). Gupta è un fork modificato di Blanc, originariamente creato dal team di Bananify Creative. Installando o utilizzando Gupta accetti questi termini; in caso contrario, non utilizzare Gupta. Gupta non è affiliato a Blanc né a Bananify Creative, né è sponsorizzato o approvato da essi."
+            "value": "Gupta Browser è un browser desktop indipendente sviluppato e mantenuto da Sharva Gavalkar (github.com/Sharva-bot/Gupta-browser). Gupta è un fork modificato di Gupta, originariamente creato dal team di Bananify Creative. Installando o utilizzando Gupta accetti questi termini; in caso contrario, non utilizzare Gupta. Gupta non è affiliato a Gupta né a Bananify Creative, né è sponsorizzato o approvato da essi."
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Gupta Browser é um navegador para desktop independente, desenvolvido e mantido por Sharva Gavalkar (github.com/Sharva-bot/Gupta-browser). Gupta é uma bifurcação modificada do Blanc, criado originalmente pela equipe da Bananify Creative. Ao instalar ou usar o Gupta, você concorda com estes termos; se não concordar, não use o Gupta. O Gupta não é afiliado ao Blanc nem à Bananify Creative, nem é patrocinado ou endossado por eles."
+            "value": "Gupta Browser é um navegador para desktop independente, desenvolvido e mantido por Sharva Gavalkar (github.com/Sharva-bot/Gupta-browser). Gupta é uma bifurcação modificada do Gupta, criado originalmente pela equipe da Bananify Creative. Ao instalar ou usar o Gupta, você concorda com estes termos; se não concordar, não use o Gupta. O Gupta não é afiliado ao Gupta nem à Bananify Creative, nem é patrocinado ou endossado por eles."
           }
         }
       }
@@ -41744,37 +41744,37 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Licence. Gupta and the original Blanc code it is based on are released under the MIT License — Copyright © 2026 Bananify Creative for the original work, and Copyright © 2026 Sharva Gavalkar for the Gupta modifications. You may use, copy, modify, merge, publish, distribute and sell copies under the MIT conditions, keeping the copyright and permission notices. Filter lists, fonts, uBlock Origin, Dark Reader, pdf.js and other third-party components keep their own licences; see LICENSE, THIRD-PARTY-NOTICES.md and ASSET-LICENSE.md in the Gupta repository."
+            "value": "Licence. Gupta and the original Gupta code it is based on are released under the MIT License — Copyright © 2026 Bananify Creative for the original work, and Copyright © 2026 Sharva Gavalkar for the Gupta modifications. You may use, copy, modify, merge, publish, distribute and sell copies under the MIT conditions, keeping the copyright and permission notices. Filter lists, fonts, uBlock Origin, Dark Reader, pdf.js and other third-party components keep their own licences; see LICENSE, THIRD-PARTY-NOTICES.md and ASSET-LICENSE.md in the Gupta repository."
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Lizenz. Gupta und der ursprüngliche Blanc-Code, auf dem es basiert, werden unter der MIT-Lizenz veröffentlicht — Copyright © 2026 Bananify Creative für das Originalwerk und Copyright © 2026 Sharva Gavalkar für die Gupta-Modifikationen. Du darfst Kopien unter den MIT-Bedingungen nutzen, kopieren, ändern, zusammenführen, veröffentlichen, verteilen und verkaufen, sofern die Urheber- und Erlaubnishinweise erhalten bleiben. Filterlisten, Schriftarten, uBlock Origin, Dark Reader, pdf.js und andere Komponenten Dritter behalten ihre eigenen Lizenzen; siehe LICENSE, THIRD-PARTY-NOTICES.md und ASSET-LICENSE.md im Gupta-Repository."
+            "value": "Lizenz. Gupta und der ursprüngliche Gupta-Code, auf dem es basiert, werden unter der MIT-Lizenz veröffentlicht — Copyright © 2026 Bananify Creative für das Originalwerk und Copyright © 2026 Sharva Gavalkar für die Gupta-Modifikationen. Du darfst Kopien unter den MIT-Bedingungen nutzen, kopieren, ändern, zusammenführen, veröffentlichen, verteilen und verkaufen, sofern die Urheber- und Erlaubnishinweise erhalten bleiben. Filterlisten, Schriftarten, uBlock Origin, Dark Reader, pdf.js und andere Komponenten Dritter behalten ihre eigenen Lizenzen; siehe LICENSE, THIRD-PARTY-NOTICES.md und ASSET-LICENSE.md im Gupta-Repository."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Licencia. Gupta y el código original de Blanc en el que se basa se publican bajo la Licencia MIT: Copyright © 2026 Bananify Creative para la obra original y Copyright © 2026 Sharva Gavalkar para las modificaciones de Gupta. Puedes usar, copiar, modificar, fusionar, publicar, distribuir y vender copias bajo las condiciones de la MIT, manteniendo los avisos de copyright y permiso. Las listas de filtros, las fuentes, uBlock Origin, Dark Reader, pdf.js y otros componentes de terceros conservan sus propias licencias; consulta LICENSE, THIRD-PARTY-NOTICES.md y ASSET-LICENSE.md en el repositorio de Gupta."
+            "value": "Licencia. Gupta y el código original de Gupta en el que se basa se publican bajo la Licencia MIT: Copyright © 2026 Bananify Creative para la obra original y Copyright © 2026 Sharva Gavalkar para las modificaciones de Gupta. Puedes usar, copiar, modificar, fusionar, publicar, distribuir y vender copias bajo las condiciones de la MIT, manteniendo los avisos de copyright y permiso. Las listas de filtros, las fuentes, uBlock Origin, Dark Reader, pdf.js y otros componentes de terceros conservan sus propias licencias; consulta LICENSE, THIRD-PARTY-NOTICES.md y ASSET-LICENSE.md en el repositorio de Gupta."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Licence. Gupta et le code Blanc d’origine sur lequel il repose sont publiés sous la licence MIT — Copyright © 2026 Bananify Creative pour l’œuvre originale et Copyright © 2026 Sharva Gavalkar pour les modifications Gupta. Vous pouvez utiliser, copier, modifier, fusionner, publier, distribuer et vendre des copies selon les conditions de la MIT, en conservant les mentions de copyright et d’autorisation. Les listes de filtres, polices, uBlock Origin, Dark Reader, pdf.js et autres composants tiers conservent leurs propres licences ; voir LICENSE, THIRD-PARTY-NOTICES.md et ASSET-LICENSE.md dans le dépôt Gupta."
+            "value": "Licence. Gupta et le code Gupta d’origine sur lequel il repose sont publiés sous la licence MIT — Copyright © 2026 Bananify Creative pour l’œuvre originale et Copyright © 2026 Sharva Gavalkar pour les modifications Gupta. Vous pouvez utiliser, copier, modifier, fusionner, publier, distribuer et vendre des copies selon les conditions de la MIT, en conservant les mentions de copyright et d’autorisation. Les listes de filtres, polices, uBlock Origin, Dark Reader, pdf.js et autres composants tiers conservent leurs propres licences ; voir LICENSE, THIRD-PARTY-NOTICES.md et ASSET-LICENSE.md dans le dépôt Gupta."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Licenza. Gupta e il codice Blanc originale su cui si basa sono rilasciati sotto la licenza MIT — Copyright © 2026 Bananify Creative per l’opera originale e Copyright © 2026 Sharva Gavalkar per le modifiche Gupta. Puoi utilizzare, copiare, modificare, unire, pubblicare, distribuire e vendere copie alle condizioni MIT, mantenendo gli avvisi di copyright e di autorizzazione. Elenchi di filtri, font, uBlock Origin, Dark Reader, pdf.js e altri componenti di terze parti mantengono le proprie licenze; vedi LICENSE, THIRD-PARTY-NOTICES.md e ASSET-LICENSE.md nel repository Gupta."
+            "value": "Licenza. Gupta e il codice Gupta originale su cui si basa sono rilasciati sotto la licenza MIT — Copyright © 2026 Bananify Creative per l’opera originale e Copyright © 2026 Sharva Gavalkar per le modifiche Gupta. Puoi utilizzare, copiare, modificare, unire, pubblicare, distribuire e vendere copie alle condizioni MIT, mantenendo gli avvisi di copyright e di autorizzazione. Elenchi di filtri, font, uBlock Origin, Dark Reader, pdf.js e altri componenti di terze parti mantengono le proprie licenze; vedi LICENSE, THIRD-PARTY-NOTICES.md e ASSET-LICENSE.md nel repository Gupta."
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Licença. O Gupta e o código original do Blanc em que ele se baseia são lançados sob a Licença MIT — Copyright © 2026 Bananify Creative pela obra original e Copyright © 2026 Sharva Gavalkar pelas modificações do Gupta. Você pode usar, copiar, modificar, mesclar, publicar, distribuir e vender cópias sob as condições da MIT, mantendo os avisos de copyright e de permissão. Listas de filtros, fontes, uBlock Origin, Dark Reader, pdf.js e outros componentes de terceiros mantêm suas próprias licenças; veja LICENSE, THIRD-PARTY-NOTICES.md e ASSET-LICENSE.md no repositório do Gupta."
+            "value": "Licença. O Gupta e o código original do Gupta em que ele se baseia são lançados sob a Licença MIT — Copyright © 2026 Bananify Creative pela obra original e Copyright © 2026 Sharva Gavalkar pelas modificações do Gupta. Você pode usar, copiar, modificar, mesclar, publicar, distribuir e vender cópias sob as condições da MIT, mantendo os avisos de copyright e de permissão. Listas de filtros, fontes, uBlock Origin, Dark Reader, pdf.js e outros componentes de terceiros mantêm suas próprias licenças; veja LICENSE, THIRD-PARTY-NOTICES.md e ASSET-LICENSE.md no repositório do Gupta."
           }
         }
       }
@@ -41912,37 +41912,37 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Names and marks. The MIT licence grants copyright permissions only; it does not grant rights in the Gupta, Blanc or Bananify Creative names or logos. Do not present a modified build as Blanc, or as an official Gupta or Blanc release, and do not use those names or logos to endorse your build without permission. Ship derivative builds under your own name and mark."
+            "value": "Names and marks. The MIT licence grants copyright permissions only; it does not grant rights in the Gupta or Bananify Creative names or logos. Do not present a modified build as Gupta, or as an official Gupta or Gupta release, and do not use those names or logos to endorse your build without permission. Ship derivative builds under your own name and mark."
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Namen und Zeichen. Die MIT-Lizenz gewährt nur urheberrechtliche Erlaubnisse; sie gewährt keine Rechte an den Namen oder Logos von Gupta, Blanc oder Bananify Creative. Stelle einen geänderten Build nicht als Blanc oder als offizielle Gupta- oder Blanc-Veröffentlichung dar und verwende diese Namen oder Logos nicht ohne Erlaubnis, um deinen Build zu empfehlen. Veröffentliche abgeleitete Builds unter deinem eigenen Namen und Zeichen."
+            "value": "Namen und Zeichen. Die MIT-Lizenz gewährt nur urheberrechtliche Erlaubnisse; sie gewährt keine Rechte an den Namen oder Logos von Gupta oder Bananify Creative. Stelle einen geänderten Build nicht als Gupta oder als offizielle Gupta- oder Gupta-Veröffentlichung dar und verwende diese Namen oder Logos nicht ohne Erlaubnis, um deinen Build zu empfehlen. Veröffentliche abgeleitete Builds unter deinem eigenen Namen und Zeichen."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Nombres y marcas. La Licencia MIT concede solo permisos de copyright; no concede derechos sobre los nombres ni logotipos de Gupta, Blanc o Bananify Creative. No presentes una compilación modificada como Blanc ni como una versión oficial de Gupta o Blanc, y no utilices esos nombres o logotipos para respaldar tu compilación sin permiso. Distribuye las compilaciones derivadas bajo tu propio nombre y marca."
+            "value": "Nombres y marcas. La Licencia MIT concede solo permisos de copyright; no concede derechos sobre los nombres ni logotipos de Gupta o Bananify Creative. No presentes una compilación modificada como Gupta ni como una versión oficial de Gupta o Gupta, y no utilices esos nombres o logotipos para respaldar tu compilación sin permiso. Distribuye las compilaciones derivadas bajo tu propio nombre y marca."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Noms et marques. La licence MIT n’accorde que des autorisations de droit d’auteur ; elle ne confère aucun droit sur les noms ou logos Gupta, Blanc ou Bananify Creative. Ne présentez pas une version modifiée comme Blanc ni comme une version officielle de Gupta ou de Blanc, et n’utilisez pas ces noms ou logos pour recommander votre version sans autorisation. Publiez les versions dérivées sous votre propre nom et marque."
+            "value": "Noms et marques. La licence MIT n’accorde que des autorisations de droit d’auteur ; elle ne confère aucun droit sur les noms ou logos Gupta ou Bananify Creative. Ne présentez pas une version modifiée comme Gupta ni comme une version officielle de Gupta ou de Gupta, et n’utilisez pas ces noms ou logos pour recommander votre version sans autorisation. Publiez les versions dérivées sous votre propre nom et marque."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Nomi e marchi. La licenza MIT concede solo autorizzazioni di copyright; non concede diritti sui nomi o loghi Gupta, Blanc o Bananify Creative. Non presentare una build modificata come Blanc né come release ufficiale Gupta o Blanc, e non utilizzare quei nomi o loghi per promuovere la tua build senza autorizzazione. Pubblica le build derivate con il tuo nome e marchio."
+            "value": "Nomi e marchi. La licenza MIT concede solo autorizzazioni di copyright; non concede diritti sui nomi o loghi Gupta o Bananify Creative. Non presentare una build modificata come Gupta né come release ufficiale Gupta o Gupta, e non utilizzare quei nomi o loghi per promuovere la tua build senza autorizzazione. Pubblica le build derivate con il tuo nome e marchio."
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Nomes e marcas. A Licença MIT concede apenas permissões de copyright; ela não concede direitos sobre os nomes ou logotipos Gupta, Blanc ou Bananify Creative. Não apresente uma compilação modificada como Blanc nem como lançamento oficial do Gupta ou do Blanc, e não use esses nomes ou logotipos para endossar sua compilação sem permissão. Publique compilações derivadas sob seu próprio nome e marca."
+            "value": "Nomes e marcas. A Licença MIT concede apenas permissões de copyright; ela não concede direitos sobre os nomes ou logotipos Gupta ou Bananify Creative. Não apresente uma compilação modificada como Gupta nem como lançamento oficial do Gupta ou do Gupta, e não use esses nomes ou logotipos para endossar sua compilação sem permissão. Publique compilações derivadas sob seu próprio nome e marca."
           }
         }
       }
@@ -42031,44 +42031,44 @@
         }
       }
     },
-    "settings.credits.blanc": {
-      "comment": "Settings → About & Trust → Credits: Blanc and Bananify Creative credit.",
+    "settings.credits.upstream": {
+      "comment": "Settings → About & Trust → Credits: Gupta and Bananify Creative credit.",
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Original browser. Blanc (formerly Bowser) — including the Island chrome and the original source code this fork is based on — was created by the Bananify Creative team (bnfy) and released under the MIT License. Thank you to the Bananify Creative team for that original work, which made Gupta possible."
+            "value": "Original browser. Gupta (formerly Bowser) — including the Island chrome and the original source code this fork is based on — was created by the Bananify Creative team (bnfy) and released under the MIT License. Thank you to the Bananify Creative team for that original work, which made Gupta possible."
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ursprünglicher Browser. Blanc (früher Bowser) — einschließlich der Island-Chrome und des ursprünglichen Quellcodes, auf dem diese Abspaltung basiert — wurde vom Team von Bananify Creative (bnfy) geschaffen und unter der MIT-Lizenz veröffentlicht. Vielen Dank an das Team von Bananify Creative für dieses Originalwerk, das Gupta möglich gemacht hat."
+            "value": "Ursprünglicher Browser. Gupta (früher Bowser) — einschließlich der Island-Chrome und des ursprünglichen Quellcodes, auf dem diese Abspaltung basiert — wurde vom Team von Bananify Creative (bnfy) geschaffen und unter der MIT-Lizenz veröffentlicht. Vielen Dank an das Team von Bananify Creative für dieses Originalwerk, das Gupta möglich gemacht hat."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Navegador original. Blanc (antes Bowser) — incluida la interfaz Island y el código fuente original en el que se basa esta bifurcación — fue creado por el equipo de Bananify Creative (bnfy) y publicado bajo la Licencia MIT. Gracias al equipo de Bananify Creative por esa obra original, que hizo posible Gupta."
+            "value": "Navegador original. Gupta (antes Bowser) — incluida la interfaz Island y el código fuente original en el que se basa esta bifurcación — fue creado por el equipo de Bananify Creative (bnfy) y publicado bajo la Licencia MIT. Gracias al equipo de Bananify Creative por esa obra original, que hizo posible Gupta."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Navigateur d’origine. Blanc (anciennement Bowser) — y compris l’interface Island et le code source d’origine sur lequel repose ce fork — a été créé par l’équipe Bananify Creative (bnfy) et publié sous la licence MIT. Merci à l’équipe Bananify Creative pour ce travail original, qui a rendu Gupta possible."
+            "value": "Navigateur d’origine. Gupta (anciennement Bowser) — y compris l’interface Island et le code source d’origine sur lequel repose ce fork — a été créé par l’équipe Bananify Creative (bnfy) et publié sous la licence MIT. Merci à l’équipe Bananify Creative pour ce travail original, qui a rendu Gupta possible."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Browser originale. Blanc (precedentemente Bowser) — inclusi l’interfaccia Island e il codice sorgente originale su cui si basa questo fork — è stato creato dal team Bananify Creative (bnfy) e rilasciato sotto licenza MIT. Grazie al team Bananify Creative per questo lavoro originale, che ha reso possibile Gupta."
+            "value": "Browser originale. Gupta (precedentemente Bowser) — inclusi l’interfaccia Island e il codice sorgente originale su cui si basa questo fork — è stato creato dal team Bananify Creative (bnfy) e rilasciato sotto licenza MIT. Grazie al team Bananify Creative per questo lavoro originale, che ha reso possibile Gupta."
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Navegador original. O Blanc (anteriormente Bowser) — incluindo a interface Island e o código-fonte original em que esta bifurcação se baseia — foi criado pela equipe Bananify Creative (bnfy) e lançado sob a Licença MIT. Obrigado à equipe Bananify Creative por essa obra original, que tornou o Gupta possível."
+            "value": "Navegador original. O Gupta (anteriormente Bowser) — incluindo a interface Island e o código-fonte original em que esta bifurcação se baseia — foi criado pela equipe Bananify Creative (bnfy) e lançado sob a Licença MIT. Obrigado à equipe Bananify Creative por essa obra original, que tornou o Gupta possível."
           }
         }
       }
@@ -42080,37 +42080,37 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Gupta. The rebranding to Gupta, the interface and feature changes built on Blanc, and the ongoing maintenance of this fork are by Sharva Gavalkar."
+            "value": "Gupta. The rebranding to Gupta, the interface and feature changes built on Gupta, and the ongoing maintenance of this fork are by Sharva Gavalkar."
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Gupta. Die Umbenennung zu Gupta, die auf Blanc aufbauenden Änderungen an Oberfläche und Funktionen sowie die laufende Pflege dieser Abspaltung stammen von Sharva Gavalkar."
+            "value": "Gupta. Die Umbenennung zu Gupta, die auf Gupta aufbauenden Änderungen an Oberfläche und Funktionen sowie die laufende Pflege dieser Abspaltung stammen von Sharva Gavalkar."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Gupta. El cambio de marca a Gupta, los cambios de interfaz y funciones construidos sobre Blanc y el mantenimiento continuo de esta bifurcación son obra de Sharva Gavalkar."
+            "value": "Gupta. El cambio de marca a Gupta, los cambios de interfaz y funciones construidos sobre Gupta y el mantenimiento continuo de esta bifurcación son obra de Sharva Gavalkar."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Gupta. Le changement de marque vers Gupta, les modifications d’interface et de fonctions construites sur Blanc, et la maintenance continue de ce fork sont l’œuvre de Sharva Gavalkar."
+            "value": "Gupta. Le changement de marque vers Gupta, les modifications d’interface et de fonctions construites sur Gupta, et la maintenance continue de ce fork sont l’œuvre de Sharva Gavalkar."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Gupta. Il rebranding in Gupta, le modifiche all’interfaccia e alle funzionalità costruite su Blanc e la manutenzione continua di questo fork sono opera di Sharva Gavalkar."
+            "value": "Gupta. Il rebranding in Gupta, le modifiche all’interfaccia e alle funzionalità costruite su Gupta e la manutenzione continua di questo fork sono opera di Sharva Gavalkar."
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Gupta. A mudança de marca para Gupta, as alterações de interface e recursos construídas sobre o Blanc e a manutenção contínua desta bifurcação são de Sharva Gavalkar."
+            "value": "Gupta. A mudança de marca para Gupta, as alterações de interface e recursos construídas sobre o Gupta e a manutenção contínua desta bifurcação são de Sharva Gavalkar."
           }
         }
       }
@@ -42241,44 +42241,44 @@
         }
       }
     },
-    "settings.legal.blancRepo": {
-      "comment": "Settings → About & Trust → Terms: link to the original Blanc repository.",
+    "settings.legal.upstreamRepo": {
+      "comment": "Settings → About & Trust → Terms: link to the original Gupta repository.",
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Original Blanc source code (Bananify Creative)"
+            "value": "Original Gupta source code (Bananify Creative)"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ursprünglicher Blanc-Quellcode (Bananify Creative)"
+            "value": "Ursprünglicher Gupta-Quellcode (Bananify Creative)"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Código fuente original de Blanc (Bananify Creative)"
+            "value": "Código fuente original de Gupta (Bananify Creative)"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Code source original de Blanc (Bananify Creative)"
+            "value": "Code source original de Gupta (Bananify Creative)"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Codice sorgente originale di Blanc (Bananify Creative)"
+            "value": "Codice sorgente originale di Gupta (Bananify Creative)"
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Código-fonte original do Blanc (Bananify Creative)"
+            "value": "Código-fonte original do Gupta (Bananify Creative)"
           }
         }
       }
@@ -42325,7 +42325,7 @@
         }
       }
     },
-    "settings.diagnostics.blancKeepsALocal": {
+    "settings.diagnostics.guptaKeepsALocal": {
       "comment": "Settings → Diagnostics: explanation under a setting.",
       "extractionState": "manual",
       "localizations": {
@@ -42535,7 +42535,7 @@
         }
       }
     },
-    "settings.help.aboutBlanc.title": {
+    "settings.help.aboutGupta.title": {
       "comment": "Settings → Help → About Gupta: card heading.",
       "extractionState": "manual",
       "localizations": {
@@ -42661,7 +42661,7 @@
         }
       }
     },
-    "settings.help.blancUsesChromiumThrough": {
+    "settings.help.guptaUsesChromiumThrough": {
       "comment": "Settings → Help → About Gupta: explanation under a setting.",
       "extractionState": "manual",
       "localizations": {
@@ -42745,7 +42745,7 @@
         }
       }
     },
-    "settings.help.howBlancWorks": {
+    "settings.help.howGuptaWorks": {
       "comment": "Settings → Help → About Gupta: link.",
       "extractionState": "manual",
       "localizations": {
@@ -43039,7 +43039,7 @@
         }
       }
     },
-    "settings.help.connectionsBlancCanMake.title": {
+    "settings.help.connectionsGuptaCanMake.title": {
       "comment": "Settings → Help → Connections Gupta can make: card heading.",
       "extractionState": "manual",
       "localizations": {
@@ -43081,7 +43081,7 @@
         }
       }
     },
-    "settings.help.blancConnectsToWebsites": {
+    "settings.help.guptaConnectsToWebsites": {
       "comment": "Settings → Help → Connections Gupta can make: explanation under a setting.",
       "extractionState": "manual",
       "localizations": {
@@ -71840,13 +71840,13 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "dragón blanco, %1$@"
+            "value": "dragón guptao, %1$@"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "dragon blanc, %1$@"
+            "value": "dragon gupta, %1$@"
           }
         },
         "it": {
@@ -72157,7 +72157,7 @@
         }
       }
     },
-    "mahjong.tile.motif.blancMark": {
+    "mahjong.tile.motif.guptaMark": {
       "comment": "Mahjong: accessible tile name: picture on the white dragon tile (the Gupta logo).",
       "extractionState": "manual",
       "localizations": {
@@ -80701,174 +80701,6 @@
         }
       }
     },
-    "settings.general.chromeAppearance.label": {
-      "comment": "Settings → General: glass/chrome appearance setting.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Glass effects"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Glas-Effekte"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Efectos de vidrio"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Effets de verre"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Effetti vetro"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Efeitos de vidro"
-          }
-        }
-      }
-    },
-    "settings.general.chromeAppearance.hint": {
-      "comment": "Settings → General: glass/chrome appearance setting.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "How the tab chrome is materialized: a soft translucent frosted blur. Fine-tune it under Customize."
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Wie die Tab-Oberfläche wirkt: eine weiche, durchscheinende Milchglas-Unschärfe. Verfeinern unter Anpassen."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Cómo se materializa la barra de pestañas: un desenfocue translúcido de vidrio esmerilado. Ajusta en Personalizar."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Comment le chrome des onglets est matérialisé : un flou translucide de verre dépoli. À régler dans Personnaliser."
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Come è materializzata la barra tab: una sfocatura traslucida di vetro satinato. Regola in Personalizza."
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Como a barra de abas é materializada: um desfoque translúcido de vidro fosco. Ajuste em Personalizar."
-          }
-        }
-      }
-    },
-    "settings.general.chromeAppearance.plain": {
-      "comment": "Settings → General: glass/chrome appearance setting.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Plain"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Plain"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Plain"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Plain"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Plain"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Plain"
-          }
-        }
-      }
-    },
-    "settings.general.chromeAppearance.frosted": {
-      "comment": "Settings → General: glass/chrome appearance setting.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Frosted glass"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Milchglas"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Vidrio esmerilado"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Verre dépoli"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Vetro satinato"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Vidro fosco"
-          }
-        }
-      }
-    },
     "settings.general.accentColor.label": {
       "comment": "Settings → General: glass/chrome appearance setting.",
       "extractionState": "manual",
@@ -81044,289 +80876,37 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tune the glass material. Every control previews live on the browser chrome as you drag, and is saved when you let go. The defaults reproduce the shipped look."
+            "value": "Tune the browser chrome. Every control previews live as you drag, and is saved when you let go. The defaults reproduce the shipped look."
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Stimme das Glas-Material ab. Jede Steuerung zeigt beim Ziehen eine Live-Vorschau auf der Browser-Oberfläche und wird beim Loslassen gespeichert. Die Standardwerte entsprechen dem ausgelieferten Aussehen."
+            "value": "Passen Sie die Browser-Chrome an. Jede Steuerung zeigt eine Live-Vorschau, während Sie ziehen, und wird gespeichert, wenn Sie loslassen. Die Standardwerte entsprechen dem Aussehen der Auslieferung."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ajusta el material de cristal. Cada control muestra una vista previa en vivo sobre la interfaz del navegador mientras arrastras, y se guarda al soltar. Los valores predeterminados reproducen el aspecto original."
+            "value": "Ajusta el chrome del navegador. Cada control muestra una vista previa en vivo mientras arrastras y se guarda al soltar. Los valores predeterminados reproducen el aspecto original."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ajustez le matériau de verre. Chaque contrôle propose un aperçu en direct sur l’interface du navigateur pendant le glissement, et est enregistré au relâchement. Les valeurs par défaut reproduisent l’apparence d’origine."
+            "value": "Personnalisez le chrome du navigateur. Chaque contrôle affiche un aperçu en direct pendant le glisser, et est enregistré au relâchement. Les valeurs par défaut reproduisent l’apparence livrée."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Regola il materiale di vetro. Ogni controllo mostra un’anteprima dal vivo sull’interfaccia del browser mentre trascini, e viene salvato al rilascio. I valori predefiniti riproducono l’aspetto originale."
+            "value": "Personalizza la chrome del browser. Ogni controllo mostra un’anteprima dal vivo mentre trascini e viene salvato al rilascio. I valori predefiniti riproducono l’aspetto originale."
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ajuste o material de vidro. Cada controle mostra uma prévia ao vivo sobre a interface do navegador enquanto você arrasta, e é salvo ao soltar. Os padrões reproduzem a aparência original."
-          }
-        }
-      }
-    },
-    "settings.customize.glassStrength.label": {
-      "comment": "Settings → Customize: slider that scales the glass blur.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Glass strength"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Glasstärke"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Intensidad del cristal"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Intensité du verre"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Intensità del vetro"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Intensidade do vidro"
-          }
-        }
-      }
-    },
-    "settings.customize.glassStrength.hint": {
-      "comment": "Settings → Customize: slider that scales the glass blur.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Scales how much the glass material blurs what is behind it"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Skaliert, wie stark das Glas-Material den Hintergrund verschwimmen lässt"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Escala cuánto difumina el material de cristal lo que hay detrás"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Définit l’intensité avec laquelle le matériau de verre floute ce qui se trouve derrière"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Regola quanto il materiale di vetro sfoca ciò che sta dietro"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Define quanto o material de vidro desfoca o que está atrás"
-          }
-        }
-      }
-    },
-    "settings.customize.chromeOpacity.label": {
-      "comment": "Settings → Customize: slider for how see-through the chrome material is.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Transparency"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Transparenz"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Transparencia"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Transparence"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Trasparenza"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Transparência"
-          }
-        }
-      }
-    },
-    "settings.customize.chromeOpacity.hint": {
-      "comment": "Settings → Customize: slider for how see-through the chrome material is.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "How see-through the chrome material is. Lower is clearer, higher is milkier"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Wie durchsichtig die Oberfläche ist. Niedriger ist klarer, höher ist milchiger"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Cuán translúcida es la superficie. Menos es más claro, más es más lechoso"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Degré de transparence de la surface. Plus bas est plus clair, plus haut est plus laiteux"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Quanto è trasparente la superficie. Più basso è più chiaro, più alto è più lattiginoso"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Quão translúcida é a superfície. Menos é mais claro, mais é mais leitoso"
-          }
-        }
-      }
-    },
-    "settings.customize.chromeGlow.label": {
-      "comment": "Settings → Customize: slider for the inner highlight and drop shadow.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Glow & shadow"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Glanz & Schatten"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Brillo y sombra"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Éclat et ombre"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Bagliore e ombra"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Brilho e sombra"
-          }
-        }
-      }
-    },
-    "settings.customize.chromeGlow.hint": {
-      "comment": "Settings → Customize: slider for the inner highlight and drop shadow.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Strength of the inner highlight and the drop shadow under the chrome"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Stärke der inneren Hervorhebung und des Schlagschattens unter der Oberfläche"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Intensidad del brillo interior y de la sombra proyectada bajo la superficie"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Intensité du reflet intérieur et de l’ombre portée sous la surface"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Intensità del bagliore interno e dell’ombra proiettata sotto la superficie"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Intensidade do realce interno e da sombra projetada sob a superfície"
+            "value": "Ajuste o chrome do navegador. Cada controle mostra uma pré-visualização ao vivo enquanto você arrasta e é salvo ao soltar. Os padrões reproduzem a aparência original."
           }
         }
       }

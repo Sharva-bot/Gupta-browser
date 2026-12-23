@@ -4,7 +4,7 @@
 // sidebar stays here in main; the Bring Your Tabs page sees only names,
 // counts and opaque ids. Electron-free: reading and every store mutation
 // arrive as injected functions from main. Each selected Space becomes one
-// Blanc space, for everyone.
+// Gupta space, for everyone.
 
 const crypto = require('node:crypto');
 const { planArcSpacesImport } = require('./arc-sidebar');

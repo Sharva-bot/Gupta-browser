@@ -1,4 +1,4 @@
-// BLANC_SITE_URL=http://127.0.0.1:4322 node --test test/site/newsreader-reach.test.mjs
+// GUPTA_SITE_URL=http://127.0.0.1:4322 node --test test/site/newsreader-reach.test.mjs
 //
 // Level B of the Newsreader reach decision (4 Sep 2026): every heading in
 // Newsreader regular, the demo's single-sentence figure title and everything
@@ -9,10 +9,10 @@ import assert from 'node:assert/strict';
 import { after, before, test } from 'node:test';
 import { chromium, webkit } from 'playwright';
 
-const baseURL = process.env.BLANC_SITE_URL || 'http://127.0.0.1:4322';
+const baseURL = process.env.GUPTA_SITE_URL || 'http://127.0.0.1:4322';
 let browser;
 before(async () => {
-  browser = await (process.env.BLANC_SITE_BROWSER === 'webkit' ? webkit : chromium).launch();
+  browser = await (process.env.GUPTA_SITE_BROWSER === 'webkit' ? webkit : chromium).launch();
 });
 after(async () => { await browser?.close(); });
 

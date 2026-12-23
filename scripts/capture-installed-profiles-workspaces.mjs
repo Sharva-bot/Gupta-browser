@@ -4,9 +4,9 @@ import os from 'node:os';
 import path from 'node:path';
 import sharp from 'sharp';
 import { launchPackagedOverCdp } from '../test/desktop/support/packaged-cdp.mjs';
-import { captureOutputDirectory, installedBlanc, poll, run, seedStartPageFixtures, settle, sha256, writeProfileJson } from '../test/desktop/support/installed-capture.mjs';
+import { captureOutputDirectory, installedGupta, poll, run, seedStartPageFixtures, settle, sha256, writeProfileJson } from '../test/desktop/support/installed-capture.mjs';
 
-// Captures three states of the installed public Blanc for the Profiles and
+// Captures three states of the installed public Gupta for the Profiles and
 // Named Workspaces guides, in a disposable profile seeded with synthetic data:
 //   profiles        Settings sheet on the Profiles group (Personal + Studio)
 //   profile-window  the Studio profile in its own window, opened with the
@@ -19,14 +19,14 @@ import { captureOutputDirectory, installedBlanc, poll, run, seedStartPageFixture
 // only calls shipped preload actions and clicks shipped controls; nothing is
 // patched or retouched.
 //
-// Output goes to a temporary directory unless BLANC_CAPTURE_OUTPUT_DIR is set
+// Output goes to a temporary directory unless GUPTA_CAPTURE_OUTPUT_DIR is set
 // (captures carry a live clock, so a rerun never matches a ledger's hashes).
 
-const expectedVersion = process.env.BLANC_CAPTURE_VERSION || '1.30.1';
-const { executablePath, version, build } = await installedBlanc(expectedVersion);
+const expectedVersion = process.env.GUPTA_CAPTURE_VERSION || '1.30.1';
+const { executablePath, version, build } = await installedGupta(expectedVersion);
 const outputDirectory = captureOutputDirectory('profiles-workspaces');
-const profile = fs.mkdtempSync(path.join(os.tmpdir(), 'blanc-installed-profiles-'));
-const scratch = fs.mkdtempSync(path.join(os.tmpdir(), 'blanc-installed-profiles-raw-'));
+const profile = fs.mkdtempSync(path.join(os.tmpdir(), 'gupta-installed-profiles-'));
+const scratch = fs.mkdtempSync(path.join(os.tmpdir(), 'gupta-installed-profiles-raw-'));
 const writeJson = (name, value) => writeProfileJson(profile, name, value);
 const now = Date.now();
 
@@ -83,7 +83,7 @@ writeJson('session', { version: 2, activeWindowId: sessionEntry.id, windows: [se
 async function mainPid() {
   const { stdout } = await run('/bin/ps', ['-axo', 'pid=,command=']);
   const line = stdout.split('\n').find((entry) => entry.includes(`--user-data-dir=${profile}`) && !entry.includes('--type='));
-  assert.ok(line, 'isolated Blanc main process not found');
+  assert.ok(line, 'isolated Gupta main process not found');
   return Number(line.trim().split(/\s+/, 1)[0]);
 }
 
@@ -103,7 +103,7 @@ async function captureWindow(name, page) {
   await page.bringToFront().catch(() => {});
   await settle(400);
   const windowId = (await run('/usr/bin/swift', [windowIdScript, String(await mainPid())])).stdout.trim();
-  assert.match(windowId, /^\d+$/, 'Blanc window id not found');
+  assert.match(windowId, /^\d+$/, 'Gupta window id not found');
   const raw = path.join(scratch, `${name}-raw.png`);
   await run('/usr/sbin/screencapture', ['-o', '-x', `-l${windowId}`, raw]);
   const { width, height } = await sharp(raw).metadata();
@@ -122,7 +122,7 @@ try {
   app = await launchPackagedOverCdp({
     executablePath,
     args: [`--user-data-dir=${profile}`],
-    env: { ...process.env, BLANC_TEST: '0' },
+    env: { ...process.env, GUPTA_TEST: '0' },
     launchViaOpen: true,
   });
   await settle(2_000);
@@ -136,7 +136,7 @@ try {
   const isStartPage = (page) => page.url().startsWith('gupta://newtab/');
   // The strip document is the one whose shipped preload exposes openPage.
   const chrome = await findPage(async (page) => page.url().startsWith('gupta-chrome://')
-    && await page.evaluate(() => typeof window.browserAPI?.openPage === 'function'), 'Blanc chrome document did not appear');
+    && await page.evaluate(() => typeof window.browserAPI?.openPage === 'function'), 'Gupta chrome document did not appear');
   await findPage(async (page) => isStartPage(page), 'Start Page did not restore');
 
   // 1. Settings → Profiles: open Settings through the shipped preload action,
@@ -191,7 +191,7 @@ try {
   assert.deepEqual(menuState, { open: true, mode: 'panel', focusInMenu: false }, 'workspace menu must stay open with no control focused');
   await settle();
   await captureWindow('workspaces', overlay);
-  process.stdout.write(`Captured installed Blanc ${version} (${build}) Profiles and Workspaces set to ${outputDirectory}.\n`);
+  process.stdout.write(`Captured installed Gupta ${version} (${build}) Profiles and Workspaces set to ${outputDirectory}.\n`);
 } finally {
   await app?.close().catch(() => {});
   fs.rmSync(profile, { recursive: true, force: true });

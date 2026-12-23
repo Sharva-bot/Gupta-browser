@@ -1,6 +1,6 @@
-// Test-only main-process surface, installed ONLY when process.env.BLANC_TEST
+// Test-only main-process surface, installed ONLY when process.env.GUPTA_TEST
 // is set (see main.js). It exposes a small, explicit set of state readers and
-// actions on globalThis.__blanc so the desktop acceptance harness can drive the
+// actions on globalThis.__gupta so the desktop acceptance harness can drive the
 // real tab/group/store logic via Playwright's electronApp.evaluate() — no
 // production code path depends on this, and it is never wired in a normal run.
 //
@@ -50,7 +50,7 @@ const TAB_IMPORT_FIXTURES = Object.freeze({
  */
 function install(refs) {
   const {
-    // Playwright's electronApp.evaluate() calls globalThis.__blanc.* straight
+    // Playwright's electronApp.evaluate() calls globalThis.__gupta.* straight
     // into the main process, from OUTSIDE any bindWindowRuntime scope — this
     // is the single most important root to bind. bindRoot is main.js's
     // `(fn) => bindWindowRuntime(primaryRuntime, fn)`; every method below is
@@ -416,7 +416,7 @@ function install(refs) {
     };
   }
 
-  globalThis.__blanc = {
+  globalThis.__gupta = {
     blockingStatus() { return refs.blockingStatus(); },
     blockingStatusInWindow(id) { return refs.runInWindowRuntime(id, () => refs.blockingStatus()); },
     blockingMapping() { return refs.blockingMapping(); },
@@ -771,7 +771,7 @@ function install(refs) {
       return {
         ...result,
         processCount: app.getAppMetrics()
-          .filter((metric) => metric.name === 'Blanc Credential Broker').length,
+          .filter((metric) => metric.name === 'Gupta Credential Broker').length,
       };
     },
     // The REAL handler body from main.js, not a copy of it — a mirror here
@@ -1222,7 +1222,7 @@ function install(refs) {
             return Math.round(label.getBoundingClientRect().height / parseFloat(getComputedStyle(label).lineHeight));
           })(),
         })),
-        hidden: JSON.parse(localStorage.getItem('blanc.billboard.hidden-top-sites.v1') || '[]'),
+        hidden: JSON.parse(localStorage.getItem('gupta.billboard.hidden-top-sites.v1') || '[]'),
       }))()`);
     },
     hideBillboardSite(key) {
@@ -1244,7 +1244,7 @@ function install(refs) {
       const bounded = Array.isArray(keys) ? keys.slice(0, 200).map(String) : [];
       return tab.view.webContents.executeJavaScript(`(() => {
         localStorage.setItem(
-          'blanc.billboard.hidden-top-sites.v1',
+          'gupta.billboard.hidden-top-sites.v1',
           ${JSON.stringify(JSON.stringify(bounded))}
         );
         return true;
@@ -1425,14 +1425,14 @@ function install(refs) {
     },
     async setActiveTabZoomFactor(factor) {
       const tab = tabs.get(getActiveTabId());
-      if (!tab || !/^blanc:\/\/(newtab|mahjong)\//.test(urlOf(tab))) return null;
+      if (!tab || !/^gupta:\/\/(newtab|mahjong)\//.test(urlOf(tab))) return null;
       const applied = Math.min(3, Math.max(0.5, Number(factor) || 1));
       tab.view.webContents.setZoomFactor(applied);
       return tab.view.webContents.getZoomFactor();
     },
     async activeTabZoomFactor() {
       const tab = tabs.get(getActiveTabId());
-      if (!tab || !/^blanc:\/\/(newtab|mahjong)\//.test(urlOf(tab))) return null;
+      if (!tab || !/^gupta:\/\/(newtab|mahjong)\//.test(urlOf(tab))) return null;
       return tab.view.webContents.getZoomFactor();
     },
     async readMahjongRecordsGeometry() {
@@ -2092,7 +2092,7 @@ function install(refs) {
       return true;
     },
 
-    // ---- Blanc Spaces mark and menu (F41) ----
+    // ---- Gupta Spaces mark and menu (F41) ----
     spaceMarkState(windowId) {
       const read = () => {
         const wc = getChromeWebContents();
@@ -2775,7 +2775,7 @@ function install(refs) {
       }
       if (stage === 'cancel') {
         // Use the renderer's real close control: the ✕ calls
-        // bowserPages.surface.close, and main's hideUtilitySheet destroys
+        // guptaPages.surface.close, and main's hideUtilitySheet destroys
         // the session (discardUtilityImportState). Clicking it proves the
         // path a person takes, rather than calling hideUtilitySheet here.
         await clickTabImportSelector('.sheet-close');
@@ -2808,7 +2808,7 @@ function install(refs) {
       const wc = tab?.view?.webContents;
       if (!wc || wc.isDestroyed()) return false;
       return wc.executeJavaScript(
-        `typeof window.bowserPages?.tabImport === 'object'`
+        `typeof window.guptaPages?.tabImport === 'object'`
       );
     },
     utilitySheetContentsId() { return getUtilitySheetWebContents()?.id ?? null; },
@@ -3137,12 +3137,13 @@ function install(refs) {
   // would remember to cover. None of these methods use `this`, so replacing
   // each with an arrow-function wrapper is behavior-preserving.
   if (typeof bindRoot === 'function') {
-    for (const key of Object.keys(globalThis.__blanc)) {
-      const fn = globalThis.__blanc[key];
-      if (typeof fn === 'function') globalThis.__blanc[key] = bindRoot(fn);
+    for (const key of Object.keys(globalThis.__gupta)) {
+      const fn = globalThis.__gupta[key];
+      if (typeof fn === 'function') globalThis.__gupta[key] = bindRoot(fn);
     }
   }
-  installTestCallBridge(globalThis, globalThis.__blanc);
+  globalThis.__blanc = globalThis.__gupta; // legacy alias for pre-rename harnesses
+  installTestCallBridge(globalThis, globalThis.__gupta);
 }
 
 module.exports = { install };

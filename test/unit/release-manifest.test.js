@@ -10,17 +10,17 @@ const verify = path.join(root, 'scripts/verify-release-manifest.mjs');
 const checksums = path.join(root, 'scripts/create-checksums.mjs');
 const version = '1.0.0-rc.1';
 const macFiles = [
-  `Blanc-${version}-arm64-mac.zip`,
-  `Blanc-${version}-arm64-mac.zip.blockmap`,
-  `Blanc-${version}-arm64.dmg`,
-  `Blanc-${version}-arm64.dmg.blockmap`,
-  `Blanc-${version}-mac.zip`,
-  `Blanc-${version}-mac.zip.blockmap`,
-  `Blanc-${version}.dmg`,
-  `Blanc-${version}.dmg.blockmap`,
+  `Gupta-${version}-arm64-mac.zip`,
+  `Gupta-${version}-arm64-mac.zip.blockmap`,
+  `Gupta-${version}-arm64.dmg`,
+  `Gupta-${version}-arm64.dmg.blockmap`,
+  `Gupta-${version}-mac.zip`,
+  `Gupta-${version}-mac.zip.blockmap`,
+  `Gupta-${version}.dmg`,
+  `Gupta-${version}.dmg.blockmap`,
   'latest-mac.yml',
 ];
-const linuxFiles = [`Blanc-${version}.AppImage`, 'latest-linux.yml'];
+const linuxFiles = [`Gupta-${version}.AppImage`, 'latest-linux.yml'];
 const windowsInstaller = `Gupta-Setup-${version}.exe`;
 const windowsFiles = [
   windowsInstaller,
@@ -31,7 +31,7 @@ const windowsFiles = [
 const armMacFiles = macFiles.filter((name) => name === 'latest-mac.yml' || name.includes('arm64'));
 
 function fixture(files) {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'blanc-release-manifest-'));
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'gupta-release-manifest-'));
   for (const file of files) fs.writeFileSync(path.join(dir, file), `fixture:${file}`);
   if (files.includes('windows-signature.json')) {
     const digest = require('node:crypto').createHash('sha256')
@@ -56,10 +56,10 @@ function run(script, args) {
 }
 
 function addReleaseMetadata(dir) {
-  fs.writeFileSync(path.join(dir, `Blanc-${version}.cdx.json`), JSON.stringify({
+  fs.writeFileSync(path.join(dir, `Gupta-${version}.cdx.json`), JSON.stringify({
     bomFormat: 'CycloneDX',
     specVersion: '1.6',
-    metadata: { component: { name: 'Blanc', version } },
+    metadata: { component: { name: 'Gupta', version } },
     components: [{ type: 'library', name: 'fixture', version: '1.0.0' }],
   }));
   fs.writeFileSync(path.join(dir, 'SHA256SUMS.sigstore.json'), '{"mediaType":"application/vnd.dev.sigstore.bundle+json;version=0.3"}');
@@ -106,7 +106,7 @@ test('an explicit arm64-only release rejects unselected Intel assets', () => {
     '--mac-arches', 'arm64',
   ]).status, 0);
 
-  fs.writeFileSync(path.join(armOnly, `Blanc-${version}.dmg`), 'unexpected Intel');
+  fs.writeFileSync(path.join(armOnly, `Gupta-${version}.dmg`), 'unexpected Intel');
   assert.equal(run(verify, [
     '--dir', armOnly,
     '--version', version,
@@ -190,7 +190,7 @@ test('Windows releases fail closed and carry a verified signature attestation', 
   assert.match(releaseWorkflow, /inputs\.mode == 'release' && inputs\.tag \|\| github\.ref/);
   assert.match(releaseWorkflow, /Upload private signed Windows validation artifact/);
   assert.match(releaseWorkflow, /Upload private Linux validation artifact/);
-  assert.match(releaseWorkflow, /Blanc-Linux-\$\{\{ github\.run_id \}\}-validation/);
+  assert.match(releaseWorkflow, /Gupta-Linux-\$\{\{ github\.run_id \}\}-validation/);
   assert.match(releaseWorkflow, /actions\/upload-artifact@[0-9a-f]{40}/);
   assert.match(releaseWorkflow, /retention-days: 3/);
   assert.equal(
@@ -227,7 +227,7 @@ test('Windows releases fail closed and carry a verified signature attestation', 
   assert.doesNotMatch(allWorkflows, /uses:\s+[^\n]+@[vV]\d+(?:\s|$)/);
   assert.match(allWorkflows, /actions\/checkout@[0-9a-f]{40}/);
   assert.match(allWorkflows, /actions\/setup-node@[0-9a-f]{40}/);
-  assert.match(releaseScript, /cp "dist\/\$NATIVE_MAC_DIR\/Blanc\.app\/Contents\/Resources\/runtime-sbom\.cdx\.json" "\$VERIFY_DIR\/Blanc-\$VERSION\.cdx\.json"/);
+  assert.match(releaseScript, /cp "dist\/\$NATIVE_MAC_DIR\/Gupta\.app\/Contents\/Resources\/runtime-sbom\.cdx\.json" "\$VERIFY_DIR\/Gupta-\$VERSION\.cdx\.json"/);
   assert.doesNotMatch(releaseScript, /npm sbom/);
   assert.match(releaseScript, /cosign sign-blob/);
   assert.match(releaseScript, /cosign verify-blob/);
@@ -248,8 +248,8 @@ test('published macOS smoke verifies the immutable DMG and pinned signing identi
   assert.match(job, /runs-on: \$\{\{ matrix\.runner \}\}/);
   assert.match(job, /arch: arm64\s+runner: macos-15\s+artifact_suffix: '-arm64'\s+binary_arch: arm64/);
   assert.match(job, /arch: x64\s+runner: macos-15-intel\s+artifact_suffix: ''\s+binary_arch: x86_64/);
-  assert.match(job, /--pattern "Blanc-\$VERSION\$ARTIFACT_SUFFIX\.dmg"/);
-  assert.match(job, /ARTIFACT="Blanc-\$VERSION\$ARTIFACT_SUFFIX\.dmg"/);
+  assert.match(job, /--pattern "Gupta-\$VERSION\$ARTIFACT_SUFFIX\.dmg"/);
+  assert.match(job, /ARTIFACT="Gupta-\$VERSION\$ARTIFACT_SUFFIX\.dmg"/);
   assert.match(job, /lipo -archs "\$EXECUTABLE"/);
   assert.match(job, /\[ "\$ARCHS" = "\$BINARY_ARCH" \]/);
   assert.match(job, /--user-data-dir="\$PROFILE_DIR"/);
@@ -268,18 +268,18 @@ test('published macOS smoke verifies the immutable DMG and pinned signing identi
 
 test('every release ships Apple Silicon and Intel Macs unless a reason is recorded', () => {
   const releaseScript = fs.readFileSync(path.join(root, 'scripts/release.sh'), 'utf8');
-  const skill = fs.readFileSync(path.join(root, '.claude/skills/releasing-blanc/SKILL.md'), 'utf8');
+  const skill = fs.readFileSync(path.join(root, '.claude/skills/releasing-gupta/SKILL.md'), 'utf8');
   const runbook = fs.readFileSync(path.join(root, 'docs/release-verification.md'), 'utf8');
 
-  assert.match(releaseScript, /MAC_ARCH_WAIVER="\$\{BLANC_MAC_ARCH_WAIVER:-\}"/);
+  assert.match(releaseScript, /MAC_ARCH_WAIVER="\$\{GUPTA_MAC_ARCH_WAIVER:-\}"/);
   assert.match(
     releaseScript,
     /if ! \{ \$HAS_MAC_ARM64 && \$HAS_MAC_X64; \} && \[ -z "\$MAC_ARCH_WAIVER" \]; then[\s\S]*?exit 1/
   );
   for (const doc of [skill, runbook]) {
-    assert.match(doc, /BLANC_MAC_ARCHES=arm64,x64/);
-    assert.doesNotMatch(doc, /BLANC_MAC_ARCHES=arm64(?!,x64)/);
-    assert.match(doc, /BLANC_MAC_ARCH_WAIVER/);
+    assert.match(doc, /GUPTA_MAC_ARCHES=arm64,x64/);
+    assert.doesNotMatch(doc, /GUPTA_MAC_ARCHES=arm64(?!,x64)/);
+    assert.match(doc, /GUPTA_MAC_ARCH_WAIVER/);
   }
 });
 
@@ -294,8 +294,8 @@ test('release authentication uses an explicit interactive operator, 1Password de
 
   assert.equal(spawnSync('bash', ['-n', releasePath]).status, 0);
   assert.match(releaseScript, /TERM_PROGRAM:-.*Apple_Terminal/);
-  assert.match(releaseScript, /BLANC_RELEASE_OPERATOR:-terminal/);
-  assert.match(releaseScript, /BLANC_RELEASE_OPERATOR must be terminal or agent/);
+  assert.match(releaseScript, /GUPTA_RELEASE_OPERATOR:-terminal/);
+  assert.match(releaseScript, /GUPTA_RELEASE_OPERATOR must be terminal or agent/);
   assert.match(releaseScript, /Agent mode requires an interactive PTY/);
   assert.match(releaseScript, /interactive unsandboxed PTY/);
   const opSignin = releaseScript.indexOf('OP_BIOMETRIC_UNLOCK_ENABLED=true op signin');
@@ -310,13 +310,13 @@ test('release authentication uses an explicit interactive operator, 1Password de
   );
   for (const instructions of [agentInstructions, claudeInstructions, releaseRunbook]) {
     assert.match(instructions, /OP_BIOMETRIC_UNLOCK_ENABLED=true op signin/);
-    assert.match(instructions, /BLANC_RELEASE_OPERATOR=agent/);
+    assert.match(instructions, /GUPTA_RELEASE_OPERATOR=agent/);
     assert.match(instructions, /outside (?:the|its) (?:agent )?sandbox/);
     assert.match(instructions, /gh auth status/);
     assert.match(instructions, /before asking the user to reauthenticate|Do not ask the user to run `gh auth login`/);
   }
-  assert.ok(releaseScript.includes('${BLANC_MIGRATION_BASE_VERSION:-1.33.0}'));
-  assert.ok(releaseScript.includes('${BLANC_COSIGN_REDIRECT_PORT:-49197}'));
+  assert.ok(releaseScript.includes('${GUPTA_MIGRATION_BASE_VERSION:-1.33.0}'));
+  assert.ok(releaseScript.includes('${GUPTA_COSIGN_REDIRECT_PORT:-49197}'));
   assert.ok(releaseScript.includes('http://127.0.0.1:$COSIGN_REDIRECT_PORT/auth/callback'));
   assert.match(releaseScript, /Sigstore callback port \$COSIGN_REDIRECT_PORT is already in use/);
   assert.match(releaseScript, /scripts\/release-bin:\$PATH.*cosign sign-blob/);
@@ -362,10 +362,10 @@ test('release resume reuses only a stamped, unchanged build and never skips pref
   assert.ok(headCheck < resumeBranch && resumeBranch < fullBranch);
   // A resume needs a reason, a stamp for this exact commit/version/arch set,
   // and unchanged stamped bytes.
-  assert.match(releaseScript, /BLANC_RELEASE_RESUME_REASON/);
+  assert.match(releaseScript, /GUPTA_RELEASE_RESUME_REASON/);
   assert.match(releaseScript, /BUILD_STAMP_HEADER="commit=\$LOCAL_HEAD version=\$VERSION mac=\$MAC_ARCH_CSV"/);
   assert.match(releaseScript, /shasum -a 256 -c --quiet -/);
-  assert.match(releaseScript, /Contents\/MacOS\/Blanc" "\$app\/Contents\/Resources\/app\.asar"/);
+  assert.match(releaseScript, /Contents\/MacOS\/Gupta" "\$app\/Contents\/Resources\/app\.asar"/);
   // Only the packaged checks between the build and the tag push are resumable,
   // each behind should_run, and nothing from the tag push onward is gated.
   const steps = releaseScript.match(/^RESUME_STEPS=\(([^)]*)\)/m)[1].split(/\s+/);

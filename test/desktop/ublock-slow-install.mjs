@@ -16,8 +16,8 @@ const { waitForValue } = poll;
 const root = path.resolve('.');
 const control = process.argv.includes('--control');
 const DELAY_MS = 6;
-const temp = fs.mkdtempSync(path.join(os.tmpdir(), 'blanc-ubo-slow-install-'));
-// Preloaded with -r so the app itself keeps its real path: Blanc's internal
+const temp = fs.mkdtempSync(path.join(os.tmpdir(), 'gupta-ubo-slow-install-'));
+// Preloaded with -r so the app itself keeps its real path: Gupta's internal
 // pages are exempt from uBO's startup hold only inside the app directory.
 const slowDisk = path.join(temp, 'slow-disk.cjs');
 fs.writeFileSync(slowDisk, `
@@ -59,7 +59,7 @@ const call = (method, ...args) => hooks.callTestHook(electron, method, args);
 const watchdog = setTimeout(() => { console.error('Slow-install suite deadline'); electronProcess?.kill('SIGKILL'); }, 150000);
 try {
   electron = await _electron.launch({ args: ['-r', slowDisk, root, `--user-data-dir=${profile}`], chromiumSandbox: true,
-    env: { ...env, BLANC_TEST: '1', BLANC_UBLOCK_TEST: '1' } });
+    env: { ...env, GUPTA_TEST: '1', GUPTA_UBLOCK_TEST: '1' } });
   electronProcess = electron.process();
   electronProcess.stderr.on('data', data => { stderr = (stderr + data).slice(-6000); });
   await electron.firstWindow();

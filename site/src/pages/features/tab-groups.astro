@@ -3,14 +3,14 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import TabDragFigure from '../../components/TabDragFigure.astro';
 ---
 <BaseLayout
-  title={"Organize Browser Tabs with Named Tab Groups | Blanc"}
-  description={"Group Blanc tabs by name, keep the active group on the island, and switch between a quiet focused view and the rest of your session."}
+  title={"Organize Browser Tabs with Named Tab Groups | Gupta"}
+  description={"Group Gupta tabs by name, keep the active group on the island, and switch between a quiet focused view and the rest of your session."}
   path="/features/tab-groups"
   page="feature-tab-groups"
   current="features"
   ogDescription={"Group tabs by name, keep the active group on the island, and switch between a quiet focused view and the rest of your session."}
   ogImage="/feature-tab-groups.png"
-  ogImageAlt={"Blanc's expanded Island showing pinned tabs and named social and watch groups."}
+  ogImageAlt={"Gupta's expanded Island showing pinned tabs and named social and watch groups."}
 >
   <script type="application/ld+json" is:inline slot="head">
 {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://blanc.day/"},{"@type":"ListItem","position":2,"name":"Features","item":"https://blanc.day/features"},{"@type":"ListItem","position":3,"name":"Tab groups","item":"https://blanc.day/features/tab-groups"}]}
@@ -18,7 +18,7 @@ import TabDragFigure from '../../components/TabDragFigure.astro';
 
 <main id="main-content" class="feature-page feature-detail-page">
   <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">home</a><span aria-hidden="true">/</span><a href="/features">features</a><span aria-hidden="true">/</span><span aria-current="page">tab groups</span></nav>
-  <section class="feature-hero feature-hero--detail feature-hero--text" aria-labelledby="groups-title"><h1 id="groups-title">Named tab groups: keep the tabs you need. Tuck away the rest.</h1><p>Name a group for the task in front of you. Blanc keeps that group on the island and leaves the rest close, not constantly visible.</p></section>
+  <section class="feature-hero feature-hero--detail feature-hero--text" aria-labelledby="groups-title"><h1 id="groups-title">Named tab groups: keep the tabs you need. Tuck away the rest.</h1><p>Name a group for the task in front of you. Gupta keeps that group on the island and leaves the rest close, not constantly visible.</p></section>
   <figure class="product-capture feature-capture">
     <TabDragFigure />
     <figcaption>A group name stays with the active task, while the rest of the session can remain folded away.</figcaption>
@@ -42,8 +42,8 @@ import TabDragFigure from '../../components/TabDragFigure.astro';
       <article><h3>Close a group, then bring it back.</h3><p>Type <code>/close-group</code> to close every tab in the group, and <a href="/features/reopen-closed-tabs">reopen the whole group</a> with ⌘⇧T on a Mac or Ctrl+Shift+T on Windows and Linux.</p></article>
     </div>
   </section>
-  <aside class="truth-note" aria-labelledby="groups-note-title"><h2 id="groups-note-title">A group is a focus tool, not another layer of browser chrome.</h2><p>Blanc gives the active task a quiet place in the island while keeping the rest of your session nearby. Pinned tabs stay with their group, and a plain new tab starts ungrouped.</p><a class="text-link" href="/features/command-palette" data-track="feature_cta_click" data-feature="tab-groups" data-cta-position="related-feature">Use commands to move through groups <span aria-hidden="true">↗</span></a></aside>
-  <section class="feature-close" aria-labelledby="groups-close-title"><h2 id="groups-close-title">Keep the session. Lose the tab-strip noise.</h2><a class="cta" href="/download" data-track="feature_cta_click" data-feature="tab-groups" data-cta-position="feature-close">download blanc</a></section>
+  <aside class="truth-note" aria-labelledby="groups-note-title"><h2 id="groups-note-title">A group is a focus tool, not another layer of browser chrome.</h2><p>Gupta gives the active task a quiet place in the island while keeping the rest of your session nearby. Pinned tabs stay with their group, and a plain new tab starts ungrouped.</p><a class="text-link" href="/features/command-palette" data-track="feature_cta_click" data-feature="tab-groups" data-cta-position="related-feature">Use commands to move through groups <span aria-hidden="true">↗</span></a></aside>
+  <section class="feature-close" aria-labelledby="groups-close-title"><h2 id="groups-close-title">Keep the session. Lose the tab-strip noise.</h2><a class="cta" href="/download" data-track="feature_cta_click" data-feature="tab-groups" data-cta-position="feature-close">download gupta</a></section>
 </main>
 <script>
   import { initDragFigure } from "../../scripts/drag-figure.js";

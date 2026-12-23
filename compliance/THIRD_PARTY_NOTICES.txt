@@ -1,8 +1,8 @@
-BLANC THIRD-PARTY NOTICES
+GUPTA THIRD-PARTY NOTICES
 
 Generated from package-lock.json and compliance/policy.json. Do not edit by hand.
-Blanc itself is released under the MIT License; LICENSE.blanc.txt is copied beside this notice.
-The notices below cover third-party material distributed with Blanc.
+Gupta itself is released under the MIT License; LICENSE.gupta.txt is copied beside this notice.
+The notices below cover third-party material distributed with Gupta.
 
 RUNTIME NPM COMPONENTS
 
@@ -113,7 +113,7 @@ BUNDLED ASSETS AND DATA
 
 MPL SOURCE AVAILABILITY
 
-Blanc uses unmodified npm releases from the Ghostery adblocker project under MPL-2.0.
-The corresponding source is linked above and Blanc source is available at https://github.com/sharvagavalkar/gupta.
+Gupta uses unmodified npm releases from the Ghostery adblocker project under MPL-2.0.
+The corresponding source is linked above and Gupta source is available at https://github.com/sharvagavalkar/gupta.
 
 Full license texts shipped by runtime npm packages are copied into ThirdPartyLicenses/.

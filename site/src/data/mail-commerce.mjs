@@ -12,7 +12,7 @@ export const products = Object.freeze({
 // These gates require a reviewed change after purchase and billing-period
 // key-continuity testing, including existing Patron subscribers. Private
 // Polar visibility alone does not close checkout through a direct link.
-// Keep checkout disabled until the approved Blanc Mail release ships.
+// Keep checkout disabled until the approved Gupta Mail release ships.
 export const purchaseTestingPassed = false;
 export const keyContinuityTestingPassed = false;
 export const checkoutEnabled = false;

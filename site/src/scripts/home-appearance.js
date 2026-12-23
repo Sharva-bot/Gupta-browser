@@ -1,4 +1,4 @@
-const STORAGE_KEY = 'blanc-home-appearance';
+const STORAGE_KEY = 'gupta-home-appearance';
 const SYSTEM_DARK = '(prefers-color-scheme: dark)';
 
 // Self-contained: BaseLayout serializes this small function into the home head,
@@ -7,7 +7,7 @@ const SYSTEM_DARK = '(prefers-color-scheme: dark)';
 export function restoreHomeAppearance(document, view) {
   let appearance = null;
   try {
-    const stored = view.localStorage.getItem('blanc-home-appearance');
+    const stored = view.localStorage.getItem('gupta-home-appearance');
     if (stored === 'dark' || stored === 'light') appearance = stored;
   } catch { /* The page still works when local storage is unavailable. */ }
   if (!appearance) {
@@ -39,7 +39,7 @@ export function initHomeAppearance({ document = window.document, view = window, 
     button.setAttribute('aria-pressed', String(dark));
     document.querySelector('meta[name="theme-color"]')?.setAttribute('content', dark ? '#1b1a18' : '#ffffff');
     // The hero keeps its light product surface for contrast against both canvases.
-    document.querySelectorAll('blanc-glance-island, blanc-spaces-demo').forEach(model => {
+    document.querySelectorAll('gupta-glance-island, gupta-spaces-demo').forEach(model => {
       model.dataset.appearance = appearance;
     });
     if (manual) {

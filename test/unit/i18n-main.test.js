@@ -61,16 +61,16 @@ test('selectable codes honour status overrides', () => {
   assert.deepEqual(selectableCodes(hidden, { de: 'selectable', 'en-XA': 'selectable' }), ['en', 'de', 'en-XA']);
 });
 
-test('test overrides apply only to unpackaged BLANC_TEST=1 runs', () => {
-  const env = { BLANC_TEST: '1', BLANC_TEST_SYSTEM_LANGUAGES: 'de-DE, fr', BLANC_TEST_LOCALE_STATUS: 'de=selectable,en-XA=selectable' };
+test('test overrides apply only to unpackaged GUPTA_TEST=1 runs', () => {
+  const env = { GUPTA_TEST: '1', GUPTA_TEST_SYSTEM_LANGUAGES: 'de-DE, fr', GUPTA_TEST_LOCALE_STATUS: 'de=selectable,en-XA=selectable' };
   assert.deepEqual(testOverrides({ isPackaged: false, env }), { preferred: ['de-DE', 'fr'], status: { de: 'selectable', 'en-XA': 'selectable' } });
   assert.deepEqual(testOverrides({ isPackaged: true, env }), { status: {} });
-  assert.deepEqual(testOverrides({ isPackaged: false, env: { ...env, BLANC_TEST: 'true' } }), { status: {} });
+  assert.deepEqual(testOverrides({ isPackaged: false, env: { ...env, GUPTA_TEST: 'true' } }), { status: {} });
 });
 
 test('strings script appends a validated formatting locale and strict flag', () => {
   const script = stringsScriptFor({ source: 'X;', formatLocale: 'de-AT', strict: true });
-  assert.equal(script, 'X;\nself.blancStrings.formatLocale="de-AT";self.blancStrings.strict=true;\n');
+  assert.equal(script, 'X;\nself.guptaStrings.formatLocale="de-AT";self.guptaStrings.strict=true;\n');
   assert.throws(() => stringsScriptFor({ source: 'X;', formatLocale: '"};alert(1)//', strict: false }), /invalid/);
 });
 

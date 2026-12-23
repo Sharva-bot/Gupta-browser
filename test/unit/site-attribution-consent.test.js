@@ -40,7 +40,7 @@ function page(choice, { unavailable = false, writeFails = false, href = 'https:/
     dataset: { platform, track: 'download_click', ctaPosition: 'platform-card' },
     closest() { return this; },
   }));
-  const ctas = [{ href: 'https://blancbrowser.com/download', textContent: 'Download Blanc', dataset: { track: 'download_click', ctaPosition: 'hero' }, closest() { return this; } }];
+  const ctas = [{ href: 'https://blancbrowser.com/download', textContent: 'Download Gupta', dataset: { track: 'download_click', ctaPosition: 'hero' }, closest() { return this; } }];
   const clickHandlers = [];
   const document = {
     head: { appendChild(script) { scripts.push(script); } }, body: { dataset: { page: 'download' } },
@@ -79,10 +79,10 @@ test('the hero names the platform only when it downloads directly', () => {
   assert.equal(page(null, { userAgent: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64)' }).ctas[0].textContent, 'Download for Windows');
   assert.equal(page(null, { userAgent: 'Mozilla/5.0 (X11; Linux x86_64)' }).ctas[0].textContent, 'Download for Linux');
   const mac = page(null, { userAgent: 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7)' }).ctas[0];
-  assert.equal(mac.textContent, 'Download Blanc');
+  assert.equal(mac.textContent, 'Download Gupta');
   assert.equal(new URL(mac.href).pathname, '/download');
   const phone = page(null, { userAgent: 'Mozilla/5.0 (Linux; Android 15; Pixel 9)' }).ctas[0];
-  assert.equal(phone.textContent, 'Download Blanc');
+  assert.equal(phone.textContent, 'Download Gupta');
   assert.equal(new URL(phone.href).pathname, '/download');
 });
 

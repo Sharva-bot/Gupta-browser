@@ -6,23 +6,23 @@ const fs = require('node:fs');
 const path = require('node:path');
 const { decryptTabHandoffEnvelope } = require('../../src/main/tab-import-handoff');
 
-const extensionModel = import('../../extensions/blanc-tab-import/web-extension/handoff.mjs');
+const extensionModel = import('../../extensions/gupta-tab-import/web-extension/handoff.mjs');
 const ROOT = path.resolve(__dirname, '../..');
 
 test('Safari packaged resources match the shared extension byte for byte', () => {
-  const shared = path.join(ROOT, 'extensions/blanc-tab-import/web-extension');
-  const resources = path.join(ROOT, 'extensions/blanc-tab-import/safari/Blanc Tab Importer/Blanc Tab Importer Extension/Resources');
+  const shared = path.join(ROOT, 'extensions/gupta-tab-import/web-extension');
+  const resources = path.join(ROOT, 'extensions/gupta-tab-import/safari/Gupta Tab Importer/Gupta Tab Importer Extension/Resources');
   for (const name of fs.readdirSync(shared, { recursive: true })) {
     if (name === 'manifest.json' || !fs.statSync(path.join(shared, name)).isFile()) continue;
     assert.deepEqual(fs.readFileSync(path.join(resources, name)), fs.readFileSync(path.join(shared, name)), name);
   }
   assert.deepEqual(fs.readFileSync(path.join(resources, 'manifest.json')),
-    fs.readFileSync(path.join(ROOT, 'extensions/blanc-tab-import/manifest.safari.json')));
+    fs.readFileSync(path.join(ROOT, 'extensions/gupta-tab-import/manifest.safari.json')));
 });
 
 test('Firefox manifest has only reviewed access and accurately declares selected-tab data', () => {
   const manifest = JSON.parse(fs.readFileSync(
-    path.join(ROOT, 'extensions/blanc-tab-import/web-extension/manifest.json'), 'utf8'
+    path.join(ROOT, 'extensions/gupta-tab-import/web-extension/manifest.json'), 'utf8'
   ));
   assert.deepEqual(manifest.permissions, ['tabs']);
   assert.deepEqual(manifest.host_permissions, ['https://tabs.blancbrowser.com/*']);
@@ -36,7 +36,7 @@ test('Firefox manifest has only reviewed access and accurately declares selected
 
 test('Safari manifest keeps the same least-privilege API and relay access', () => {
   const manifest = JSON.parse(fs.readFileSync(
-    path.join(ROOT, 'extensions/blanc-tab-import/manifest.safari.json'), 'utf8'
+    path.join(ROOT, 'extensions/gupta-tab-import/manifest.safari.json'), 'utf8'
   ));
   assert.deepEqual(manifest.permissions, ['tabs']);
   assert.deepEqual(manifest.host_permissions, ['https://tabs.blancbrowser.com/*']);
@@ -47,17 +47,17 @@ test('Safari manifest keeps the same least-privilege API and relay access', () =
 test('generated Safari companion uses a separate, valid parent-child bundle family', () => {
   const project = fs.readFileSync(path.join(
     ROOT,
-    'extensions/blanc-tab-import/safari/Blanc Tab Importer/Blanc Tab Importer.xcodeproj/project.pbxproj'
+    'extensions/gupta-tab-import/safari/Gupta Tab Importer/Gupta Tab Importer.xcodeproj/project.pbxproj'
   ), 'utf8');
-  assert.match(project, /PRODUCT_BUNDLE_IDENTIFIER = "me\.bnfy\.blanc\.tab-importer";/);
-  assert.match(project, /PRODUCT_BUNDLE_IDENTIFIER = "me\.bnfy\.blanc\.tab-importer\.Extension";/);
+  assert.match(project, /PRODUCT_BUNDLE_IDENTIFIER = "me\.bnfy\.gupta\.tab-importer";/);
+  assert.match(project, /PRODUCT_BUNDLE_IDENTIFIER = "me\.bnfy\.gupta\.tab-importer\.Extension";/);
   assert.doesNotMatch(project, /me\.bnfy\.bowser/);
-  assert.doesNotMatch(project, /me\.bnfy\.blanc\.Blanc-Tab-Importer/);
+  assert.doesNotMatch(project, /me\.bnfy\.gupta\.Gupta-Tab-Importer/);
 });
 
 test('popup stays in the current window, refuses private windows, and never selects over 100', () => {
   const popup = fs.readFileSync(
-    path.join(ROOT, 'extensions/blanc-tab-import/web-extension/popup.js'), 'utf8'
+    path.join(ROOT, 'extensions/gupta-tab-import/web-extension/popup.js'), 'utf8'
   );
   assert.match(popup, /windows\.getCurrent\(\)/);
   assert.match(popup, /currentWindow:\s*true/);

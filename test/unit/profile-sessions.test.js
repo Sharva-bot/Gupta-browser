@@ -11,7 +11,7 @@ const {
 test('Personal retains shipped partitions and named profiles get isolated pairs', () => {
   assert.equal(normalPartitionFor('default'), null);
   assert.equal(privatePartitionFor('default'), 'private-browsing');
-  assert.equal(normalPartitionFor('profile_work'), 'persist:blanc-profile-profile_work');
+  assert.equal(normalPartitionFor('profile_work'), 'persist:gupta-profile-profile_work');
   assert.equal(privatePartitionFor('profile_work'), 'private-browsing-profile_work');
 });
 
@@ -31,7 +31,7 @@ test('session registry is lazy, stable, unique, and removable', () => {
   assert.equal(personal.private.partition, 'private-browsing');
 
   const work = registry.forProfile('profile_work');
-  assert.equal(work.normal.partition, 'persist:blanc-profile-profile_work');
+  assert.equal(work.normal.partition, 'persist:gupta-profile-profile_work');
   assert.equal(work.private.partition, 'private-browsing-profile_work');
   assert.equal(registry.normal('profile_work'), work.normal);
   assert.equal(registry.private('profile_work'), work.private);

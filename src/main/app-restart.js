@@ -33,7 +33,7 @@ function createAppRestarter({ app, webContents, onCancelled = () => {}, platform
       // Re-enter its stable outer launcher, preserving the original arguments;
       // use the official extract-and-run launcher mode so the new instance and
       // its native helper do not depend on the old FUSE mount. The regular
-      // AppRun and Blanc sandbox refusal still apply.
+      // AppRun and Gupta sandbox refusal still apply.
       const image = env.APPIMAGE;
       if (platform === 'linux' && app.isPackaged && typeof image === 'string'
         && path.isAbsolute(image) && !image.includes('\0')) {

@@ -68,12 +68,12 @@ export const SHIELD_OPEN_SELECTORS = [
 ];
 
 // The Site protection popover (overlay.html #shieldPop with its pointer) in
-// one fixed state, for a regular tab whose Blanc Blocker is ready and active
+// one fixed state, for a regular tab whose Gupta Blocker is ready and active
 // with default settings, as overlay.js renders it. `step` is 'summary' or
 // 'chooser'; in the chooser `draft` is the selected blocker. The state text
 // mirrors overlay.js and shield-model.js; test/unit/site-native-island.test.js
 // checks it against them.
-export function nativeShieldPopoverArt({ styles, overlay, mark, step, host, count, draft = 'blanc' }) {
+export function nativeShieldPopoverArt({ styles, overlay, mark, step, host, count, draft = 'gupta' }) {
   const { rules, take } = nativeRules(styles);
   const selectors = rules.map(rule => rule.selector)
     .filter(selector => /#shieldPop|\.shield-pop|\.shield-provider/.test(selector) && !selector.startsWith(':root'));
@@ -97,9 +97,9 @@ export function nativeShieldPopoverArt({ styles, overlay, mark, step, host, coun
     unhide('<button id="shieldPopBack" class="shield-pop-nav shield-pop-back" aria-label="Back to site protection"');
     set('<div id="shieldPopSummary">', '<div id="shieldPopSummary" hidden>');
     unhide('<div id="shieldPopChooser"');
-    unhide('<span class="shield-provider-active" data-provider="blanc"');
+    unhide('<span class="shield-provider-active" data-provider="gupta"');
     set(`value="${draft}" />`, `value="${draft}" checked />`);
-    if (draft !== 'blanc') {
+    if (draft !== 'gupta') {
       set('<p id="shieldPopRestartNote">Changes take effect after restarting Gupta.</p>', '<p id="shieldPopRestartNote">Restart Gupta to use your selected blocker.</p>');
       set('class="shield-pop-primary">Done</button>', 'class="shield-pop-primary">Restart Gupta</button>');
     }
@@ -108,12 +108,12 @@ export function nativeShieldPopoverArt({ styles, overlay, mark, step, host, coun
     set('<p id="shieldPopProviderStatus" role="status"></p>', '<p id="shieldPopProviderStatus" role="status">Active</p>');
     set('<button id="shieldPopToggle" role="switch"', '<button id="shieldPopToggle" class="on" role="switch"');
     set('<div id="shieldPopCount"></div>', `<div id="shieldPopCount">${count} ${count === 1 ? 'ad or tracker' : 'ads &amp; trackers'} blocked on this page</div>`);
-    // Dark websites is off by default; its note shows while Blanc is light.
+    // Dark websites is off by default; its note shows while Gupta is light.
     unhide('<div id="shieldPopDark" class="shield-pop-dark"');
     unhide('<p id="shieldPopDarkNote" class="shield-pop-note"');
     unhide('<div id="shieldPopConnection"');
     set('<span id="shieldPopConnectionValue"></span>', '<span id="shieldPopConnectionValue">Uses HTTPS</span>');
-    set('<p id="shieldPopProviderScope" class="shield-pop-note"></p>', '<p id="shieldPopProviderScope" class="shield-pop-note">Private tabs use Blanc Blocker; uBO isn’t supported in temporary private sessions.\nEach blocker keeps its own site settings.</p>');
+    set('<p id="shieldPopProviderScope" class="shield-pop-note"></p>', '<p id="shieldPopProviderScope" class="shield-pop-note">Private tabs use Gupta Blocker; uBO isn’t supported in temporary private sessions.\nEach blocker keeps its own site settings.</p>');
   }
   return { css, html };
 }

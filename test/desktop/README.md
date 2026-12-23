@@ -11,15 +11,15 @@ bindings later; only the step definitions here are desktop-specific.
 - **Driver:** [Playwright's Electron support](https://playwright.dev/docs/api/class-electron)
   (`_electron.launch`) starts the packaged app once per run.
 - **Bridge:** a tiny, env-guarded main-process surface (`src/main/test-hook.js`,
-  installed only when `BLANC_TEST=1`) exposes real state readers and actions on
-  `globalThis.__blanc`. Steps call it through the idempotent
-  `globalThis.__blancCall` wrapper via `electronApp.evaluate()`, which runs in
+  installed only when `GUPTA_TEST=1`) exposes real state readers and actions on
+  `globalThis.__gupta`. Steps call it through the idempotent
+  `globalThis.__guptaCall` wrapper via `electronApp.evaluate()`, which runs in
   the Electron **main process** — so the scenarios drive the actual
   `tabs`/`groups` state and the real settings/history/bookmarks stores, not a
   reimplementation. Each call carries an id: if Chromium's inspector loses a
   completed reply, the harness can request that same result without replaying
   a mutating action.
-- **Offline & isolated:** `BLANC_TEST` also skips the network ad-engine build so
+- **Offline & isolated:** `GUPTA_TEST` also skips the network ad-engine build so
   the app launches with no internet, and each run uses a throwaway
   `--user-data-dir` so no prior session/history/settings leaks in. Tab URLs load
   from a local fixtures server (`support/fixtures-server.js`).
@@ -58,8 +58,8 @@ node test/desktop/packaged-media-smoke.mjs  # cross-platform packaged site grant
 npm run test:packaged:native-media   # macOS-only real device/TCC check; records no audio
 npm run test:packaged:native-camera  # macOS-only real camera/TCC check; records/uploads no frames
 npm run test:packaged:favicons-live  # both pre-tag live favicon matrices (52 unique public sites)
-BLANC_FAVICON_MATRIX=primary npm run test:packaged:favicons-live    # original 25 + App Store Connect
-BLANC_FAVICON_MATRIX=additional npm run test:packaged:favicons-live # separate 26
+GUPTA_FAVICON_MATRIX=primary npm run test:packaged:favicons-live    # original 25 + App Store Connect
+GUPTA_FAVICON_MATRIX=additional npm run test:packaged:favicons-live # separate 26
 ```
 
 The desktop script is plain `cucumber-js` so it works on a dev machine with a
@@ -107,7 +107,7 @@ groups, by what they additionally need:
 
 1. **Further overlay / WebContentsView DOM automation** — autocomplete now uses
    test-only overlay readers, but broader Quick Switcher, find-in-page,
-   internal-page, and theming assertions still need purpose-built `__blanc`
+   internal-page, and theming assertions still need purpose-built `__gupta`
    readers or guest-view handles.
 2. **Real navigation / external fixtures** — address-bar search routing, history
    recording on visit, downloads, permissions, HTTP-auth cancellation. Extend the fixtures
@@ -126,8 +126,8 @@ that readiness delivers the link once without undoing that action, and that a
 fresh handoff restores normally.
 
 Run `npm run test:packaged:external-links` against a signed candidate on an
-interactive macOS desktop. Set `BLANC_PACKAGED_EXECUTABLE` to its absolute
-executable path when it is outside `dist/mac-arm64`. Quit other Blanc instances
+interactive macOS desktop. Set `GUPTA_PACKAGED_EXECUTABLE` to its absolute
+executable path when it is outside `dist/mac-arm64`. Quit other Gupta instances
 first and leave focus to the test while it runs: it alternates Finder and the
 isolated candidate without changing the default browser or your saved profile.
 It uses real LaunchServices URL delivery and checks the selected tab plus

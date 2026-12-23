@@ -5,9 +5,9 @@
 // surface or its errors. Shown from the Island's space mark (overlay mode
 // 'spaces') and from the ⌘L footer (inside the panel).
 (function (root) {
-  // The interface language's translator: the overlay's blancI18n in the app,
+  // The interface language's translator: the overlay's guptaI18n in the app,
   // the English catalog under Node (unit tests drive this module directly).
-  const i18n = root.blancI18n || (() => {
+  const i18n = root.guptaI18n || (() => {
     const { createTranslator } = require('./pages/i18n.js');
     const t = createTranslator({ locale: 'en', messages: require('./pages/strings.en.js').messages });
     return { t, formatLocale: () => 'en' };

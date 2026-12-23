@@ -169,19 +169,19 @@
   }
 
   clearUploadsButton?.addEventListener('click', async () => {
-    await window.bowserPages.uploads.clear();
-    uploads = await window.bowserPages.uploads.list();
+    await window.guptaPages.uploads.clear();
+    uploads = await window.guptaPages.uploads.list();
     render();
   });
 
-  window.blancTransferAnalytics = {
+  window.guptaTransferAnalytics = {
     update(nextDownloads, nextUploads) {
       downloads = Array.isArray(nextDownloads) ? nextDownloads : [];
       uploads = Array.isArray(nextUploads) ? nextUploads : [];
       render();
     },
     async refreshUploads() {
-      uploads = await window.bowserPages.uploads.list().catch(() => []);
+      uploads = await window.guptaPages.uploads.list().catch(() => []);
       render();
     },
   };

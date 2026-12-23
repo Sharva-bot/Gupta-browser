@@ -77,16 +77,16 @@ The evidence and limits recorded when this assessment was published are in the
 > [release report](docs/release-incidents/2026-10-01-v1.25.0.md) for verification
 > and the owner-confirmed macOS/Windows in-app updater handoffs.
 
-## Credits: based on Blanc
+## Credits: based on Gupta
 
-Gupta is a modified fork of **Blanc** (formerly Bowser), originally created by
+Gupta is a modified fork of **Gupta** (formerly Bowser), originally created by
 the **Bananify Creative** team (bnfy) — including the Island chrome and the
 original source code this fork is based on — released under the
 [MIT License](LICENSE). Thank you to the Bananify Creative team for that
 original work, which made Gupta possible. Original source:
 <https://github.com/bnfy/blanc>. Gupta is developed and maintained by
 **Sharva Gavalkar** at <https://github.com/Sharva-bot/Gupta-browser>, and is
-not affiliated with, sponsored by, or endorsed by Blanc or Bananify Creative.
+not affiliated with, sponsored by, or endorsed by Gupta or Bananify Creative.
 Terms and licence details for this fork are in [TERMS.md](TERMS.md) and in the
 app under Settings → About & Trust.
 
@@ -102,9 +102,9 @@ cover. The bundled EasyList and EasyPrivacy filter lists are redistributed under
 [CC BY-SA 3.0 or later](https://creativecommons.org/licenses/by-sa/3.0/legalcode.en),
 which requires attribution to The EasyList authors and carries share-alike terms
 on the redistributed lists and Gupta's derived filter data. And the Gupta,
-Blanc, and Bananify Creative names and logos are trademarks that a copyright
+Gupta, and Bananify Creative names and logos are trademarks that a copyright
 licence does not convey — ship your build under your own name and mark, and
-do not present a modified build as Blanc or as an official Gupta or Blanc
+do not present a modified build as Gupta or as an official Gupta or Gupta
 release. Details in [TERMS.md](TERMS.md),
 [TRADEMARKS.md](TRADEMARKS.md), [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md),
 and [ASSET-LICENSE.md](ASSET-LICENSE.md).

@@ -5,7 +5,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { spawn, execFileSync } from 'node:child_process';
 assert.equal(process.platform, 'darwin');
-const executable = path.resolve(process.env.BLANC_PACKAGED_EXECUTABLE);
+const executable = path.resolve(process.env.GUPTA_PACKAGED_EXECUTABLE);
 const bundle = path.resolve(path.dirname(executable), '../..');
 assert(bundle.endsWith('.app') && executable.startsWith(bundle + '/Contents/MacOS/'));
 const suite = fileURLToPath(new URL('../packaged-ublock-acceptance.mjs', import.meta.url));

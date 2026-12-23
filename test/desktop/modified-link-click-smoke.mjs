@@ -12,7 +12,7 @@ import poll from './support/poll.js';
 // sessions, foreground focus, and recreation of restricted tab contents.
 const { callTestHook } = testHookCall;
 const { waitForValue } = poll;
-const root = fs.mkdtempSync(path.join(os.tmpdir(), 'blanc-modified-click-'));
+const root = fs.mkdtempSync(path.join(os.tmpdir(), 'gupta-modified-click-'));
 const profile = path.join(root, 'profile');
 const uncaught = path.join(root, 'uncaught.log');
 fs.mkdirSync(`${profile}-Dev`);
@@ -67,7 +67,7 @@ try {
   app = await _electron.launch({
     chromiumSandbox: true,
     args: [path.resolve('.'), `--user-data-dir=${profile}`],
-    env: { ...env, BLANC_TEST: '1', BLANC_TEST_UNCAUGHT_LOG: uncaught },
+    env: { ...env, GUPTA_TEST: '1', GUPTA_TEST_UNCAUGHT_LOG: uncaught },
   });
   appProcess = app.process();
   await app.firstWindow();

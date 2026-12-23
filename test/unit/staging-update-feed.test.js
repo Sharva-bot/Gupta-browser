@@ -5,25 +5,25 @@ const path = require('node:path');
 const test = require('node:test');
 
 test('staging feed renames metadata and copies only validated referenced artifacts', async (t) => {
-  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'blanc-staging-feed-'));
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'gupta-staging-feed-'));
   t.after(() => fs.rmSync(root, { recursive: true, force: true }));
   const source = path.join(root, 'dist');
   const output = path.join(root, 'feed');
   fs.mkdirSync(source);
-  fs.writeFileSync(path.join(source, 'latest-mac.yml'), 'version: 1.11.0-staging.1\npath: Blanc.zip\n');
-  fs.writeFileSync(path.join(source, 'Blanc.zip'), 'zip');
-  fs.writeFileSync(path.join(source, 'Blanc.zip.blockmap'), 'map');
+  fs.writeFileSync(path.join(source, 'latest-mac.yml'), 'version: 1.11.0-staging.1\npath: Gupta.zip\n');
+  fs.writeFileSync(path.join(source, 'Gupta.zip'), 'zip');
+  fs.writeFileSync(path.join(source, 'Gupta.zip.blockmap'), 'map');
   const { prepareStagingFeed } = await import('../../scripts/prepare-staging-update-feed.mjs');
   const result = prepareStagingFeed({
     sourceDir: source, outputDir: output, platform: 'mac', expectedVersion: '1.11.0-staging.1',
   });
   assert.equal(result.metadata, 'staging-mac.yml');
-  assert.deepEqual(result.assets, ['Blanc.zip', 'Blanc.zip.blockmap']);
+  assert.deepEqual(result.assets, ['Gupta.zip', 'Gupta.zip.blockmap']);
   assert.equal(fs.existsSync(path.join(output, 'latest-mac.yml')), false);
 });
 
 test('staging feed rejects missing, traversing, mismatched, and dirty inputs', async (t) => {
-  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'blanc-staging-invalid-'));
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'gupta-staging-invalid-'));
   t.after(() => fs.rmSync(root, { recursive: true, force: true }));
   const source = path.join(root, 'dist');
   fs.mkdirSync(source);

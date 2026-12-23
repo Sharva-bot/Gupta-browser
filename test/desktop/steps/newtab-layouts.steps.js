@@ -271,7 +271,7 @@ function expectedRailTier(frameHeight) {
 Then('the six-control Mahjong rail fits its table at every desktop breakpoint', async function () {
   const original = await this.call('windowContentBounds');
   assert.ok(original, 'window content bounds should be available');
-  // Blanc's 68px Island strip leaves the game viewport at window height - 68.
+  // Gupta's 68px Island strip leaves the game viewport at window height - 68.
   const sizes = [678, 679, 727, 728, 788, 789, 800].map((height) => ({ width: 1280, height }));
   const seenTiers = new Set();
   try {

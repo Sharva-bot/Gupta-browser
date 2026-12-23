@@ -1,6 +1,6 @@
 # Blocking Backends — concrete design (D1, D2)
 
-Ad/tracker blocking (F12) is Blanc's differentiator **and** its most divergent
+Ad/tracker blocking (F12) is Gupta's differentiator **and** its most divergent
 implementation. This document specs the two mobile backends concretely, against
 the same shared filter data (substrate S1) and the same user-facing contract, so
 the divergence is engineered on purpose rather than discovered late.
@@ -19,7 +19,7 @@ From F12, unchanged by any backend:
 - A **per-site allow** (`/allow-ads`, the `adblockExceptions` list) and a **global
   toggle** (`/block-ads`) work identically from the user's side.
 - The trackers blocked come from the **same source lists** (EasyList + EasyPrivacy
-  + Blanc curation), even where the compiled form differs.
+  + Gupta curation), even where the compiled form differs.
 
 Everything below is *how* each platform delivers that — and the two places
 (shield count fidelity, cosmetic depth) where the *observable* result legitimately
@@ -31,7 +31,7 @@ One pipeline ingests the upstream lists once and emits per-platform artifacts,
 versioned together and shipped over the same remote-config channel:
 
 ```
-EasyList + EasyPrivacy + Blanc curation   (single source, versioned)
+EasyList + EasyPrivacy + Gupta curation   (single source, versioned)
         │
         ├─ desktop : consumed by @ghostery/adblocker-electron (unchanged today)
         ├─ android : a normalized rule table (domain / type / third-party / action)
@@ -50,7 +50,7 @@ and logs it.
 {...} }` objects, compiled by `WKContentRuleListStore.compileContentRuleList(...)`
 and attached to the web view's `WKUserContentController`. WebKit evaluates them
 in-engine; the app is not in the request path. This is structurally
-Manifest-V3-like — the exact constraint desktop Blanc was built to escape (D1).
+Manifest-V3-like — the exact constraint desktop Gupta was built to escape (D1).
 
 ### The rule cap and the multi-list strategy
 

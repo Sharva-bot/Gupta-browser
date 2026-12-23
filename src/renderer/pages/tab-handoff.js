@@ -1,7 +1,7 @@
 'use strict';
 
-const { t } = blancI18n;
-const api = window.bowserPages?.tabHandoff;
+const { t } = guptaI18n;
+const api = window.guptaPages?.tabHandoff;
 const summary = document.getElementById('summary');
 const error = document.getElementById('error');
 const list = document.getElementById('list');

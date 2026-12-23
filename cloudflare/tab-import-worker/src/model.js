@@ -115,7 +115,7 @@ export function validateEnvelope(raw) {
 // Wire format shared with the companions and desktop. JSON tuple ordering is
 // deliberate: neither expiry nor the URL's ID may be substituted on replay.
 export function handoffAdditionalData(id, expiresAt) {
-  return new TextEncoder().encode(JSON.stringify(['blanc-tab-handoff', ENVELOPE_VERSION, id, expiresAt]));
+  return new TextEncoder().encode(JSON.stringify(['gupta-tab-handoff', ENVELOPE_VERSION, id, expiresAt]));
 }
 
 export function validUploadExpiry(expiresAt, now = Date.now()) {

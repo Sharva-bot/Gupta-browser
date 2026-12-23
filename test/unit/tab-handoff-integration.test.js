@@ -8,11 +8,11 @@ const path = require('node:path');
 const ROOT = path.resolve(__dirname, '../..');
 const read = (file) => fs.readFileSync(path.join(ROOT, file), 'utf8');
 
-test('packaged Blanc registers a separate tab-import protocol', () => {
+test('packaged Gupta registers a separate tab-import protocol', () => {
   const pkg = JSON.parse(read('package.json'));
-  const registrations = pkg.build.protocols.filter((entry) => entry.schemes?.includes('blanc-import'));
+  const registrations = pkg.build.protocols.filter((entry) => entry.schemes?.includes('gupta-import'));
   assert.equal(registrations.length, 1);
-  assert.deepEqual(registrations[0].schemes, ['blanc-import']);
+  assert.deepEqual(registrations[0].schemes, ['gupta-import']);
   assert.equal(pkg.build.appId, 'com.sharva.gupta');
 });
 
@@ -21,15 +21,15 @@ test('packaged platform validation invokes each installed tab-import handler', (
   assert.match(main, /registerWindowsTabImportProtocol\(app\)/);
   const smoke = read('test/desktop/packaged-tab-handoff-protocol-smoke.mjs');
   assert.match(smoke, /process\.platform === 'darwin'/);
-  assert.match(smoke, /HKEY_CURRENT_USER\\\\Software\\\\Classes\\\\blanc-import/);
-  assert.match(smoke, /x-scheme-handler\/blanc-import/);
+  assert.match(smoke, /HKEY_CURRENT_USER\\\\Software\\\\Classes\\\\gupta-import/);
+  assert.match(smoke, /x-scheme-handler\/gupta-import/);
   assert.match(smoke, /xdg-open/);
   assert.match(smoke, /gupta:\/\/tab-handoff\//);
-  assert.match(smoke, /startsWith\('blanc-import:'\)/);
+  assert.match(smoke, /startsWith\('gupta-import:'\)/);
 
   const workflow = read('.github/workflows/release-windows-linux.yml');
   assert.equal(
-    workflow.match(/name: Verify installed blanc-import protocol/g)?.length,
+    workflow.match(/name: Verify installed gupta-import protocol/g)?.length,
     2,
     'both native jobs must run installed protocol acceptance',
   );
@@ -87,22 +87,22 @@ test('late chrome readiness reattaches the active tab without dismissing handoff
 test('landing page keeps metadata out of URLs and clears the fragment before launch', () => {
   const landing = read('site/src/pages/import-tabs.astro');
   assert.match(landing, /history\.replaceState/);
-  assert.match(landing, /blanc-import:\/\/tabs\?v=1&id=/);
+  assert.match(landing, /gupta-import:\/\/tabs\?v=1&id=/);
   assert.match(landing, /analytics=\{false\}/);
   assert.match(landing, /robots="noindex,nofollow"/);
-  assert.doesNotMatch(landing, /sourceBrowser=.*blanc-import|tabs=.*blanc-import/);
+  assert.doesNotMatch(landing, /sourceBrowser=.*gupta-import|tabs=.*gupta-import/);
   const headers = read('site/public/_headers');
   assert.match(headers, /\/import-tabs\*[\s\S]*Cache-Control: no-store[\s\S]*Referrer-Policy: no-referrer[\s\S]*X-Robots-Tag: noindex, nofollow/);
 });
 
 test('ChatGPT connector uses the canonical Sunrise logo mark', () => {
-  const manifest = JSON.parse(read('plugins/blanc-tab-import/.codex-plugin/plugin.json'));
+  const manifest = JSON.parse(read('plugins/gupta-tab-import/.codex-plugin/plugin.json'));
   const asset = './assets/sunrise-mark.png';
   assert.equal(manifest.interface.composerIcon, asset);
   assert.equal(manifest.interface.logo, asset);
   assert.equal(manifest.interface.logoDark, asset);
   assert.deepEqual(
-    fs.readFileSync(path.join(ROOT, 'plugins/blanc-tab-import/assets/sunrise-mark.png')),
+    fs.readFileSync(path.join(ROOT, 'plugins/gupta-tab-import/assets/sunrise-mark.png')),
     fs.readFileSync(path.join(ROOT, 'site/public/sunrise-hero-mark.png')),
   );
 });

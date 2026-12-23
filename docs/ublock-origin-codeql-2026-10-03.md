@@ -1,7 +1,7 @@
 # PR #490 CodeQL triage — October 3, 2026
 
 The initial PR scan reports **40 open alerts**, numbered 72–111. Of these,
-39 point into the immutable uBO 1.75.0 snapshot and one points into Blanc's
+39 point into the immutable uBO 1.75.0 snapshot and one points into Gupta's
 legacy-extension migration. The API also returns 20 previously dismissed alerts;
 those are not new findings from this integration and their disposition was not
 changed. A scan finding is not itself proof of an exploitable vulnerability.
@@ -29,7 +29,7 @@ The PR remains draft and every public platform/distribution gate stays closed.
 
 ## Remaining source-level findings
 
-Numbers are GitHub alert IDs in bnfy/blanc. These observations explain the actual
+Numbers are GitHub alert IDs in bnfy/gupta. These observations explain the actual
 code context; they are not blanket exemptions for third-party code.
 
 | Alerts | Source and observation | Disposition / next evidence |

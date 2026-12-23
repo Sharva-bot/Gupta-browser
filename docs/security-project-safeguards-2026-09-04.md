@@ -73,7 +73,7 @@ follow-up work requiring native validation; no stronger isolation claim is made.
 - Branch settings were independently read back after the update; an actual
   destructive push/delete probe was not attempted.
 
-Settings reference: [main protection](https://api.github.com/repos/bnfy/blanc/branches/main/protection).
+Settings reference: [main protection](https://api.github.com/repos/bnfy/gupta/branches/main/protection).
 GitHub documentation: [workflow permission scope](https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax#permissions)
 and [protected branches](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches).
 

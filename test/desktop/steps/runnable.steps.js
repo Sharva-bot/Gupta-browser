@@ -537,7 +537,7 @@ Then('the {word} page opens in the utility sheet', async function (name) {
   assert.strictEqual(surf.url, `gupta://${sheetHostFor(name)}/`);
 });
 
-Then('the {word} page opens in the utility sheet under the blanc scheme', async function (name) {
+Then('the {word} page opens in the utility sheet under the gupta scheme', async function (name) {
   const surf = await untilSurface(this, (s) => s.visible && s.ready, `${name} sheet`);
   assert.ok(surf.url.startsWith(`gupta://${sheetHostFor(name)}/`),
     `sheet url ${surf.url} should be gupta://${sheetHostFor(name)}/`);
@@ -644,7 +644,7 @@ Then('it shows its full text, unchanged', async function () {
 });
 
 // F16-6: the P1 regression class this guards — utility routing running
-// BEFORE the web→blanc denial in a navigation handler — is an ordering
+// BEFORE the web→gupta denial in a navigation handler — is an ordering
 // bug, so the coverage must drive the real handlers from a real committed
 // web document, with execution PROOF: the test-hook attack drivers resolve
 // only after the hostile expression ran in the page (a scenario must never
@@ -658,7 +658,7 @@ const settle = (ms) => new Promise((r) => setTimeout(r, ms));
 // gupta:// navigation handlers. HTTP content cannot: Chromium blocks
 // http→gupta:// upstream, so will-navigate never fires from it (verified by
 // mutation — an HTTP-origin fixture would make this test vacuous). data: is
-// deliberately rejected by Blanc's top-level URL policy and therefore cannot
+// deliberately rejected by Gupta's top-level URL policy and therefore cannot
 // be used as the hostile fixture anymore.
 const UNTRUSTED_DOC = 'about:blank';
 

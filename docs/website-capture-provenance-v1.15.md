@@ -12,7 +12,7 @@ deployment gates; capture verification alone is not deployment approval.
 - Capture date: September 4, 2026 (America/New_York).
 - Source: public v1.15.0, commit
   `d0c2304c7cef12a6fa0d66c559aebb1198a86434`.
-- App: the unchanged `Blanc.app` from the published arm64 DMG, mounted read-only.
+- App: the unchanged `Gupta.app` from the published arm64 DMG, mounted read-only.
   Strict deep codesign and Gatekeeper checks passed outside the filesystem
   sandbox; Developer ID team `XYGUCY4498`.
 - DMG SHA-256:
@@ -40,7 +40,7 @@ deployment gates; capture verification alone is not deployment approval.
 | Exact wording / visible claim | Release-tag evidence | Qualification | Verdict |
 | --- | --- | --- | --- |
 | “Turtle / Classic”; “72 pairs left”; “0:00” | `v1.15.0:src/renderer/pages/mahjong.html`, `mahjong-engine.js`, and the native capture | A newly dealt sample game, not a completed game or performance measurement | verified |
-| “The layered Turtle board in Classic mode, with 72 pairs and game controls, in Blanc’s Mahjong start page.” | Same release files and capture | Describes the pictured Classic board, not the Daily board | verified |
+| “The layered Turtle board in Classic mode, with 72 pairs and game controls, in Gupta’s Mahjong start page.” | Same release files and capture | Describes the pictured Classic board, not the Daily board | verified |
 | “Turtle in Classic mode, one of eight solvable-by-construction boards in the start page.” | `v1.15.0:src/renderer/pages/mahjong-engine.js`, `mahjong-state.js`, release incident | Solvable when dealt; subsequent player choices can leave no available match | qualified |
 
 Mahjong artwork remains subject to the repository's applicable identity-asset

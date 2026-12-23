@@ -5,7 +5,7 @@
 (function (root, factory) {
   const api = factory();
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
-  else root.blancSettingsLanguage = api;
+  else root.guptaSettingsLanguage = api;
 })(typeof self !== 'undefined' ? self : this, function () {
   const resolvedFor = (value, languages) => (value === 'system' ? languages.system : value);
 

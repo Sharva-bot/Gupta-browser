@@ -41,7 +41,7 @@ test('MCP tool advertises the exact handoff schema and safety annotations', asyn
   assert.equal(listed.result.tools[0].name, 'create_tab_handoff');
 });
 
-test('worker encryption is compatible with Blanc desktop decryption', async () => {
+test('worker encryption is compatible with Gupta desktop decryption', async () => {
   const { encryptHandoff, sanitizeHandoffInput } = await model;
   const clean = sanitizeHandoffInput({
     v: 1,

@@ -8,7 +8,7 @@ if (window.location.protocol !== 'chrome-extension:') {
 // `-webkit-app-region` is not ordinary page styling in Electron: `drag`
 // registers an OS-level window region which hit-tests above sibling
 // WebContentsViews. A site built from shared desktop-app UI can therefore
-// accidentally put part of Blanc's overlay inside its native drag map. The
+// accidentally put part of Gupta's overlay inside its native drag map. The
 // page then steals that click before either renderer sees an event. Only the
 // trusted strip document owns window dragging; every browsed document gets a
 // user-origin reset early enough to win over author CSS (including !important

@@ -111,7 +111,7 @@ Given('I reviewed selected open-tab candidates from multiple source windows', as
   );
   assert.equal(prepared.ok, true);
   assert.deepEqual(prepared.dom.groupNames, ['work', 'travel']);
-  assert.equal(prepared.dom.applyLabel, 'Open 6 tabs in Blanc');
+  assert.equal(prepared.dom.applyLabel, 'Open 6 tabs in Gupta');
   this.tabImportProjection = prepared.projection;
 });
 
@@ -189,7 +189,7 @@ When('I select a source profile', async function () {
   assert.equal(prepared.ok, true);
 });
 
-Then('Blanc reads only its bounded session snapshot', async function () {
+Then('Gupta reads only its bounded session snapshot', async function () {
   const projection = await this.call('getTabImportSessionProjection');
   assert.equal(projection.state, 'ready');
   assert.equal(projection.candidates.length, 6);
@@ -237,7 +237,7 @@ Then('it receives no full URL or source filesystem path', async function () {
     renderer: this.tabImportRendererDom,
   });
   assert.equal(exposed.includes('https://'), false);
-  assert.equal(exposed.includes('blanc-browser-home-'), false);
+  assert.equal(exposed.includes('gupta-browser-home-'), false);
   assert.equal(await this.call('activePageHasTabImportBridge'), false);
 });
 
@@ -248,7 +248,7 @@ Given('the newest source session cannot be read while its browser is running', a
   await waitForTabImportSheet(this);
 });
 
-When('Blanc can parse an older saved restorable session as preflight evidence', async function () {
+When('Gupta can parse an older saved restorable session as preflight evidence', async function () {
   this.quitGate = await this.call(
     'applyTabImportFixture',
     'quit-safety',
@@ -257,7 +257,7 @@ When('Blanc can parse an older saved restorable session as preflight evidence', 
   assert.equal(this.quitGate.ok, true);
 });
 
-Then('Blanc may ask me to quit the source browser normally', function () {
+Then('Gupta may ask me to quit the source browser normally', function () {
   assert.equal(this.quitGate.dom.step, 'source');
   assert.equal(this.quitGate.dom.recoveryHidden, false);
   assert.equal(this.quitGate.dom.recoveryButton, 'I’ve quit Google Chrome — check again');
@@ -269,12 +269,12 @@ Then('Blanc may ask me to quit the source browser normally', function () {
     'profile choices stay disabled while the quit gate is active');
 });
 
-Then('Blanc says tabs remain saved and restorable without promising automatic reopening', function () {
+Then('Gupta says tabs remain saved and restorable without promising automatic reopening', function () {
   assert.match(this.quitGate.dom.recoveryText, /saved, restorable session with 2 tabs/i);
   assert.match(this.quitGate.dom.recoveryText, /reopen automatically .* depends on its startup setting/i);
 });
 
-Then('Blanc never force-quits or modifies that browser', async function () {
+Then('Gupta never force-quits or modifies that browser', async function () {
   assert.equal(this.quitGate.dom.recoveryButtonCount, 1);
   assert.match(this.quitGate.dom.recoveryText, /only reads it and never removes tabs/i);
   const state = await this.call('state');
@@ -368,7 +368,7 @@ Then('no tabs, groups, Favorites, or workspaces are changed', async function () 
   assert.deepEqual(await this.call('bookmarkRecords'), this.tabImportOwnerBaseline.favorites);
 });
 
-Given('Blanc asked me to quit the source browser after a successful preflight', async function () {
+Given('Gupta asked me to quit the source browser after a successful preflight', async function () {
   const prepared = await this.call(
     'applyTabImportFixture',
     'quit-safety',
@@ -387,14 +387,14 @@ When('the exact newest session remains locked, changing, incomplete, or malforme
   assert.equal(this.afterQuitRefusal.ok, true);
 });
 
-Then('Blanc does not import an older snapshot', async function () {
+Then('Gupta does not import an older snapshot', async function () {
   assert.equal(this.afterQuitRefusal.dom.step, 'source');
   assert.equal(this.afterQuitRefusal.dom.recoveryHidden, true);
   const projection = await this.call('getTabImportSessionProjection');
   assert.equal(projection.error, 'session-unavailable');
 });
 
-Then('Blanc tells me to reopen the source browser', function () {
+Then('Gupta tells me to reopen the source browser', function () {
   assert.match(this.afterQuitRefusal.dom.status, /Reopen Google Chrome/);
   assert.match(this.afterQuitRefusal.dom.status, /will not use an older snapshot/);
 });

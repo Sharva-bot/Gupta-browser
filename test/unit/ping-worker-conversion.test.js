@@ -63,7 +63,7 @@ test('a consent-forwarded oppref queues one privacy-bounded OpenAI conversion', 
   assert.equal(body.validate_only, false);
   assert.equal(body.events.length, 1);
   const event = body.events[0];
-  assert.equal(event.custom_event_name, 'blanc_download');
+  assert.equal(event.custom_event_name, 'gupta_download');
   assert.equal(event.oppref, 'opaque-click-reference');
   assert.equal(event.source_url, 'https://blanc.day/dl/win');
   assert.equal(event.opt_out, true);

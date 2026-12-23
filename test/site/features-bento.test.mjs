@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { after, before, test } from 'node:test';
 import { chromium } from 'playwright';
 
-const baseURL = process.env.BLANC_SITE_URL || 'http://127.0.0.1:4322';
+const baseURL = process.env.GUPTA_SITE_URL || 'http://127.0.0.1:4322';
 const guides = ['island', 'start-page', 'glance', 'ad-blocking', 'private-tabs', 'command-palette', 'mouse-gestures',
   'reopen-closed-tabs', 'tab-groups', 'workspaces', 'vertical-tabs', 'quiet-tabs', 'profiles', 'sync', 'security', '1password'];
 const keptIds = ['features-title', 'island', '1password', 'start-page', 'glance', 'ad-blocking', 'private-tabs', 'commands',
@@ -38,7 +38,7 @@ test('board keeps every anchor, every tile is a tracked link, and all 16 guides 
     for (const guide of guides) assert.ok(reachable.has(`/features/${guide}`), guide);
     assert.equal(await page.locator('.bento-tile').count(), 15);
     assert.equal(await page.locator('.bento-small').count(), 19);
-    assert.equal(await page.locator('h1').innerText(), 'Everything in Blanc.');
+    assert.equal(await page.locator('h1').innerText(), 'Everything in Gupta.');
   } finally { await context.close(); }
 });
 

@@ -1,16 +1,16 @@
-# Blanc governance and sensitive access
+# Gupta governance and sensitive access
 
 Last verified: September 13, 2026
 
-Blanc is maintained by Bananify Creative. Anthony J. Loria
+Gupta is maintained by Bananify Creative. Anthony J. Loria
 ([`@bnfy`](https://github.com/bnfy)) is the sole human maintainer and the only
-direct collaborator on `bnfy/blanc`.
+direct collaborator on `bnfy/gupta`.
 
 ## Roles and responsibilities
 
 | Member | Role | Responsibilities |
 | --- | --- | --- |
-| Anthony J. Loria (`@bnfy`) | Project, release, and security maintainer | Product and architecture decisions; issue and pull-request review; repository administration; security-report triage and coordinated disclosure; dependency and Chromium updates; release approval, signing, publication, and verification; Blanc website and Worker operations; support contact. |
+| Anthony J. Loria (`@bnfy`) | Project, release, and security maintainer | Product and architecture decisions; issue and pull-request review; repository administration; security-report triage and coordinated disclosure; dependency and Chromium updates; release approval, signing, publication, and verification; Gupta website and Worker operations; support contact. |
 
 The maintainer has access to the sensitive project resources needed for those
 responsibilities: GitHub repository administration, Actions secrets and
@@ -30,7 +30,7 @@ release and deployment procedures in this repository.
 
 The maintainer accepts changes through pull requests. Protected `main` requires
 the configured tests, CodeQL analysis, an up-to-date branch, and resolved review
-conversations; administrators are included. With one human maintainer, Blanc
+conversations; administrators are included. With one human maintainer, Gupta
 does not claim independent human review. Automated or agent review may inform
 the maintainer but does not replace owner responsibility.
 

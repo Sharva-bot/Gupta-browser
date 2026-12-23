@@ -17,7 +17,7 @@ const ensureStore = () => (store ??= new JsonStore(
 const active = new Map();
 // Private-session metadata lives only for this process lifetime. The file the
 // user explicitly saved remains on disk, but its source URL/path never enters
-// downloads.json and disappears when Blanc quits.
+// downloads.json and disappears when Gupta quits.
 const privateFinishedByProfile = new Map();
 
 /** A download finished as `completed` and hasn't been looked at yet — drives

@@ -13,7 +13,7 @@ test('canViewSource: ordinary web pages qualify', () => {
 
 // The http(s) restriction is a real boundary, not tidiness: a main-process
 // `view-source:file:///…` navigation loads successfully, so admitting file:
-// here would surface local files from any page Blanc opened off disk.
+// here would surface local files from any page Gupta opened off disk.
 test('canViewSource: local and privileged schemes are refused', () => {
   assert.equal(canViewSource('file:///etc/passwd'), false);
   assert.equal(canViewSource('file:///Users/me/notes.html'), false);

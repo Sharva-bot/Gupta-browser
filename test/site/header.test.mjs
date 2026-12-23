@@ -1,4 +1,4 @@
-// BLANC_SITE_URL=http://127.0.0.1:4322 node --test test/site/header.test.mjs
+// GUPTA_SITE_URL=http://127.0.0.1:4322 node --test test/site/header.test.mjs
 //
 // The site header since the website revamp (#491): a sticky bar with the
 // Sunrise mark, six direct links (four of them secondary, hidden on phones),
@@ -9,12 +9,12 @@ import assert from 'node:assert/strict';
 import { after, before, test } from 'node:test';
 import { chromium, webkit } from 'playwright';
 
-const baseURL = process.env.BLANC_SITE_URL || 'http://127.0.0.1:4322';
+const baseURL = process.env.GUPTA_SITE_URL || 'http://127.0.0.1:4322';
 const links = ['Features', 'Privacy & Security', 'Patron', 'About', 'Support', 'Mail'];
 const phoneLinks = ['Features', 'Support'];
 const linksAt = width => width <= 760 ? phoneLinks : width <= 800 ? links.filter(link => link !== 'Mail') : links;
 let browser;
-before(async () => { browser = await (process.env.BLANC_SITE_BROWSER === 'webkit' ? webkit : chromium).launch(); });
+before(async () => { browser = await (process.env.GUPTA_SITE_BROWSER === 'webkit' ? webkit : chromium).launch(); });
 after(async () => { await browser?.close(); });
 
 async function openPage(path = '/', width = 1440, options = {}) {

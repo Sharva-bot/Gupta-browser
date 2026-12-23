@@ -10,7 +10,7 @@ To close that gap without exporting an Apple key, the proposed transfer is:
 
 1. Create an **unpublished draft** named `ubo-private-intel-1273-0872ed72`, bound
    to source `0872ed7225d3561e98fdee2f80cee1d12a72af09`. Upload only the reviewed
-   `Blanc-1.27.0.dmg`; no updater metadata or public version tag is created.
+   `Gupta-1.27.0.dmg`; no updater metadata or public version tag is created.
 2. Run `.github/workflows/ublock-origin.yml` with `installed_signed_intel=true` on the PR branch.
    Its native Intel runner authenticates the download and pins the exact DMG,
    executable and ASAR hashes. It installs from the read-only DMG, checks the

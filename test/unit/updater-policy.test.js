@@ -9,28 +9,28 @@ test('production stays on the embedded feed and development never updates', () =
     enabled: true, mode: 'production', reason: null, feed: null,
     allowPrerelease: false, autoInstall: false, statusFile: null,
   });
-  assert.equal(resolve({ BLANC_UPDATE_CHANNEL: 'staging', BLANC_UPDATE_STAGING_URL: 'https://updates.example/' }, false).enabled, false);
+  assert.equal(resolve({ GUPTA_UPDATE_CHANNEL: 'staging', GUPTA_UPDATE_STAGING_URL: 'https://updates.example/' }, false).enabled, false);
 });
 
 test('staging requires exact valid configuration and never falls back', () => {
-  assert.equal(resolve({ BLANC_UPDATE_CHANNEL: 'staging' }).enabled, false);
-  assert.equal(resolve({ BLANC_UPDATE_CHANNEL: 'beta', BLANC_UPDATE_STAGING_URL: 'https://updates.example/' }).enabled, false);
+  assert.equal(resolve({ GUPTA_UPDATE_CHANNEL: 'staging' }).enabled, false);
+  assert.equal(resolve({ GUPTA_UPDATE_CHANNEL: 'beta', GUPTA_UPDATE_STAGING_URL: 'https://updates.example/' }).enabled, false);
   const policy = resolve({
-    BLANC_UPDATE_CHANNEL: 'staging',
-    BLANC_UPDATE_STAGING_URL: 'https://updates.example/blanc',
+    GUPTA_UPDATE_CHANNEL: 'staging',
+    GUPTA_UPDATE_STAGING_URL: 'https://updates.example/gupta',
   });
   assert.deepEqual(policy.feed, {
-    provider: 'generic', url: 'https://updates.example/blanc/',
+    provider: 'generic', url: 'https://updates.example/gupta/',
     channel: 'staging', useMultipleRangeRequest: false,
   });
   assert.equal(policy.allowPrerelease, true);
 });
 
 test('HTTP is restricted to explicitly enabled loopback', () => {
-  const base = { BLANC_UPDATE_CHANNEL: 'staging', BLANC_UPDATE_STAGING_ALLOW_HTTP: '1' };
-  assert.equal(resolve({ ...base, BLANC_UPDATE_STAGING_URL: 'http://127.0.0.1:4321/feed' }).enabled, true);
-  assert.equal(resolve({ ...base, BLANC_UPDATE_STAGING_URL: 'http://updates.example/feed' }).enabled, false);
-  assert.equal(resolve({ BLANC_UPDATE_CHANNEL: 'staging', BLANC_UPDATE_STAGING_URL: 'http://localhost:4321/feed' }).enabled, false);
+  const base = { GUPTA_UPDATE_CHANNEL: 'staging', GUPTA_UPDATE_STAGING_ALLOW_HTTP: '1' };
+  assert.equal(resolve({ ...base, GUPTA_UPDATE_STAGING_URL: 'http://127.0.0.1:4321/feed' }).enabled, true);
+  assert.equal(resolve({ ...base, GUPTA_UPDATE_STAGING_URL: 'http://updates.example/feed' }).enabled, false);
+  assert.equal(resolve({ GUPTA_UPDATE_CHANNEL: 'staging', GUPTA_UPDATE_STAGING_URL: 'http://localhost:4321/feed' }).enabled, false);
 });
 
 test('staging rejects credentials, query, fragment, and unsafe status configuration', () => {
@@ -39,30 +39,30 @@ test('staging rejects credentials, query, fragment, and unsafe status configurat
     'https://updates.example/feed?token=secret',
     'https://updates.example/feed#candidate',
   ]) {
-    assert.equal(resolve({ BLANC_UPDATE_CHANNEL: 'staging', BLANC_UPDATE_STAGING_URL: url }).enabled, false);
+    assert.equal(resolve({ GUPTA_UPDATE_CHANNEL: 'staging', GUPTA_UPDATE_STAGING_URL: url }).enabled, false);
   }
   const auto = {
-    BLANC_UPDATE_CHANNEL: 'staging', BLANC_UPDATE_STAGING_URL: 'https://updates.example/feed',
-    BLANC_UPDATE_STAGING_AUTO_INSTALL: '1', BLANC_UPDATE_STAGING_STATUS_FILE: '/tmp/status.json',
+    GUPTA_UPDATE_CHANNEL: 'staging', GUPTA_UPDATE_STAGING_URL: 'https://updates.example/feed',
+    GUPTA_UPDATE_STAGING_AUTO_INSTALL: '1', GUPTA_UPDATE_STAGING_STATUS_FILE: '/tmp/status.json',
   };
   assert.equal(resolve(auto).statusFile, '/tmp/status.json');
-  assert.equal(resolve({ ...auto, BLANC_UPDATE_STAGING_STATUS_FILE: 'relative.json' }).enabled, false);
-  assert.equal(resolve({ ...auto, BLANC_UPDATE_STAGING_AUTO_INSTALL: '0' }).enabled, false);
+  assert.equal(resolve({ ...auto, GUPTA_UPDATE_STAGING_STATUS_FILE: 'relative.json' }).enabled, false);
+  assert.equal(resolve({ ...auto, GUPTA_UPDATE_STAGING_AUTO_INSTALL: '0' }).enabled, false);
 });
 
 test('the Flatpak channel is honored only inside a Linux Flatpak sandbox', () => {
-  const env = { BLANC_UPDATE_CHANNEL: 'flatpak' };
+  const env = { GUPTA_UPDATE_CHANNEL: 'flatpak' };
   const at = (platform, isFlatpak) => resolveUpdaterPolicy({
     isPackaged: true, env, platform, isFlatpak: () => isFlatpak,
   });
   assert.deepEqual(at('linux', true), {
-    enabled: false, mode: 'flatpak', reason: 'updates for this copy of Blanc come from Flatpak',
+    enabled: false, mode: 'flatpak', reason: 'updates for this copy of Gupta come from Flatpak',
     feed: null, allowPrerelease: false, autoInstall: false, statusFile: null,
   });
   for (const policy of [at('linux', false), at('darwin', true), at('win32', true)]) {
     assert.equal(policy.enabled, false);
     assert.equal(policy.mode, 'disabled');
-    assert.match(policy.reason, /unsupported BLANC_UPDATE_CHANNEL: flatpak/);
+    assert.match(policy.reason, /unsupported GUPTA_UPDATE_CHANNEL: flatpak/);
   }
   assert.equal(resolveUpdaterPolicy({
     isPackaged: false, env, platform: 'linux', isFlatpak: () => true,
